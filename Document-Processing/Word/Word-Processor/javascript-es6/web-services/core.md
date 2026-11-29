@@ -167,27 +167,7 @@ The following example code illustrates how to use the `MetafileImageParsed` even
     {
         Syncfusion.Metafile.MetafileRenderer renderer = new Syncfusion.Metafile.MetafileRenderer();
         byte[] byteArr = renderer.ConvertToImageBytes(ImageStream);
-        if (byteArr == null)
-        {
-            //Here we are loading a default raster image as fallback.
-            return GetManifestResourceStream("ImageNotFound.jpg");
-        }
-        return new MemoryStream(byteArr);
-    }
-
-    private static Stream GetManifestResourceStream(string fileName)
-    {
-        System.Reflection.Assembly execAssembly = typeof(WDocument).Assembly;
-        string[] resourceNames = execAssembly.GetManifestResourceNames();
-        foreach (string resourceName in resourceNames)
-        {
-            if (resourceName.EndsWith("." + fileName))
-            {
-                fileName = resourceName;
-                break;
-            }
-        }
-        return execAssembly.GetManifestResourceStream(fileName);
+        return byteArr != null ?  new MemoryStream(byteArr): new MemoryStream();
     }
 ```
 
