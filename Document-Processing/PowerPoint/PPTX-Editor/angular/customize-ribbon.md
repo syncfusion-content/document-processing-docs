@@ -139,13 +139,14 @@ this.container.enableRibbonTab(RibbonTabId.SlideShow);
 
 ### Add a tab
 
-`addRibbonTab` inserts a `RibbonTabInfo` tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab. Call it from the `created` event so the ribbon is initialized.
+`addRibbonTab` inserts a `RibbonTabInfo` tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab.
 
 ```typescript
 /**
  * Add the following code in the app.html file.
  */
-<ejs-pptxeditor #pptxeditor id="pptx-editor" [enableToolbar]="true" (created)="onCreated()"></ejs-pptxeditor>
+<button (click)="addTab()">Add tab</button>
+<ejs-pptxeditor #pptxeditor id="pptx-editor" [enableToolbar]="true"></ejs-pptxeditor>
 
 /**
  * Add the following code in the app.ts file.
@@ -165,7 +166,7 @@ export class AppComponent {
     @ViewChild('pptxeditor')
     public container: PptxEditorComponent;
 
-    public onCreated(): void {
+    public addTab(): void {
         const ribbonTab: RibbonTabInfo = {
             header: 'Custom Tab',
             id: 'custom_tab',
@@ -179,7 +180,7 @@ export class AppComponent {
                             text: 'About',
                             iconCss: 'e-icons e-circle-info',
                             clicked: (): void => {
-                                this.container.openAbout();
+                                // Call your custom code here
                             }
                         }
                     ]
@@ -244,7 +245,8 @@ this.container.enableRibbonGroup(RibbonGroupId.Clipboard);
 /**
  * Add the following code in the app.html file.
  */
-<ejs-pptxeditor #pptxeditor id="pptx-editor" [enableToolbar]="true" (created)="onCreated()"></ejs-pptxeditor>
+<button (click)="addGroup()">Add group</button>
+<ejs-pptxeditor #pptxeditor id="pptx-editor" [enableToolbar]="true"></ejs-pptxeditor>
 
 /**
  * Add the following code in the app.ts file.
@@ -264,7 +266,7 @@ export class AppComponent {
     @ViewChild('pptxeditor')
     public container: PptxEditorComponent;
 
-    public onCreated(): void {
+    public addGroup(): void {
         const ribbonGroup: RibbonGroupInfo = {
             id: 'custom_group',
             header: 'Custom Group',
@@ -274,7 +276,7 @@ export class AppComponent {
                     text: 'About',
                     iconCss: 'e-icons e-circle-info',
                     clicked: (): void => {
-                        this.container.openAbout();
+                        // Call your custom code here
                     }
                 }
             ]
@@ -347,7 +349,8 @@ Disabling a ribbon item does not change the matching editor property. `disableRi
 /**
  * Add the following code in the app.html file.
  */
-<ejs-pptxeditor #pptxeditor id="pptx-editor" [enableToolbar]="true" (created)="onCreated()"></ejs-pptxeditor>
+<button (click)="addItem()">Add item</button>
+<ejs-pptxeditor #pptxeditor id="pptx-editor" [enableToolbar]="true"></ejs-pptxeditor>
 
 /**
  * Add the following code in the app.ts file.
@@ -367,14 +370,14 @@ export class AppComponent {
     @ViewChild('pptxeditor')
     public container: PptxEditorComponent;
 
-    public onCreated(): void {
+    public addItem(): void {
         const ribbonItem: RibbonItemInfo = {
             id: 'custom_item',
             text: 'About',
             iconCss: 'e-icons e-circle-info',
             tooltip: 'About this editor',
             clicked: (): void => {
-                this.container.openAbout();
+                // Call your custom code here
             }
         };
         // Add the item at the end of the Home Clipboard group.

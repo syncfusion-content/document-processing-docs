@@ -92,14 +92,15 @@ pptxEditor.enableRibbonTab(ej.pptxeditor.RibbonTabId.SlideShow);
 
 ### Add a tab
 
-`addRibbonTab` inserts a tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab. Call it from the `created` event so the ribbon is initialized.
+`addRibbonTab` inserts a tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab.
 
 ```aspx-cs
+<button id="add-tab">Add tab</button>
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).Render()
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
 
-    document.getElementById('pptxeditor').addEventListener('created', function () {
+    document.getElementById('add-tab').onclick = function () {
         var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
         var ribbonTab = {
             header: 'Custom Tab',
@@ -114,7 +115,7 @@ pptxEditor.enableRibbonTab(ej.pptxeditor.RibbonTabId.SlideShow);
                             text: 'About',
                             iconCss: 'e-icons e-circle-info',
                             clicked: function () {
-                                pptxEditor.openAbout();
+                                // Call your custom code here
                             }
                         }
                     ]
@@ -176,11 +177,12 @@ pptxEditor.enableRibbonGroup(ej.pptxeditor.RibbonGroupId.Clipboard);
 `addRibbonGroup` adds a group to a tab. Pass an existing group ID as the third argument to insert the new group before that group. Omit it to append the group.
 
 ```aspx-cs
+<button id="add-group">Add group</button>
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).Render()
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
 
-    document.getElementById('pptxeditor').addEventListener('created', function () {
+    document.getElementById('add-group').onclick = function () {
         var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
         var ribbonGroup = {
             id: 'custom_group',
@@ -191,7 +193,7 @@ pptxEditor.enableRibbonGroup(ej.pptxeditor.RibbonGroupId.Clipboard);
                     text: 'About',
                     iconCss: 'e-icons e-circle-info',
                     clicked: function () {
-                        pptxEditor.openAbout();
+                        // Call your custom code here
                     }
                 }
             ]
@@ -261,11 +263,12 @@ Disabling a ribbon item does not change the matching editor property. `disableRi
 `addRibbonItem` adds a button to a group. Pass an existing item ID as the third argument to insert the new item before that item. Omit it to append the item. The item is added to the group's first collection.
 
 ```aspx-cs
+<button id="add-item">Add item</button>
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).Render()
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
 
-    document.getElementById('pptxeditor').addEventListener('created', function () {
+    document.getElementById('add-item').onclick = function () {
         var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
         var ribbonItem = {
             id: 'custom_item',
@@ -273,7 +276,7 @@ Disabling a ribbon item does not change the matching editor property. `disableRi
             iconCss: 'e-icons e-circle-info',
             tooltip: 'About this editor',
             clicked: function () {
-                pptxEditor.openAbout();
+                // Call your custom code here
             }
         };
         // Add the item at the end of the Home Clipboard group.

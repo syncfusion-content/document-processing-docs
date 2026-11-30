@@ -171,7 +171,7 @@ function Default() {
                             text: 'About',
                             iconCss: 'e-icons e-circle-info',
                             clicked: () => {
-                                editor.openAbout();
+                                // Call your custom code here
                             }
                         }
                     ]
@@ -270,7 +270,7 @@ function Default() {
                     text: 'About',
                     iconCss: 'e-icons e-circle-info',
                     clicked: () => {
-                        editor.openAbout();
+                        // Call your custom code here
                     }
                 }
             ]
@@ -374,7 +374,7 @@ function Default() {
             iconCss: 'e-icons e-circle-info',
             tooltip: 'About this editor',
             clicked: () => {
-                editor.openAbout();
+                // Call your custom code here
             }
         };
         // Add the item at the end of the Home Clipboard group.

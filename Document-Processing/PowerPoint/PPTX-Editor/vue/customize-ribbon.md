@@ -192,14 +192,15 @@ pptxEditor.enableRibbonTab(RibbonTabId.SlideShow);
 
 ### Add a tab
 
-`addRibbonTab` inserts a `RibbonTabInfo` tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab. Call it from the `created` event so the ribbon is initialized.
+`addRibbonTab` inserts a `RibbonTabInfo` tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab.
 
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true" :created="onCreated"></ejs-pptxeditor>
+        <button @click="addTab">Add tab</button>
+        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true"></ejs-pptxeditor>
     </div>
 </template>
 <script setup>
@@ -209,7 +210,7 @@ import { provide, ref } from 'vue';
 const pptxeditor = ref(null);
 provide('PptxEditor', [Toolbar]);
 
-const onCreated = () => {
+const addTab = () => {
     let pptxEditor = pptxeditor.value.ej2Instances;
     let ribbonTab = {
         header: 'Custom Tab',
@@ -224,7 +225,7 @@ const onCreated = () => {
                         text: 'About',
                         iconCss: 'e-icons e-circle-info',
                         clicked: () => {
-                            pptxEditor.openAbout();
+                            // Call your custom code here
                         }
                     }
                 ]
@@ -249,7 +250,8 @@ const onCreated = () => {
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true" :created="onCreated"></ejs-pptxeditor>
+        <button @click="addTab">Add tab</button>
+        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true"></ejs-pptxeditor>
     </div>
 </template>
 <script>
@@ -263,7 +265,7 @@ export default {
         PptxEditor: [Toolbar]
     },
     methods: {
-        onCreated: function () {
+        addTab: function () {
             let pptxEditor = this.$refs.pptxeditor.ej2Instances;
             let ribbonTab = {
                 header: 'Custom Tab',
@@ -278,7 +280,7 @@ export default {
                                 text: 'About',
                                 iconCss: 'e-icons e-circle-info',
                                 clicked: () => {
-                                    pptxEditor.openAbout();
+                                    // Call your custom code here
                                 }
                             }
                         ]
@@ -355,7 +357,8 @@ pptxEditor.enableRibbonGroup(RibbonGroupId.Clipboard);
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true" :created="onCreated"></ejs-pptxeditor>
+        <button @click="addGroup">Add group</button>
+        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true"></ejs-pptxeditor>
     </div>
 </template>
 <script setup>
@@ -365,7 +368,7 @@ import { provide, ref } from 'vue';
 const pptxeditor = ref(null);
 provide('PptxEditor', [Toolbar]);
 
-const onCreated = () => {
+const addGroup = () => {
     let pptxEditor = pptxeditor.value.ej2Instances;
     let ribbonGroup = {
         id: 'custom_group',
@@ -376,7 +379,7 @@ const onCreated = () => {
                 text: 'About',
                 iconCss: 'e-icons e-circle-info',
                 clicked: () => {
-                    pptxEditor.openAbout();
+                    // Call your custom code here
                 }
             }
         ]
@@ -399,7 +402,8 @@ const onCreated = () => {
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true" :created="onCreated"></ejs-pptxeditor>
+        <button @click="addGroup">Add group</button>
+        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true"></ejs-pptxeditor>
     </div>
 </template>
 <script>
@@ -413,7 +417,7 @@ export default {
         PptxEditor: [Toolbar]
     },
     methods: {
-        onCreated: function () {
+        addGroup: function () {
             let pptxEditor = this.$refs.pptxeditor.ej2Instances;
             let ribbonGroup = {
                 id: 'custom_group',
@@ -424,7 +428,7 @@ export default {
                         text: 'About',
                         iconCss: 'e-icons e-circle-info',
                         clicked: () => {
-                            pptxEditor.openAbout();
+                            // Call your custom code here
                         }
                     }
                 ]
@@ -511,7 +515,8 @@ Disabling a ribbon item does not change the matching editor property. `disableRi
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true" :created="onCreated"></ejs-pptxeditor>
+        <button @click="addItem">Add item</button>
+        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true"></ejs-pptxeditor>
     </div>
 </template>
 <script setup>
@@ -521,7 +526,7 @@ import { provide, ref } from 'vue';
 const pptxeditor = ref(null);
 provide('PptxEditor', [Toolbar]);
 
-const onCreated = () => {
+const addItem = () => {
     let pptxEditor = pptxeditor.value.ej2Instances;
     let ribbonItem = {
         id: 'custom_item',
@@ -529,7 +534,7 @@ const onCreated = () => {
         iconCss: 'e-icons e-circle-info',
         tooltip: 'About this editor',
         clicked: () => {
-            pptxEditor.openAbout();
+            // Call your custom code here
         }
     };
     // Add the item at the end of the Home Clipboard group.
@@ -550,7 +555,8 @@ const onCreated = () => {
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true" :created="onCreated"></ejs-pptxeditor>
+        <button @click="addItem">Add item</button>
+        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true"></ejs-pptxeditor>
     </div>
 </template>
 <script>
@@ -564,7 +570,7 @@ export default {
         PptxEditor: [Toolbar]
     },
     methods: {
-        onCreated: function () {
+        addItem: function () {
             let pptxEditor = this.$refs.pptxeditor.ej2Instances;
             let ribbonItem = {
                 id: 'custom_item',
@@ -572,7 +578,7 @@ export default {
                 iconCss: 'e-icons e-circle-info',
                 tooltip: 'About this editor',
                 clicked: () => {
-                    pptxEditor.openAbout();
+                    // Call your custom code here
                 }
             };
             // Add the item at the end of the Home Clipboard group.

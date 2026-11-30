@@ -122,9 +122,10 @@ pptxEditor.enableRibbonTab(RibbonTabId.SlideShow);
 
 ### Add a tab
 
-`addRibbonTab` inserts a `RibbonTabInfo` tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab. Call it from the `created` event so the ribbon is initialized.
+`addRibbonTab` inserts a `RibbonTabInfo` tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab.
 
 ```html
+<button id="add-tab">Add tab</button>
 <div id="pptx-editor"></div>
 ```
 
@@ -134,36 +135,37 @@ import { PptxEditor, RibbonTabId, Toolbar } from '@syncfusion/ej2-pptxeditor';
 PptxEditor.Inject(Toolbar);
 
 let pptxEditor: PptxEditor = new PptxEditor({
-    enableToolbar: true,
-    created: (): void => {
-        let ribbonTab: object = {
-            header: 'Custom Tab',
-            id: 'custom_tab',
-            groups: [
-                {
-                    id: 'custom_group',
-                    header: 'Custom Group',
-                    items: [
-                        {
-                            id: 'custom_new',
-                            text: 'About',
-                            iconCss: 'e-icons e-circle-info',
-                            clicked: (): void => {
-                                alert('About');
-                            }
-                        }
-                    ]
-                }
-            ]
-        };
-        // Add the tab at the end of the ribbon.
-        pptxEditor.addRibbonTab(ribbonTab);
-
-        // Add the tab before the View tab.
-        // pptxEditor.addRibbonTab(ribbonTab, RibbonTabId.View);
-    }
+    enableToolbar: true
 });
 pptxEditor.appendTo('#pptx-editor');
+
+document.getElementById('add-tab').onclick = (): void => {
+    let ribbonTab: object = {
+        header: 'Custom Tab',
+        id: 'custom_tab',
+        groups: [
+            {
+                id: 'custom_group',
+                header: 'Custom Group',
+                items: [
+                    {
+                        id: 'custom_new',
+                        text: 'About',
+                        iconCss: 'e-icons e-circle-info',
+                        clicked: (): void => {
+                            // Call your custom code here
+                        }
+                    }
+                ]
+            }
+        ]
+    };
+    // Add the tab at the end of the ribbon.
+    pptxEditor.addRibbonTab(ribbonTab);
+
+    // Add the tab before the View tab.
+    // pptxEditor.addRibbonTab(ribbonTab, RibbonTabId.View);
+};
 ```
 
 Set `visible` to `false` on the tab to add it hidden. Call `showRibbonTab` with the same `id` to show it later.
@@ -212,6 +214,7 @@ pptxEditor.enableRibbonGroup(RibbonGroupId.Clipboard);
 `addRibbonGroup` adds a `RibbonGroupInfo` group to a tab. Pass an existing group ID as the third argument to insert the new group before that group. Omit it to append the group.
 
 ```html
+<button id="add-group">Add group</button>
 <div id="pptx-editor"></div>
 ```
 
@@ -221,30 +224,31 @@ import { PptxEditor, RibbonGroupId, RibbonTabId, Toolbar } from '@syncfusion/ej2
 PptxEditor.Inject(Toolbar);
 
 let pptxEditor: PptxEditor = new PptxEditor({
-    enableToolbar: true,
-    created: (): void => {
-        let ribbonGroup: object = {
-            id: 'custom_group',
-            header: 'Custom Group',
-            items: [
-                {
-                    id: 'custom_about',
-                    text: 'About',
-                    iconCss: 'e-icons e-circle-info',
-                    clicked: (): void => {
-                        alert('About');
-                    }
-                }
-            ]
-        };
-        // Add the group at the end of the Home tab.
-        pptxEditor.addRibbonGroup(RibbonTabId.Home, ribbonGroup);
-
-        // Add the group before the Font group.
-        // pptxEditor.addRibbonGroup(RibbonTabId.Home, ribbonGroup, RibbonGroupId.Font);
-    }
+    enableToolbar: true
 });
 pptxEditor.appendTo('#pptx-editor');
+
+document.getElementById('add-group').onclick = (): void => {
+    let ribbonGroup: object = {
+        id: 'custom_group',
+        header: 'Custom Group',
+        items: [
+            {
+                id: 'custom_about',
+                text: 'About',
+                iconCss: 'e-icons e-circle-info',
+                clicked: (): void => {
+                    // Call your custom code here
+                }
+            }
+        ]
+    };
+    // Add the group at the end of the Home tab.
+    pptxEditor.addRibbonGroup(RibbonTabId.Home, ribbonGroup);
+
+    // Add the group before the Font group.
+    // pptxEditor.addRibbonGroup(RibbonTabId.Home, ribbonGroup, RibbonGroupId.Font);
+};
 ```
 
 Set `visible` to `false` to add the group hidden.
@@ -303,6 +307,7 @@ Disabling a ribbon item does not change the matching editor property. `disableRi
 `addRibbonItem` adds a button described by `RibbonItemInfo` to a group. Pass an existing item ID as the third argument to insert the new item before that item. Omit it to append the item. The item is added to the group's first collection.
 
 ```html
+<button id="add-item">Add item</button>
 <div id="pptx-editor"></div>
 ```
 
@@ -312,25 +317,26 @@ import { PptxEditor, RibbonGroupId, RibbonItemId, Toolbar } from '@syncfusion/ej
 PptxEditor.Inject(Toolbar);
 
 let pptxEditor: PptxEditor = new PptxEditor({
-    enableToolbar: true,
-    created: (): void => {
-        let ribbonItem: object = {
-            id: 'custom_item',
-            text: 'About',
-            iconCss: 'e-icons e-circle-info',
-            tooltip: 'About this editor',
-            clicked: (): void => {
-                alert('About');
-            }
-        };
-        // Add the item at the end of the Home Clipboard group.
-        pptxEditor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem);
-
-        // Add the item before Copy.
-        // pptxEditor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem, RibbonItemId.Copy);
-    }
+    enableToolbar: true
 });
 pptxEditor.appendTo('#pptx-editor');
+
+document.getElementById('add-item').onclick = (): void => {
+    let ribbonItem: object = {
+        id: 'custom_item',
+        text: 'About',
+        iconCss: 'e-icons e-circle-info',
+        tooltip: 'About this editor',
+        clicked: (): void => {
+            // Call your custom code here
+        }
+    };
+    // Add the item at the end of the Home Clipboard group.
+    pptxEditor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem);
+
+    // Add the item before Copy.
+    // pptxEditor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem, RibbonItemId.Copy);
+};
 ```
 
 `RibbonItemInfo` fields:
