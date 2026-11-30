@@ -433,10 +433,10 @@ public IActionResult Open(IFormCollection openRequest)
 The following list of Excel file formats are supported in Spreadsheet:
 
 * Microsoft Excel (.xlsx)
+* Microsoft Excel Binary Workbook (.xlsb)
 * Microsoft Excel 97-2003 (.xls)
 * Comma Separated Values (.csv)
 * Excel Macro-Enabled Workbook (.xlsm)
-* Excel Binary Workbook(.xlsb)
 
 ## Save
 
@@ -465,7 +465,7 @@ Please find the below table for the beforeSave event arguments.
 | ----- | ----- | ----- |
 | url | string |  Specifies the save url.  |
 | fileName | string | Specifies the file name. |
-| saveType | SaveType | Specifies the saveType like Xlsx, Xls, Csv and Pdf. |
+| saveType | SaveType | Specifies the saveType like Xlsx, Xlsb, Xls, Csv and Pdf. |
 | customParams | object | Passing the custom parameters from client to server while performing save operation. |
 | isFullPost | boolean | It sends the form data from client to server, when set to true. It fetches the data from client to server and returns the data from server to client, when set to false. |
 | needBlobData | boolean | You can get the blob data if set to true. |
@@ -770,13 +770,14 @@ The possible values are:
 The following list of Excel file formats are supported in Spreadsheet:
 
 * Microsoft Excel (.xlsx)
+* Microsoft Excel Binary Workbook (.xlsb)
 * Microsoft Excel 97-2003 (.xls)
 * Comma Separated Values (.csv)
 * Portable Document Format (.pdf)
 
 ### Methods
 
-To save the Spreadsheet document as an `xlsx, xls, csv, or pdf` file, by using [`save`](https://ej2.syncfusion.com/documentation/api/spreadsheet#save) method should be called with the `url`, `fileName` and `saveType` as parameters. The following code example shows to save the spreadsheet file as an `xlsx, xls, csv, or pdf` in the button click event.
+To save the Spreadsheet document as an `xlsx, Xlsb, xls, csv, or pdf` file, by using [`save`](https://ej2.syncfusion.com/documentation/api/spreadsheet#save) method should be called with the `url`, `fileName` and `saveType` as parameters. The following code example shows to save the spreadsheet file as an `xlsx, Xlsb, xls, csv, or pdf` in the button click event.
  
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
