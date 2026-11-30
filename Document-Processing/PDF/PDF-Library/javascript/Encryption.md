@@ -199,6 +199,396 @@ document.destroy();
 {% endhighlight %}
 {% endtabs %}
 
+## Encryption Options
+
+Now, the Syncfusion<sup>&reg;</sup> PDF library has provided options to encrypt the PDF document as follows: 
+
+* **Encrypt all contents** - All contents of the document will be encrypted.
+
+*	**Encrypt all contents except Metadata** - All contents of the document will be encrypted except metadata.
+
+*	**Encrypt only attachments**  - Encrypts only the file attachments, rest of the document will be left unencrypted.
+
+The default value of EncryptionOptions is EncryptAllContents. You can choose any one of these options using the property [EncryptionOptions](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSecurity.html#Syncfusion_Pdf_Security_PdfSecurity_EncryptionOptions) available in the class [PdfSecurity](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSecurity.html).
+
+### Encrypt all contents
+
+You can encrypt all the PDF content by specifying the [EncryptionOptions](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSecurity.html#Syncfusion_Pdf_Security_PdfSecurity_EncryptionOptions) property as **EncryptAllContents** option through [PdfEncryptionOptions](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfEncryptionOptions.html) Enum in [PdfSecurity](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSecurity.html) class. The following code snippet explains how to encrypt all contents of the PDF document.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Security/Encrypt-all-contents-of-the-PDF-document/.NET/Encrypt-all-contents-of-the-PDF-document/Program.cs" %}
+
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Create a new PDF document.
+PdfDocument document = new PdfDocument();
+//Add a page to the document.
+PdfPage page = document.Pages.Add();
+//Create PDF graphics for the page.
+PdfGraphics graphics = page.Graphics;
+//Set the font.
+PdfStandardFont font = new PdfStandardFont(PdfFontFamily.TimesRoman, 20f, PdfFontStyle.Bold);
+//Set the brush.
+PdfBrush brush = PdfBrushes.Black;
+
+//Document security.
+PdfSecurity security = document.Security;
+//Specifies key size and encryption algorithm.
+security.KeySize = PdfEncryptionKeySize.Key256Bit;
+security.Algorithm = PdfEncryptionAlgorithm.AES;
+//Specifies encryption option.
+security.EncryptionOptions = PdfEncryptionOptions.EncryptAllContents;
+security.UserPassword = "password";
+//Draw the text.
+graphics.DrawString("Encrypted with AES 256bit", font, brush, new PointF(0, 40));                        
+
+//Save and close the document.
+document.Save("Output.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Create a new PDF document.
+PdfDocument document = new PdfDocument();
+//Add a page to the document.
+PdfPage page = document.Pages.Add();
+//Create PDF graphics for the page.
+PdfGraphics graphics = page.Graphics;
+//Set the font.
+PdfStandardFont font = new PdfStandardFont(PdfFontFamily.TimesRoman, 20f, PdfFontStyle.Bold);
+//Set the brush.
+PdfBrush brush = PdfBrushes.Black;
+
+//Document security.
+PdfSecurity security = document.Security;
+//Specifies key size and encryption algorithm.
+security.KeySize = PdfEncryptionKeySize.Key256Bit;
+security.Algorithm = PdfEncryptionAlgorithm.AES;
+//Specifies encryption option.
+security.EncryptionOptions = PdfEncryptionOptions.EncryptAllContents;
+security.UserPassword = "password";
+//Draw the text.
+graphics.DrawString("Encrypted with AES 256bit", font, brush, new PointF(0, 40));
+
+//Save and close the document
+document.Save("Output.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Security
+
+'Create a new PDF document.
+Dim document As New PdfDocument()
+'Add a page to the document.
+Dim page As PdfPage = document.Pages.Add()
+'Create PDF graphics for the page.
+Dim graphics As PdfGraphics = page.Graphics
+'Set the font.
+Dim font As New PdfStandardFont(PdfFontFamily.TimesRoman, 20.0F, PdfFontStyle.Bold)
+'Set the brush.
+Dim brush As PdfBrush = PdfBrushes.Black
+
+'Document security.
+Dim security As PdfSecurity = document.Security
+'Specifies key size and encryption algorithm using 256-bit key in AES mode.
+security.KeySize = PdfEncryptionKeySize.Key256Bit
+security.Algorithm = PdfEncryptionAlgorithm.AES
+'Specifies encryption option.
+security.EncryptionOptions = PdfEncryptionOptions.EncryptAllContents
+security.UserPassword = "password"
+'Draw the text.
+graphics.DrawString("Encrypted with AES 256bit", font, brush, New PointF(0, 40))        
+
+'Save and close the document
+document.Save("Output.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Security/Encrypt-all-contents-of-the-PDF-document/).
+
+### Encrypt all contents except metadata
+
+The Syncfusion Essential<sup>&reg;</sup> PDF library now supports encrypting the PDF document except the document information (metadata) by using the EncryptAllContentsExceptMetadata option. The document information will not be encrypted when using this EncryptionOption.
+
+You can encrypt all contents except metadata by specifying the [EncryptionOptions](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSecurity.html#Syncfusion_Pdf_Security_PdfSecurity_EncryptionOptions) property as **EncryptAllContentsExceptMetadata** option through [PdfEncryptionOptions](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfEncryptionOptions.html) Enum in [PdfSecurity](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSecurity.html) class. The following code snippet explains how to encrypt all contents except metadata of the PDF document.
+
+N> Encrypt all contents except metadata  is only supported in AES algorithms with 128bit, 256bit, and 256bit revision6 key size.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Security/Encrypt-all-contents-except-metadata-of-the-PDF/.NET/Encrypt-all-contents-except-metadata-of-the-PDF/Program.cs" %}
+
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Create a new PDF document.
+PdfDocument document = new PdfDocument();
+//Add a page to the document.
+PdfPage page = document.Pages.Add();
+//Create PDF graphics for the page.
+PdfGraphics graphics = page.Graphics;
+//Set the font.
+PdfStandardFont font = new PdfStandardFont(PdfFontFamily.TimesRoman, 20f, PdfFontStyle.Bold);
+//Set the brush.
+PdfBrush brush = PdfBrushes.Black;
+
+//Document security.
+PdfSecurity security = document.Security;
+//Specifies key size and encryption algorithm.
+security.KeySize = PdfEncryptionKeySize.Key256Bit;
+security.Algorithm = PdfEncryptionAlgorithm.AES;
+//Specifies encryption option.
+security.EncryptionOptions = PdfEncryptionOptions.EncryptAllContentsExceptMetadata;
+security.UserPassword = "password";
+//Draw the text.
+graphics.DrawString("Encrypted all contents except metadata with AES 256bit", font, brush, new PointF(0, 40));                        
+
+//Save and close the document.
+document.Save("Output.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Create a new PDF document.
+PdfDocument document = new PdfDocument();
+//Add a page to the document.
+PdfPage page = document.Pages.Add();
+//Create PDF graphics for the page.
+PdfGraphics graphics = page.Graphics;
+//Set the font.
+PdfStandardFont font = new PdfStandardFont(PdfFontFamily.TimesRoman, 20f, PdfFontStyle.Bold);
+//Set the brush.
+PdfBrush brush = PdfBrushes.Black;
+
+//Document security.
+PdfSecurity security = document.Security;
+//Specifies key size and encryption algorithm.
+security.KeySize = PdfEncryptionKeySize.Key256Bit;
+security.Algorithm = PdfEncryptionAlgorithm.AES;
+//Specifies encryption option.
+security.EncryptionOptions = PdfEncryptionOptions.EncryptAllContentsExceptMetadata;
+security.UserPassword = "password";
+//Draw the text.
+graphics.DrawString("Encrypted all contents except metadata with AES 256bit", font, brush, new PointF(0, 40));
+
+//Save and close the document.
+document.Save("Output.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Security
+
+'Create a new PDF document.
+Dim document As New PdfDocument()
+'Add a page to the document.
+Dim page As PdfPage = document.Pages.Add()
+'Create PDF graphics for the page.
+Dim graphics As PdfGraphics = page.Graphics
+'Set the font.
+Dim font As New PdfStandardFont(PdfFontFamily.TimesRoman, 20.0F, PdfFontStyle.Bold)
+'Set the brush.
+Dim brush As PdfBrush = PdfBrushes.Black
+
+'Document security.
+Dim security As PdfSecurity = document.Security
+'Specifies key size and encryption algorithm using 256 bit key in AES mode.
+security.KeySize = PdfEncryptionKeySize.Key256Bit
+security.Algorithm = PdfEncryptionAlgorithm.AES
+'Specifies encryption option.
+security.EncryptionOptions = PdfEncryptionOptions.EncryptAllContentsExceptMetadata
+security.UserPassword = "password"
+'Draw the text.
+graphics.DrawString("Encrypted all contents except metadata with AES 256bit", font, brush, New PointF(0, 40))        
+
+'Save and close the document.
+document.Save("Output.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Security/Encrypt-all-contents-except-metadata-of-the-PDF/).
+
+### Encrypt only attachments
+
+You can encrypt only attachments present in the PDF document by specifying the [EncryptionOptions](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSecurity.html#Syncfusion_Pdf_Security_PdfSecurity_EncryptionOptions) property as **EncryptOnlyAttachments** option through [PdfEncryptionOptions](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfEncryptionOptions.html) Enum in [PdfSecurity](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSecurity.html) class.
+
+The following code example explains how to create an encrypt only attachment document using the Syncfusion<sup>&reg;</sup> PDF Library. 
+
+N> [UserPassword](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSecurity.html#Syncfusion_Pdf_Security_PdfSecurity_UserPassword) is mandatory for encrypt only attachments and it is only supported in AES algorithms with 128bit, 256bit, and 256bit revision6 key size.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Security/Encrypt-only-attachment-in-the-PDF-document/.NET/Encrypt-only-attachment-in-the-PDF-document/Program.cs" %}
+
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Create a new PDF document.
+PdfDocument document = new PdfDocument();
+//Add a page to the document.
+PdfPage page = document.Pages.Add();
+//Create PDF graphics for the page.
+PdfGraphics graphics = page.Graphics;
+//Set the font.
+PdfStandardFont font = new PdfStandardFont(PdfFontFamily.TimesRoman, 20f, PdfFontStyle.Bold);
+//Set the brush.
+PdfBrush brush = PdfBrushes.Black;
+
+//Document security.
+PdfSecurity security = document.Security;
+//Specifies key size and encryption algorithm.
+security.KeySize = PdfEncryptionKeySize.Key256Bit;
+security.Algorithm = PdfEncryptionAlgorithm.AES;
+//Specifies encryption option.
+security.EncryptionOptions = PdfEncryptionOptions.EncryptOnlyAttachments;
+security.UserPassword = "password";
+//Draw the text.
+graphics.DrawString("Encrypted only attachments with AES 256bit", font, brush, new PointF(0, 40));
+
+//Creates an attachment.
+PdfAttachment attachment = new PdfAttachment("Input.txt");
+attachment.ModificationDate = DateTime.Now;
+attachment.Description = "Input.txt";
+attachment.MimeType = "application/txt";
+//Add the attachment to the document.
+document.Attachments.Add(attachment);
+
+//Save and close the document.
+document.Save("Output.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Create a new PDF document.
+PdfDocument document = new PdfDocument();
+//Add a page to the document.
+PdfPage page = document.Pages.Add();
+//Create PDF graphics for the page.
+PdfGraphics graphics = page.Graphics;
+//Set the font.
+PdfStandardFont font = new PdfStandardFont(PdfFontFamily.TimesRoman, 20f, PdfFontStyle.Bold);
+//Set the brush.
+PdfBrush brush = PdfBrushes.Black;
+
+//Document security.
+PdfSecurity security = document.Security;
+//Specifies key size and encryption algorithm.
+security.KeySize = PdfEncryptionKeySize.Key256Bit;
+security.Algorithm = PdfEncryptionAlgorithm.AES;
+//Specifies encryption option.
+security.EncryptionOptions = PdfEncryptionOptions.EncryptOnlyAttachments;
+security.UserPassword = "password";
+//Draw the text.
+graphics.DrawString("Encrypted only attachments with AES 256bit", font, brush, new PointF(0, 40));
+
+//Creates an attachment.
+PdfAttachment attachment = new PdfAttachment("Input.txt");
+attachment.ModificationDate = DateTime.Now;
+attachment.Description = "Input.txt";
+attachment.MimeType = "application/txt";
+//Add the attachment to the document.
+document.Attachments.Add(attachment);
+
+//Save and close the document.
+document.Save("Output.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Security
+
+'Create a new PDF document.      
+Dim document As New PdfDocument()
+'Add a page to the document.
+Dim page As PdfPage = document.Pages.Add()
+'Create PDF graphics for the page.
+Dim graphics As PdfGraphics = page.Graphics
+'Set the font.
+Dim font As New PdfStandardFont(PdfFontFamily.TimesRoman, 20.0F, PdfFontStyle.Bold)
+'Set the brush.
+Dim brush As PdfBrush = PdfBrushes.Black
+
+'Document security.
+Dim security As PdfSecurity = document.Security
+'Specifies key size and encryption algorithm using 256-bit key in AES mode.
+security.KeySize = PdfEncryptionKeySize.Key256Bit
+security.Algorithm = PdfEncryptionAlgorithm.AES
+'Specifies encryption option.
+security.EncryptionOptions = PdfEncryptionOptions.EncryptOnlyAttachments
+security.UserPassword = "password"
+'Draw the text.
+graphics.DrawString("Encrypted only attachments with AES 256bit", font, brush, New PointF(0, 40))
+
+'Creates an attachment.
+Dim attachment As New PdfAttachment("Input.txt")
+attachment.ModificationDate = DateTime.Now
+attachment.Description = "Input.txt" 
+attachment.MimeType = "application/txt" 
+'Add the attachment to the document.
+document.Attachments.Add(attachment)
+
+'Save and close the document.
+document.Save("Output.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Security/Encrypt-only-attachment-in-the-PDF-document).
+
+
 ## Decrypting an encrypted PDF document
 
 Decryption allows you to remove password protection from a PDF document by clearing both the user and owner passwords and restoring full permissions. This is useful when you need to access or modify a previously secured document, or when you need to change the security settings.
