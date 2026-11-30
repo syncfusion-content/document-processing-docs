@@ -117,9 +117,3 @@ The following example demonstrates how to disable UI selection in the Spreadshee
 {% include code-snippet/spreadsheet/asp-net-core/disable-selection/selectionController.cs %}
 {% endhighlight %}
 {% endtabs %}
-
-
-
-## Limitations
-
-* Selecting all cells using `Ctrl + A` is not supported. Use the **Select All** button in the top-left corner of the worksheet instead.
