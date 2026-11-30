@@ -10,7 +10,7 @@ domainurl:
 
 # Ribbon in React PPTX Editor
 
-The React PPTX Editor provides a Ribbon interface similar to Microsoft PowerPoint. Commands are organized into tabs and groups so you can open, export, and print a presentation, inspect the current selection, start a slide show, and change the view.
+The React PPTX Editor provides a Ribbon interface similar to Microsoft PowerPoint. The Ribbon UI is organized into tabs and groups, allowing users to open, export, and print presentations, inspect the current selection, start a slide show, and switch between different views.
 
 The ribbon is available when the `Toolbar` module is injected and `enableToolbar` is `true`. By default, `enableToolbar` is `true` and `ribbonLayout` is `Simplified`.
 
@@ -19,16 +19,7 @@ The ribbon is available when the `Toolbar` module is injected and `enableToolbar
 To enable the ribbon, inject the `Toolbar` module and add the dependent component styles from the **../node_modules/@syncfusion** package folder. Add the style references in **src/App.css**.
 
 ```css
-@import '../node_modules/@syncfusion/ej2-base/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-buttons/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-popups/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-splitbuttons/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-inputs/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-lists/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-navigations/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-dropdowns/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-ribbon/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-pptxeditor/styles/material3.css';
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 ```
 
 The following code shows how to enable the ribbon in the PPTX Editor.
@@ -58,14 +49,13 @@ const root = createRoot(document.getElementById('sample'));
 root.render(<Default />);
 ```
 
-Set `enableToolbar` to `false` to remove the ribbon. The `Toolbar` module must stay injected if you turn the ribbon back on later.
 
 ## Ribbon layouts
 
 The PPTX Editor provides two ribbon layouts:
 
-* **Classic** — A traditional Office-like ribbon with group headers and a larger command layout.
-* **Simplified** — A compact ribbon. This is the default.
+* **Classic** - Traditional Office-style ribbon with grouped commands.
+* **Simplified** - Compact ribbon layout. This is the default mode.
 
 The following code shows how to configure the Classic ribbon layout.
 
@@ -104,9 +94,9 @@ container.current.dataBind();
 
 ## Tab customization
 
-You can show, hide, enable, disable, or add ribbon tabs.
+You can customize the ribbon tabs in the PPTX Editor by showing, hiding, or adding tabs based on your application's requirements.
 
-Built-in tabs, in order:
+The built-in tabs are:
 
 | Tab | ID |
 | --- | --- |
@@ -114,11 +104,15 @@ Built-in tabs, in order:
 | Slide Show | `RibbonTabId.SlideShow` (`pptx-ribbon-tab-slideshow`) |
 | View | `RibbonTabId.View` (`pptx-ribbon-tab-view`) |
 
-**File** is a menu, not a tab. Tab methods do not apply to it.
+N> The File option is a menu, not a ribbon tab. Therefore, tab customization methods do not apply to it.
 
 ### Show or hide a tab
 
-Use `showRibbonTab` and `hideRibbonTab` with a built-in tab ID or a custom tab ID.
+You can show or hide built-in and custom ribbon tabs in the PPTX Editor using the `showRibbonTab` and `hideRibbonTab` methods.
+
+The PPTX Editor provides the `showRibbonTab` and `hideRibbonTab` APIs to control the visibility of ribbon tabs using either the built-in RibbonTabId values or a custom tab ID.
+
+The following code example demonstrates how to show or hide an existing ribbon tab using a built-in RibbonTabId or a custom tab ID.
 
 ```tsx
 import { RibbonTabId } from '@syncfusion/ej2-react-pptxeditor';
@@ -206,22 +200,13 @@ Set `visible` to `false` on the tab to add it hidden. Call `showRibbonTab` with 
 
 ## Group customization
 
-You can show, hide, enable, disable, or add groups on a tab.
-
-Built-in groups:
-
-| Group | Tab | ID |
-| --- | --- | --- |
-| Clipboard | Home | `RibbonGroupId.Clipboard` (`pptx-ribbon-group-clipboard`) |
-| Font | Home | `RibbonGroupId.Font` (`pptx-ribbon-group-font`) |
-| Start Slide Show | Slide Show | `RibbonGroupId.StartSlideShow` (`pptx-ribbon-group-start-slide-show`) |
-| Presenter | Slide Show | `RibbonGroupId.Presenter` (`pptx-ribbon-group-presenter`) |
-| Show | View | `RibbonGroupId.Show` (`pptx-ribbon-group-show`) |
-| Zoom | View | `RibbonGroupId.Zoom` (`pptx-ribbon-group-zoom`) |
+You can customize ribbon groups by showing, hiding, enabling, disabling, or adding groups within a tab.
 
 ### Show or hide a group
 
-Use `showRibbonGroup` and `hideRibbonGroup` with the group ID.
+The PPTX Editor provides the `showRibbonGroup` and `hideRibbonGroup` APIs to show or hide existing ribbon groups within a tab using the group ID.
+
+The following code example demonstrates how to show or hide a built-in or custom ribbon group:
 
 ```tsx
 import { RibbonGroupId } from '@syncfusion/ej2-react-pptxeditor';
@@ -245,7 +230,7 @@ container.current.enableRibbonGroup(RibbonGroupId.Clipboard);
 
 ### Add a group
 
-`addRibbonGroup` adds a `RibbonGroupInfo` group to a tab. Pass an existing group ID as the third argument to insert the new group before that group. Omit it to append the group.
+The PPTX Editor provides the `addRibbonGroup` API to add a custom ribbon group to a tab. Specify an existing group ID as the third argument to insert the group before it. If not provided, the group is appended to the end of the tab.
 
 ```tsx
 import { createRoot } from 'react-dom/client';
@@ -299,26 +284,16 @@ const root = createRoot(document.getElementById('sample'));
 root.render(<Default />);
 ```
 
-Set `visible` to `false` to add the group hidden.
 
 ## Item customization
 
-You can show, hide, enable, disable, or add individual items. Use `RibbonItemId` for a built-in command, or the `id` you assigned to a custom item.
-
-| Item | ID |
-| --- | --- |
-| Open | `RibbonItemId.OpenDevice` |
-| Export | `RibbonItemId.Download` |
-| Print | `RibbonItemId.PrintAll` |
-| Copy | `RibbonItemId.Copy` |
-| Font family, Font size | `RibbonItemId.FontFamily`, `RibbonItemId.FontSize` |
-| Bold, Italic, Underline, Strikethrough | `RibbonItemId.FontBold`, `RibbonItemId.FontItalic`, `RibbonItemId.FontUnderline`, `RibbonItemId.FontStrikethrough` |
-| From Beginning, From Current Slide | `RibbonItemId.StartFromBeginning`, `RibbonItemId.StartFromCurrent` |
-| Presenter View | `RibbonItemId.PresenterView` |
-| Thumbnails, Notes | `RibbonItemId.ShowThumbnails`, `RibbonItemId.ShowNotes` |
-| Zoom, Fit to Window | `RibbonItemId.ZoomDropdown`, `RibbonItemId.FitWindow` |
+You can customize individual ribbon items by showing, hiding, enabling, disabling, or adding them. Use `RibbonItemId` for built-in commands or the `id` assigned to a custom item.
 
 ### Show or hide an item
+
+The PPTX Editor provides the `showRibbonItem` and `hideRibbonItem` APIs to show or hide existing ribbon items. You can specify either a built-in RibbonItemId or the id of a custom ribbon item.
+
+The following code example demonstrates how to show or hide a ribbon item:
 
 ```tsx
 import { RibbonItemId } from '@syncfusion/ej2-react-pptxeditor';
@@ -352,7 +327,7 @@ Disabling a ribbon item does not change the matching editor property. `disableRi
 
 ### Add an item
 
-`addRibbonItem` adds a button described by `RibbonItemInfo` to a group. Pass an existing item ID as the third argument to insert the new item before that item. Omit it to append the item. The item is added to the group's first collection.
+The PPTX Editor provides the `addRibbonItem` API, which allows you to add a custom ribbon item to a group using a `RibbonItemInfo` configuration. You can specify an existing item ID as the third argument to insert the new item before that item. If the third argument is not provided, the item is added to the end of the group. The new item is added to the group's first collection.
 
 ```tsx
 import { createRoot } from 'react-dom/client';
@@ -400,18 +375,6 @@ export default Default;
 const root = createRoot(document.getElementById('sample'));
 root.render(<Default />);
 ```
-
-`RibbonItemInfo` fields:
-
-| Field | Description |
-| --- | --- |
-| `id` | Required. Unique item ID. |
-| `text` | Button label. |
-| `iconCss` | Icon CSS classes. |
-| `tooltip` | Tooltip text. |
-| `disabled` | When `true`, the item is added disabled. |
-| `visible` | When `false`, the item is added hidden. |
-| `clicked` | Click handler. |
 
 Custom items added with this method are buttons. The built-in ribbon uses combo boxes and drop-downs for font and zoom, but those item types are not part of `RibbonItemInfo`.
 
@@ -462,12 +425,4 @@ root.render(<Default />);
 
 While `enableToolbar` is `false`, the ribbon customization methods do nothing. Call them again after the ribbon is enabled.
 
-To keep the ribbon visible and block one tab, group, or command, use `disableRibbonTab`, `disableRibbonGroup`, or `disableRibbonItem`.
 
-## Notes
-
-* Customization methods require the injected `Toolbar` module and `enableToolbar` set to `true`.
-* Use the exported ID constants. The PPTX Editor ribbon methods take IDs, not tab, group, or item indexes.
-* The optional ID passed to `addRibbonTab`, `addRibbonGroup`, and `addRibbonItem` means "insert before this ID".
-* Home font controls show the formatting of the selected slide text. They are status indicators, not editing commands.
-* The PPTX Editor does not provide an API to replace the File menu items or to add a backstage view.
