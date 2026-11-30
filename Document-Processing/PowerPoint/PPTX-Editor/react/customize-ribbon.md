@@ -49,7 +49,6 @@ const root = createRoot(document.getElementById('sample'));
 root.render(<Default />);
 ```
 
-
 ## Ribbon layouts
 
 The PPTX Editor provides two ribbon layouts:
@@ -88,8 +87,8 @@ root.render(<Default />);
 You can also switch the layout after the component is created:
 
 ```tsx
-container.current.ribbonLayout = 'Simplified';
-container.current.dataBind();
+pptxEditor.current.ribbonLayout = 'Simplified';
+pptxEditor.current.dataBind();
 ```
 
 ## Tab customization
@@ -117,21 +116,21 @@ The following code example demonstrates how to show or hide an existing ribbon t
 ```tsx
 import { RibbonTabId } from '@syncfusion/ej2-react-pptxeditor';
 
-// Hide the View tab.
-container.current.hideRibbonTab(RibbonTabId.View);
-
 // Show the View tab.
-container.current.showRibbonTab(RibbonTabId.View);
+pptxEditor.current.showRibbonTab(RibbonTabId.View);
+
+// Hide the View tab.
+pptxEditor.current.hideRibbonTab(RibbonTabId.View);
 
 // Hide a custom tab by its id.
-container.current.hideRibbonTab('custom_tab');
+pptxEditor.current.hideRibbonTab('custom_tab');
 ```
 
 `disableRibbonTab` keeps the tab header visible but not selectable. `enableRibbonTab` makes it selectable again.
 
 ```tsx
-container.current.disableRibbonTab(RibbonTabId.SlideShow);
-container.current.enableRibbonTab(RibbonTabId.SlideShow);
+pptxEditor.current.disableRibbonTab(RibbonTabId.SlideShow);
+pptxEditor.current.enableRibbonTab(RibbonTabId.SlideShow);
 ```
 
 ### Add a tab
@@ -146,9 +145,9 @@ import { PptxEditorComponent, Toolbar, RibbonTabId } from '@syncfusion/ej2-react
 PptxEditorComponent.Inject(Toolbar);
 
 function Default() {
-    const container = React.useRef<PptxEditorComponent | null>(null);
+    const pptxEditor = React.useRef<PptxEditorComponent | null>(null);
     React.useEffect(() => {
-        const editor = container.current;
+        const editor = pptxEditor.current;
         if (!editor) {
             return;
         }
@@ -183,7 +182,7 @@ function Default() {
             <div className="control-section">
                 <PptxEditorComponent
                     id="pptx-editor"
-                    ref={container}
+                    ref={pptxEditor}
                     enableToolbar={true}
                 />
             </div>
@@ -211,21 +210,21 @@ The following code example demonstrates how to show or hide a built-in or custom
 ```tsx
 import { RibbonGroupId } from '@syncfusion/ej2-react-pptxeditor';
 
-// Hide the Home Font group.
-container.current.hideRibbonGroup(RibbonGroupId.Font);
-
 // Show the Home Font group.
-container.current.showRibbonGroup(RibbonGroupId.Font);
+pptxEditor.current.showRibbonGroup(RibbonGroupId.Font);
+
+// Hide the Home Font group.
+pptxEditor.current.hideRibbonGroup(RibbonGroupId.Font);
 
 // Hide a custom group by its id.
-container.current.hideRibbonGroup('custom_group');
+pptxEditor.current.hideRibbonGroup('custom_group');
 ```
 
 `disableRibbonGroup` and `enableRibbonGroup` leave the group visible and change whether its commands can be used.
 
 ```tsx
-container.current.disableRibbonGroup(RibbonGroupId.Clipboard);
-container.current.enableRibbonGroup(RibbonGroupId.Clipboard);
+pptxEditor.current.disableRibbonGroup(RibbonGroupId.Clipboard);
+pptxEditor.current.enableRibbonGroup(RibbonGroupId.Clipboard);
 ```
 
 ### Add a group
@@ -240,9 +239,9 @@ import { PptxEditorComponent, Toolbar, RibbonTabId, RibbonGroupId } from '@syncf
 PptxEditorComponent.Inject(Toolbar);
 
 function Default() {
-    const container = React.useRef<PptxEditorComponent | null>(null);
+    const pptxEditor = React.useRef<PptxEditorComponent | null>(null);
     React.useEffect(() => {
-        const editor = container.current;
+        const editor = pptxEditor.current;
         if (!editor) {
             return;
         }
@@ -271,7 +270,7 @@ function Default() {
             <div className="control-section">
                 <PptxEditorComponent
                     id="pptx-editor"
-                    ref={container}
+                    ref={pptxEditor}
                     enableToolbar={true}
                 />
             </div>
@@ -298,14 +297,14 @@ The following code example demonstrates how to show or hide a ribbon item:
 ```tsx
 import { RibbonItemId } from '@syncfusion/ej2-react-pptxeditor';
 
-// Hide Copy on the Home tab.
-container.current.hideRibbonItem(RibbonItemId.Copy);
-
 // Show Copy.
-container.current.showRibbonItem(RibbonItemId.Copy);
+pptxEditor.current.showRibbonItem(RibbonItemId.Copy);
+
+// Hide Copy on the Home tab.
+pptxEditor.current.hideRibbonItem(RibbonItemId.Copy);
 
 // Hide a custom item by its id.
-container.current.hideRibbonItem('custom_item');
+pptxEditor.current.hideRibbonItem('custom_item');
 ```
 
 ### Enable or disable an item
@@ -313,14 +312,14 @@ container.current.hideRibbonItem('custom_item');
 ```tsx
 import { RibbonItemId } from '@syncfusion/ej2-react-pptxeditor';
 
-// Disable Copy.
-container.current.disableRibbonItem(RibbonItemId.Copy);
-
 // Enable Copy.
-container.current.enableRibbonItem(RibbonItemId.Copy);
+pptxEditor.current.enableRibbonItem(RibbonItemId.Copy);
+
+// Disable Copy.
+pptxEditor.current.disableRibbonItem(RibbonItemId.Copy);
 
 // Disable a custom item by its id.
-container.current.disableRibbonItem('custom_item');
+pptxEditor.current.disableRibbonItem('custom_item');
 ```
 
 Disabling a ribbon item does not change the matching editor property. `disableRibbonItem(RibbonItemId.Download)` disables the Export menu item. Setting `enableDownload` to `false` is the editor-level gate, and the editor reapplies it to Export when that property changes.
@@ -337,9 +336,9 @@ import { PptxEditorComponent, Toolbar, RibbonGroupId, RibbonItemId } from '@sync
 PptxEditorComponent.Inject(Toolbar);
 
 function Default() {
-    const container = React.useRef<PptxEditorComponent | null>(null);
+    const pptxEditor = React.useRef<PptxEditorComponent | null>(null);
     React.useEffect(() => {
-        const editor = container.current;
+        const editor = pptxEditor.current;
         if (!editor) {
             return;
         }
@@ -363,7 +362,7 @@ function Default() {
             <div className="control-section">
                 <PptxEditorComponent
                     id="pptx-editor"
-                    ref={container}
+                    ref={pptxEditor}
                     enableToolbar={true}
                 />
             </div>
@@ -390,15 +389,15 @@ import { PptxEditorComponent, Toolbar } from '@syncfusion/ej2-react-pptxeditor';
 PptxEditorComponent.Inject(Toolbar);
 
 function Default() {
-    const container = React.useRef<PptxEditorComponent | null>(null);
+    const pptxEditor = React.useRef<PptxEditorComponent | null>(null);
     const disableRibbon = () => {
-        const editor = container.current;
+        const editor = pptxEditor.current;
         if (!editor) return;
         editor.enableToolbar = false;
         editor.dataBind();
     };
     const enableRibbon = () => {
-        const editor = container.current;
+        const editor = pptxEditor.current;
         if (!editor) return;
         editor.enableToolbar = true;
         editor.dataBind();
@@ -410,7 +409,7 @@ function Default() {
                 <button onClick={enableRibbon}>Enable ribbon</button>
                 <PptxEditorComponent
                     id="pptx-editor"
-                    ref={container}
+                    ref={pptxEditor}
                     enableToolbar={true}
                 />
             </div>

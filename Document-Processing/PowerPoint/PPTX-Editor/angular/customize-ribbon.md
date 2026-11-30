@@ -10,7 +10,7 @@ domainurl:
 
 # Ribbon in Angular PPTX Editor
 
-The Angular PPTX Editor provides a Ribbon interface similar to Microsoft PowerPoint. Commands are organized into tabs and groups so you can open, export, and print a presentation, inspect the current selection, start a slide show, and change the view.
+The Angular PPTX Editor provides a Ribbon interface similar to Microsoft PowerPoint. The Ribbon UI is organized into tabs and groups, allowing users to open, export, and print presentations, inspect the current selection, start a slide show, and switch between different views.
 
 The ribbon is available when the `ToolbarService` is provided and `enableToolbar` is `true`. By default, `enableToolbar` is `true` and `ribbonLayout` is `Simplified`.
 
@@ -19,16 +19,7 @@ The ribbon is available when the `ToolbarService` is provided and `enableToolbar
 To enable the ribbon, provide `ToolbarService` and add the dependent component styles from the **../node_modules/@syncfusion** package folder. Add the style references in [src/styles.css] using the following code.
 
 ```css
-@import '../node_modules/@syncfusion/ej2-base/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-buttons/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-popups/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-splitbuttons/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-inputs/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-lists/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-navigations/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-dropdowns/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-ribbon/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-pptxeditor/styles/material3.css';
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 ```
 
 The following code shows how to enable the ribbon in the PPTX Editor.
@@ -57,14 +48,12 @@ export class AppComponent {
 }
 ```
 
-Set `enableToolbar` to `false` to remove the ribbon. `ToolbarService` must stay in `providers` if you turn the ribbon back on later.
-
 ## Ribbon layouts
 
 The PPTX Editor provides two ribbon layouts:
 
-* **Classic** — A traditional Office-like ribbon with group headers and a larger command layout.
-* **Simplified** — A compact ribbon. This is the default.
+* **Classic** - A traditional Office-like ribbon with group headers and a larger command layout.
+* **Simplified** - A compact ribbon. This is the default.
 
 The following code shows how to configure the Classic ribbon layout.
 
@@ -95,15 +84,15 @@ export class AppComponent {
 You can also switch the layout after the component is created:
 
 ```typescript
-this.container.ribbonLayout = 'Simplified';
-this.container.dataBind();
+this.pptxEditor.ribbonLayout = 'Simplified';
+this.pptxEditor.dataBind();
 ```
 
 ## Tab customization
 
-You can show, hide, enable, disable, or add ribbon tabs.
+You can customize the ribbon tabs in the PPTX Editor by showing, hiding, or adding tabs based on your application's requirements.
 
-Built-in tabs, in order:
+The built-in tabs are:
 
 | Tab | ID |
 | --- | --- |
@@ -111,30 +100,34 @@ Built-in tabs, in order:
 | Slide Show | `RibbonTabId.SlideShow` (`pptx-ribbon-tab-slideshow`) |
 | View | `RibbonTabId.View` (`pptx-ribbon-tab-view`) |
 
-**File** is a menu, not a tab. Tab methods do not apply to it.
+N> The File option is a menu, not a ribbon tab. Therefore, tab customization methods do not apply to it.
 
 ### Show or hide a tab
 
-Use `showRibbonTab` and `hideRibbonTab` with a built-in tab ID or a custom tab ID.
+You can show or hide built-in and custom ribbon tabs in the PPTX Editor using the `showRibbonTab` and `hideRibbonTab` methods.
+
+The PPTX Editor provides the `showRibbonTab` and `hideRibbonTab` APIs to control the visibility of ribbon tabs using either the built-in RibbonTabId values or a custom tab ID.
+
+The following code example demonstrates how to show or hide an existing ribbon tab using a built-in RibbonTabId or a custom tab ID.
 
 ```typescript
 import { RibbonTabId } from '@syncfusion/ej2-angular-pptxeditor';
 
-// Hide the View tab.
-this.container.hideRibbonTab(RibbonTabId.View);
-
 // Show the View tab.
-this.container.showRibbonTab(RibbonTabId.View);
+this.pptxEditor.showRibbonTab(RibbonTabId.View);
+
+// Hide the View tab.
+this.pptxEditor.hideRibbonTab(RibbonTabId.View);
 
 // Hide a custom tab by its id.
-this.container.hideRibbonTab('custom_tab');
+this.pptxEditor.hideRibbonTab('custom_tab');
 ```
 
 `disableRibbonTab` keeps the tab header visible but not selectable. `enableRibbonTab` makes it selectable again.
 
 ```typescript
-this.container.disableRibbonTab(RibbonTabId.SlideShow);
-this.container.enableRibbonTab(RibbonTabId.SlideShow);
+this.pptxEditor.disableRibbonTab(RibbonTabId.SlideShow);
+this.pptxEditor.enableRibbonTab(RibbonTabId.SlideShow);
 ```
 
 ### Add a tab
@@ -164,7 +157,7 @@ import { PptxEditorComponent, PptxEditorModule, RibbonTabId, RibbonTabInfo, Tool
 })
 export class AppComponent {
     @ViewChild('pptxeditor')
-    public container: PptxEditorComponent;
+    public pptxEditor: PptxEditorComponent;
 
     public addTab(): void {
         const ribbonTab: RibbonTabInfo = {
@@ -188,10 +181,10 @@ export class AppComponent {
             ]
         };
         // Add the tab at the end of the ribbon.
-        this.container.addRibbonTab(ribbonTab);
+        this.pptxEditor.addRibbonTab(ribbonTab);
 
         // Add the tab before the View tab.
-        // this.container.addRibbonTab(ribbonTab, RibbonTabId.View);
+        // this.pptxEditor.addRibbonTab(ribbonTab, RibbonTabId.View);
     }
 }
 ```
@@ -200,46 +193,37 @@ Set `visible` to `false` on the tab to add it hidden. Call `showRibbonTab` with 
 
 ## Group customization
 
-You can show, hide, enable, disable, or add groups on a tab.
-
-Built-in groups:
-
-| Group | Tab | ID |
-| --- | --- | --- |
-| Clipboard | Home | `RibbonGroupId.Clipboard` (`pptx-ribbon-group-clipboard`) |
-| Font | Home | `RibbonGroupId.Font` (`pptx-ribbon-group-font`) |
-| Start Slide Show | Slide Show | `RibbonGroupId.StartSlideShow` (`pptx-ribbon-group-start-slide-show`) |
-| Presenter | Slide Show | `RibbonGroupId.Presenter` (`pptx-ribbon-group-presenter`) |
-| Show | View | `RibbonGroupId.Show` (`pptx-ribbon-group-show`) |
-| Zoom | View | `RibbonGroupId.Zoom` (`pptx-ribbon-group-zoom`) |
+You can customize ribbon groups by showing, hiding, enabling, disabling, or adding groups within a tab.
 
 ### Show or hide a group
 
-Use `showRibbonGroup` and `hideRibbonGroup` with the group ID.
+The PPTX Editor provides the `showRibbonGroup` and `hideRibbonGroup` APIs to show or hide existing ribbon groups within a tab using the group ID.
+
+The following code example demonstrates how to show or hide a built-in or custom ribbon group:
 
 ```typescript
 import { RibbonGroupId } from '@syncfusion/ej2-angular-pptxeditor';
 
-// Hide the Home Font group.
-this.container.hideRibbonGroup(RibbonGroupId.Font);
-
 // Show the Home Font group.
-this.container.showRibbonGroup(RibbonGroupId.Font);
+this.pptxEditor.showRibbonGroup(RibbonGroupId.Font);
+
+// Hide the Home Font group.
+this.pptxEditor.hideRibbonGroup(RibbonGroupId.Font);
 
 // Hide a custom group by its id.
-this.container.hideRibbonGroup('custom_group');
+this.pptxEditor.hideRibbonGroup('custom_group');
 ```
 
 `disableRibbonGroup` and `enableRibbonGroup` leave the group visible and change whether its commands can be used.
 
 ```typescript
-this.container.disableRibbonGroup(RibbonGroupId.Clipboard);
-this.container.enableRibbonGroup(RibbonGroupId.Clipboard);
+this.pptxEditor.disableRibbonGroup(RibbonGroupId.Clipboard);
+this.pptxEditor.enableRibbonGroup(RibbonGroupId.Clipboard);
 ```
 
 ### Add a group
 
-`addRibbonGroup` adds a `RibbonGroupInfo` group to a tab. Pass an existing group ID as the third argument to insert the new group before that group. Omit it to append the group.
+The PPTX Editor provides the `addRibbonGroup` API to add a custom ribbon group to a tab. Specify an existing group ID as the third argument to insert the group before it. If not provided, the group is appended to the end of the tab.
 
 ```typescript
 /**
@@ -264,7 +248,7 @@ import { PptxEditorComponent, PptxEditorModule, RibbonGroupId, RibbonGroupInfo, 
 })
 export class AppComponent {
     @ViewChild('pptxeditor')
-    public container: PptxEditorComponent;
+    public pptxEditor: PptxEditorComponent;
 
     public addGroup(): void {
         const ribbonGroup: RibbonGroupInfo = {
@@ -282,10 +266,10 @@ export class AppComponent {
             ]
         };
         // Add the group at the end of the Home tab.
-        this.container.addRibbonGroup(RibbonTabId.Home, ribbonGroup);
+        this.pptxEditor.addRibbonGroup(RibbonTabId.Home, ribbonGroup);
 
         // Add the group before the Font group.
-        // this.container.addRibbonGroup(RibbonTabId.Home, ribbonGroup, RibbonGroupId.Font);
+        // this.pptxEditor.addRibbonGroup(RibbonTabId.Home, ribbonGroup, RibbonGroupId.Font);
     }
 }
 ```
@@ -294,34 +278,25 @@ Set `visible` to `false` to add the group hidden.
 
 ## Item customization
 
-You can show, hide, enable, disable, or add individual items. Use `RibbonItemId` for a built-in command, or the `id` you assigned to a custom item.
-
-| Item | ID |
-| --- | --- |
-| Open | `RibbonItemId.OpenDevice` |
-| Export | `RibbonItemId.Download` |
-| Print | `RibbonItemId.PrintAll` |
-| Copy | `RibbonItemId.Copy` |
-| Font family, Font size | `RibbonItemId.FontFamily`, `RibbonItemId.FontSize` |
-| Bold, Italic, Underline, Strikethrough | `RibbonItemId.FontBold`, `RibbonItemId.FontItalic`, `RibbonItemId.FontUnderline`, `RibbonItemId.FontStrikethrough` |
-| From Beginning, From Current Slide | `RibbonItemId.StartFromBeginning`, `RibbonItemId.StartFromCurrent` |
-| Presenter View | `RibbonItemId.PresenterView` |
-| Thumbnails, Notes | `RibbonItemId.ShowThumbnails`, `RibbonItemId.ShowNotes` |
-| Zoom, Fit to Window | `RibbonItemId.ZoomDropdown`, `RibbonItemId.FitWindow` |
+You can customize individual ribbon items by showing, hiding, enabling, disabling, or adding them. Use `RibbonItemId` for built-in commands or the `id` assigned to a custom item.
 
 ### Show or hide an item
+
+The PPTX Editor provides the `showRibbonItem` and `hideRibbonItem` APIs to show or hide existing ribbon items. You can specify either a built-in RibbonItemId or the id of a custom ribbon item.
+
+The following code example demonstrates how to show or hide a ribbon item:
 
 ```typescript
 import { RibbonItemId } from '@syncfusion/ej2-angular-pptxeditor';
 
-// Hide Copy on the Home tab.
-this.container.hideRibbonItem(RibbonItemId.Copy);
-
 // Show Copy.
-this.container.showRibbonItem(RibbonItemId.Copy);
+this.pptxEditor.showRibbonItem(RibbonItemId.Copy);
+
+// Hide Copy on the Home tab.
+this.pptxEditor.hideRibbonItem(RibbonItemId.Copy);
 
 // Hide a custom item by its id.
-this.container.hideRibbonItem('custom_item');
+this.pptxEditor.hideRibbonItem('custom_item');
 ```
 
 ### Enable or disable an item
@@ -329,21 +304,21 @@ this.container.hideRibbonItem('custom_item');
 ```typescript
 import { RibbonItemId } from '@syncfusion/ej2-angular-pptxeditor';
 
-// Disable Copy.
-this.container.disableRibbonItem(RibbonItemId.Copy);
-
 // Enable Copy.
-this.container.enableRibbonItem(RibbonItemId.Copy);
+this.pptxEditor.enableRibbonItem(RibbonItemId.Copy);
+
+// Disable Copy.
+this.pptxEditor.disableRibbonItem(RibbonItemId.Copy);
 
 // Disable a custom item by its id.
-this.container.disableRibbonItem('custom_item');
+this.pptxEditor.disableRibbonItem('custom_item');
 ```
 
 Disabling a ribbon item does not change the matching editor property. `disableRibbonItem(RibbonItemId.Download)` disables the Export menu item. Setting `enableDownload` to `false` is the editor-level gate, and the editor reapplies it to Export when that property changes.
 
 ### Add an item
 
-`addRibbonItem` adds a button described by `RibbonItemInfo` to a group. Pass an existing item ID as the third argument to insert the new item before that item. Omit it to append the item. The item is added to the group's first collection.
+The PPTX Editor provides the `addRibbonItem` API, which allows you to add a custom ribbon item to a group using a `RibbonItemInfo` configuration. You can specify an existing item ID as the third argument to insert the new item before that item. If the third argument is not provided, the item is added to the end of the group. The new item is added to the group's first collection.
 
 ```typescript
 /**
@@ -368,7 +343,7 @@ import { PptxEditorComponent, PptxEditorModule, RibbonGroupId, RibbonItemId, Rib
 })
 export class AppComponent {
     @ViewChild('pptxeditor')
-    public container: PptxEditorComponent;
+    public pptxEditor: PptxEditorComponent;
 
     public addItem(): void {
         const ribbonItem: RibbonItemInfo = {
@@ -381,25 +356,13 @@ export class AppComponent {
             }
         };
         // Add the item at the end of the Home Clipboard group.
-        this.container.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem);
+        this.pptxEditor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem);
 
         // Add the item before Copy.
-        // this.container.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem, RibbonItemId.Copy);
+        // this.pptxEditor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem, RibbonItemId.Copy);
     }
 }
 ```
-
-`RibbonItemInfo` fields:
-
-| Field | Description |
-| --- | --- |
-| `id` | Required. Unique item ID. |
-| `text` | Button label. |
-| `iconCss` | Icon CSS classes. |
-| `tooltip` | Tooltip text. |
-| `disabled` | When `true`, the item is added disabled. |
-| `visible` | When `false`, the item is added hidden. |
-| `clicked` | Click handler. |
 
 Custom items added with this method are buttons. The built-in ribbon uses combo boxes and drop-downs for font and zoom, but those item types are not part of `RibbonItemInfo`.
 
@@ -431,28 +394,18 @@ import { PptxEditorComponent, PptxEditorModule, ToolbarService } from '@syncfusi
 })
 export class AppComponent {
     @ViewChild('pptxeditor')
-    public container: PptxEditorComponent;
+    public pptxEditor: PptxEditorComponent;
 
     public disableRibbon(): void {
-        this.container.enableToolbar = false;
-        this.container.dataBind();
+        this.pptxEditor.enableToolbar = false;
+        this.pptxEditor.dataBind();
     }
 
     public enableRibbon(): void {
-        this.container.enableToolbar = true;
-        this.container.dataBind();
+        this.pptxEditor.enableToolbar = true;
+        this.pptxEditor.dataBind();
     }
 }
 ```
 
 While `enableToolbar` is `false`, the ribbon customization methods do nothing. Call them again after the ribbon is enabled.
-
-To keep the ribbon visible and block one tab, group, or command, use `disableRibbonTab`, `disableRibbonGroup`, or `disableRibbonItem`.
-
-## Notes
-
-* Customization methods require `ToolbarService` in `providers` and `enableToolbar` set to `true`.
-* Use the exported ID constants. The PPTX Editor ribbon methods take IDs, not tab, group, or item indexes.
-* The optional ID passed to `addRibbonTab`, `addRibbonGroup`, and `addRibbonItem` means "insert before this ID".
-* Home font controls show the formatting of the selected slide text. They are status indicators, not editing commands.
-* The PPTX Editor does not provide an API to replace the File menu items or to add a backstage view.

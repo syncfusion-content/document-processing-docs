@@ -39,7 +39,6 @@ let pptxEditor: PptxEditor = new PptxEditor({
 pptxEditor.appendTo('#pptx-editor');
 ```
 
-
 ## Ribbon layouts
 
 The PPTX Editor provides two ribbon layouts:
@@ -97,11 +96,11 @@ The following code example demonstrates how to show or hide an existing ribbon t
 ```ts
 import { RibbonTabId } from '@syncfusion/ej2-pptxeditor';
 
-// Hide the View tab.
-pptxEditor.hideRibbonTab(RibbonTabId.View);
-
 // Show the View tab.
 pptxEditor.showRibbonTab(RibbonTabId.View);
+
+// Hide the View tab.
+pptxEditor.hideRibbonTab(RibbonTabId.View);
 
 // Hide a custom tab by its id.
 pptxEditor.hideRibbonTab('custom_tab');
@@ -177,11 +176,11 @@ The following code example demonstrates how to show or hide a built-in or custom
 ```ts
 import { RibbonGroupId } from '@syncfusion/ej2-pptxeditor';
 
-// Hide the Home Font group.
-pptxEditor.hideRibbonGroup(RibbonGroupId.Font);
-
 // Show the Home Font group.
 pptxEditor.showRibbonGroup(RibbonGroupId.Font);
+
+// Hide the Home Font group.
+pptxEditor.hideRibbonGroup(RibbonGroupId.Font);
 
 // Hide a custom group by its id.
 pptxEditor.hideRibbonGroup('custom_group');
@@ -250,11 +249,11 @@ The following code example demonstrates how to show or hide a ribbon item:
 ```ts
 import { RibbonItemId } from '@syncfusion/ej2-pptxeditor';
 
-// Hide Copy on the Home tab.
-pptxEditor.hideRibbonItem(RibbonItemId.Copy);
-
 // Show Copy.
 pptxEditor.showRibbonItem(RibbonItemId.Copy);
+
+// Hide Copy on the Home tab.
+pptxEditor.hideRibbonItem(RibbonItemId.Copy);
 
 // Hide a custom item by its id.
 pptxEditor.hideRibbonItem('custom_item');
@@ -265,11 +264,11 @@ pptxEditor.hideRibbonItem('custom_item');
 ```ts
 import { RibbonItemId } from '@syncfusion/ej2-pptxeditor';
 
-// Disable Copy.
-pptxEditor.disableRibbonItem(RibbonItemId.Copy);
-
 // Enable Copy.
 pptxEditor.enableRibbonItem(RibbonItemId.Copy);
+
+// Disable Copy.
+pptxEditor.disableRibbonItem(RibbonItemId.Copy);
 
 // Disable a custom item by its id.
 pptxEditor.disableRibbonItem('custom_item');

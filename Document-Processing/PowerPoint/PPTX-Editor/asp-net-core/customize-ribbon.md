@@ -25,7 +25,6 @@ The following code shows how to enable the ribbon in the PPTX Editor.
 </script>
 ```
 
-
 ## Ribbon layouts
 
 The PPTX Editor provides two ribbon layouts:
@@ -75,11 +74,11 @@ The following code example demonstrates how to show or hide an existing ribbon t
 ```js
 var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
 
-// Hide the View tab.
-pptxEditor.hideRibbonTab(ej.pptxeditor.RibbonTabId.View);
-
 // Show the View tab.
 pptxEditor.showRibbonTab(ej.pptxeditor.RibbonTabId.View);
+
+// Hide the View tab.
+pptxEditor.hideRibbonTab(ej.pptxeditor.RibbonTabId.View);
 
 // Hide a custom tab by its id.
 pptxEditor.hideRibbonTab('custom_tab');
@@ -148,11 +147,11 @@ The following code example demonstrates how to show or hide a built-in or custom
 ```js
 var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
 
-// Hide the Home Font group.
-pptxEditor.hideRibbonGroup(ej.pptxeditor.RibbonGroupId.Font);
-
 // Show the Home Font group.
 pptxEditor.showRibbonGroup(ej.pptxeditor.RibbonGroupId.Font);
+
+// Hide the Home Font group.
+pptxEditor.hideRibbonGroup(ej.pptxeditor.RibbonGroupId.Font);
 
 // Hide a custom group by its id.
 pptxEditor.hideRibbonGroup('custom_group');
@@ -214,11 +213,11 @@ The following code example demonstrates how to show or hide a ribbon item:
 ```js
 var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
 
-// Hide Copy on the Home tab.
-pptxEditor.hideRibbonItem(ej.pptxeditor.RibbonItemId.Copy);
-
 // Show Copy.
 pptxEditor.showRibbonItem(ej.pptxeditor.RibbonItemId.Copy);
+
+// Hide Copy on the Home tab.
+pptxEditor.hideRibbonItem(ej.pptxeditor.RibbonItemId.Copy);
 
 // Hide a custom item by its id.
 pptxEditor.hideRibbonItem('custom_item');
@@ -229,11 +228,11 @@ pptxEditor.hideRibbonItem('custom_item');
 ```js
 var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
 
-// Disable Copy.
-pptxEditor.disableRibbonItem(ej.pptxeditor.RibbonItemId.Copy);
-
 // Enable Copy.
 pptxEditor.enableRibbonItem(ej.pptxeditor.RibbonItemId.Copy);
+
+// Disable Copy.
+pptxEditor.disableRibbonItem(ej.pptxeditor.RibbonItemId.Copy);
 
 // Disable a custom item by its id.
 pptxEditor.disableRibbonItem('custom_item');
@@ -243,7 +242,7 @@ Disabling a ribbon item does not change the matching editor property. `disableRi
 
 ### Add an item
 
-The PPTX Editor provides the `addRibbonItem` API, which allows you to add a custom ribbon item to a group. You can specify an existing item ID as the third argument to insert the new item before that item. If the third argument is not provided, the item is added to the end of the group. The new item is added to the group's first collection.
+The PPTX Editor provides the `addRibbonItem` API, which allows you to add a custom ribbon item to a group using a `RibbonItemInfo` configuration. You can specify an existing item ID as the third argument to insert the new item before that item. If the third argument is not provided, the item is added to the end of the group. The new item is added to the group's first collection.
 
 ```aspx-cs
 <button id="add-item">Add item</button>

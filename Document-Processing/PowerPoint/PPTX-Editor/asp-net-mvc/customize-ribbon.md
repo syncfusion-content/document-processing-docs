@@ -25,7 +25,6 @@ The following code shows how to enable the ribbon in the PPTX Editor.
 </script>
 ```
 
-
 ## Ribbon layouts
 
 The PPTX Editor provides two ribbon layouts:
@@ -76,11 +75,11 @@ The following code example demonstrates how to show or hide an existing ribbon t
 ```js
 var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
 
-// Hide the View tab.
-pptxEditor.hideRibbonTab(ej.pptxeditor.RibbonTabId.View);
-
 // Show the View tab.
 pptxEditor.showRibbonTab(ej.pptxeditor.RibbonTabId.View);
+
+// Hide the View tab.
+pptxEditor.hideRibbonTab(ej.pptxeditor.RibbonTabId.View);
 
 // Hide a custom tab by its id.
 pptxEditor.hideRibbonTab('custom_tab');
@@ -138,18 +137,7 @@ Set `visible` to `false` on the tab to add it hidden. Call `showRibbonTab` with 
 
 ## Group customization
 
-You can show, hide, enable, disable, or add groups on a tab.
-
-Built-in groups:
-
-| Group | Tab | ID |
-| --- | --- |
-| Clipboard | Home | `RibbonGroupId.Clipboard` (`pptx-ribbon-group-clipboard`) |
-| Font | Home | `RibbonGroupId.Font` (`pptx-ribbon-group-font`) |
-| Start Slide Show | Slide Show | `RibbonGroupId.StartSlideShow` (`pptx-ribbon-group-start-slide-show`) |
-| Presenter | Slide Show | `RibbonGroupId.Presenter` (`pptx-ribbon-group-presenter`) |
-| Show | View | `RibbonGroupId.Show` (`pptx-ribbon-group-show`) |
-| Zoom | View | `RibbonGroupId.Zoom` (`pptx-ribbon-group-zoom`) |
+You can customize ribbon groups by showing, hiding, enabling, disabling, or adding groups within a tab.
 
 ### Show or hide a group
 
@@ -160,11 +148,11 @@ The following code example demonstrates how to show or hide a built-in or custom
 ```js
 var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
 
-// Hide the Home Font group.
-pptxEditor.hideRibbonGroup(ej.pptxeditor.RibbonGroupId.Font);
-
 // Show the Home Font group.
 pptxEditor.showRibbonGroup(ej.pptxeditor.RibbonGroupId.Font);
+
+// Hide the Home Font group.
+pptxEditor.hideRibbonGroup(ej.pptxeditor.RibbonGroupId.Font);
 
 // Hide a custom group by its id.
 pptxEditor.hideRibbonGroup('custom_group');
@@ -226,11 +214,11 @@ The following code example demonstrates how to show or hide a ribbon item:
 ```js
 var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
 
-// Hide Copy on the Home tab.
-pptxEditor.hideRibbonItem(ej.pptxeditor.RibbonItemId.Copy);
-
 // Show Copy.
 pptxEditor.showRibbonItem(ej.pptxeditor.RibbonItemId.Copy);
+
+// Hide Copy on the Home tab.
+pptxEditor.hideRibbonItem(ej.pptxeditor.RibbonItemId.Copy);
 
 // Hide a custom item by its id.
 pptxEditor.hideRibbonItem('custom_item');
@@ -241,11 +229,11 @@ pptxEditor.hideRibbonItem('custom_item');
 ```js
 var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
 
-// Disable Copy.
-pptxEditor.disableRibbonItem(ej.pptxeditor.RibbonItemId.Copy);
-
 // Enable Copy.
 pptxEditor.enableRibbonItem(ej.pptxeditor.RibbonItemId.Copy);
+
+// Disable Copy.
+pptxEditor.disableRibbonItem(ej.pptxeditor.RibbonItemId.Copy);
 
 // Disable a custom item by its id.
 pptxEditor.disableRibbonItem('custom_item');
