@@ -1,0 +1,19 @@
+@Html.EJS().PptxEditor("pptxeditor").DocumentPath("https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx").Render()
+
+<script>
+    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.ThumbnailView, ej.pptxeditor.Magnification, ej.pptxeditor.Navigation, ej.pptxeditor.Print, ej.pptxeditor.SlideShow);
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var pptxEditor = document.getElementById("pptxeditor").ej2_instances[0];
+        pptxEditor.keyDown = function (args) {
+            var keyCode = args.event.which || args.event.keyCode;
+            var isCtrlKey = (args.event.ctrlKey || args.event.metaKey) ? true : ((keyCode === 17) ? true : false);
+            // 67 is the character code for C
+            if (isCtrlKey && keyCode === 67) {
+                // To prevent the copy operation, set isHandled to true
+                args.isHandled = true;
+                args.event.preventDefault();
+            }
+        };
+    });
+</script>

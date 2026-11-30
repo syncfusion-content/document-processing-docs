@@ -1,0 +1,34 @@
+---
+layout: post
+title: Override Keyboard Shortcuts in ASP.NET MVC PPTX Editor | Syncfusion
+description: Override default keyboard shortcuts in Syncfusion ASP.NET MVC PPTX Editor to customize user interactions and implement application-specific commands.
+platform: document-processing
+control: Override Keyboard Shortcuts
+documentation: ug
+---
+
+# How to Override Keyboard Shortcuts in ASP.NET MVC PPTX Editor
+
+The ASP.NET MVC PPTX Editor triggers the `keyDown` event every time a key is pressed and provides an instance of `PptxEditorKeyDownEventArgs`. You can use the `isHandled` property to override the keyboard shortcut behavior.
+
+## Prevent the default keyboard shortcut
+
+The following code shows how to prevent the `Ctrl + C` keyboard shortcut for copying selected content in the PPTX Editor.
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/pptx-editor/asp-net-mvc/prevent-default/razor %}
+{% endhighlight %}
+{% endtabs %}
+
+## Override or define the keyboard shortcut
+
+You can override or define a new keyboard shortcut behavior instead of preventing the keyboard shortcut.
+
+For example, the `F5` keyboard shortcut starts the slide show from the beginning by default, and there is no behavior for `Ctrl + Enter`. The following code demonstrates how to override the `F5` shortcut to start the slide show from the current slide and define `Ctrl + Enter` to start the slide show from the beginning.
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/pptx-editor/asp-net-mvc/override/razor %}
+{% endhighlight %}
+{% endtabs %}
