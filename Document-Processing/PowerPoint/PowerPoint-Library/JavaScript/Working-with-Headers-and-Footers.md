@@ -159,9 +159,10 @@ The following code example sets footer and date and time content on the first ma
 
 import { Presentation, DateTimeFormatType } from '@syncfusion/ej2-pptx';
 // Loads or opens a PowerPoint presentation.
+// data is a Uint8Array or ArrayBuffer
 let pptxDoc = await Presentation.open(data);
 // Accesses the first master slide in the PowerPoint file.
-let masterSlide = pptxDoc.masters[0];
+let masterSlide = pptxDoc.slideMasters[0];
 // Sets the visibility of footer content in the master slide.
 masterSlide.headersFooters.footer.visible = true;
 // Sets the text to be added to the footer of the master slide.
@@ -187,9 +188,10 @@ await pptxDoc.save('Sample.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 // Loads or opens a PowerPoint presentation.
+// data is a Uint8Array or ArrayBuffer
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Accesses the first master slide in the PowerPoint file.
-var masterSlide = pptxDoc.masters[0];
+var masterSlide = pptxDoc.slideMasters[0];
 // Sets the visibility of footer content in the master slide.
 masterSlide.headersFooters.footer.visible = true;
 // Sets the text to be added to the footer of the master slide.
@@ -280,6 +282,7 @@ The following code example opens a presentation and replaces the footer text of 
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 // Loads or opens a PowerPoint presentation.
+// data is a Uint8Array or ArrayBuffer
 let pptxDoc = await Presentation.open(data);
 // Gets the first slide from the PowerPoint presentation.
 let slide = pptxDoc.slides[0];
@@ -291,6 +294,7 @@ await pptxDoc.save('Sample.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 // Loads or opens a PowerPoint presentation.
+// data is a Uint8Array or ArrayBuffer
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Gets the first slide from the PowerPoint presentation.
 var slide = pptxDoc.slides[0];
@@ -310,6 +314,7 @@ The following code example opens a presentation and replaces the header text of 
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 // Opens a PowerPoint presentation.
+// data is a Uint8Array or ArrayBuffer
 let pptxDoc = await Presentation.open(data);
 // Gets the notes slide from the presentation.
 let notesSlide = pptxDoc.slides[0].addNotesSlide();
@@ -321,6 +326,7 @@ await pptxDoc.save('Sample.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 // Opens a PowerPoint presentation.
+// data is a Uint8Array or ArrayBuffer
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Gets the notes slide from the presentation.
 var notesSlide = pptxDoc.slides[0].addNotesSlide();
@@ -340,6 +346,7 @@ The following code example changes the date and time format of the first slide. 
 
 import { Presentation, DateTimeFormatType } from '@syncfusion/ej2-pptx';
 // Loads or opens a PowerPoint presentation.
+// data is a Uint8Array or ArrayBuffer
 let pptxDoc = await Presentation.open(data);
 // Gets the first slide from the PowerPoint presentation.
 let slide = pptxDoc.slides[0];
@@ -351,58 +358,12 @@ await pptxDoc.save('Sample.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 // Loads or opens a PowerPoint presentation.
+// data is a Uint8Array or ArrayBuffer
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Gets the first slide from the PowerPoint presentation.
 var slide = pptxDoc.slides[0];
 // Modifies the date and time format.
 slide.headersFooters.dateAndTime.format = ej.pptx.DateTimeFormatType.DateTimeddddMMMMddyyyy;
-// Saves the Presentation to the file system.
-await pptxDoc.save('Sample.pptx');
-{% endhighlight %}
-{% endtabs %}
-
-### Modify Font of the Footer Text
-
-The following code example finds the footer placeholder on the first slide and changes its font name and size. `data` is a `Uint8Array` or `ArrayBuffer` of an existing .pptx file. A footer placeholder type is `ftr`.
-
-{% tabs %}
-{% highlight js tabtitle="TypeScript" %}
-
-import { Presentation } from '@syncfusion/ej2-pptx';
-// Loads or opens a PowerPoint presentation.
-let pptxDoc = await Presentation.open(data);
-// Gets the first slide from the PowerPoint presentation.
-let slide = pptxDoc.slides[0];
-// Iterates each shape in the slide.
-for (let shape of slide.shapes) {
-    // Checks whether the shape is a footer placeholder.
-    if (shape.placeholder !== undefined && shape.placeholder.type === 'ftr') {
-        // Changes the font name for the footer content.
-        shape.textBody.paragraphs[0].font.fontName = 'Verdana';
-        // Changes the font size for the footer content.
-        shape.textBody.paragraphs[0].font.fontSize = 18;
-    }
-}
-// Saves the Presentation to the file system.
-await pptxDoc.save('Sample.pptx');
-
-{% endhighlight %}
-{% highlight javascript tabtitle="JavaScript" %}
-// Loads or opens a PowerPoint presentation.
-var pptxDoc = await ej.pptx.Presentation.open(data);
-// Gets the first slide from the PowerPoint presentation.
-var slide = pptxDoc.slides[0];
-// Iterates each shape in the slide.
-for (var i = 0; i < slide.shapes.length; i++) {
-    var shape = slide.shapes[i];
-    // Checks whether the shape is a footer placeholder.
-    if (shape.placeholder !== undefined && shape.placeholder.type === 'ftr') {
-        // Changes the font name for the footer content.
-        shape.textBody.paragraphs[0].font.fontName = 'Verdana';
-        // Changes the font size for the footer content.
-        shape.textBody.paragraphs[0].font.fontSize = 18;
-    }
-}
 // Saves the Presentation to the file system.
 await pptxDoc.save('Sample.pptx');
 {% endhighlight %}
@@ -417,6 +378,7 @@ The following code example hides the date and time, footer, and slide number on 
 
 import { Presentation, SlideLayoutType } from '@syncfusion/ej2-pptx';
 // Loads or opens a PowerPoint presentation.
+// data is a Uint8Array or ArrayBuffer
 let pptxDoc = await Presentation.open(data);
 // Iterates each slide in the presentation.
 for (let slide of pptxDoc.slides) {
@@ -436,6 +398,7 @@ await pptxDoc.save('Sample.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 // Loads or opens a PowerPoint presentation.
+// data is a Uint8Array or ArrayBuffer
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Iterates each slide in the presentation.
 for (var i = 0; i < pptxDoc.slides.length; i++) {
