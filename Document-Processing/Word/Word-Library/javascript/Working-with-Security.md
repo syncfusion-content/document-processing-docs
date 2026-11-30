@@ -19,23 +19,23 @@ The following code example shows how to encrypt a Word document with a password.
 import { WordDocument } from '@syncfusion/ej2-docx';
 
 // Loads the Word document from stream or file data.
-const document = WordDocument.load(fileStream);
+let document = WordDocument.open(data);
 
 // Encrypts the Word document with a password.
 document.encryptDocument('syncfusion');
 
 // Saves the Word document.
-document.save('Result.docx');
+document.save('Output.docx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 // Loads the Word document from stream or file data.
-const document = ej.docx.WordDocument.load(fileStream);
+let document = ej.docx.WordDocument.open(data);
 
 // Encrypts the Word document with a password.
 document.encryptDocument('syncfusion');
 
 // Saves the Word document.
-document.save('Result.docx');
+document.save('Output.docx');
 {% endhighlight %}
 {% endtabs %}
 
@@ -48,17 +48,17 @@ The following code example shows how to open an encrypted Word document by provi
 import { WordDocument } from '@syncfusion/ej2-docx';
 
 // Opens an encrypted Word document with password.
-const document = WordDocument.load(fileStream, 'password');
+let document = WordDocument.open(data, 'password');
 
 // Saves the Word document.
-document.save('Result.docx');
+document.save('Output.docx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 // Opens an encrypted Word document with password.
-const document = ej.docx.WordDocument.load(fileStream, 'password');
+let document = ej.docx.WordDocument.open(data, 'password');
 
 // Saves the Word document.
-document.save('Result.docx');
+document.save('Output.docx');
 {% endhighlight %}
 {% endtabs %}
 
@@ -71,22 +71,22 @@ You can open an encrypted Word document and remove the password encryption from 
 import { WordDocument } from '@syncfusion/ej2-docx';
 
 // Opens an encrypted Word document with password.
-const document = WordDocument.load(fileStream, 'password');
+let document = WordDocument.open(data, 'password');
 
 // Removes encryption from the Word document.
 document.removeEncryption();
 
 // Saves the Word document.
-document.save('Result.docx');
+document.save('Output.docx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 // Opens an encrypted Word document with password.
-const document = ej.docx.WordDocument.load(fileStream, 'password');
+let document = ej.docx.WordDocument.open(data, 'password');
 
 // Removes encryption from the Word document.
 document.removeEncryption();
 
 // Saves the Word document.
-document.save('Result.docx');
+document.save('Output.docx');
 {% endhighlight %}
 {% endtabs %}
