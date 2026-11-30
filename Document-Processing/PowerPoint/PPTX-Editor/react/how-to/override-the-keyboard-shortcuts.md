@@ -17,17 +17,79 @@ The following code shows how to prevent the `Ctrl + C` keyboard shortcut for cop
 
 {% tabs %}
 {% highlight js tabtitle="index.jsx" %}
-{% include code-snippet/pptx-editor/react/prevent-keyboard-cs2/app/index.jsx %}
+import * as ReactDOM from 'react-dom';
+import * as React from 'react';
+import { PptxEditorComponent, Inject, Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow } from '@syncfusion/ej2-react-pptxeditor';
+
+function onKeyDown(args) {
+    var keyCode = args.event.which || args.event.keyCode;
+    var isCtrlKey = (args.event.ctrlKey || args.event.metaKey) ? true : ((keyCode === 17) ? true : false);
+    // 67 is the character code for 'C'
+    if (isCtrlKey && keyCode === 67) {
+        // Prevent built-in editor copy action
+        args.isHandled = true;
+        args.event.preventDefault();
+    }
+}
+
+function App() {
+    return (
+        <PptxEditorComponent id="pptxEditor" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx" keyDown={onKeyDown}>
+            <Inject services={[Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow]} />
+        </PptxEditorComponent>
+    );
+}
+export default App;
+ReactDOM.render(<App />, document.getElementById('root'));
 {% endhighlight %}
 {% highlight ts tabtitle="index.tsx" %}
-{% include code-snippet/pptx-editor/react/prevent-keyboard-cs2/app/index.tsx %}
+import * as ReactDOM from 'react-dom';
+import * as React from 'react';
+import { PptxEditorComponent, Inject, Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, PptxEditorKeyDownEventArgs } from '@syncfusion/ej2-react-pptxeditor';
+
+function App() {
+    function onKeyDown(args: PptxEditorKeyDownEventArgs): void {
+        let keyCode: number = args.event.which || args.event.keyCode;
+        let isCtrlKey: boolean = (args.event.ctrlKey || args.event.metaKey) ? true : ((keyCode === 17) ? true : false);
+        // 67 is the character code for 'C'
+        if (isCtrlKey && keyCode === 67) {
+            // Prevent built-in editor copy action
+            args.isHandled = true;
+            args.event.preventDefault();
+        }
+    }
+    return (
+        <PptxEditorComponent id="pptxEditor" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx" keyDown={onKeyDown}>
+            <Inject services={[Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow]} />
+        </PptxEditorComponent>
+    );
+}
+export default App;
+ReactDOM.render(<App />, document.getElementById('root'));
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/pptx-editor/react/prevent-keyboard-cs2/index.html %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Syncfusion React PPTX Editor</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Syncfusion" />
+    <link href="index.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.19.38/system.js"></script>
+    <script src="systemjs.config.js"></script>
+</head>
+
+<body>
+    <div id='root'>
+        <div id='loader'>Loading....</div>
+    </div>
+</body>
+
+</html>
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "/document-processing/code-snippet/pptx-editor/react/prevent-keyboard-cs2" %}
 
 ## Override or define the keyboard shortcut
 
@@ -37,14 +99,91 @@ For example, the `F5` keyboard shortcut starts the slide show from the beginning
 
 {% tabs %}
 {% highlight js tabtitle="index.jsx" %}
-{% include code-snippet/pptx-editor/react/override-keyboard-cs2/app/index.jsx %}
+import * as ReactDOM from 'react-dom';
+import * as React from 'react';
+import { PptxEditorComponent, Inject, Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow } from '@syncfusion/ej2-react-pptxeditor';
+
+function App() {
+    var pptxEditor;
+    function onKeyDown(args) {
+        var keyCode = args.event.which || args.event.keyCode;
+        var isCtrlKey = (args.event.ctrlKey || args.event.metaKey) ? true : ((keyCode === 17) ? true : false);
+        var isEnterKey = keyCode === 13;
+        // 116 is the character code for 'F5'
+        if (!isCtrlKey && keyCode === 116) {
+            // Override default F5 action and start the slide show from the current slide
+            args.isHandled = true;
+            args.event.preventDefault();
+            pptxEditor.startSlideShowFromCurrent();
+        } else if (isCtrlKey && isEnterKey) {
+            // Define a new Ctrl + Enter shortcut to start the slide show from the beginning
+            args.isHandled = true;
+            pptxEditor.startSlideShowFromBeginning();
+        }
+    }
+    return (
+        <PptxEditorComponent id="pptxEditor" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx" enableSlideShow={true} keyDown={onKeyDown}
+            ref={(scope) => { pptxEditor = scope; }}>
+            <Inject services={[Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow]} />
+        </PptxEditorComponent>
+    );
+}
+export default App;
+ReactDOM.render(<App />, document.getElementById('root'));
 {% endhighlight %}
 {% highlight ts tabtitle="index.tsx" %}
-{% include code-snippet/pptx-editor/react/override-keyboard-cs2/app/index.tsx %}
+import * as ReactDOM from 'react-dom';
+import * as React from 'react';
+import { PptxEditorComponent, Inject, Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, PptxEditorKeyDownEventArgs } from '@syncfusion/ej2-react-pptxeditor';
+
+function App() {
+    let pptxEditor: PptxEditorComponent;
+    function onKeyDown(args: PptxEditorKeyDownEventArgs): void {
+        let keyCode: number = args.event.which || args.event.keyCode;
+        let isCtrlKey: boolean = (args.event.ctrlKey || args.event.metaKey) ? true : ((keyCode === 17) ? true : false);
+        let isEnterKey: boolean = keyCode === 13;
+        // 116 is the character code for 'F5'
+        if (!isCtrlKey && keyCode === 116) {
+            // Override default F5 action and start the slide show from the current slide
+            args.isHandled = true;
+            args.event.preventDefault();
+            pptxEditor.startSlideShowFromCurrent();
+        } else if (isCtrlKey && isEnterKey) {
+            // Define a new Ctrl + Enter shortcut to start the slide show from the beginning
+            args.isHandled = true;
+            pptxEditor.startSlideShowFromBeginning();
+        }
+    }
+    return (
+        <PptxEditorComponent id="pptxEditor" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx" enableSlideShow={true} keyDown={onKeyDown}
+            ref={(scope) => { pptxEditor = scope; }}>
+            <Inject services={[Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow]} />
+        </PptxEditorComponent>
+    );
+}
+export default App;
+ReactDOM.render(<App />, document.getElementById('root'));
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/pptx-editor/react/override-keyboard-cs2/index.html %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Syncfusion React PPTX Editor</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Syncfusion" />
+    <link href="index.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.19.38/system.js"></script>
+    <script src="systemjs.config.js"></script>
+</head>
+
+<body>
+    <div id='root'>
+        <div id='loader'>Loading....</div>
+    </div>
+</body>
+
+</html>
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "/document-processing/code-snippet/pptx-editor/react/override-keyboard-cs2" %}
