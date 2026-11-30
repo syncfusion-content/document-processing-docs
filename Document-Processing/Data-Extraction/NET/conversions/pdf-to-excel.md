@@ -9,7 +9,7 @@ keywords: Assemblies
 
 # Convert PDF to Excel in .NET Smart Data Extractor
 
-Excel (XLSX) is a spreadsheet format used to organize, analyze, and edit data. The Syncfusion® Smart Data Extractor library converts PDF files and images to Excel in .NET, so you can work with extracted text, tables, and other structured content.
+Excel (XLSX) is a spreadsheet format used to organize, analyze, and edit data. The Syncfusion® Smart Data Extractor library converts PDF files and images to Excel in .NET, so you can work with extracted text, tables, and images.
 
 ## Assemblies and NuGet packages required
 
