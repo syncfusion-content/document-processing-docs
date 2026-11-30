@@ -139,8 +139,6 @@ this.$refs.documenteditor.showRevisions = true;
 this.$refs.documenteditor.open(sfdt);
 ```
 
-## Preview Sample
-
 {% previewsample "/document-processing/code-snippet/document-editor/vue/compare-documents-cs1" %}
 
 ## Online Demo
