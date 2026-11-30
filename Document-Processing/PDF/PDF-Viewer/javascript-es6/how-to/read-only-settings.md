@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Read-Only Mode in JavaScript (ES6) PDF Viewer | Syncfusion | Syncfusion
+title: Read-Only Mode in JavaScript (ES6) PDF Viewer | Syncfusion
 description: Set read only mode for annotations, form fields, and comments in the TypeScript PDF Viewer. Page navigation, search, zoom, print, and download stay available.
 control: PDF Viewer
 platform: document-processing

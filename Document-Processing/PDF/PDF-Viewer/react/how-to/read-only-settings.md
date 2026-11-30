@@ -84,17 +84,29 @@ export default function App() {
 
 Set `comments` to `true` and leave `annotations` as `false` when users may still add and edit annotations, but must only view existing comments.
 
-```js
+{% tabs %}
+{% highlight js tabtitle="Standalone" %}
+{% raw %}
+
 readOnlySettings={{ annotations: false, formFields: false, comments: true }}
-```
+
+{% endraw %}
+{% endhighlight %}
+{% endtabs %}
 
 ## Read only form fields
 
 Set `formFields` to `true` when users may edit annotations and comments, but must only view form fields. Filling a field and designing fields are both restricted.
 
-```js
+{% tabs %}
+{% highlight js tabtitle="Standalone" %}
+{% raw %}
+
 readOnlySettings={{ annotations: false, formFields: true, comments: false }}
-```
+
+{% endraw %}
+{% endhighlight %}
+{% endtabs %}
 
 Each flag defaults to `false`, so editing stays enabled until you set that flag to `true`.
 
