@@ -1,0 +1,26 @@
+<ejs-spreadsheet id="spreadsheet" created="created">
+    <e-spreadsheet-sheets>
+        <e-spreadsheet-sheet name="Sheet1">
+            <e-spreadsheet-ranges>
+                <e-spreadsheet-range dataSource="ViewBag.DefaultData"></e-spreadsheet-range>
+            </e-spreadsheet-ranges>
+        </e-spreadsheet-sheet>
+        <e-spreadsheet-sheet name="Sheet2">
+            <e-spreadsheet-ranges>
+                <e-spreadsheet-range dataSource="ViewBag.DefaultData"></e-spreadsheet-range>
+            </e-spreadsheet-ranges>
+        </e-spreadsheet-sheet>
+    </e-spreadsheet-sheets>
+</ejs-spreadsheet>
+
+<script>
+
+    function created() {
+        // AutoFit a single row and a row range in the active sheet.
+        this.autoFit('1');
+        this.autoFit('2:5');
+        // AutoFit rows on another sheet.
+        this.autoFit('Sheet2!1:3');
+    }
+
+</script>

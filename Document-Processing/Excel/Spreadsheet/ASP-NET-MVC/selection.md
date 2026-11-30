@@ -42,6 +42,8 @@ You can select cells through the user interface in the following ways:
 
 You can also enter a cell reference or range name in the **Name box**, located to the left of the formula bar. Alternatively, press `Ctrl + G` to open the **Go To** dialog and navigate to a named or unnamed cell range.
 
+Press Ctrl + A to select the current region around the active cell. Press again to select the entire worksheet.
+
 ## Row selection
 
 Row selection allows you to select one or more rows.
