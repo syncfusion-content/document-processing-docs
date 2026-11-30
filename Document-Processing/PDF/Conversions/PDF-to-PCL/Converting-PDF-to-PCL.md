@@ -9,7 +9,7 @@ keywords: PDF to PCL, PCL XL, SaveAsPcl, PclSettings, printer, pxl
 
 # Convert PDF to PCL in .NET PDF Library
 
-Essential<sup>&reg;</sup> PDF can convert an existing PDF document to [PCL XL](https://www.hp.com/), the page-description language used by the majority of monochrome and color laser printers. The generated PCL XL job can be sent straight to a PCL XL–aware printer, written to a `.pxl` file for later replay, or streamed into any caller-owned `System.IO.Stream`.
+Essential<sup>&reg;</sup> PDF can convert an existing PDF document to PCL XL, the page-description language used by the majority of monochrome and color laser printers. The generated PCL XL job can be sent straight to a PCL XL–aware printer, written to a `.pxl` file for later replay, or streamed into any caller-owned `System.IO.Stream`.
 
 The conversion is implemented with the `SaveAsPcl` method of the [PdfDocumentBase](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.PdfDocumentBase.html) class. Every produced job is wrapped in a PJL envelope, so the output can be handed to a printer or a print spooler without any post-processing.
 
