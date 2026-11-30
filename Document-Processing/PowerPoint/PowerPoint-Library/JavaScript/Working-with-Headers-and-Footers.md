@@ -64,7 +64,7 @@ await pptxDoc.save('Sample.pptx');
 
 ### Add Date and Time in PowerPoint Slide
 
-The following code example shows the date and time on a slide and sets its format. Turning date and time on without a format uses `DateTimeMdyy` (M/d/yyyy).
+The following code example shows the date and time on a slide and sets its format. Turning date and time on without a format defaults to `M/d/yyyy`.
 
 {% tabs %}
 {% highlight js tabtitle="TypeScript" %}
