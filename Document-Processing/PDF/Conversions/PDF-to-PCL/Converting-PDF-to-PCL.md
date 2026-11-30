@@ -329,7 +329,7 @@ The following table lists the supported paper sizes.
 
 The `Orientation` property controls how each page is placed on the medium.
 
-* `Auto` – The `/Rotate` entry of the page is honoured, and a page that is wider than it is tall is printed in landscape.
+* `Auto` – The `/Rotate` entry of the page is honored, and a page that is wider than it is tall is printed in landscape.
 * `Portrait` – Every page is printed in portrait, and the `/Rotate` entry is ignored.
 * `Landscape` – Every page is printed in landscape, and the `/Rotate` entry is ignored.
 
