@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Keyboard Shortcuts in Angular PPTX Editor | Syncfusion
-description: Explore the default keyboard shortcuts available in Syncfusion Angular PPTX Editor for slide navigation, slide show presentation, zoom, text editing, and object manipulation.
+description: Learn the default keyboard shortcuts in Syncfusion Angular PPTX Editor for slide navigation, slide show, zoom, text editing, and object manipulation.
 platform: document-processing
 control: Keyboard shortcut
 documentation: ug
