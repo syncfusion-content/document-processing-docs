@@ -75,7 +75,9 @@ The required styles for the PPTX Editor are imported in the `<style>` section of
 {% tabs %}
 {% highlight css tabtitle="App.vue" %}
 
-@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
+<style>
+@import "@syncfusion/ej2-tailwind-theme/styles/pptxeditor/index.css";
+</style>
 
 {% endhighlight %}
 {% endtabs %}
@@ -89,7 +91,7 @@ Modify the `src/App.vue` file to render the PPTX Editor. Add the PPTX Editor com
 
 <template>
   <div id="app">
-    <ejs-pptxeditor ref="editor" id="container" theme="tailwind3" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+    <ejs-pptxeditor ref="editor" id="container" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
     </ejs-pptxeditor>
   </div>
 </template>
