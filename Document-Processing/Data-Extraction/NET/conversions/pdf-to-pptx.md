@@ -231,70 +231,85 @@ using (FileStream stream = new FileStream("Input.pdf", FileMode.Open, FileAccess
 
 ## Supported and Unsupported PDF Elements
 
-The following table lists the PDF elements and their preservation details in the PowerPoint presentation.
+The following table lists the PDF elements and their preservation details for selectable and scanned PDFs in the PowerPoint presentation.
 
 <table>
   <thead>
     <tr>
       <th><b>PDF Elements</b></th>
-      <th><b>Supported</b></th>
+      <th><b>Selectable PDF</b></th>
+      <th><b>Scanned PDF</b></th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Header, Footer, Title</td>
+      <td>Paragraph Title, Document Title</td>
+      <td>Yes</td>
       <td>Yes</td>
     </tr>
     <tr>
-      <td>Text</td>
+      <td>Header, Footer</td>
+      <td>No (Preserved at the original page position and layout)</td>
       <td>Yes</td>
     </tr>
     <tr>
       <td>Image</td>
       <td>Yes</td>
+      <td>Yes</td>
     </tr>
     <tr>
       <td>Table</td>
+      <td>Yes</td>
       <td>Yes</td>
     </tr>
     <tr>
       <td>Nested Table</td>
       <td>No</td>
+      <td>No</td>
     </tr>
     <tr>
       <td>Text Inline Styles</td>
       <td>Yes (Bold and Italic)</td>
+      <td>No</td>
     </tr>
     <tr>
       <td>Subscript, Superscript</td>
-      <td>Yes (Searchable PDF documents only)</td>
+      <td>Partial (Visual appearance preserved)</td>
+      <td>No</td>
     </tr>
     <tr>
       <td>Underline, Strikethrough</td>
+      <td>Partial (Visual appearance preserved as lines)</td>
       <td>No</td>
     </tr>
     <tr>
       <td>List</td>
       <td>No (Converted as line-by-line text)</td>
+      <td>No (Converted as line-by-line text)</td>
     </tr>
     <tr>
       <td>Charts and Barcodes</td>
+      <td>Yes (Preserved as images)</td>
       <td>Yes (Preserved as images)</td>
     </tr>
     <tr>
       <td>Code blocks, Page Number</td>
       <td>Yes (Preserved as text)</td>
+      <td>Yes (Preserved as text)</td>
     </tr>
     <tr>
       <td>Link</td>
+      <td>No (Preserved as plain text with color)</td>
       <td>No (Preserved as plain text)</td>
     </tr>
     <tr>
       <td>Text color and Background color</td>
+      <td>Yes</td>
       <td>No</td>
     </tr>
     <tr>
       <td>Logo in page header or footer</td>
+      <td>Yes</td>
       <td>No</td>
     </tr>
   </tbody>
