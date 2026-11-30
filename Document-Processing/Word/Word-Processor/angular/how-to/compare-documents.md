@@ -133,8 +133,6 @@ The following example code illustrates how to show the revisions and open the re
 (this.documentEditor as DocumentEditorComponent).open(sfdt);
 ```
 
-## Preview Sample
-
 {% previewsample "/document-processing/samples/document-editor/angular/compare-documents-cs1" %}
 
 ## Online Demo
