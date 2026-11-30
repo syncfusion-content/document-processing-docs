@@ -133,8 +133,6 @@ documenteditor.showRevisions = true;
 documenteditor.open(httpRequest.responseText);
 ```
 
-## Preview Sample
-
 {% previewsample "/document-processing/code-snippet/document-editor/javascript-es5/compare-documents-cs1" %}
 
 ## Online Demo
