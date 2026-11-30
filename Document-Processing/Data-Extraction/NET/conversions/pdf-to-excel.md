@@ -20,7 +20,7 @@ Refer to the following links for the assemblies and NuGet packages required base
 
 ## Conversion Processing Modes
 
-The Smart Data Extractor library automatically analyzes each PDF page and selects the most appropriate conversion approach to achieve the best balance between editability and layout preservation. The detected document type determines whether the content is processed using the selectable PDF workflow or the OCR-based workflow.
+The Smart Data Extractor library automatically analyzes each PDF page and selects the most appropriate conversion approach to achieve the best balance between tediting capability and layout preservation. The detected document type determines whether the content is processed using the selectable PDF workflow or the OCR-based workflow.
 
 ### Selectable PDF Conversion
 
@@ -28,7 +28,7 @@ When all pages in a PDF contain selectable text, vector content, tables, colors,
 
 This approach provides:
 
-- Better text accuracy and editability.
+- Better text accuracy and editing capability.
 - Preservation of text colors and formatting.
 - Preservation of tables and cell structures.
 - Preservation of images, charts, and page layout.
