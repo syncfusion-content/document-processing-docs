@@ -45,7 +45,7 @@ ReactDOM.render(<App />, document.getElementById('root'));
 {% highlight ts tabtitle="index.tsx" %}
 import * as ReactDOM from 'react-dom';
 import * as React from 'react';
-import { PptxEditorComponent, Inject, Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, PptxEditorKeyDownEventArgs } from '@syncfusion/ej2-react-pptxeditor';
+import { PptxEditorComponent, Inject, Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, type PptxEditorKeyDownEventArgs } from '@syncfusion/ej2-react-pptxeditor';
 
 function App() {
     function onKeyDown(args: PptxEditorKeyDownEventArgs): void {
@@ -134,7 +134,7 @@ ReactDOM.render(<App />, document.getElementById('root'));
 {% highlight ts tabtitle="index.tsx" %}
 import * as ReactDOM from 'react-dom';
 import * as React from 'react';
-import { PptxEditorComponent, Inject, Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, PptxEditorKeyDownEventArgs } from '@syncfusion/ej2-react-pptxeditor';
+import { PptxEditorComponent, Inject, Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, type PptxEditorKeyDownEventArgs } from '@syncfusion/ej2-react-pptxeditor';
 
 function App() {
     let pptxEditor: PptxEditorComponent;
