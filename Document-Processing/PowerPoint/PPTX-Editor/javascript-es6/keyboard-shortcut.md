@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Keyboard Shortcuts in TypeScript PPTX Editor | Syncfusion
-description: Explore the default keyboard shortcuts available in Syncfusion TypeScript PPTX Editor for slide navigation, slide show presentation, zoom, text editing, and object manipulation.
+description: Learn the default keyboard shortcuts in Syncfusion JavaScript (ES6) PPTX Editor for slide navigation, slide show, zoom, text editing, and object manipulation.
 platform: document-processing
 control: Keyboard shortcut
 documentation: ug
