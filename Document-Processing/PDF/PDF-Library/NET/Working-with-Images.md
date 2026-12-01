@@ -395,7 +395,9 @@ N> EMF and WMF images can be converted on cross-platform .NET applications by us
 
 ## Working with image masking
 
-Syncfusion<sup>&reg;</sup> PDF supports image masking through the [PdfImageMask](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Graphics.PdfImageMask.html) class. An image mask is a grayscale image that controls the opacity of the corresponding pixels in the source image when the image is drawn on a page.
+Syncfusion<sup>&reg;</sup> PDF supports grayscale image masking through the [PdfImageMask](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Graphics.PdfImageMask.html) class and one-bit stencil masking through the `PdfStencilMask` class. A grayscale image mask controls the opacity of the corresponding pixels in the source image. A stencil mask determines which pixels are painted and which leave the underlying page content visible.
+
+### Applying a grayscale image mask
 
 The following code example shows how to add a mask to a TIFF image.
 
@@ -485,7 +487,180 @@ doc.Close(True)
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Images/Add-a-mask-to-TIFF-image/).
 
-N> Image masking in ASP.NET Core requires the [Syncfusion.Pdf.Imaging.Net.Core](https://www.nuget.org/packages/Syncfusion.Pdf.Imaging.Net.Core) package.
+N> The TIFF image masking example in ASP.NET Core requires the [Syncfusion.Pdf.Imaging.Net.Core](https://www.nuget.org/packages/Syncfusion.Pdf.Imaging.Net.Core) package.
+
+### Applying a stencil mask to a bitmap image
+
+Use `PdfStencilMask` in the `Syncfusion.Pdf.Graphics` namespace to apply a one-bit mask to a `PdfBitmap`. This is useful for placing seals, signatures, or logos over page content without an opaque background. Assign the stencil mask to the bitmap's `Mask` property before drawing the image.
+
+By default, a mask sample of `1` paints the corresponding image pixel, and `0` leaves the page content visible. Stencil masking provides binary coverage, not fractional alpha transparency.
+
+#### Creating a stencil mask from the image alpha channel
+
+Use `PdfStencilMask.FromAlpha()` to derive the mask from the target bitmap's alpha channel when the image is drawn. Fully transparent pixels remain hidden, and fully opaque pixels are painted. Partially transparent pixels use an 8-by-8 ordered-dither pattern to approximate their coverage with painted and hidden pixels.
+
+The following example applies an alpha-derived stencil mask to a transparent PNG image. Keep the bitmap and its input stream open until the document is saved.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+
+//Create a PDF document and add a page.
+PdfDocument doc = new PdfDocument();
+PdfPage page = doc.Pages.Add();
+//Load a PNG image with an alpha channel.
+using (FileStream imageStream = new FileStream("seal.png", FileMode.Open, FileAccess.Read))
+using (PdfBitmap image = new PdfBitmap(imageStream))
+{
+    //Assign the stencil mask before drawing the image.
+    image.Mask = PdfStencilMask.FromAlpha();
+    page.Graphics.DrawImage(image, 40, 40, 180, 70);
+
+    //Save and close the document before disposing the image and stream.
+    doc.Save("Output.pdf");
+    doc.Close(true);
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+
+//Create a PDF document and add a page.
+PdfDocument doc = new PdfDocument();
+PdfPage page = doc.Pages.Add();
+//Load a PNG image with an alpha channel.
+using (PdfBitmap image = new PdfBitmap("seal.png"))
+{
+    //Assign the stencil mask before drawing the image.
+    image.Mask = PdfStencilMask.FromAlpha();
+    page.Graphics.DrawImage(image, 40, 40, 180, 70);
+
+    //Save and close the document before disposing the image.
+    doc.Save("Output.pdf");
+    doc.Close(true);
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+
+'Create a PDF document and add a page.
+Dim doc As New PdfDocument()
+Dim page As PdfPage = doc.Pages.Add()
+'Load a PNG image with an alpha channel.
+Using image As New PdfBitmap("seal.png")
+    'Assign the stencil mask before drawing the image.
+    image.Mask = PdfStencilMask.FromAlpha()
+    page.Graphics.DrawImage(image, 40, 40, 180, 70)
+
+    'Save and close the document before disposing the image.
+    doc.Save("Output.pdf")
+    doc.Close(True)
+End Using
+
+{% endhighlight %}
+
+{% endtabs %}
+
+N> `FromAlpha()` has a `threshold` parameter with a default value of `128`, but alpha-derived ordered dithering does not use this value. For a fixed alpha cutoff, use an image-source constructor as shown below. If the target bitmap has no alpha channel, `FromAlpha()` does not apply a stencil mask.
+
+#### Creating a stencil mask from another image
+
+Create a `PdfStencilMask` from an encoded image stream or a supported `PdfBitmap` to use an external image as the mask. These constructors convert the source immediately and use a threshold of `128` by default:
+
+* For a source with an alpha channel, alpha values greater than or equal to the threshold paint the target image.
+* For a source without an alpha channel, luminance values below the threshold paint the target image. With the default threshold, dark areas paint and light areas hide the target image.
+
+The following snippets replace the mask assignment in the preceding example. The stream constructor accepts PNG and uncompressed BMP images. The stream must be readable and seek able. The constructor reads from the beginning, restores the original position, and leaves the stream open.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+//Convert an external PNG image to a one-bit stencil mask.
+using (FileStream maskStream = new FileStream("mask.png", FileMode.Open, FileAccess.Read))
+{
+    image.Mask = new PdfStencilMask(maskStream, threshold: 128);
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+//Convert an external PNG image to a one-bit stencil mask.
+using (PdfBitmap maskImage = new PdfBitmap("mask.png"))
+{
+    image.Mask = new PdfStencilMask(maskImage, threshold: 128);
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+'Convert an external PNG image to a one-bit stencil mask.
+Using maskImage As New PdfBitmap("mask.png")
+    image.Mask = New PdfStencilMask(maskImage, threshold:=128)
+End Using
+
+{% endhighlight %}
+
+{% endtabs %}
+
+To use a fixed alpha cutoff from the target PNG itself, assign `image.Mask = new PdfStencilMask(image, threshold: 128);` before drawing instead of calling `FromAlpha()`. Support for bitmap mask-source formats depends on the platform; use a PNG source for cross-platform bitmap conversion.
+
+#### Creating a stencil mask from one-bit data
+
+Use the byte-array constructor when you already have packed one-bit mask samples. Store pixels from left to right, most significant bit first, and rows from top to bottom. Pad each row to a byte boundary. The required array length is `((width + 7) / 8) * height` bytes using integer division. For example, a 9-pixel-wide, 2-row mask requires 4 bytes.
+
+The following snippets replace the mask assignment in the first example with an 8-by-8 diamond-shaped mask. The mask scales to the image's drawn bounds; its pixel dimensions do not need to match the bitmap's dimensions.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+//Each byte represents one row of the 8-by-8 mask.
+byte[] maskData = { 0x18, 0x3C, 0x7E, 0xFF, 0xFF, 0x7E, 0x3C, 0x18 };
+image.Mask = new PdfStencilMask(maskData, width: 8, height: 8);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+//Each byte represents one row of the 8-by-8 mask.
+byte[] maskData = { 0x18, 0x3C, 0x7E, 0xFF, 0xFF, 0x7E, 0x3C, 0x18 };
+image.Mask = new PdfStencilMask(maskData, width: 8, height: 8);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+'Each byte represents one row of the 8-by-8 mask.
+Dim maskData As Byte() = {&H18, &H3C, &H7E, &HFF, &HFF, &H7E, &H3C, &H18}
+image.Mask = New PdfStencilMask(maskData, width:=8, height:=8)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+#### Inverting and inspecting a stencil mask
+
+Set `Invert` to `true` before drawing to reverse the mask: `0` paints the image and `1` hides it. You can also pass `invert: true` to a constructor or to `FromAlpha()` (`invert:=True` in VB.NET).
+
+For masks created from raw data or an external image, `Width` and `Height` return the mask dimensions, and `GetMaskData()` returns a copy of the packed one-bit samples. Changing `Invert` changes how the samples are interpreted; it does not change the stored bytes.
+
+A mask created with `FromAlpha()` has `UseImageAlpha` set to `true`. It does not store samples: `Width` and `Height` return `0`, and `GetMaskData()` returns `null` (`Nothing` in VB.NET), even after the image is drawn.
+
+N> A stencil mask avoids fractional transparency for the masked bitmap, but does not by itself make the document PDF/A compliant. The rest of the document must also meet the required conformance level.
 
 ## Replacing images in an existing PDF document
 

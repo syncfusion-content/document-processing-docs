@@ -137,5 +137,3 @@ Inputs: 1,000 concurrent users, 250 active documents (about 4 users per document
 - *Validate with a load test*: Simulate your expected users and monitor ops/sec, used_memory, connected_clients, and network usage in the Redis console. Replace the assumed values (k, buffer factor, and 0.3) with your measured values, and recalculate.
 - *Scale horizontally*: Add collaboration server instances as RPS grows. Because all editing operations are stored in Redis, any instance can serve any user.
 - *Keep Redis and the servers in the same region* to reduce latency between edits and conflict resolution.
-
-N> The above metrics are based solely on the collaborative editing module. Actual throughput may decrease depending on other server-side interactions, such as document importing, pasting formatted content, editing restrictions, and spell checking.
