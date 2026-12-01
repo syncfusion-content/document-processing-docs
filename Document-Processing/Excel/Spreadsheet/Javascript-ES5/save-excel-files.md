@@ -49,7 +49,3 @@ The Spreadsheet component also supports saving files to cloud storage through an
 
 * [Client-Side Export](./save-excel-file/pure-client-side)
 * [Server-Side Export](./save-excel-file/server-side-processing)
-* [Save to AWS S3 (React guide)](../React/save-excel-file/to-aws-s3-bucket)
-* [Save to Azure Blob Storage (React guide)](../React/save-excel-file/to-azure-blob-storage)
-* [Save to Google Cloud Storage (React guide)](../React/save-excel-file/to-google-cloud-storage)
-* [Save to Google Drive (React guide)](../React/save-excel-file/to-google-drive)
