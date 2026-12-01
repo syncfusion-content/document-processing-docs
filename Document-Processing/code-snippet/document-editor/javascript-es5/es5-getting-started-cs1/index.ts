@@ -24,6 +24,7 @@
       <script src="https://cdn.syncfusion.com/ej2/ej2-dropdowns/dist/global/ej2-dropdowns.min.js" type="text/javascript"></script>
       <script src="https://cdn.syncfusion.com/ej2/ej2-calendars/dist/global/ej2-calendars.min.js" type="text/javascript"></script>
       <script src="https://cdn.syncfusion.com/ej2/ej2-charts/dist/global/ej2-charts.min.js" type="text/javascript"></script>
+      <script src="https://cdn.syncfusion.com/ej2/ej2-ribbon/dist/global/ej2-ribbon.min.js" type="text/javascript"></script>
       <script src="https://cdn.syncfusion.com/ej2/ej2-office-chart/dist/global/ej2-office-chart.min.js" type="text/javascript"></script>
       <!-- EJ2 Document Editor script -->
       <script src="https://cdn.syncfusion.com/ej2/ej2-documenteditor/dist/global/ej2-documenteditor.min.js" type="text/javascript"></script>
@@ -33,7 +34,8 @@
           <div id='DocumentEditor' style='height:350px'></div>
       <script>
           // Initialize DocumentEditor component.
-          var documenteditor = new ej.documenteditor.DocumentEditor({ height: '370px', isReadOnly: false, serviceUrl: 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/' });
+          var documenteditor = new ej.documenteditor.DocumentEditor({ height: '370px', isReadOnly: false, enableToolbar: true, toolbarMode: 'Ribbon', serviceUrl: 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/' });
+          ej.documenteditor.DocumentEditorContainer.Inject(ej.documenteditor.Toolbar, ej.documenteditor.Ribbon);
 
           documenteditor.acceptTab = true;
           //Enable all the build in modules.
