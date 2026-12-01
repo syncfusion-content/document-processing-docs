@@ -49,7 +49,3 @@ The Spreadsheet component also supports saving files directly to various cloud s
 
 * [Client-Side Import](./save-excel-file/pure-client-side)
 * [Server-Side Import](./save-excel-file/server-side-processing)
-* [Save to AWS S3](./save-excel-file/to-aws-s3-bucket)
-* [Save to Azure Blob Storage](./save-excel-file/to-azure-blob-storage)
-* [Save to Google Cloud Storage](./save-excel-file/to-google-cloud-storage)
-* [Save to Google Drive](./save-excel-file/to-google-drive)
