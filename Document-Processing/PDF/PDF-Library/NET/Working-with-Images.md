@@ -581,7 +581,7 @@ Create a `PdfStencilMask` from an encoded image stream or a supported `PdfBitmap
 * For a source with an alpha channel, alpha values greater than or equal to the threshold paint the target image.
 * For a source without an alpha channel, luminance values below the threshold paint the target image. With the default threshold, dark areas paint and light areas hide the target image.
 
-The following snippets replace the mask assignment in the preceding example. The stream constructor accepts PNG and uncompressed BMP images. The stream must be readable and seekable. The constructor reads from the beginning, restores the original position, and leaves the stream open.
+The following snippets replace the mask assignment in the preceding example. The stream constructor accepts PNG and uncompressed BMP images. The stream must be readable and seek able. The constructor reads from the beginning, restores the original position, and leaves the stream open.
 
 {% tabs %}
 
