@@ -112,7 +112,6 @@ pptxEditor.enableRibbonTab(ej.pptxeditor.RibbonTabId.SlideShow);
 `addRibbonTab` inserts a `RibbonTabInfo` tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab. Invoke the method from a button click handler or any custom action after the PPTX Editor instance is available.
 
 ```html
-<button id="add-tab">Add tab</button>
 <div id="pptx-editor"></div>
 ```
 
@@ -124,7 +123,7 @@ var pptxEditor = new ej.pptxeditor.PptxEditor({
 });
 pptxEditor.appendTo('#pptx-editor');
 
-document.getElementById('add-tab').onclick = function () {
+setTimeout(function () {
     var ribbonTab = {
         header: 'Custom Tab',
         id: 'custom_tab',
@@ -150,7 +149,7 @@ document.getElementById('add-tab').onclick = function () {
 
     // Add the tab before the View tab.
     // pptxEditor.addRibbonTab(ribbonTab, ej.pptxeditor.RibbonTabId.View);
-};
+}, 100);
 ```
 
 Set `visible` to `false` on the tab to add it hidden. Call `showRibbonTab` with the same `id` to show it later.
@@ -188,7 +187,6 @@ pptxEditor.enableRibbonGroup(ej.pptxeditor.RibbonGroupId.Clipboard);
 The PPTX Editor provides the `addRibbonGroup` API to add a custom ribbon group to a tab. Specify an existing group ID as the third argument to insert the group before it. If not provided, the group is appended to the end of the tab.
 
 ```html
-<button id="add-group">Add group</button>
 <div id="pptx-editor"></div>
 ```
 
@@ -200,7 +198,7 @@ var pptxEditor = new ej.pptxeditor.PptxEditor({
 });
 pptxEditor.appendTo('#pptx-editor');
 
-document.getElementById('add-group').onclick = function () {
+setTimeout(function () {
     var ribbonGroup = {
         id: 'custom_group',
         header: 'Custom Group',
@@ -220,7 +218,7 @@ document.getElementById('add-group').onclick = function () {
 
     // Add the group before the Font group.
     // pptxEditor.addRibbonGroup(ej.pptxeditor.RibbonTabId.Home, ribbonGroup, ej.pptxeditor.RibbonGroupId.Font);
-};
+}, 100);
 ```
 
 
@@ -265,7 +263,6 @@ Disabling a ribbon item does not change the matching editor property. `disableRi
 The PPTX Editor provides the `addRibbonItem` API, which allows you to add a custom ribbon item to a group. You can specify an existing item ID as the third argument to insert the new item before that item. If the third argument is not provided, the item is added to the end of the group. The new item is added to the group's first collection.
 
 ```html
-<button id="add-item">Add item</button>
 <div id="pptx-editor"></div>
 ```
 
@@ -277,7 +274,7 @@ var pptxEditor = new ej.pptxeditor.PptxEditor({
 });
 pptxEditor.appendTo('#pptx-editor');
 
-document.getElementById('add-item').onclick = function () {
+setTimeout(function () {
     var ribbonItem = {
         id: 'custom_item',
         text: 'About',
@@ -292,7 +289,7 @@ document.getElementById('add-item').onclick = function () {
 
     // Add the item before Copy.
     // pptxEditor.addRibbonItem(ej.pptxeditor.RibbonGroupId.Clipboard, ribbonItem, ej.pptxeditor.RibbonItemId.Copy);
-};
+}, 100);
 ```
 
 Custom items added with this method are buttons. The built-in ribbon uses combo boxes and drop-downs for font and zoom, but those item types are not part of the public item descriptor.

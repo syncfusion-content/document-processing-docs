@@ -192,45 +192,46 @@ pptxEditor.enableRibbonTab(RibbonTabId.SlideShow);
 
 <template>
     <div class="control-section">
-        <button @click="addTab">Add tab</button>
         <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true"></ejs-pptxeditor>
     </div>
 </template>
 <script setup>
 import { PptxEditorComponent, RibbonTabId, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
-import { provide, ref } from 'vue';
+import { onMounted, provide, ref } from 'vue';
 
 const pptxeditor = ref(null);
 provide('PptxEditor', [Toolbar]);
 
-const addTab = () => {
-    let pptxEditor = pptxeditor.value.ej2Instances;
-    let ribbonTab = {
-        header: 'Custom Tab',
-        id: 'custom_tab',
-        groups: [
-            {
-                id: 'custom_group',
-                header: 'Custom Group',
-                items: [
-                    {
-                        id: 'custom_new',
-                        text: 'About',
-                        iconCss: 'e-icons e-circle-info',
-                        clicked: () => {
-                            // Call your custom code here
+onMounted(() => {
+    setTimeout(() => {
+        let pptxEditor = pptxeditor.value.ej2Instances;
+        let ribbonTab = {
+            header: 'Custom Tab',
+            id: 'custom_tab',
+            groups: [
+                {
+                    id: 'custom_group',
+                    header: 'Custom Group',
+                    items: [
+                        {
+                            id: 'custom_new',
+                            text: 'About',
+                            iconCss: 'e-icons e-circle-info',
+                            clicked: () => {
+                                // Call your custom code here
+                            }
                         }
-                    }
-                ]
-            }
-        ]
-    };
-    // Add the tab at the end of the ribbon.
-    pptxEditor.addRibbonTab(ribbonTab);
+                    ]
+                }
+            ]
+        };
+        // Add the tab at the end of the ribbon.
+        pptxEditor.addRibbonTab(ribbonTab);
 
-    // Add the tab before the View tab.
-    // pptxEditor.addRibbonTab(ribbonTab, RibbonTabId.View);
-};
+        // Add the tab before the View tab.
+        // pptxEditor.addRibbonTab(ribbonTab, RibbonTabId.View);
+    }, 100);
+});
 </script>
 
 
@@ -243,7 +244,6 @@ const addTab = () => {
 
 <template>
     <div class="control-section">
-        <button @click="addTab">Add tab</button>
         <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true"></ejs-pptxeditor>
     </div>
 </template>
@@ -257,8 +257,8 @@ export default {
     provide: {
         PptxEditor: [Toolbar]
     },
-    methods: {
-        addTab: function () {
+    mounted: function () {
+        setTimeout(() => {
             let pptxEditor = this.$refs.pptxeditor.ej2Instances;
             let ribbonTab = {
                 header: 'Custom Tab',
@@ -285,7 +285,7 @@ export default {
 
             // Add the tab before the View tab.
             // pptxEditor.addRibbonTab(ribbonTab, RibbonTabId.View);
-        }
+        }, 100);
     }
 };
 </script>
@@ -341,39 +341,40 @@ The PPTX Editor provides the `addRibbonGroup` API to add a custom ribbon group t
 
 <template>
     <div class="control-section">
-        <button @click="addGroup">Add group</button>
         <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true"></ejs-pptxeditor>
     </div>
 </template>
 <script setup>
 import { PptxEditorComponent, RibbonGroupId, RibbonTabId, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
-import { provide, ref } from 'vue';
+import { onMounted, provide, ref } from 'vue';
 
 const pptxeditor = ref(null);
 provide('PptxEditor', [Toolbar]);
 
-const addGroup = () => {
-    let pptxEditor = pptxeditor.value.ej2Instances;
-    let ribbonGroup = {
-        id: 'custom_group',
-        header: 'Custom Group',
-        items: [
-            {
-                id: 'custom_about',
-                text: 'About',
-                iconCss: 'e-icons e-circle-info',
-                clicked: () => {
-                    // Call your custom code here
+onMounted(() => {
+    setTimeout(() => {
+        let pptxEditor = pptxeditor.value.ej2Instances;
+        let ribbonGroup = {
+            id: 'custom_group',
+            header: 'Custom Group',
+            items: [
+                {
+                    id: 'custom_about',
+                    text: 'About',
+                    iconCss: 'e-icons e-circle-info',
+                    clicked: () => {
+                        // Call your custom code here
+                    }
                 }
-            }
-        ]
-    };
-    // Add the group at the end of the Home tab.
-    pptxEditor.addRibbonGroup(RibbonTabId.Home, ribbonGroup);
+            ]
+        };
+        // Add the group at the end of the Home tab.
+        pptxEditor.addRibbonGroup(RibbonTabId.Home, ribbonGroup);
 
-    // Add the group before the Font group.
-    // pptxEditor.addRibbonGroup(RibbonTabId.Home, ribbonGroup, RibbonGroupId.Font);
-};
+        // Add the group before the Font group.
+        // pptxEditor.addRibbonGroup(RibbonTabId.Home, ribbonGroup, RibbonGroupId.Font);
+    }, 100);
+});
 </script>
 
 
@@ -386,7 +387,6 @@ const addGroup = () => {
 
 <template>
     <div class="control-section">
-        <button @click="addGroup">Add group</button>
         <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true"></ejs-pptxeditor>
     </div>
 </template>
@@ -400,8 +400,8 @@ export default {
     provide: {
         PptxEditor: [Toolbar]
     },
-    methods: {
-        addGroup: function () {
+    mounted: function () {
+        setTimeout(() => {
             let pptxEditor = this.$refs.pptxeditor.ej2Instances;
             let ribbonGroup = {
                 id: 'custom_group',
@@ -422,7 +422,7 @@ export default {
 
             // Add the group before the Font group.
             // pptxEditor.addRibbonGroup(RibbonTabId.Home, ribbonGroup, RibbonGroupId.Font);
-        }
+        }, 100);
     }
 };
 </script>
@@ -489,34 +489,35 @@ The PPTX Editor provides the `addRibbonItem` API, which allows you to add a cust
 
 <template>
     <div class="control-section">
-        <button @click="addItem">Add item</button>
         <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true"></ejs-pptxeditor>
     </div>
 </template>
 <script setup>
 import { PptxEditorComponent, RibbonGroupId, RibbonItemId, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
-import { provide, ref } from 'vue';
+import { onMounted, provide, ref } from 'vue';
 
 const pptxeditor = ref(null);
 provide('PptxEditor', [Toolbar]);
 
-const addItem = () => {
-    let pptxEditor = pptxeditor.value.ej2Instances;
-    let ribbonItem = {
-        id: 'custom_item',
-        text: 'About',
-        iconCss: 'e-icons e-circle-info',
-        tooltip: 'About this editor',
-        clicked: () => {
-            // Call your custom code here
-        }
-    };
-    // Add the item at the end of the Home Clipboard group.
-    pptxEditor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem);
+onMounted(() => {
+    setTimeout(() => {
+        let pptxEditor = pptxeditor.value.ej2Instances;
+        let ribbonItem = {
+            id: 'custom_item',
+            text: 'About',
+            iconCss: 'e-icons e-circle-info',
+            tooltip: 'About this editor',
+            clicked: () => {
+                // Call your custom code here
+            }
+        };
+        // Add the item at the end of the Home Clipboard group.
+        pptxEditor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem);
 
-    // Add the item before Copy.
-    // pptxEditor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem, RibbonItemId.Copy);
-};
+        // Add the item before Copy.
+        // pptxEditor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem, RibbonItemId.Copy);
+    }, 100);
+});
 </script>
 
 
@@ -529,7 +530,6 @@ const addItem = () => {
 
 <template>
     <div class="control-section">
-        <button @click="addItem">Add item</button>
         <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true"></ejs-pptxeditor>
     </div>
 </template>
@@ -543,8 +543,8 @@ export default {
     provide: {
         PptxEditor: [Toolbar]
     },
-    methods: {
-        addItem: function () {
+    mounted: function () {
+        setTimeout(() => {
             let pptxEditor = this.$refs.pptxeditor.ej2Instances;
             let ribbonItem = {
                 id: 'custom_item',
@@ -560,7 +560,7 @@ export default {
 
             // Add the item before Copy.
             // pptxEditor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem, RibbonItemId.Copy);
-        }
+        }, 100);
     }
 };
 </script>

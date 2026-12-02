@@ -97,12 +97,11 @@ pptxEditor.enableRibbonTab(ej.pptxeditor.RibbonTabId.SlideShow);
 `addRibbonTab` inserts a `RibbonTabInfo` tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab. Invoke the method from a button click handler or any custom action after the PPTX Editor instance is available.
 
 ```aspx-cs
-<button id="add-tab">Add tab</button>
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).Render()
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
 
-    document.getElementById('add-tab').onclick = function () {
+    setTimeout(function () {
         var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
         var ribbonTab = {
             header: 'Custom Tab',
@@ -129,7 +128,7 @@ pptxEditor.enableRibbonTab(ej.pptxeditor.RibbonTabId.SlideShow);
 
         // Add the tab before the View tab.
         // pptxEditor.addRibbonTab(ribbonTab, ej.pptxeditor.RibbonTabId.View);
-    });
+    }, 100);
 </script>
 ```
 
@@ -170,12 +169,11 @@ pptxEditor.enableRibbonGroup(ej.pptxeditor.RibbonGroupId.Clipboard);
 The PPTX Editor provides the `addRibbonGroup` API to add a custom ribbon group to a tab. Specify an existing group ID as the third argument to insert the group before it. If not provided, the group is appended to the end of the tab.
 
 ```aspx-cs
-<button id="add-group">Add group</button>
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).Render()
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
 
-    document.getElementById('add-group').onclick = function () {
+    setTimeout(function () {
         var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
         var ribbonGroup = {
             id: 'custom_group',
@@ -196,7 +194,7 @@ The PPTX Editor provides the `addRibbonGroup` API to add a custom ribbon group t
 
         // Add the group before the Font group.
         // pptxEditor.addRibbonGroup(ej.pptxeditor.RibbonTabId.Home, ribbonGroup, ej.pptxeditor.RibbonGroupId.Font);
-    });
+    }, 100);
 </script>
 ```
 
@@ -246,12 +244,11 @@ Disabling a ribbon item does not change the matching editor property. `disableRi
 The PPTX Editor provides the `addRibbonItem` API, which allows you to add a custom ribbon item to a group. You can specify an existing item ID as the third argument to insert the new item before that item. If the third argument is not provided, the item is added to the end of the group. The new item is added to the group's first collection.
 
 ```aspx-cs
-<button id="add-item">Add item</button>
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).Render()
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
 
-    document.getElementById('add-item').onclick = function () {
+    setTimeout(function () {
         var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
         var ribbonItem = {
             id: 'custom_item',
@@ -267,7 +264,7 @@ The PPTX Editor provides the `addRibbonItem` API, which allows you to add a cust
 
         // Add the item before Copy.
         // pptxEditor.addRibbonItem(ej.pptxeditor.RibbonGroupId.Clipboard, ribbonItem, ej.pptxeditor.RibbonItemId.Copy);
-    });
+    }, 100);
 </script>
 ```
 

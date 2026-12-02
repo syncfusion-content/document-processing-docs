@@ -138,13 +138,12 @@ this.pptxEditor.enableRibbonTab(RibbonTabId.SlideShow);
 /**
  * Add the following code in the app.html file.
  */
-<button (click)="addTab()">Add tab</button>
 <ejs-pptxeditor #pptxeditor id="pptx-editor" [enableToolbar]="true"></ejs-pptxeditor>
 
 /**
  * Add the following code in the app.ts file.
  */
-import { Component, ViewChild, ViewEncapsulation } from '@angular/core';
+import { AfterViewInit, Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import { PptxEditorComponent, PptxEditorModule, RibbonTabId, RibbonTabInfo, ToolbarService } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -155,36 +154,38 @@ import { PptxEditorComponent, PptxEditorModule, RibbonTabId, RibbonTabInfo, Tool
     standalone: true,
     imports: [PptxEditorModule]
 })
-export class AppComponent {
+export class AppComponent implements AfterViewInit {
     @ViewChild('pptxeditor')
     public pptxEditor: PptxEditorComponent;
 
-    public addTab(): void {
-        const ribbonTab: RibbonTabInfo = {
-            header: 'Custom Tab',
-            id: 'custom_tab',
-            groups: [
-                {
-                    id: 'custom_group',
-                    header: 'Custom Group',
-                    items: [
-                        {
-                            id: 'custom_new',
-                            text: 'About',
-                            iconCss: 'e-icons e-circle-info',
-                            clicked: (): void => {
-                                // Call your custom code here
+    public ngAfterViewInit(): void {
+        setTimeout(() => {
+            const ribbonTab: RibbonTabInfo = {
+                header: 'Custom Tab',
+                id: 'custom_tab',
+                groups: [
+                    {
+                        id: 'custom_group',
+                        header: 'Custom Group',
+                        items: [
+                            {
+                                id: 'custom_new',
+                                text: 'About',
+                                iconCss: 'e-icons e-circle-info',
+                                clicked: (): void => {
+                                    // Call your custom code here
+                                }
                             }
-                        }
-                    ]
-                }
-            ]
-        };
-        // Add the tab at the end of the ribbon.
-        this.pptxEditor.addRibbonTab(ribbonTab);
+                        ]
+                    }
+                ]
+            };
+            // Add the tab at the end of the ribbon.
+            this.pptxEditor.addRibbonTab(ribbonTab);
 
-        // Add the tab before the View tab.
-        // this.pptxEditor.addRibbonTab(ribbonTab, RibbonTabId.View);
+            // Add the tab before the View tab.
+            // this.pptxEditor.addRibbonTab(ribbonTab, RibbonTabId.View);
+        }, 100);
     }
 }
 ```
@@ -229,13 +230,12 @@ The PPTX Editor provides the `addRibbonGroup` API to add a custom ribbon group t
 /**
  * Add the following code in the app.html file.
  */
-<button (click)="addGroup()">Add group</button>
 <ejs-pptxeditor #pptxeditor id="pptx-editor" [enableToolbar]="true"></ejs-pptxeditor>
 
 /**
  * Add the following code in the app.ts file.
  */
-import { Component, ViewChild, ViewEncapsulation } from '@angular/core';
+import { AfterViewInit, Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import { PptxEditorComponent, PptxEditorModule, RibbonGroupId, RibbonGroupInfo, RibbonTabId, ToolbarService } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -246,30 +246,32 @@ import { PptxEditorComponent, PptxEditorModule, RibbonGroupId, RibbonGroupInfo, 
     standalone: true,
     imports: [PptxEditorModule]
 })
-export class AppComponent {
+export class AppComponent implements AfterViewInit {
     @ViewChild('pptxeditor')
     public pptxEditor: PptxEditorComponent;
 
-    public addGroup(): void {
-        const ribbonGroup: RibbonGroupInfo = {
-            id: 'custom_group',
-            header: 'Custom Group',
-            items: [
-                {
-                    id: 'custom_about',
-                    text: 'About',
-                    iconCss: 'e-icons e-circle-info',
-                    clicked: (): void => {
-                        // Call your custom code here
+    public ngAfterViewInit(): void {
+        setTimeout(() => {
+            const ribbonGroup: RibbonGroupInfo = {
+                id: 'custom_group',
+                header: 'Custom Group',
+                items: [
+                    {
+                        id: 'custom_about',
+                        text: 'About',
+                        iconCss: 'e-icons e-circle-info',
+                        clicked: (): void => {
+                            // Call your custom code here
+                        }
                     }
-                }
-            ]
-        };
-        // Add the group at the end of the Home tab.
-        this.pptxEditor.addRibbonGroup(RibbonTabId.Home, ribbonGroup);
+                ]
+            };
+            // Add the group at the end of the Home tab.
+            this.pptxEditor.addRibbonGroup(RibbonTabId.Home, ribbonGroup);
 
-        // Add the group before the Font group.
-        // this.pptxEditor.addRibbonGroup(RibbonTabId.Home, ribbonGroup, RibbonGroupId.Font);
+            // Add the group before the Font group.
+            // this.pptxEditor.addRibbonGroup(RibbonTabId.Home, ribbonGroup, RibbonGroupId.Font);
+        }, 100);
     }
 }
 ```
@@ -324,13 +326,12 @@ The PPTX Editor provides the `addRibbonItem` API, which allows you to add a cust
 /**
  * Add the following code in the app.html file.
  */
-<button (click)="addItem()">Add item</button>
 <ejs-pptxeditor #pptxeditor id="pptx-editor" [enableToolbar]="true"></ejs-pptxeditor>
 
 /**
  * Add the following code in the app.ts file.
  */
-import { Component, ViewChild, ViewEncapsulation } from '@angular/core';
+import { AfterViewInit, Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import { PptxEditorComponent, PptxEditorModule, RibbonGroupId, RibbonItemId, RibbonItemInfo, ToolbarService } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -341,25 +342,27 @@ import { PptxEditorComponent, PptxEditorModule, RibbonGroupId, RibbonItemId, Rib
     standalone: true,
     imports: [PptxEditorModule]
 })
-export class AppComponent {
+export class AppComponent implements AfterViewInit {
     @ViewChild('pptxeditor')
     public pptxEditor: PptxEditorComponent;
 
-    public addItem(): void {
-        const ribbonItem: RibbonItemInfo = {
-            id: 'custom_item',
-            text: 'About',
-            iconCss: 'e-icons e-circle-info',
-            tooltip: 'About this editor',
-            clicked: (): void => {
-                // Call your custom code here
-            }
-        };
-        // Add the item at the end of the Home Clipboard group.
-        this.pptxEditor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem);
+    public ngAfterViewInit(): void {
+        setTimeout(() => {
+            const ribbonItem: RibbonItemInfo = {
+                id: 'custom_item',
+                text: 'About',
+                iconCss: 'e-icons e-circle-info',
+                tooltip: 'About this editor',
+                clicked: (): void => {
+                    // Call your custom code here
+                }
+            };
+            // Add the item at the end of the Home Clipboard group.
+            this.pptxEditor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem);
 
-        // Add the item before Copy.
-        // this.pptxEditor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem, RibbonItemId.Copy);
+            // Add the item before Copy.
+            // this.pptxEditor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem, RibbonItemId.Copy);
+        }, 100);
     }
 }
 ```

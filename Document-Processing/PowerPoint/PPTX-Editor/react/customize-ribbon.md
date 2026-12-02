@@ -151,31 +151,33 @@ function Default() {
         if (!editor) {
             return;
         }
-        const ribbonTab = {
-            header: 'Custom Tab',
-            id: 'custom_tab',
-            groups: [
-                {
-                    id: 'custom_group',
-                    header: 'Custom Group',
-                    items: [
-                        {
-                            id: 'custom_new',
-                            text: 'About',
-                            iconCss: 'e-icons e-circle-info',
-                            clicked: () => {
-                                // Call your custom code here
+        setTimeout(() => {
+            const ribbonTab = {
+                header: 'Custom Tab',
+                id: 'custom_tab',
+                groups: [
+                    {
+                        id: 'custom_group',
+                        header: 'Custom Group',
+                        items: [
+                            {
+                                id: 'custom_new',
+                                text: 'About',
+                                iconCss: 'e-icons e-circle-info',
+                                clicked: () => {
+                                    // Call your custom code here
+                                }
                             }
-                        }
-                    ]
-                }
-            ]
-        };
-        // Add the tab at the end of the ribbon.
-        editor.addRibbonTab(ribbonTab);
+                        ]
+                    }
+                ]
+            };
+            // Add the tab at the end of the ribbon.
+            editor.addRibbonTab(ribbonTab);
 
-        // Add the tab before the View tab.
-        // editor.addRibbonTab(ribbonTab, RibbonTabId.View);
+            // Add the tab before the View tab.
+            // editor.addRibbonTab(ribbonTab, RibbonTabId.View);
+        }, 100);
     }, []);
     return (
         <div className="control-pane">
@@ -245,25 +247,27 @@ function Default() {
         if (!editor) {
             return;
         }
-        const ribbonGroup = {
-            id: 'custom_group',
-            header: 'Custom Group',
-            items: [
-                {
-                    id: 'custom_about',
-                    text: 'About',
-                    iconCss: 'e-icons e-circle-info',
-                    clicked: () => {
-                        // Call your custom code here
+        setTimeout(() => {
+            const ribbonGroup = {
+                id: 'custom_group',
+                header: 'Custom Group',
+                items: [
+                    {
+                        id: 'custom_about',
+                        text: 'About',
+                        iconCss: 'e-icons e-circle-info',
+                        clicked: () => {
+                            // Call your custom code here
+                        }
                     }
-                }
-            ]
-        };
-        // Add the group at the end of the Home tab.
-        editor.addRibbonGroup(RibbonTabId.Home, ribbonGroup);
+                ]
+            };
+            // Add the group at the end of the Home tab.
+            editor.addRibbonGroup(RibbonTabId.Home, ribbonGroup);
 
-        // Add the group before the Font group.
-        // editor.addRibbonGroup(RibbonTabId.Home, ribbonGroup, RibbonGroupId.Font);
+            // Add the group before the Font group.
+            // editor.addRibbonGroup(RibbonTabId.Home, ribbonGroup, RibbonGroupId.Font);
+        }, 100);
     }, []);
     return (
         <div className="control-pane">
@@ -342,20 +346,22 @@ function Default() {
         if (!editor) {
             return;
         }
-        const ribbonItem = {
-            id: 'custom_item',
-            text: 'About',
-            iconCss: 'e-icons e-circle-info',
-            tooltip: 'About this editor',
-            clicked: () => {
-                // Call your custom code here
-            }
-        };
-        // Add the item at the end of the Home Clipboard group.
-        editor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem);
+        setTimeout(() => {
+            const ribbonItem = {
+                id: 'custom_item',
+                text: 'About',
+                iconCss: 'e-icons e-circle-info',
+                tooltip: 'About this editor',
+                clicked: () => {
+                    // Call your custom code here
+                }
+            };
+            // Add the item at the end of the Home Clipboard group.
+            editor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem);
 
-        // Add the item before Copy.
-        // editor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem, RibbonItemId.Copy);
+            // Add the item before Copy.
+            // editor.addRibbonItem(RibbonGroupId.Clipboard, ribbonItem, RibbonItemId.Copy);
+        }, 100);
     }, []);
     return (
         <div className="control-pane">
