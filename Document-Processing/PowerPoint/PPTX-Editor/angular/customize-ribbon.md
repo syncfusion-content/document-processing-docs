@@ -276,8 +276,6 @@ export class AppComponent implements AfterViewInit {
 }
 ```
 
-Set `visible` to `false` to add the group hidden.
-
 ## Item customization
 
 You can customize individual ribbon items by showing, hiding, enabling, disabling, or adding them. Use `RibbonItemId` for built-in commands or the `id` assigned to a custom item.

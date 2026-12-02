@@ -65,7 +65,6 @@ export default {
 };
 </script>
 
-
 <style>
 @import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 </style>
@@ -97,7 +96,6 @@ import { provide } from 'vue';
 provide('pptxeditor', [Toolbar]);
 </script>
 
-
 <style>
 @import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 </style>
@@ -122,7 +120,6 @@ export default {
     }
 };
 </script>
-
 
 <style>
 @import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
@@ -234,7 +231,6 @@ onMounted(() => {
 });
 </script>
 
-
 <style>
 @import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 </style>
@@ -289,7 +285,6 @@ export default {
     }
 };
 </script>
-
 
 <style>
 @import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
@@ -377,7 +372,6 @@ onMounted(() => {
 });
 </script>
 
-
 <style>
 @import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 </style>
@@ -426,7 +420,6 @@ export default {
     }
 };
 </script>
-
 
 <style>
 @import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
@@ -520,7 +513,6 @@ onMounted(() => {
 });
 </script>
 
-
 <style>
 @import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 </style>
@@ -565,7 +557,6 @@ export default {
 };
 </script>
 
-
 <style>
 @import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 </style>
@@ -586,7 +577,7 @@ The ribbon is rendered only when the `Toolbar` module is provided and `enableToo
     <div class="control-section">
         <button @click="disableRibbon">Disable ribbon</button>
         <button @click="enableRibbon">Enable ribbon</button>
-        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true"></ejs-pptxeditor>
+        <PptxEditorComponent ref="pptxeditor" :enableToolbar="true"></PptxEditorComponent>
     </div>
 </template>
 <script setup>
@@ -608,7 +599,6 @@ const enableRibbon = () => {
 };
 </script>
 
-
 <style>
 @import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 </style>
@@ -620,7 +610,7 @@ const enableRibbon = () => {
     <div class="control-section">
         <button @click="disableRibbon">Disable ribbon</button>
         <button @click="enableRibbon">Enable ribbon</button>
-        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true"></ejs-pptxeditor>
+        <PptxEditorComponent ref="pptxeditor" :enableToolbar="true"></PptxEditorComponent>
     </div>
 </template>
 <script>
@@ -647,7 +637,6 @@ export default {
     }
 };
 </script>
-
 
 <style>
 @import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";

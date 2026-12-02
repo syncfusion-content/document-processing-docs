@@ -132,7 +132,7 @@ let pptxEditor: PptxEditor = new PptxEditor({
 pptxEditor.appendTo('#pptx-editor');
 
 setTimeout((): void => {
-    let ribbonTab: object = {
+    let ribbonTab = {
         header: 'Custom Tab',
         id: 'custom_tab',
         groups: [
@@ -211,7 +211,7 @@ let pptxEditor: PptxEditor = new PptxEditor({
 pptxEditor.appendTo('#pptx-editor');
 
 setTimeout((): void => {
-    let ribbonGroup: object = {
+    let ribbonGroup = {
         id: 'custom_group',
         header: 'Custom Group',
         items: [
@@ -293,7 +293,7 @@ let pptxEditor: PptxEditor = new PptxEditor({
 pptxEditor.appendTo('#pptx-editor');
 
 setTimeout((): void => {
-    let ribbonItem: object = {
+    let ribbonItem = {
         id: 'custom_item',
         text: 'About',
         iconCss: 'e-icons e-circle-info',
