@@ -433,33 +433,3 @@ The possible values are:
 {% endtabs %}
 
 {% previewsample "/document-processing/samples/spreadsheet/angular/open-save-cs6" %}
-
-### Save Excel files as XLSB (Binary Workbook)
-
-The Spreadsheet component supports saving workbook data as a **Microsoft Excel Binary Workbook (.xlsb)** using server-side processing. XLSB export provides a compact binary format for Excel workbooks.
-
-#### Save as XLSB from the user interface
-
-To save a workbook as XLSB from the user interface:
-1. In the Spreadsheet ribbon, select **File > Save As**.
-2. Choose **Microsoft Excel Binary Workbook (*.xlsb)** from the available formats.
-
-> **Note:** XLSB export currently provides partial feature support. Support for the remaining features is planned for future updates.
-
-#### Feature support for XLSB export
-
-The following table lists the current feature support status for XLSB export:
-
-| Feature Area | Supported Features | Currently Not Supported in XLSB Export |
-|---|---|---|
-| **Worksheet** | Add Sheet, Insert Sheet, Delete Sheet, Rename Sheet, Sheet Visibility | Headers, Gridlines |
-| **Cell Range** | Wrap Text, AutoFill, Clear | Merge Cells, Data Validation |
-| **Editing** | Edit Cell, Save Cell, Cancel Editing, Formula Bar Editing | — |
-| **Formatting** | Number Formatting, Text Formatting, Cell Formatting | Conditional Formatting, Rich Text Formatting |
-| **Clipboard** | Cut, Copy, Paste | — |
-| **Sorting** | Ascending, Descending, Custom Sort | — |
-| **Rows and Columns** | Insert Row/Column, Delete Row/Column, Unhide Row/Column | Hide Row/Column |
-| **Freeze Pane** | — | Freeze Rows, Freeze Columns, Freeze Rows and Columns |
-| **Illustrations** | — | Image, Chart |
-| **Protection** | — | Protect Sheet, Protect Workbook |
-| **Other** | Formulas | Filter, Hyperlink, Comment, Notes |
