@@ -439,10 +439,10 @@ public IActionResult Open(IFormCollection openRequest)
 The following list of Excel file formats are supported in Spreadsheet:
 
 * Microsoft Excel (.xlsx)
+* Microsoft Excel Binary Workbook (.xlsb)
 * Microsoft Excel 97-2003 (.xls)
 * Comma Separated Values (.csv)
 * Excel Macro-Enabled Workbook (.xlsm)
-* Excel Binary Workbook(.xlsb)
 
 ## Save
 
@@ -471,7 +471,7 @@ The following table lists the `beforeSave` event arguments.
 | ----- | ----- | ----- |
 | url | string |  Specifies the save URL.  |
 | fileName | string | Specifies the file name. |
-| saveType | SaveType | Specifies the save type (`Xlsx`, `Xls`, `Csv`, or `Pdf`). |
+| saveType | SaveType | Specifies the save type (`Xlsx`, `Xlsb`,`Xls`, `Csv`, or `Pdf`). |
 | customParams | object | Passes custom parameters from the client to the server during the save operation. |
 | isFullPost | boolean | When set to `true`, sends form data from the client to the server (full postback). When set to `false`, uses fetch to send data from the client to the server and return the result from the server to the client. |
 | needBlobData | boolean | When set to `true`, the spreadsheet data is returned as a blob in the `saveComplete` event. |
@@ -777,23 +777,24 @@ The possible values for the `pdfLayoutSettings` object are:
 The following list of Excel file formats are supported in Spreadsheet:
 
 * Microsoft Excel (.xlsx)
+* Microsoft Excel Binary Workbook (.xlsb)
 * Microsoft Excel 97-2003 (.xls)
 * Comma Separated Values (.csv)
 * Portable Document Format (.pdf)
 
 ### Methods
 
-To save the Spreadsheet document as an `xlsx`, `xls`, `csv`, or `pdf` file, the [`save`](https://ej2.syncfusion.com/javascript/documentation/api/spreadsheet#save) method should be called with the `url`, `fileName`, and `saveType` as parameters.
+To save the Spreadsheet document as an `xlsx`, `Xlsb`, `xls`, `csv`, or `pdf` file, the [`save`](https://ej2.syncfusion.com/javascript/documentation/api/spreadsheet#save) method should be called with the `url`, `fileName`, and `saveType` as parameters.
 
 > **Method signature:** `save(options: { url: string, fileName: string, saveType: SaveType }): void`
 >
 > - `url` — The server-side save endpoint URL that processes and returns the file.
 > - `fileName` — The name of the downloaded file (without extension).
-> - `saveType` — The output format: `Xlsx`, `Xls`, `Csv`, or `Pdf`.
+> - `saveType` — The output format: `Xlsx`, `Xlsb`, `Xls`, `Csv`, or `Pdf`.
 >
 > The method returns `void`; the file is downloaded to the client. For programmatic access to the saved data, use [`saveAsJson`](https://ej2.syncfusion.com/javascript/documentation/api/spreadsheet#saveasjson) instead.
 
-The following code example shows how to save the spreadsheet file as an `xlsx`, `xls`, `csv`, or `pdf` in the button click event.
+The following code example shows how to save the spreadsheet file as an `xlsx`, `Xlsb`, `xls`, `csv`, or `pdf` in the button click event.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
