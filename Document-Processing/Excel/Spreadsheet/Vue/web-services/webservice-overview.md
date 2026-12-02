@@ -46,4 +46,3 @@ Both platforms support endpoints for:
 
 - [Open Excel Files](../open-excel-files)
 - [Save Excel Files](../save-excel-files)
-- [Spreadsheet Server Docker Image Overview](../server-deployment/spreadsheet-server-docker-image-overview)
