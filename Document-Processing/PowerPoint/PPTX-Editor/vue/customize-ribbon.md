@@ -36,7 +36,7 @@ The following code shows how to enable the ribbon in the PPTX Editor.
 import { PptxEditorComponent, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
 import { provide } from 'vue';
 
-provide('PptxEditor', [Toolbar]);
+provide('pptxeditor', [Toolbar]);
 </script>
 
 
@@ -60,7 +60,7 @@ export default {
         'ejs-pptxeditor': PptxEditorComponent
     },
     provide: {
-        PptxEditor: [Toolbar]
+        pptxeditor: [Toolbar]
     }
 };
 </script>
@@ -94,7 +94,7 @@ The following code shows how to configure the Classic ribbon layout.
 import { PptxEditorComponent, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
 import { provide } from 'vue';
 
-provide('PptxEditor', [Toolbar]);
+provide('pptxeditor', [Toolbar]);
 </script>
 
 
@@ -118,7 +118,7 @@ export default {
         'ejs-pptxeditor': PptxEditorComponent
     },
     provide: {
-        PptxEditor: [Toolbar]
+        pptxeditor: [Toolbar]
     }
 };
 </script>
@@ -200,7 +200,7 @@ import { PptxEditorComponent as EjsPptxeditor, Toolbar } from '@syncfusion/ej2-v
 import { onMounted, provide, ref } from 'vue';
 
 const pptxeditor = ref(null);
-provide('PptxEditor', [Toolbar]);
+provide('pptxeditor', [Toolbar]);
 
 onMounted(() => {
     setTimeout(() => {
@@ -255,7 +255,7 @@ export default {
         'ejs-pptxeditor': PptxEditorComponent
     },
     provide: {
-        PptxEditor: [Toolbar]
+        pptxeditor: [Toolbar]
     },
     mounted: function () {
         setTimeout(() => {
@@ -349,7 +349,7 @@ import { PptxEditorComponent as EjsPptxeditor, RibbonTabId, Toolbar } from '@syn
 import { onMounted, provide, ref } from 'vue';
 
 const pptxeditor = ref(null);
-provide('PptxEditor', [Toolbar]);
+provide('pptxeditor', [Toolbar]);
 
 onMounted(() => {
     setTimeout(() => {
@@ -398,7 +398,7 @@ export default {
         'ejs-pptxeditor': PptxEditorComponent
     },
     provide: {
-        PptxEditor: [Toolbar]
+        pptxeditor: [Toolbar]
     },
     mounted: function () {
         setTimeout(() => {
@@ -497,7 +497,7 @@ import { PptxEditorComponent as EjsPptxeditor, RibbonGroupId, Toolbar } from '@s
 import { onMounted, provide, ref } from 'vue';
 
 const pptxeditor = ref(null);
-provide('PptxEditor', [Toolbar]);
+provide('pptxeditor', [Toolbar]);
 
 onMounted(() => {
     setTimeout(() => {
@@ -541,7 +541,7 @@ export default {
         'ejs-pptxeditor': PptxEditorComponent
     },
     provide: {
-        PptxEditor: [Toolbar]
+        pptxeditor: [Toolbar]
     },
     mounted: function () {
         setTimeout(() => {
@@ -594,7 +594,7 @@ import { PptxEditorComponent, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
 import { provide, ref } from 'vue';
 
 const pptxeditor = ref(null);
-provide('PptxEditor', [Toolbar]);
+provide('pptxeditor', [Toolbar]);
 
 const disableRibbon = () => {
     let pptxEditor = pptxeditor.value.ej2Instances;
@@ -631,7 +631,7 @@ export default {
         'ejs-pptxeditor': PptxEditorComponent
     },
     provide: {
-        PptxEditor: [Toolbar]
+        pptxeditor: [Toolbar]
     },
     methods: {
         disableRibbon: function () {
