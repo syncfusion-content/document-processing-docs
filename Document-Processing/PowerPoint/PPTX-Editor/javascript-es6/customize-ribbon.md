@@ -115,7 +115,7 @@ pptxEditor.enableRibbonTab(RibbonTabId.SlideShow);
 
 ### Add a tab
 
-`addRibbonTab` inserts a `RibbonTabInfo` tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab.
+`addRibbonTab` inserts a `RibbonTabInfo` tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab. Invoke the method from a button click handler or any custom action after the PPTX Editor instance is available.
 
 ```html
 <button id="add-tab">Add tab</button>
