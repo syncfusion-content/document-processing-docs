@@ -20,7 +20,7 @@ The available PDF Viewer modules are:
 * [**LinkAnnotation**](./interactive-pdf-navigation/table-of-content-navigation):- Easy navigation within and outside of the PDF document.
 * [**ThumbnailView**](./interactive-pdf-navigation/page-thumbnail-navigation):- Easy navigation with in the PDF document.
 * [**BookmarkView**](./interactive-pdf-navigation/bookmark-navigation):- Easy navigation based on the bookmark content of the PDF document.
-* [**TextSelection**](./textselection):- Select and copy text from a PDF file.
+* [**TextSelection**](./text-selection):- Select and copy text from a PDF file.
 * [**TextSearch**](./text-search):- Search a text easily across the PDF document.
 * [**Print**](./print):- Print the entire document or a specific page directly from the browser.
 * [**Annotation**](./annotation/text-markup-annotation):- Annotations can be added or edited in the PDF document.
@@ -47,4 +47,4 @@ N> In addition to injecting the required modules in your application, enable the
 ## See also
 
 * [Toolbar items](./toolbar)
-* [Toolbar customization](./how-to/toolbar_customization)
+* [Toolbar customization](./toolbar)

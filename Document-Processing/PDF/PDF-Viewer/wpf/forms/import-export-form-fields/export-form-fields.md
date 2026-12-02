@@ -135,7 +135,7 @@ End Sub
 ## See also
 
 - [Overview](../overview)
-- [Import form fields](../import-form-fields)
+- [Import form fields](./import-form-fields)
 - [Add form fields](../manage-form-fields/add-form-fields)
 - [Modify form fields](../manage-form-fields/modify-form-fields)
 - [Remove form fields](../manage-form-fields/remove-form-fields)

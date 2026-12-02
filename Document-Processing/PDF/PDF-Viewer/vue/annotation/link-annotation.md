@@ -376,6 +376,6 @@ N> [View Sample in GitHub](https://github.com/SyncfusionExamples/vue-pdf-viewer-
 - [Annotation Toolbar](../toolbar-customization/annotation-toolbar)
 - [Customize Context Menu](../context-menu/custom-context-menu)
 - [Hyperlink Navigation](../interactive-pdf-navigation/hyperlink)
-- [Annotation Events](../annotation-event)
+- [Annotation Events](./annotation-event)
 - [Export and Import Annotation](../export-import/export-annotation)
-- [Delete Annotation](../delete-annotation)
+- [Delete Annotation](../how-to/delete-annotation)

@@ -181,5 +181,5 @@ Use the following example to set default handwritten signature settings.
 
 ## See also
 
-* [Toolbar items](./toolbar)
+* [Toolbar items](../toolbar-customization/annotation-toolbar)
 * [Feature Modules](./feature-module)
