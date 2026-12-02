@@ -141,6 +141,5 @@ For more information, refer to the following [blog post](https://www.syncfusion.
 
 ## See Also
 
-* [Docker Image Overview](../server-deployment/spreadsheet-server-docker-image-overview)
 * [Open Excel Files](../open-excel-files)
 * [Save Excel Files](../save-excel-files)
