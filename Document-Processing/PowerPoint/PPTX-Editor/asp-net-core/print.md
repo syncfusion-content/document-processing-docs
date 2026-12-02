@@ -75,7 +75,7 @@ Set `enablePrint` to `false` to hide the print workflow. The File menu **Print**
 @page
 @model IndexModel
 
-<button onclick="printPresentation()">
+<button id="printPresentation" onclick="printPresentation()">
     Print
 </button>
 

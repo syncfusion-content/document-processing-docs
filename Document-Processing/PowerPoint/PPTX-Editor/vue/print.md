@@ -119,7 +119,7 @@ Set `enablePrint` to `false` to hide the print workflow. The File menu **Print**
 <template>
     <div id="app">
         <div>
-            <button v-on:click="print">Print</button>
+            <button id="printPresentation" v-on:click="printPresentation">Print</button>
         </div>
 
         <ejs-pptxeditor
@@ -144,7 +144,7 @@ const documentPath =
 provide("pptxeditor", [Print]);
 
 // Print button click handler
-const print = () => {
+const printPresentation = () => {
     pptxeditor.value.print();
 };
 </script>
@@ -159,7 +159,7 @@ const print = () => {
 <template>
     <div id="app">
         <div>
-            <button v-on:click="print">Print</button>
+            <button id="printPresentation" v-on:click="printPresentation">Print</button>
         </div>
 
         <ejs-pptxeditor
@@ -192,7 +192,7 @@ export default {
     },
 
     methods: {
-        print() {
+        printPresentation() {
             this.$refs.pptxeditor.print();
         }
     }

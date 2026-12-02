@@ -58,7 +58,17 @@ Set `enablePrint` to `false` to hide the print workflow. The File menu **Print**
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
 
+<button id="printPresentation">Print</button>
 @Html.EJS().PptxEditor("container").EnablePrint(false).DocumentPath("https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx").Render()
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var pptxeditor = document.getElementById('container').ej2_instances[0];
+        document.getElementById('printPresentation').addEventListener('click', function () {
+            pptxeditor.print();
+        });
+    });
+</script>
 
 {% endhighlight %}
 {% highlight c# tabtitle="HomeController.cs" %}

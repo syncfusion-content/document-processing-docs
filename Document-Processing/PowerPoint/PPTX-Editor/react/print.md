@@ -70,7 +70,7 @@ function App() {
     }
     return (
       <div>
-        <button onClick={printPresentation}>Print</button>
+        <button id="printPresentation" onClick={printPresentation}>Print</button>
          <PptxEditorComponent
             id="pptx-editor"
             ref={(scope: PptxEditorComponent) => { editor = scope; }}

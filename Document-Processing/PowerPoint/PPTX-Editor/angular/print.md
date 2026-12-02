@@ -82,7 +82,7 @@ import {
     selector: 'app-root',
     template: `
     <div>
-        <button (click)="onCreated()">Print</button>
+        <button id="printPresentation" (click)="printPresentation()">Print</button>
         <ejs-pptxeditor
             #pptx_editor
             id="pptx-editor"
@@ -99,7 +99,7 @@ export class AppComponent {
     @ViewChild('pptx_editor')
     public pptxEditor?: PptxEditorComponent;
 
-    public onCreated(): void {
+    public printPresentation(): void {
         // Print the pptx document.
         this.pptxEditor?.print();
     }
