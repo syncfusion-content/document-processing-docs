@@ -35,7 +35,7 @@ The following flags are supported in the PDF Viewer:
 ## Key Actions
 
 ### Make Fields Read Only
-Use the **isReadOnly** property to prevent users from modifying a form field through the UI. This is useful for displaying existing or calculated values that should not be changed by the user.
+Use the **isReadOnly** property to prevent users from modifying a form field through the UI. This is useful for displaying prefilled or calculated values that should not be changed by the user.
 
 {% tabs %}
 {% highlight html tabtitle="Options API (~/src/App.vue)" %}
@@ -429,4 +429,3 @@ export default {
 - [Add custom data to PDF form fields](./custom-data)  
 - [Form Validation](./form-validation)  
 - [Form fields API](./form-fields-api)
-- [Read Only mode for Annotations, Forms, and Comments](../how-to/read-only-settings)

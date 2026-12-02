@@ -361,4 +361,3 @@ document.getElementById('checkComments').addEventListener('click', function () {
 - [Annotation in Mobile View](./annotations-in-mobile-view)
 - [Annotation Events](./annotation-event)
 - [Annotation API](./annotations-api)
-- [Read Only mode for Annotations, Forms, and Comments](../how-to/read-only-settings)

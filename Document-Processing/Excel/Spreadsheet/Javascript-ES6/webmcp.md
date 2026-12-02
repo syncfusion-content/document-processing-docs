@@ -7,7 +7,7 @@ platform: document-processing
 documentation: ug
 ---
  
-# WebMCP Tools Integration for TypeScript Spreadsheet control
+# WebMCP Tools Integration for JavaScript Spreadsheet control
  
 WebMCP enables AI agents to discover and interact with Syncfusion® JavaScript Spreadsheet through a standardized tool interface. By enabling WebMCP, AI-powered applications can securely discover control capabilities, read data, perform actions, and automate workflows through a standardized interface.
 
@@ -101,7 +101,7 @@ For example, a Spreadsheet control may expose tools such as:
 
 - getCellData
 - editCell
-- insertSheet
+- addSheet
 
 An AI assistant can discover these tools and invoke them based on user prompts.
 
@@ -138,7 +138,7 @@ const spreadsheet = new Spreadsheet({
     enableWebMcp: true,
     webMcpSettings: {
         name: 'sales',
-        tools: ['getCellData', 'editCell', 'insertSheet'],
+        tools: ['getCellData', 'editCell', 'addSheet'],
         exposeTo: ['https://www.syncfusion.com/']
     },
     openUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open',
@@ -170,7 +170,7 @@ const spreadsheet = new Spreadsheet({
     enableWebMcp: true,
     webMcpSettings: {
         name: 'sales',
-        tools: ['getCellData', 'editCell', 'insertSheet'],
+        tools: ['getCellData', 'editCell', 'addSheet'],
         exposeTo: ['https://www.syncfusion.com/']
     },
     beforeWebMcpToolExecute: (args) => {

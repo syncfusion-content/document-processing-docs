@@ -31,7 +31,6 @@ PdfAttachment attachment = new PdfAttachment("Input.txt", fileStream);
 attachment.ModificationDate = DateTime.Now;
 attachment.Description = "Input.txt";
 attachment.MimeType = "text/plain";
-attachment.Key = "attachment.txt";
 // Add the attachment to the document
 document.Attachments.Add(attachment);
 
@@ -54,7 +53,6 @@ PdfAttachment attachment = new PdfAttachment("Input.txt");
 attachment.ModificationDate = DateTime.Now;
 attachment.Description = "Input.txt";
 attachment.MimeType = "text/plain";
-attachment.Key = "attachment.txt";
 // Add the attachment to the document
 document.Attachments.Add(attachment);
 
@@ -76,7 +74,6 @@ Dim attachment As New PdfAttachment("Input.txt")
 attachment.ModificationDate = DateTime.Now
 attachment.Description = "Input.txt"
 attachment.MimeType = "text/plain"
-attachment.Key = "attachment.txt"
 ' Add the attachment to the document
 document.Attachments.Add(attachment)
 
@@ -93,7 +90,6 @@ The [PdfAttachment](https://help.syncfusion.com/cr/document-processing/Syncfusio
 | Property | Description |
 | -------- | ----------- |
 | `FileName` | Gets the file name of the attachment as displayed in the PDF. |
-| `Key` | Gets or sets the attachment file key. |
 | `Data` | Gets the raw byte content of the attachment. |
 | `Description` | Sets a human-readable description for the attachment. |
 | `MimeType` | Sets the MIME type (for example, `text/plain`, `application/pdf`, `image/png`). |
@@ -118,7 +114,6 @@ PdfAttachment attachment = new PdfAttachment("Input.txt", fileStream);
 attachment.ModificationDate = DateTime.Now;
 attachment.Description = "Input.txt";
 attachment.MimeType = "text/plain";
-attachment.Key = "attachment.txt";
 // Create the attachments section if it does not exist
 if (loadedDocument.Attachments == null)
     loadedDocument.CreateAttachment();
@@ -144,7 +139,6 @@ PdfAttachment attachment = new PdfAttachment("Input.txt");
 attachment.ModificationDate = DateTime.Now;
 attachment.Description = "Input.txt";
 attachment.MimeType = "text/plain";
-attachment.Key = "attachment.txt";
 // Create the attachments section if it does not exist
 if (loadedDocument.Attachments == null)
     loadedDocument.CreateAttachment();
@@ -171,7 +165,6 @@ Dim attachment As New PdfAttachment("Input.txt")
 attachment.ModificationDate = DateTime.Now
 attachment.Description = "Input.txt"
 attachment.MimeType = "text/plain"
-attachment.Key = "attachment.txt"
 ' Create the attachments section if it does not exist
 If loadedDocument.Attachments Is Nothing Then
     loadedDocument.CreateAttachment()
