@@ -5,7 +5,7 @@ description: Customize the ribbon in the Vue PPTX Editor, including layouts, tab
 control: Ribbon
 platform: document-processing
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Ribbon in Vue PPTX Editor

@@ -5,7 +5,7 @@ description: Customize the ribbon in the Angular PPTX Editor, including layouts,
 control: Ribbon
 platform: document-processing
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Ribbon in Angular PPTX Editor

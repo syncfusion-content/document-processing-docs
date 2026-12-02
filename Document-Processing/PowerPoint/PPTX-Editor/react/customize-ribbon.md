@@ -5,7 +5,7 @@ description: Customize the ribbon in the React PPTX Editor, including layouts, t
 control: Ribbon
 platform: document-processing
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Ribbon in React PPTX Editor

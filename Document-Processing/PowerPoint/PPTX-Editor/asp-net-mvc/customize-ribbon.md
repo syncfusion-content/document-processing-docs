@@ -5,7 +5,7 @@ description: Customize the ribbon in the ASP.NET MVC PPTX Editor, including layo
 control: Ribbon
 platform: document-processing
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Ribbon in ASP.NET MVC PPTX Editor

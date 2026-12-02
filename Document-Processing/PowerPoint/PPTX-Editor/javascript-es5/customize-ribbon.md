@@ -5,7 +5,7 @@ description: Customize the ribbon in the JavaScript PPTX Editor, including layou
 control: Ribbon
 platform: document-processing
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Ribbon in JavaScript PPTX Editor

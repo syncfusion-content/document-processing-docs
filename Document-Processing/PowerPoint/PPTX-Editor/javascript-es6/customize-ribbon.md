@@ -5,7 +5,7 @@ description: Customize the ribbon in the TypeScript PPTX Editor, including layou
 control: Ribbon
 platform: document-processing
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Ribbon in TypeScript PPTX Editor

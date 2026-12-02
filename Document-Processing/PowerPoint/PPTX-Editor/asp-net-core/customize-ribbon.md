@@ -5,7 +5,7 @@ description: Customize the ribbon in the ASP.NET Core PPTX Editor, including lay
 control: Ribbon
 platform: document-processing
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Ribbon in ASP.NET Core PPTX Editor
