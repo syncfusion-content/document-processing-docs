@@ -196,7 +196,7 @@ pptxEditor.enableRibbonTab(RibbonTabId.SlideShow);
     </div>
 </template>
 <script setup>
-import { PptxEditorComponent, RibbonTabId, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
+import { PptxEditorComponent as EjsPptxeditor, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
 import { onMounted, provide, ref } from 'vue';
 
 const pptxeditor = ref(null);
@@ -248,7 +248,7 @@ onMounted(() => {
     </div>
 </template>
 <script>
-import { PptxEditorComponent, RibbonTabId, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
+import { PptxEditorComponent, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
 
 export default {
     components: {
@@ -345,7 +345,7 @@ The PPTX Editor provides the `addRibbonGroup` API to add a custom ribbon group t
     </div>
 </template>
 <script setup>
-import { PptxEditorComponent, RibbonGroupId, RibbonTabId, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
+import { PptxEditorComponent as EjsPptxeditor, RibbonTabId, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
 import { onMounted, provide, ref } from 'vue';
 
 const pptxeditor = ref(null);
@@ -391,7 +391,7 @@ onMounted(() => {
     </div>
 </template>
 <script>
-import { PptxEditorComponent, RibbonGroupId, RibbonTabId, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
+import { PptxEditorComponent, RibbonTabId, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
 
 export default {
     components: {
@@ -493,7 +493,7 @@ The PPTX Editor provides the `addRibbonItem` API, which allows you to add a cust
     </div>
 </template>
 <script setup>
-import { PptxEditorComponent, RibbonGroupId, RibbonItemId, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
+import { PptxEditorComponent as EjsPptxeditor, RibbonGroupId, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
 import { onMounted, provide, ref } from 'vue';
 
 const pptxeditor = ref(null);
@@ -534,7 +534,7 @@ onMounted(() => {
     </div>
 </template>
 <script>
-import { PptxEditorComponent, RibbonGroupId, RibbonItemId, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
+import { PptxEditorComponent, RibbonGroupId, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
 
 export default {
     components: {
