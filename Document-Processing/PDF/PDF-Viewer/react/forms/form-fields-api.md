@@ -910,4 +910,3 @@ root.render(<App />);
 - [Add custom data to form fields](./custom-data)
 - [Form Constrain](./form-constrain)
 - [Form fields Validation](./form-validation)
-- [Read Only mode for Annotations, Forms, and Comments](../how-to/read-only-settings)

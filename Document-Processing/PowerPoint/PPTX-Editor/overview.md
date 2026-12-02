@@ -29,20 +29,3 @@ keywords: PowerPoint, PPTX, SDK, view, read, slide, presentation
 {% enddoccards %}
 
 Syncfusion<sup>&reg;</sup> PPTX Editor component is a Microsoft PowerPoint-like GUI component used to view and print PowerPoint presentations in JavaScript, Angular, React, and Vue applications that works without Microsoft Office dependencies. It eases you developers to just integrate this PowerPoint editor component to achieve the required presentation viewing functionalities and concentrate on core logics of your application.
-
-## Key features
-
-* **Document elements and formatting** – View PPTX presentations containing the following elements:
-    * **Textboxes and placeholders** – Display textboxes and placeholders with their content and formatting.
-    * **Basic auto-shapes** – Render basic auto-shapes with fill and outline formatting.
-    * **Images** – Display images embedded in slides.
-    * **Tables** – Display tables with their content and formatting.
-    * **Chart** – Supports charts rendered in the slides.
-    * **Paragraph and text formatting** – Display alignment, indentation, bold, italic, underline, font, size, and color.
-* **Viewer ribbon interface** – Access viewing commands through a familiar, tab-based interface.
-* **Slide navigation** – Navigate between slides using thumbnails, touch, keyboard, and mouse interactions.
-* **Zoom** – Zoom in and out of a presentation.
-* **Slideshow mode** – Present slides in full-screen mode.
-* **Slide notes** – View notes associated with each slide.
-* **Presenter view** – Use speaker notes while presenting.
-* **Print** – Print the presentation with the default print settings.
