@@ -30,7 +30,7 @@ The following code example illustrates how to find all occurrences of a particul
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 let pptxDoc = await Presentation.open(data);
 // Finds all the occurrences of a particular text in the PowerPoint presentation.
@@ -47,7 +47,7 @@ await pptxDoc.save('Output.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Finds all the occurrences of a particular text in the PowerPoint presentation.
@@ -76,7 +76,7 @@ The following code example illustrates how to find all occurrences of a particul
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 let pptxDoc = await Presentation.open(data);
 let matchCase = true;
@@ -95,7 +95,7 @@ await pptxDoc.save('Output.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 var matchCase = true;
@@ -126,7 +126,7 @@ The following code example illustrates how to find all occurrences of a given wh
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 let pptxDoc = await Presentation.open(data);
 let matchCase = false;
@@ -145,7 +145,7 @@ await pptxDoc.save('Output.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 var matchCase = false;
@@ -176,34 +176,30 @@ The following code example illustrates how to find the first occurrence of a par
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 let pptxDoc = await Presentation.open(data);
 // Finds the first occurrence of a particular text in the PowerPoint presentation.
 let textSelection = pptxDoc.find('product', false, false);
-if (textSelection !== undefined) {
-    // Gets the found text as a single text part.
-    let foundText = textSelection.getAsOneTextPart();
-    // Replaces the text.
-    foundText.text = 'Service';
-}
+// Gets the found text as a single text part.
+let foundText = textSelection.getAsOneTextPart();
+// Replaces the text.
+foundText.text = 'Service';
 // Saves the Presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Finds the first occurrence of a particular text in the PowerPoint presentation.
 var textSelection = pptxDoc.find('product', false, false);
-if (textSelection !== undefined) {
-    // Gets the found text as a single text part.
-    var foundText = textSelection.getAsOneTextPart();
-    // Replaces the text.
-    foundText.text = 'Service';
-}
+// Gets the found text as a single text part.
+var foundText = textSelection.getAsOneTextPart();
+// Replaces the text.
+foundText.text = 'Service';
 // Saves the Presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
@@ -221,7 +217,7 @@ The following code example illustrates how to find text that matches a regular e
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 let pptxDoc = await Presentation.open(data);
 // Finds all the occurrences of a given pattern of text in the PowerPoint presentation using a regular expression.
@@ -238,7 +234,7 @@ await pptxDoc.save('Output.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Finds all the occurrences of a given pattern of text in the PowerPoint presentation using a regular expression.
@@ -267,7 +263,7 @@ The following code example illustrates how to find all the occurrences of a part
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 let pptxDoc = await Presentation.open(data);
 let slide = pptxDoc.slides[0];
@@ -285,7 +281,7 @@ await pptxDoc.save('Output.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 var slide = pptxDoc.slides[0];
@@ -315,7 +311,7 @@ The following code example illustrates how to find all occurrences of a particul
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 let pptxDoc = await Presentation.open(data);
 // Finds all the occurrences of a particular text in the PowerPoint presentation.
@@ -334,7 +330,7 @@ await pptxDoc.save('Output.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Finds all the occurrences of a particular text in the PowerPoint presentation.
@@ -365,7 +361,7 @@ The following code example illustrates how to find text that matches a regular e
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 let pptxDoc = await Presentation.open(data);
 // Finds all the occurrences of a given pattern of text in the PowerPoint presentation using a regular expression.
@@ -384,7 +380,7 @@ await pptxDoc.save('Output.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Finds all the occurrences of a given pattern of text in the PowerPoint presentation using a regular expression.
@@ -415,7 +411,7 @@ The following code example illustrates how to find all the occurrences of a part
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 let pptxDoc = await Presentation.open(data);
 let slide = pptxDoc.slides[0];
@@ -435,7 +431,7 @@ await pptxDoc.save('Output.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation.
 // Opens an existing presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 var slide = pptxDoc.slides[0];

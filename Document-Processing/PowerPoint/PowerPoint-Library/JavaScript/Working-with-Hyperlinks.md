@@ -191,8 +191,9 @@ let picture = slide.shapes.addPicture({
     data: pictureBytes,
     bounds: { x: 0, y: 0, width: 250, height: 250 }
 });
-// Sets the file name as the hyperlink target.
-let hyperlink = picture.setHyperlink('WordDocument.docx');
+// documentData is a Uint8Array or Base64 string of the document.
+// Sets the document as the hyperlink target.
+let hyperlink = picture.setHyperlink(documentData);
 // Saves the Presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
@@ -210,8 +211,9 @@ var picture = slide.shapes.addPicture({
     data: pictureBytes,
     bounds: { x: 0, y: 0, width: 250, height: 250 }
 });
-// Sets the file name as the hyperlink target.
-var hyperlink = picture.setHyperlink('WordDocument.docx');
+// documentData is a Uint8Array or Base64 string of the document.
+// Sets the document as the hyperlink target.
+var hyperlink = picture.setHyperlink(documentData);
 // Saves the Presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
@@ -229,7 +231,7 @@ The following code example demonstrates how to get the hyperlink details from a 
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file.
+// data is a Uint8Array or Base64 string of an existing .pptx file.
 // Opens an existing PowerPoint Presentation.
 let pptxDoc = await Presentation.open(data);
 // Retrieves the first slide from the Presentation.
@@ -252,7 +254,7 @@ await pptxDoc.save('Output.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file.
+// data is a Uint8Array or Base64 string of an existing .pptx file.
 // Opens an existing PowerPoint Presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Retrieves the first slide from the Presentation.
@@ -284,7 +286,7 @@ The following code example demonstrates how to get the hyperlink details from a 
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file.
+// data is a Uint8Array or Base64 string of an existing .pptx file.
 // Opens an existing PowerPoint Presentation.
 let pptxDoc = await Presentation.open(data);
 // Retrieves the first slide from the Presentation.
@@ -311,7 +313,7 @@ await pptxDoc.save('Output.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file.
+// data is a Uint8Array or Base64 string of an existing .pptx file.
 // Opens an existing PowerPoint Presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Retrieves the first slide from the Presentation.
@@ -349,7 +351,7 @@ The following code example demonstrates how to remove the hyperlink from a shape
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file.
+// data is a Uint8Array or Base64 string of an existing .pptx file.
 // Opens an existing PowerPoint Presentation.
 let pptxDoc = await Presentation.open(data);
 // Retrieves the first slide from the Presentation.
@@ -364,7 +366,7 @@ await pptxDoc.save('Output.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file.
+// data is a Uint8Array or Base64 string of an existing .pptx file.
 // Opens an existing PowerPoint Presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Retrieves the first slide from the Presentation.
@@ -388,7 +390,7 @@ The following code example demonstrates how to remove the hyperlink from a text 
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file.
+// data is a Uint8Array or Base64 string of an existing .pptx file.
 // Opens an existing PowerPoint Presentation.
 let pptxDoc = await Presentation.open(data);
 // Retrieves the first slide from the Presentation.
@@ -407,7 +409,7 @@ await pptxDoc.save('Output.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file.
+// data is a Uint8Array or Base64 string of an existing .pptx file.
 // Opens an existing PowerPoint Presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Retrieves the first slide from the Presentation.
