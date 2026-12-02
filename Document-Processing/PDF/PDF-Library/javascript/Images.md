@@ -27,8 +27,6 @@ The following table lists the image formats supported by `PdfBitmap` and `PdfTif
 | TIFF | `PdfBitmap`, `PdfTiffImage` | Base64 string or `Uint8Array` | Supports single-frame and multi-frame TIFF images. |
 | WMF | `PdfBitmap` | Base64 string or `Uint8Array` | Drawn as vector graphics when passed to `PdfGraphics.drawImage`. |
 
-> **Note:** EMF (Enhanced Metafile) is not supported. Passing an unsupported format throws an error.
-
 ## Adding an Image to a PDF Document
 
 The following example demonstrates how to add an image to a new PDF document using the [PdfBitmap](https://ej2.syncfusion.com/documentation/api/pdf/pdfbitmap) class and the [draw](https://ej2.syncfusion.com/documentation/api/pdf/pdfimage#draw) method of the [PdfImage](https://ej2.syncfusion.com/documentation/api/pdf/pdfimage) class. You can load the image from a Base64 string or a `Uint8Array`.
@@ -117,7 +115,7 @@ document.destroy();
 {% endhighlight %}
 {% endtabs %}
 
-## Working with Multi-Frame TIFF Images
+## Drawing Multi-Frame TIFF Images
 
 Use the `PdfTiffImage` class to inspect the number of frames in a TIFF image and switch between frames before drawing. You can also load a specific zero-based frame directly with `new PdfBitmap(tiffData, frameIndex)`.
 
@@ -168,7 +166,7 @@ document.destroy();
 
 ## Reading Image Dimensions
 
-The [PdfImage](https://ej2.syncfusion.com/documentation/api/pdf/pdfimage) class exposes `width`, `height`, and the read-only `physicalDimension` property (`Size` with `width` and `height`) so you can inspect or adjust an image's dimensions before drawing it.
+The [PdfImage](https://ej2.syncfusion.com/documentation/api/pdf/pdfimage) class provides the `width`, `height`, and read-only `physicalDimension` properties, allowing you to retrieve an image's dimensions before drawing it in a PDF document. The `physicalDimension` property returns a `Size` object that contains the image width and height.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
@@ -176,7 +174,7 @@ import { PdfBitmap, Size } from '@syncfusion/ej2-pdf';
 
 // Load an image from Uint8Array or Base64 string
 let image: PdfBitmap = new PdfBitmap(imageBytes);
-// Read width, height, and physicalDimension
+// Retrieve image dimensions
 let width: number = image.width;
 let height: number = image.height;
 let dimension: Size = image.physicalDimension;
@@ -184,7 +182,7 @@ let dimension: Size = image.physicalDimension;
 {% highlight javascript tabtitle="JavaScript" %}
 // Load an image from Uint8Array or Base64 string
 var image = new ej.pdf.PdfBitmap(imageBytes);
-// Read width, height, and physicalDimension
+// Retrieve image dimensions
 var width = image.width;
 var height = image.height;
 var dimension = image.physicalDimension;
@@ -309,13 +307,6 @@ document.save('Output.pdf');
 document.destroy();
 {% endhighlight %}
 {% endtabs %}
-
-## Image Limitations
-
-- **Existing PDF image manipulation**: The library does not provide public APIs to retrieve image metadata, extract embedded images, replace images, or remove images from an existing PDF document.
-- **EMF format**: Enhanced Metafile (EMF) images are not supported.
-- **Animated GIFs**: Only the first frame of a GIF image is loaded when creating a `PdfBitmap`.
-- **Multi-frame indexing**: Frame indexing (`frameIndex` in `PdfBitmap` and `PdfTiffImage`) applies only to TIFF images. Passing a non-zero frame index for single-frame formats throws an error.
 
 ## Additional Resources
 
