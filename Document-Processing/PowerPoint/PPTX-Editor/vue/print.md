@@ -94,7 +94,7 @@ export default {
 
     methods: {
         print() {
-            console.log(this.$refs.pptxeditor);
+            // Print the pptx document.
             this.$refs.pptxeditor.print();
         }
     }
@@ -208,7 +208,7 @@ export default {
 
 ## Print using a window object
 
-You can print the presentation by passing a window instance. This is useful in hosts such as Electron, where a window instance is already available. Open the window from a user action so the browser does not treat it as a blocked popup. If the window cannot be opened, `print()` returns without printing.
+You can print the presentation by passing a window instance. This is useful in hosts such as Electron, where a window instance is already available. Refer to the following example.
 
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
