@@ -1896,7 +1896,7 @@ loadedDocument.Close(true);
 
 {% endhighlight %}
 
-{% highlight vb.net tabtitle="VB.NET" %}
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
 
 Imports Syncfusion.Pdf.Parsing
 Imports Syncfusion.Pdf.Security
@@ -3626,7 +3626,7 @@ Configure a writable cache in `PdfTrustedListSettings`, create the provider, and
 
 {% tabs %}
 
-{% highlight c# tabtitle="C#" %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 
 using System;
 using System.Security.Cryptography.X509Certificates;
@@ -3664,7 +3664,45 @@ if (loadResult.Status == PdfTrustedListStatus.Valid || loadResult.Status == PdfT
 
 {% endhighlight %}
 
-{% highlight vb.net tabtitle="VB.NET" %}
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Security;
+
+// 1. Initialize and load EU List of Trusted Lists
+PdfTrustedListSettings settings = new PdfTrustedListSettings();
+settings.CacheDirectory = @"C:\AppData\LOTLCache";
+settings.CacheValidity = TimeSpan.FromDays(7);
+settings.IncludedCountries.Add("DE"); // Germany
+settings.IncludedCountries.Add("FR"); // France
+
+PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
+provider.Load();
+PdfTrustedListLoadResult loadResult = provider.LoadResult;
+
+if (loadResult.Status == PdfTrustedListStatus.Valid || loadResult.Status == PdfTrustedListStatus.PartiallyValid)
+{
+    // 2. Validate signer certificate against qualified trust services
+    X509Certificate2 cert = new X509Certificate2("eidas_signer.cer");
+    PdfTrustedCertificateValidationOptions valOptions = new PdfTrustedCertificateValidationOptions();
+    valOptions.Usage = PdfTrustedCertificateUsage.Signature;
+
+    PdfTrustedListValidationResult valResult = provider.ValidateCertificate(cert, valOptions);
+
+    Console.WriteLine($"EU Trust Status: {valResult.IsTrusted}, Qualified: {valResult.IsQualified}");
+    if (valResult.TrustedService != null)
+    {
+        Console.WriteLine($"TSP Name: {valResult.TrustedService.ServiceProviderName}");
+        Console.WriteLine($"Service Name: {valResult.TrustedService.ServiceName}");
+        Console.WriteLine($"Service Type: {valResult.TrustedService.ServiceType}");
+        Console.WriteLine($"Status: {valResult.TrustedService.ServiceStatus}");
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
 
 Imports System
 Imports System.Security.Cryptography.X509Certificates
@@ -3717,7 +3755,7 @@ Set `AllowOnlineFetch` and `AutoRefresh` to `false`, then call `provider.Load(di
 
 {% tabs %}
 
-{% highlight c# tabtitle="C#" %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 
 using System;
 using System.IO;
@@ -3771,7 +3809,61 @@ using Syncfusion.Pdf.Security;
 
 {% endhighlight %}
 
-{% highlight vb.net tabtitle="VB.NET" %}
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.IO;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Security;
+
+ PdfTrustedListSettings settings = new PdfTrustedListSettings();
+ settings.AllowOnlineFetch = false;
+ settings.AutoRefresh = false;
+ settings.CountryFailureAction = PdfTrustedListCountryFailureAction.Throw;
+
+ PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
+ provider.Load(Path.Combine(Environment.CurrentDirectory, "TrustedLists"));
+ PdfTrustedListLoadResult loadResult = provider.LoadResult;
+ Console.WriteLine("Load status: " + loadResult.Status);
+
+ if (loadResult.Status == PdfTrustedListStatus.Valid)
+ {
+     using (X509Certificate2 certificate = new X509Certificate2("signer.cer"))
+     {
+         PdfTrustedCertificateValidationOptions options =
+             new PdfTrustedCertificateValidationOptions();
+         options.Usage = PdfTrustedCertificateUsage.Signature;
+         options.ValidationTime = DateTime.UtcNow;
+         // Trusted-list options do not expose revocation controls; use PdfCertificateValidator for offline revocation validation.
+
+         PdfTrustedListValidationResult result =
+             provider.ValidateCertificate(certificate, options);
+         Console.WriteLine($"Certificate trusted: {result.IsTrusted}, Qualified: {result.IsQualified}");
+         foreach (PdfTrustedCertificatePathElement entry in result.CertificatePath)
+         {
+             Console.WriteLine($"{entry.Certificate.Subject}: source={entry.Source}, trust anchor={entry.IsTrustAnchor}");
+         }
+         foreach (PdfSignatureValidationException error in result.Errors)
+         {
+             Console.WriteLine(error.Message);
+         }
+         foreach (string warning in result.Warnings)
+         {
+             Console.WriteLine(warning);
+         }
+     }
+ }
+ else
+ {
+     foreach (string error in loadResult.Errors)
+     {
+         Console.WriteLine(error);
+     }
+ }
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
 
 Imports System
 Imports System.IO
@@ -3843,7 +3935,7 @@ The following example validates a PDF signature using EU trusted lists and a cal
 
 {% tabs %}
 
-{% highlight c# tabtitle="C#" %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 
 using System;
 using System.IO;
@@ -3881,7 +3973,45 @@ using Syncfusion.Pdf.Security;
 
 {% endhighlight %}
 
-{% highlight vb.net tabtitle="VB.NET" %}
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.IO;
+using System.Collections.Generic;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+ PdfTrustedListProvider trustedLists = new PdfTrustedListProvider();
+ trustedLists.Load();
+
+ // 2. Configure signature validation options
+ PdfSignatureValidationOptions valOptions = new PdfSignatureValidationOptions();
+ valOptions.TrustedListProvider = trustedLists;
+ // Inject pre-fetched OCSP response for offline or restricted proxy validation
+ valOptions.OCSPResponseData = new List<byte[]> { File.ReadAllBytes("signer_ocsp.der") };
+
+ using (PdfLoadedDocument doc = new PdfLoadedDocument("signed_document.pdf"))
+ {
+     PdfLoadedSignatureField sigField = doc.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+     if (sigField != null)
+     {
+         PdfSignatureValidationResult result = sigField.ValidateSignature(valOptions);
+
+         Console.WriteLine($"Signature Valid: {result.IsSignatureValid}");
+         if (result.TrustedListResult != null)
+         {
+             Console.WriteLine($"eIDAS Qualified Trust Status: {result.TrustedListResult.IsTrusted}, Qualified: {result.TrustedListResult.IsQualified}");
+             if (result.TrustedListResult.TrustedService != null)
+             {
+                 Console.WriteLine($"Service: {result.TrustedListResult.TrustedService.ServiceName}");
+             }
+         }
+     }
+ }
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
 
 Imports System
 Imports System.IO
@@ -3948,7 +4078,7 @@ Replace the sample certificate and revocation files with yours. Revocation files
 
 {% tabs %}
 
-{% highlight c# tabtitle="C#" %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 
 using System;
 using System.Collections.Generic;
@@ -3999,7 +4129,58 @@ using Syncfusion.Pdf.Security;
 
 {% endhighlight %}
 
-{% highlight vb.net tabtitle="VB.NET" %}
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Security;
+
+ using (X509Certificate2 certificate = new X509Certificate2("signer.cer"))
+ using (X509Certificate2 intermediate = new X509Certificate2("intermediate.cer"))
+ using (X509Certificate2 root = new X509Certificate2("trusted-root.cer"))
+ {
+     PdfCertificateValidationOptions options = new PdfCertificateValidationOptions();
+     options.TrustedCertificates = new X509Certificate2Collection { root };
+     options.IntermediateCertificates = new X509Certificate2Collection { intermediate };
+     options.OcspResponses = new List<byte[]>
+ {
+     File.ReadAllBytes("signer_ocsp.der")
+ };
+     options.Crls = new List<byte[]>
+ {
+     File.ReadAllBytes("issuer_crl.der")
+ };
+     options.ValidationTime = DateTime.UtcNow;
+     options.AllowOnlineRevocationCheck = false;
+
+     PdfCertificateValidationResult result =
+         new PdfCertificateValidator().Validate(certificate, options);
+     Console.WriteLine("Certificate chain status: " + result.Status);
+
+     foreach (PdfCertificateValidationEntry entry in result.Certificates)
+     {
+         Console.WriteLine(entry.Certificate.Subject + ": " + entry.Status);
+         foreach (PdfCertificateStatusReason reason in entry.Reasons)
+         {
+             Console.WriteLine("Reason: " + reason);
+         }
+         if (entry.RevocationTime.HasValue)
+         {
+             Console.WriteLine("Revoked at (UTC): " + entry.RevocationTime.Value);
+         }
+     }
+
+     foreach (string message in result.Log)
+     {
+         Console.WriteLine(message);
+     }
+ }
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
 
 Imports System
 Imports System.Collections.Generic
@@ -4068,7 +4249,7 @@ Set `PdfSignatureValidationOptions.OCSPResponseData` and `CRLResponseData` in `S
 
 {% tabs %}
 
-{% highlight c# tabtitle="C#" %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 
 using System;
 using System.Collections.Generic;
@@ -4100,7 +4281,39 @@ using (PdfLoadedDocument document = new PdfLoadedDocument("signed_document.pdf")
 
 {% endhighlight %}
 
-{% highlight vb.net tabtitle="VB.NET" %}
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Syncfusion.Pdf.Interactive;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+options.OCSPResponseData = new List<byte[]>
+{
+    File.ReadAllBytes("signer_ocsp.der")
+};
+options.CRLResponseData = new List<byte[]>
+{
+    File.ReadAllBytes("issuer_crl.der")
+};
+
+using (PdfLoadedDocument document = new PdfLoadedDocument("signed_document.pdf"))
+{
+    PdfLoadedSignatureField signatureField =
+        document.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+    if (signatureField != null)
+    {
+        PdfSignatureValidationResult result = signatureField.ValidateSignature(options);
+        Console.WriteLine("Signature valid: " + result.IsSignatureValid);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
 
 Imports System
 Imports System.Collections.Generic
@@ -4137,7 +4350,7 @@ Use `PdfDocumentSecureStore` to extract existing revocation records and pass the
 
 {% tabs %}
 
-{% highlight c# tabtitle="C#" %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 
 using System.IO;
 using System.Collections.Generic;
@@ -4184,7 +4397,54 @@ using (X509Certificate2 root = new X509Certificate2(Path.GetFullPath("Data/root.
 
 {% endhighlight %}
 
-{% highlight vb.net tabtitle="VB.NET" %}
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.IO;
+using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Security;
+using Syncfusion.Pdf.Parsing;
+
+List<byte[]> extractedOcsps = new List<byte[]>();
+List<byte[]> extractedCrls = new List<byte[]>();
+using (PdfLoadedDocument ltvDoc = new PdfLoadedDocument("existing_ltv.pdf"))
+{
+    PdfDocumentSecureStore dss = ltvDoc.DocumentSecureStore;
+    foreach (byte[] ocsp in dss.OcspResponses)
+    {
+        extractedOcsps.Add(ocsp);
+    }
+    foreach (byte[] crl in dss.Crls)
+    {
+        extractedCrls.Add(crl);
+    }
+}
+
+using (PdfLoadedDocument loadedDocument = new PdfLoadedDocument("existing_ltv.pdf"))
+using (X509Certificate2 signer = new X509Certificate2(Path.GetFullPath("Data/signer.cer")))
+using (X509Certificate2 intermediate = new X509Certificate2(Path.GetFullPath("Data/intermediate.cer")))
+using (X509Certificate2 root = new X509Certificate2(Path.GetFullPath("Data/root.cer")))
+{
+    PdfLoadedSignatureField signatureField =
+        loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+    PdfSignature pdfSignature = signatureField.Signature;
+
+    PdfLongTermValidityOptions options = new PdfLongTermValidityOptions();
+    options.OcspResponses = extractedOcsps;
+    options.Crls = extractedCrls;
+    options.IncludePublicCertificates = true;
+    options.OfflineOnly = true;
+
+    pdfSignature.CreateLongTermValidity(
+        new List<X509Certificate2> { signer, intermediate, root }, options);
+
+    loadedDocument.Save("OfflineLTVDocument.pdf");
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
 
 Imports System.IO
 Imports System.Collections.Generic

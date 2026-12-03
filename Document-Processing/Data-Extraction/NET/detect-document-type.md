@@ -60,6 +60,7 @@ using (FileStream stream = new FileStream("Input.pdf", FileMode.Open, FileAccess
 ### Get Detection Details
 
 The `DetectDocumentType` method returns a `DocumentTypeResult` object with the following properties when `includeDetectionDetails` is set to `true`:
+
 | Property | Type | Description |
 |---|---|---|
 | `DocumentType` | `string` | The name of the detected document type. Returns "Unknown" when no document type matches the content. |
