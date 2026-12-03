@@ -5,7 +5,7 @@ description: Global localization in ASP.NET MVC PPTX Editor enables translating 
 platform: document-processing
 control: Global local
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Globalization and Localization in ASP.NET MVC PPTX Editor
