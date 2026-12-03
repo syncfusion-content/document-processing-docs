@@ -35,7 +35,7 @@ The following example injects the `Print` module, loads a presentation from `doc
                 documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
 </ejs-pptxeditor>
 
-@section Scripts {
+Scripts {
 
     <script>
         ej.pptxeditor.PptxEditor.Inject(
@@ -84,7 +84,7 @@ Set `enablePrint` to `false` to hide the print workflow. The File menu **Print**
                 documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
 </ejs-pptxeditor>
 
-@section Scripts {
+Scripts {
 
     <script>
         ej.pptxeditor.PptxEditor.Inject(
