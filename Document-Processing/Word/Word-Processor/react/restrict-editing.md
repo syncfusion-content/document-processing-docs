@@ -337,3 +337,7 @@ N> The hosted Web API URL is for demo and evaluation purposes only. For producti
 ## Online Demo
 
 Explore how to restrict editing and protect Word documents using the React DOCX Editor in this live demo [here](https://document.syncfusion.com/demos/docx-editor/react/#/tailwind3/document-editor/document-protection).
+
+## See Also
+
+[How to implement user based restrict editing and approval workflow in React DOCX Editor](https://support.syncfusion.com/kb/article/26171/)
