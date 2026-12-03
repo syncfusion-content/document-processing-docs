@@ -5,6 +5,7 @@ description: Learn about opening Excel files in the Syncfusion React Spreadsheet
 platform: document-processing
 control: Spreadsheet
 documentation: ug
+appliesto: Spreadsheet Editor SDK
 ---
 
 # Open Excel files in React Spreadsheet
