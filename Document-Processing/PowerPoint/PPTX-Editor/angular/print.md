@@ -60,6 +60,7 @@ export class AppComponent {
 {% endhighlight %}
 
 {% highlight ts tabtitle="main.ts" %}
+
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
 import 'zone.js';
@@ -76,6 +77,7 @@ Set `enablePrint` to `false` to hide the print workflow. The File menu **Print**
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
+
 import { Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import {
     PptxEditorComponent,
