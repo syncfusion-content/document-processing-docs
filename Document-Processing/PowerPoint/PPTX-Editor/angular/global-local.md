@@ -5,7 +5,7 @@ description: Global localization in Angular PPTX Editor enables translating buil
 platform: document-processing
 control: Global local
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Globalization and Localization in Angular PPTX Editor
