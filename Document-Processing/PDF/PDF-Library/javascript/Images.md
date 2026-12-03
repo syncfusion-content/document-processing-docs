@@ -5,6 +5,7 @@ description: Add, insert, and customize JPEG, PNG, BMP, GIF, ICO, TIFF, and WMF 
 platform: document-processing
 control: PDF
 documentation: UG
+appliesto: Document SDK
 ---
 
 # PDF Images in JavaScript PDF
