@@ -1,6 +1,6 @@
 ---
 title: Digital Signature in .NET PDF Library | Syncfusion
-description: Learn how to sign PDFs with PAdES B-B to B-LTA signatures, validate signatures and certificates using EU trusted lists (LOTL), and create offline LTV using the Syncfusion .NET PDF Library.
+description: Learn how to sign PDFs with PAdES signatures, validate signatures using EU trusted lists (LOTL), and create offline LTV using the Syncfusion .NET PDF Library.
 platform: document-processing
 control: PDF
 documentation: UG
@@ -189,7 +189,7 @@ document.Close(True)
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Add-a-digital-signature-to-the-PDF-document/).
 
-<a id="adding-a-digital-signature-using-a-stream" area-></a>
+<a id="adding-a-digital-signature-using-a-stream" aria-label="Adding a digital signature using a stream"></a>
 ### Load the signing certificate from a stream
 
 The following code example illustrates how to add a digital signature in a PDF document by loading the certificate as a stream, using the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class.
@@ -493,7 +493,7 @@ loadedDocument.Close(True)
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Signing-an-existing-PDF-document/).
 
-<a id="sign-an-existing-document-using-a-stream"></a>
+<a id="sign-an-existing-document-using-a-stream" aria-label="Sign an existing document using a stream"></a>
 ### Sign an existing signature field using a certificate stream
 
 The following code example illustrates how to sign an existing signature field by adding the certificate to the document as a stream, using the [PdfCertificate](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html) class.
@@ -6364,7 +6364,7 @@ loadedDocument.Close(True)
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Retrieve-revocation-certificate-information).
 
-<a id="retrieve-revocation-certificate-information-from-digital-signature-embed-timestamp"></a>
+<a id="retrieve-revocation-certificate-information-from-digital-signature-embed-timestamp" aria-label="Retrieve revocation certificate information from digital signature embed timestamp"></a>
 
 ## Retrieve revocation certificate information from a digital signature timestamp
 
@@ -6766,7 +6766,7 @@ signature.EstimatedSignatureSize = 20000
 <tr>
 <th style="font-size:14px" width="100px">Solution
 </th>
-<td>Make all content changes before signing. See <a href="#recommended-order-of-operations">Recommended order of operations</a>.
+<td>Make all content changes before signing. See <a href="#recommended-order-of-operations" aria-label="Recommended order of operations">Recommended order of operations</a>.
 </td>
 </tr>
 </table>
@@ -6784,7 +6784,7 @@ signature.EstimatedSignatureSize = 20000
 <tr>
 <th style="font-size:14px" width="100px">Solution
 </th>
-<td>Supply revocation data with the <code>OCSPResponseData</code> and <code>CRLResponseData</code> properties, or configure the proxy. See <a href="#external-ocsp-and-crl-data-for-pdf-signature-validation">External OCSP and CRL data for PDF signature validation</a>.
+<td>Supply revocation data with the <code>OCSPResponseData</code> and <code>CRLResponseData</code> properties, or configure the proxy. See <a href="#external-ocsp-and-crl-data-for-pdf-signature-validation" aria-label="External OCSP and CRL data for PDF signature validation">External OCSP and CRL data for PDF signature validation</a>.
 </td>
 </tr>
 </table>
@@ -6802,7 +6802,7 @@ signature.EstimatedSignatureSize = 20000
 <tr>
 <th style="font-size:14px" width="100px">Solution
 </th>
-<td>Check <code>LoadResult</code> and its errors. Use <code>IncludedCountries</code> to limit the lists, or load the lists from local files. See <a href="#load-trusted-lists-offline">Load trusted lists offline</a>.
+<td>Check <code>LoadResult</code> and its errors. Use <code>IncludedCountries</code> to limit the lists, or load the lists from local files. See <a href="#load-trusted-lists-offline" aria-label="Load trusted lists offline">Load trusted lists offline</a>.
 </td>
 </tr>
 </table>
