@@ -87,8 +87,8 @@ function App() {
 }
 export default App;
 
-{% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% endhighlight %}
+{% endtabs %}
 
 ## Print using a window object
 
