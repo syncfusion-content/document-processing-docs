@@ -31,7 +31,7 @@ Before installing Syncfusion<sup style="font-size:70%">&reg;</sup> PPTX Editor S
 
 ## Installation
 
-Install [Syncfusion<sup style="font-size:70%">&reg;</sup> PPTX Editor SDK Skills](https://github.com/syncfusion/pptx-editor-sdk-skills)with any of the commands below. The full Syncfusion<sup style="font-size:70%">&reg;</sup> catalog is also available in the [marketplace](https://skills.sh/syncfusion/).
+Install [Syncfusion<sup style="font-size:70%">&reg;</sup> PPTX Editor SDK Skills](https://github.com/syncfusion/pptx-editor-sdk-skills) with any of the commands below. The full Syncfusion<sup style="font-size:70%">&reg;</sup> catalog is also available in the [marketplace](https://skills.sh/syncfusion/).
 
 Run this command to add every PPTX Editor SDK skill in one step:
 
