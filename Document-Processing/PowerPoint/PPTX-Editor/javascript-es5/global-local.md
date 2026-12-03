@@ -5,7 +5,7 @@ description: Global localization in JavaScript PPTX Editor enables translating b
 platform: document-processing
 control: Global local
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Globalization and Localization in JavaScript PPTX Editor
