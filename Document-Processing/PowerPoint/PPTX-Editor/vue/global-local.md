@@ -5,7 +5,7 @@ description: Global localization in Vue PPTX Editor enables translating built-in
 platform: document-processing
 control: Global local
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Globalization and Localization in Vue PPTX Editor
