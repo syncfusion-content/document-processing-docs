@@ -42,7 +42,7 @@ Install-Package Syncfusion.AspNetMvc.PptxEditor -Version {{ site.ej2version }}
 
 Add the following namespace reference in the `~/Views/Web.config` file:
 
-```xml
+```
 <namespaces>
     <add namespace="Syncfusion.EJ2" />
 </namespaces>

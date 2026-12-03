@@ -27,13 +27,13 @@ N> This application is integrated with the `webpack.config.js` configuration and
 
 **Step 1:** Open the command prompt from the required directory and clone the quickstart project from GitHub.
 
-```bash
+```
 git clone https://github.com/SyncfusionExamples/ej2-quickstart-webpack ej2-quickstart
 ```
 
 **Step 2:** Navigate to the `ej2-quickstart` folder.
 
-```bash
+```
 cd ej2-quickstart
 ```
 
@@ -55,7 +55,7 @@ To install only the PPTX Editor component, replace the dependency with `@syncfus
 
 Install the dependent npm packages using the following command.
 
-```bash
+```
 npm install
 ```
 
@@ -72,7 +72,7 @@ Themes for PPTX Editor can be applied using CSS or SASS files from the [npm them
 
 This guide uses the `Tailwind 3` theme as an example, sourced from the theme package. In this package, each component includes an `index.css` file that automatically loads all the required dependency styles. To install the [Tailwind 3](https://www.npmjs.com/package/@syncfusion/ej2-tailwind3-theme) theme package, use the following command:
 
-```bash
+```
 npm install @syncfusion/ej2-tailwind3-theme
 ```
 
