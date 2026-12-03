@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Working with PowerPoint Presentation in JavaScript PowerPoint | Syncfusion
-description: Learn how to read and modify the built-in document properties and add, access, and update the custom document properties of a PowerPoint presentation using the Syncfusion JavaScript PowerPoint Library.
+title: PowerPoint Presentation Properties in JavaScript | Syncfusion
+description: Learn how to read and modify built-in and custom document properties of a PowerPoint presentation using Syncfusion JavaScript PowerPoint Library.
 platform: document-processing
 control: PowerPoint
 documentation: ug

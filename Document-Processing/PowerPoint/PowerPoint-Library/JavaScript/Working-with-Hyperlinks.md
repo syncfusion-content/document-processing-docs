@@ -73,7 +73,7 @@ await pptxDoc.save('Output.pptx');
 {% endhighlight %}
 {% endtabs %}
 
-N> The target is a 1-based slide number. The value `'1'` targets the first slide and `'2'` targets the second slide. A value that starts with `mailto:` or a URL scheme is an external address. Any other string is treated as a file name.
+N> The target is a 1-based slide number. The value `'1'` targets the first slide and `'2'` targets the second slide. An email or web URL is an external address. Any other string is treated as a file name.
 
 ## Add Hyperlink to Text
 
