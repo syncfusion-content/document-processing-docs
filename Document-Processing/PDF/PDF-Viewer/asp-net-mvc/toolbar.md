@@ -612,5 +612,5 @@ Use the Form Designer toolbar to add and configure interactive form fields in th
 
 * [Mobile toolbar](./toolbar-customization/mobile-toolbar)
 * [Adding the shape annotation in PDF viewer](./annotation/shape-annotation)
-* [Form designer in PDF viewer](./form-designer/create-programmatically)
+* [Form designer in PDF viewer](./forms/form-designer)
 * [Feature Modules](./feature-module)

@@ -15,7 +15,7 @@ The PDF Viewer features are organized into discrete modules so applications can 
 * [**Toolbar**](./toolbar-customization/primary-toolbar): Built-in toolbar for user interaction.
 * [**Magnification**](./magnification): Perform zoom operations for a better viewing experience.
 * [**Navigation**](./interactive-pdf-navigation/page): Navigate across pages.
-* [**LinkAnnotation**](./interactive-pdf-navigation/table-of-content-navigation): Navigate within the document or to external destinations via hyperlinks.
+* [**LinkAnnotation**](./annotations/annotation-types/link-annotation): Navigate within the document or to external destinations via hyperlinks.
 * [**ThumbnailView**](./interactive-pdf-navigation/page-thumbnail): Navigate within the document using page thumbnails.
 * [**BookmarkView**](./interactive-pdf-navigation/bookmark): Navigate using document bookmarks (table of contents).
 * [**TextSelection**](./textselection): Select and copy text from the document.
