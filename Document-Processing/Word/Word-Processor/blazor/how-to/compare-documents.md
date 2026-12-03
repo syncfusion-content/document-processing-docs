@@ -30,7 +30,7 @@ The following steps illustrate how to compare the documents:
 
 The following example code illustrates how to compare two documents (using static SFDT contents) and open the resultant document in the Document Editor.
 
-```razor
+```
 @page "/"
 
 @using System.Text.Json
