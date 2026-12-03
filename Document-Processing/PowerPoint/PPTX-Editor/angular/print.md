@@ -20,7 +20,9 @@ N> The PPTX Editor prints slide content only. Speaker notes are not included in 
 
 The following example injects the `Print` module, loads a presentation from `documentPath`, and prints it.
 
-```ts
+{% tabs %}
+{% highlight ts tabtitle="app.component.ts" %}
+
 import { Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import {
     PptxEditorComponent,
@@ -55,14 +57,16 @@ export class AppComponent {
     }
 }
 
-```
+{% endhighlight %}
 
-```ts
+{% highlight ts tabtitle="main.ts" %}
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
 import 'zone.js';
 bootstrapApplication(AppComponent).catch((err) => console.error(err));
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 You can also print from the File menu. When the `Print` module is injected and `enablePrint` is `true`, the File menu includes a **Print** item that calls `print()` for the loaded presentation. The item is disabled when print is not available.
 
@@ -70,7 +74,8 @@ You can also print from the File menu. When the `Print` module is injected and `
 
 Set `enablePrint` to `false` to hide the print workflow. The File menu **Print** item is disabled, and calling `print()` does nothing.
 
-```ts
+{% tabs %}
+{% highlight ts tabtitle="app.component.ts" %}
 import { Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import {
     PptxEditorComponent,
@@ -105,20 +110,25 @@ export class AppComponent {
     }
 }
 
-```
+{% endhighlight %}
 
-```ts
+{% highlight ts tabtitle="main.ts" %}
+
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
 import 'zone.js';
 bootstrapApplication(AppComponent).catch((err) => console.error(err));
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 ## Print using a window object
 
 You can print the presentation by passing a window instance. This is useful in hosts such as Electron, where a window instance is already available. Refer to the following example.
 
-```ts
+{% tabs %}
+{% highlight ts tabtitle="app.component.ts" %}
+
 import { Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import {
     PptxEditorComponent,
@@ -155,11 +165,14 @@ export class AppComponent {
     }
 }
 
-```
+{% endhighlight %}
 
-```ts
+{% highlight ts tabtitle="main.ts" %}
+
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
 import 'zone.js';
 bootstrapApplication(AppComponent).catch((err) => console.error(err));
-```
+
+{% endhighlight %} 
+{% endtabs %}

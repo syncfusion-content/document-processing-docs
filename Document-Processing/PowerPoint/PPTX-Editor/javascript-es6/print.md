@@ -20,7 +20,9 @@ N> The PPTX Editor prints slide content only. Speaker notes are not included in 
 
 The following example injects the `Print` module, loads a presentation from `documentPath`, and prints it.
 
-```ts
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+
 import { PptxEditor, Print } from '@syncfusion/ej2-pptxeditor';
 
 PptxEditor.Inject(Print);
@@ -37,9 +39,11 @@ document.getElementById('print').addEventListener('click', (): void => {
         pptxeditor.print(printWindow);
     }
 });
-```
 
-```html
+{% endhighlight %}
+
+{% highlight html tabtitle="index.html" %}
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -61,7 +65,9 @@ document.getElementById('print').addEventListener('click', (): void => {
 </body>
 
 </html>
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 You can also print from the File menu. When the `Print` module is injected and `enablePrint` is `true`, the File menu includes a **Print** item that calls `print()` for the loaded presentation. The item is disabled when print is not available.
 
@@ -69,7 +75,9 @@ You can also print from the File menu. When the `Print` module is injected and `
 
 Set `enablePrint` to `false` to hide the print workflow. The File menu **Print** item is disabled, and calling `print()` does nothing.
 
-```ts
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+
 import { PptxEditor, Print } from '@syncfusion/ej2-pptxeditor';
 
 PptxEditor.Inject(Print);
@@ -86,9 +94,11 @@ document.getElementById('print').addEventListener('click', (): void => {
         pptxeditor.print(printWindow);
     }
 });
-```
 
-```html
+{% endhighlight %}
+
+{% highlight html tabtitle="index.html" %}
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -110,13 +120,17 @@ document.getElementById('print').addEventListener('click', (): void => {
 </body>
 
 </html>
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 ## Print using a window object
 
 You can print the presentation by passing a window instance. This is useful in hosts such as Electron, where a window instance is already available. Refer to the following example.
 
-```ts
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+
 import { PptxEditor, Print } from '@syncfusion/ej2-pptxeditor';
 
 PptxEditor.Inject(Print);
@@ -133,9 +147,11 @@ document.getElementById('print').addEventListener('click', (): void => {
         pptxeditor.print(printWindow);
     }
 });
-```
 
-```html
+{% endhighlight %}
+
+{% highlight html tabtitle="index.html" %}
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -157,4 +173,6 @@ document.getElementById('print').addEventListener('click', (): void => {
 </body>
 
 </html>
-```
+
+{% endhighlight %}
+{% endtabs %}
