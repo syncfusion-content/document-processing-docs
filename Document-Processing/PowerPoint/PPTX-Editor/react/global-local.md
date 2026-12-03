@@ -5,7 +5,7 @@ description: Global localization in React PPTX Editor enables translating built-
 platform: document-processing
 control: Global local
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Globalization and Localization in React PPTX Editor
