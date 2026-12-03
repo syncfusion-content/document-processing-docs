@@ -20,7 +20,9 @@ N> The PPTX Editor prints slide content only. Speaker notes are not included in 
 
 The following example injects the `Print` module, loads a presentation from `documentPath`, and prints it.
 
-```tsx
+{% tabs %}
+{% highlight tsx tabtitle="App.tsx" %}
+
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import { PptxEditorComponent, Print } from '@syncfusion/ej2-react-pptxeditor';
@@ -45,7 +47,9 @@ function App() {
     );
 }
 export default App;
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 You can also print from the File menu. When the `Print` module is injected and `enablePrint` is `true`, the File menu includes a **Print** item that calls `print()` for the loaded presentation. The item is disabled when print is not available.
 
@@ -53,7 +57,9 @@ You can also print from the File menu. When the `Print` module is injected and `
 
 Set `enablePrint` to `false` to hide the print workflow. The File menu **Print** item is disabled, and calling `print()` does nothing.
 
-```tsx
+{% tabs %}
+{% highlight tsx tabtitle="App.tsx" %}
+
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import { PptxEditorComponent, Print } from '@syncfusion/ej2-react-pptxeditor';
@@ -80,13 +86,17 @@ function App() {
     );   
 }
 export default App;
-```
+
+{% tabs %}
+{% highlight tsx tabtitle="App.tsx" %}
 
 ## Print using a window object
 
 You can print the presentation by passing a window instance. This is useful in hosts such as Electron, where a window instance is already available. Refer to the following example.
 
-```tsx
+{% tabs %}
+{% highlight tsx tabtitle="App.tsx" %}
+
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import { PptxEditorComponent, Print } from '@syncfusion/ej2-react-pptxeditor';
@@ -114,4 +124,6 @@ function App() {
     );
 }
 export default App;
-```
+
+{% endhighlight %}
+{% endtabs %}
