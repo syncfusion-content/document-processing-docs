@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Globalization and Localization in ASP.NET Core PPTX Editor | Syncfusion
+title: Globalization, Localization in ASP.NET Core PPTX Editor | Syncfusion
 description: Global localization in ASP.NET Core PPTX Editor enables translating built-in UI text and dialogs to support multiple languages and cultures.
 platform: document-processing
 control: Global local
