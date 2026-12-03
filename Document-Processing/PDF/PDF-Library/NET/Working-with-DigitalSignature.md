@@ -6766,7 +6766,7 @@ signature.EstimatedSignatureSize = 20000
 <tr>
 <th style="font-size:14px" width="100px">Solution
 </th>
-<td>Make all content changes before signing. See <a href="#recommended-order-of-operations" aria-label="Recommended order of operations">Recommended order of operations</a>.
+<td>Make all content changes before signing. See <a href="#recommended-order-of-operations" aria-label="Go to the recommended order of operations section">Recommended order of operations</a>.
 </td>
 </tr>
 </table>
@@ -6784,7 +6784,7 @@ signature.EstimatedSignatureSize = 20000
 <tr>
 <th style="font-size:14px" width="100px">Solution
 </th>
-<td>Supply revocation data with the <code>OCSPResponseData</code> and <code>CRLResponseData</code> properties, or configure the proxy. See <a href="#external-ocsp-and-crl-data-for-pdf-signature-validation" aria-label="External OCSP and CRL data for PDF signature validation">External OCSP and CRL data for PDF signature validation</a>.
+<td>Supply revocation data with the <code>OCSPResponseData</code> and <code>CRLResponseData</code> properties, or configure the proxy. See <a href="#external-ocsp-and-crl-data-for-pdf-signature-validation" aria-label="Go to the external OCSP and CRL data section">External OCSP and CRL data for PDF signature validation</a>.
 </td>
 </tr>
 </table>
@@ -6802,7 +6802,7 @@ signature.EstimatedSignatureSize = 20000
 <tr>
 <th style="font-size:14px" width="100px">Solution
 </th>
-<td>Check <code>LoadResult</code> and its errors. Use <code>IncludedCountries</code> to limit the lists, or load the lists from local files. See <a href="#load-trusted-lists-offline" aria-label="Load trusted lists offline">Load trusted lists offline</a>.
+<td>Check <code>LoadResult</code> and its errors. Use <code>IncludedCountries</code> to limit the lists, or load the lists from local files. See <a href="#load-trusted-lists-offline" aria-label="Go to the load trusted lists offline section">Load trusted lists offline</a>.
 </td>
 </tr>
 </table>
