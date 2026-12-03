@@ -96,6 +96,7 @@ You can hide or show rows in one of the following ways:
 * Use the `hidden` property in the row model to hide rows during the initial rendering.
 * Use the `hideRow` method to hide or show rows programmatically. Specify the start and end row indexes, and set the final `hide` argument to `false` to show hidden rows.
 * Right-click the row header and choose the required option from the context menu.
+* To hide or show multiple non-adjacent rows, hold Ctrl while selecting the required row headers, then right-click any selected header and choose Hide or Show from the context menu.
 
 ### Column
 
@@ -104,6 +105,7 @@ You can hide or show columns in one of the following ways:
 * Use the `hidden` property in the column model to hide columns during the initial rendering.
 * Use the `hideColumn` method to hide or show columns programmatically. Specify the start and end column indexes, and set the final `hide` argument to `false` to show hidden columns.
 * Right-click the column header and choose the required option from the context menu.
+* To hide or show multiple non-adjacent columns, hold Ctrl while selecting the required column headers, then right-click any selected header and choose Hide or Show from the context menu.
 
 The following code example demonstrates how to hide and show rows and columns in the Spreadsheet.
 
@@ -163,6 +165,48 @@ The following code example shows how to change the width for single/multiple col
 {% endhighlight %}
 {% highlight c# tabtitle="ColumnWidthController.cs" %}
 {% include code-snippet/spreadsheet/asp-net-mvc/column-width/columnWidthController.cs %}
+{% endhighlight %}
+{% endtabs %}
+
+## AutoFit rows and columns
+
+To automatically fit row heights and column widths to their content, double-click the relevant row or column header boundary. You can also use the `autoFit` method to fit rows or columns programmatically.
+
+### Row
+
+The rows can be auto-fitted in the following ways:
+
+* Double-click the lower boundary of a row header to fit that row's height to its content.
+* Use the `autoFit` method to fit a single row or a range of rows programmatically.
+* To fit multiple non-adjacent rows, hold Ctrl while selecting the required row headers, then double-click the boundary of any selected header.
+
+The following code example shows how to fit row heights using the `autoFit` method.
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/spreadsheet/asp-net-mvc/autofit-rows/razor %}
+{% endhighlight %}
+{% highlight c# tabtitle="AutoFitRowsController.cs" %}
+{% include code-snippet/spreadsheet/asp-net-mvc/autofit-rows/autoFitRowsController.cs %}
+{% endhighlight %}
+{% endtabs %}
+
+### Column
+
+The columns can be auto-fitted in the following ways:
+
+* Double-click the right boundary of a column header to fit that column's width to its content.
+* Use the `autoFit` method to fit a single column or a range of columns programmatically.
+* To autofit multiple non-adjacent columns, hold Ctrl while selecting the required column headers, then double-click the boundary of any selected header.
+
+The following code example shows how to fit column widths using the `autoFit` method.
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/spreadsheet/asp-net-mvc/autofit-columns/razor %}
+{% endhighlight %}
+{% highlight c# tabtitle="AutoFitColumnsController.cs" %}
+{% include code-snippet/spreadsheet/asp-net-mvc/autofit-columns/autoFitColumnsController.cs %}
 {% endhighlight %}
 {% endtabs %}
 

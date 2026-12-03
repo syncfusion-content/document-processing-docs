@@ -176,6 +176,7 @@ Auto Fill is used to fill cells with data based on adjacent cells. It also follo
 You can do this in one of the following ways:
 
 * Using the AutoFillOptions menu, which opens when you drag the fill handle of a cell.
+* Double-clicking the fill handle to fill the selected cells downward based on adjacent data.
 * Use the [`autoFill()`](https://ej2.syncfusion.com/javascript/documentation/api/spreadsheet#autofill) method programmatically.
 
 The available parameters in the `autoFill()` method are:
@@ -228,6 +229,14 @@ To fill a series of numbers, characters, or dates based on the selected cells to
 * Use the fill handle to select the adjacent cell range and select the `Fill Without Formatting` option in the AutoFillOptions menu to fill the adjacent cells.
 * Use `FillWithoutFormatting` as the fill type in the `autoFill` method to fill the adjacent cells.
 
+
+## Fill by Double-Clicking the Fill Handle
+
+Double-clicking the fill handle fills the selected cells down to the last row of adjacent data.
+
+You can do this by one of the following ways,
+
+* Double-click the fill handle at the bottom-right corner of the selected cell or range.
 
 In the following sample, you can enable/disable the fill option on the button click event by using the `showFillOptions` property in `autoFillSettings`.
 

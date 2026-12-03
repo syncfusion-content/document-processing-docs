@@ -101,6 +101,7 @@ The rows can be hidden or shown in the following ways:
 * Using `hidden` property in row, you can hide/show the rows at initial load.
 * Using `hideRow` method, you can hide the rows by specifying the start and end row index, set the last argument `hide` as `false` to unhide the hidden rows.
 * Right-click on the row header and select the desired option from context menu
+* To hide or show multiple non-adjacent rows, hold Ctrl while selecting the required row headers, then right-click any selected header and choose Hide or Show from the context menu.
 
 ### Column
 
@@ -109,6 +110,7 @@ The columns can be hidden or shown in the following ways:
 * Using `hidden` property in columns, you can hide/show the columns at initial load.
 * Using `hideColumn` method, you can hide the columns by specifying the start and end column index, set the last argument `hide` as `false` to unhide the hidden columns.
 * Right-click on the column header and select the desired option from context menu
+* To hide or show multiple non-adjacent columns, hold Ctrl while selecting the required column headers, then right-click any selected header and choose Hide or Show from the context menu.
 
 The following code example shows the hide/show rows and columns operation in the spreadsheet.
 
@@ -174,6 +176,52 @@ The following code example shows how to change the width for single/multiple col
 {% endtabs %}
 
 {% previewsample "/document-processing/code-snippet/spreadsheet/javascript-es5/column-width-cs1" %}
+
+## AutoFit rows and columns
+
+To automatically fit row heights and column widths to their content, double-click the relevant row or column header boundary. You can also use the [`autoFit`](https://ej2.syncfusion.com/javascript/documentation/api/spreadsheet#autofit) method to fit rows or columns programmatically.
+
+### Row
+
+The rows can be auto-fitted in the following ways:
+
+* Double-click the lower boundary of a row header to fit that row's height to its content.
+* Use the `autoFit` method to fit a single row or a range of rows programmatically.
+* To fit multiple non-adjacent rows, hold Ctrl while selecting the required row headers, then double-click the boundary of any selected header.
+
+The following code example shows how to fit row heights using the `autoFit` method.
+
+{% tabs %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/spreadsheet/javascript-es5/autofit-rows-cs1/index.js %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/spreadsheet/javascript-es5/autofit-rows-cs1/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "/document-processing/code-snippet/spreadsheet/javascript-es5/autofit-rows-cs1" %}
+
+### Column
+
+The columns can be auto-fitted in the following ways:
+
+* Double-click the right boundary of a column header to fit that column's width to its content.
+* Use the `autoFit` method to fit a single column or a range of columns programmatically.
+* To autofit multiple non-adjacent columns, hold Ctrl while selecting the required column headers, then double-click the boundary of any selected header.
+
+The following code example shows how to fit column widths using the `autoFit` method.
+
+{% tabs %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/spreadsheet/javascript-es5/autofit-columns-cs1/index.js %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/spreadsheet/javascript-es5/autofit-columns-cs1/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "/document-processing/code-snippet/spreadsheet/javascript-es5/autofit-columns-cs1" %}
 
 ## Changing text in column headers
 

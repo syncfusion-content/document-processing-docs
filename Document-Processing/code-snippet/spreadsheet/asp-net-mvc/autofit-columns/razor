@@ -1,0 +1,23 @@
+@Html.EJS().Spreadsheet("spreadsheet").Created("created").Sheets(sheet =>
+{
+    sheet.Name("Sheet1").Ranges(ranges =>
+    {
+        ranges.DataSource((IEnumerable<object>)ViewBag.DefaultData).Add();
+    }).Add();
+    sheet.Name("Sheet 2").Ranges(ranges =>
+    {
+        ranges.DataSource((IEnumerable<object>)ViewBag.DefaultData).Add();
+    }).Add();
+}).Render()
+
+<script>
+
+    function created() {
+        // AutoFit a single column and a column range in the active sheet.
+        this.autoFit('A');
+        this.autoFit('B:D');
+        // AutoFit columns on another sheet.
+        this.autoFit('Sheet 2!A:C');
+    }
+
+</script>
