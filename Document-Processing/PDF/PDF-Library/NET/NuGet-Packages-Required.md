@@ -101,6 +101,10 @@ Windows UI (WinUI) <br/>
   </tbody>
 </table>
 
+N> **Syncfusion.Pdf.Net.Core** is the package for ASP.NET Core, Blazor and console applications (.NET Core / .NET 8 and later). Its assemblies are strong-name signed, so it can also be referenced from projects that require strong-named dependencies.
+N> **Syncfusion.Pdf.NET** is the package for WinUI and .NET MAUI applications. Its assemblies are not strong-name signed, because modern .NET does not require it for these platforms.
+N> Do not reference both packages in the same project. Choose the package that matches your application platform.
+
 N> 1. Starting with v16.2.0.x, if you reference Syncfusion<sup>&reg;</sup> assemblies from trial setup or from the NuGet feed, you also have to add "Syncfusion.Licensing" assembly reference and include a license key in your projects. Please refer to this [link](https://help.syncfusion.com/common/essential-studio/licensing/overview) to know about registering Syncfusion license key in your application to use our components.
 N> 2. From the Essential Studio<sup>&reg;</sup> 2018 Volume 3 release(v16.3.0.21), Syncfusion<sup>&reg;</sup> has changed some of the NuGet package names to search and find the required Syncfusion<sup>&reg;</sup> NuGet packages in nuget.org easily based on the control and its platforms.
 
