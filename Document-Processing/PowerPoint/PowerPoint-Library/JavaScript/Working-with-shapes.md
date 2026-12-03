@@ -114,18 +114,17 @@ The shapes can be removed from a slide by its instance or by its index position 
 {% tabs %}
 {% highlight js tabtitle="TypeScript" %}
 
-import { Presentation, Picture, Shape } from '@syncfusion/ej2-pptx';
+import { Presentation, Shape } from '@syncfusion/ej2-pptx';
 
 // data is a Uint8Array or Base64 string of an existing .pptx file.
 // Loads or opens a PowerPoint Presentation.
 let pptxDoc = await Presentation.open(data);
+// Retrieves the first slide from the Presentation.
 let slide = pptxDoc.slides[0];
-for (let shape of slide.shapes) {
-    if (shape instanceof Shape && !(shape instanceof Picture) && !shape.isPlaceholder) {
-        slide.shapes.remove(shape);
-        break;
-    }
-}
+// Retrieves the first shape.
+let shape = slide.shapes[0] as Shape;
+// Removes the shape from the shape collection.
+slide.shapes.remove(shape);
 // Saves the Presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
@@ -134,14 +133,12 @@ await pptxDoc.save('Output.pptx');
 // data is a Uint8Array or Base64 string of an existing .pptx file.
 // Loads or opens a PowerPoint Presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
+// Retrieves the first slide from the Presentation.
 var slide = pptxDoc.slides[0];
-for (var i = 0; i < slide.shapes.length; i++) {
-    var shape = slide.shapes[i];
-    if (shape instanceof ej.pptx.Shape && !(shape instanceof ej.pptx.Picture) && !shape.isPlaceholder) {
-        slide.shapes.remove(shape);
-        break;
-    }
-}
+// Retrieves the first shape.
+var shape = slide.shapes[0];
+// Removes the shape from the shape collection.
+slide.shapes.remove(shape);
 // Saves the Presentation to the file system.
 await pptxDoc.save('Output.pptx');
 {% endhighlight %}
