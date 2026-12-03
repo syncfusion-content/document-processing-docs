@@ -20,7 +20,7 @@ N> The PPTX Editor prints slide content only. Speaker notes are not included in 
 
 The following example injects the `Print` module, loads a presentation from `documentPath`, and prints it.
 
-```ts
+```
 import { PptxEditor, Print } from '@syncfusion/ej2-pptxeditor';
 
 PptxEditor.Inject(Print);
@@ -42,7 +42,7 @@ document.getElementById('print').addEventListener('click', (): void => {
 });
 ```
 
-```html
+```
 <!DOCTYPE html>
 <html lang="en">
 
@@ -72,7 +72,7 @@ You can also print from the File menu. When the `Print` module is injected and `
 
 Set `enablePrint` to `false` to hide the print workflow. The File menu **Print** item is disabled, and calling `print()` does nothing.
 
-```ts
+```
 import { PptxEditor, Print } from '@syncfusion/ej2-pptxeditor';
 
 PptxEditor.Inject(Print);
@@ -91,7 +91,7 @@ document.getElementById('print').addEventListener('click', (): void => {
 });
 ```
 
-```html
+```
 <!DOCTYPE html>
 <html lang="en">
 
@@ -119,7 +119,7 @@ document.getElementById('print').addEventListener('click', (): void => {
 
 You can print the presentation by passing a window instance. This is useful in hosts such as Electron, where a window instance is already available. Refer to the following example.
 
-```ts
+```
 import { PptxEditor, Print } from '@syncfusion/ej2-pptxeditor';
 
 PptxEditor.Inject(Print);
@@ -138,7 +138,7 @@ document.getElementById('print').addEventListener('click', (): void => {
 });
 ```
 
-```html
+```
 <!DOCTYPE html>
 <html lang="en">
 

@@ -20,7 +20,7 @@ N> The PPTX Editor prints slide content only. Speaker notes are not included in 
 
 The following example injects the `Print` module, loads a presentation from `documentPath`, and prints it.
 
-```ts
+```
 import { Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import {
     PptxEditorComponent,
@@ -57,7 +57,7 @@ export class AppComponent {
 
 ```
 
-```ts
+```
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
 import 'zone.js';
@@ -70,7 +70,7 @@ You can also print from the File menu. When the `Print` module is injected and `
 
 Set `enablePrint` to `false` to hide the print workflow. The File menu **Print** item is disabled, and calling `print()` does nothing.
 
-```ts
+```
 import { Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import {
     PptxEditorComponent,
@@ -107,7 +107,7 @@ export class AppComponent {
 
 ```
 
-```ts
+```
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
 import 'zone.js';
@@ -118,7 +118,7 @@ bootstrapApplication(AppComponent).catch((err) => console.error(err));
 
 You can print the presentation by passing a window instance. This is useful in hosts such as Electron, where a window instance is already available. Refer to the following example.
 
-```ts
+```
 import { Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import {
     PptxEditorComponent,
@@ -157,7 +157,7 @@ export class AppComponent {
 
 ```
 
-```ts
+```
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
 import 'zone.js';
