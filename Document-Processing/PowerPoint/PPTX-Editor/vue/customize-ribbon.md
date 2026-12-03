@@ -18,7 +18,7 @@ The ribbon is available when the `Toolbar` module is provided and `enableToolbar
 
 To enable the ribbon, provide the `Toolbar` module and add the dependent component styles from the **../node_modules/@syncfusion** package folder. Add the style references in **src/App.css**.
 
-```css
+```
 @import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 ```
 
@@ -130,7 +130,7 @@ export default {
 
 You can also switch the layout after the component is created:
 
-```js
+```
 let pptxEditor = this.$refs.pptxeditor.ej2Instances;
 pptxEditor.ribbonLayout = 'Simplified';
 pptxEditor.dataBind();
@@ -158,7 +158,7 @@ The PPTX Editor provides the `showRibbonTab` and `hideRibbonTab` APIs to control
 
 The following code example demonstrates how to show or hide an existing ribbon tab using a built-in RibbonTabId or a custom tab ID.
 
-```js
+```
 import { RibbonTabId } from '@syncfusion/ej2-vue-pptxeditor';
 
 let pptxEditor = this.$refs.pptxeditor.ej2Instances;
@@ -175,7 +175,7 @@ pptxEditor.hideRibbonTab('custom_tab');
 
 `disableRibbonTab` keeps the tab header visible but not selectable. `enableRibbonTab` makes it selectable again.
 
-```js
+```
 pptxEditor.disableRibbonTab(RibbonTabId.SlideShow);
 pptxEditor.enableRibbonTab(RibbonTabId.SlideShow);
 ```
@@ -305,7 +305,7 @@ The PPTX Editor provides the `showRibbonGroup` and `hideRibbonGroup` APIs to sho
 
 The following code example demonstrates how to show or hide a built-in or custom ribbon group:
 
-```js
+```
 import { RibbonGroupId } from '@syncfusion/ej2-vue-pptxeditor';
 
 let pptxEditor = this.$refs.pptxeditor.ej2Instances;
@@ -322,7 +322,7 @@ pptxEditor.hideRibbonGroup('custom_group');
 
 `disableRibbonGroup` and `enableRibbonGroup` leave the group visible and change whether its commands can be used.
 
-```js
+```
 pptxEditor.disableRibbonGroup(RibbonGroupId.Clipboard);
 pptxEditor.enableRibbonGroup(RibbonGroupId.Clipboard);
 ```
@@ -439,7 +439,7 @@ The PPTX Editor provides the `showRibbonItem` and `hideRibbonItem` APIs to show 
 
 The following code example demonstrates how to show or hide a ribbon item:
 
-```js
+```
 import { RibbonItemId } from '@syncfusion/ej2-vue-pptxeditor';
 
 let pptxEditor = this.$refs.pptxeditor.ej2Instances;
@@ -456,7 +456,7 @@ pptxEditor.hideRibbonItem('custom_item');
 
 ### Enable or disable an item
 
-```js
+```
 import { RibbonItemId } from '@syncfusion/ej2-vue-pptxeditor';
 
 let pptxEditor = this.$refs.pptxeditor.ej2Instances;

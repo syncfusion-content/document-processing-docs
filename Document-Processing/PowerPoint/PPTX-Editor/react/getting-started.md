@@ -43,7 +43,7 @@ The PPTX Editor package is available in the public npm registry and can be insta
 
 To install the PPTX Editor component, use the following command:
 
-```bash
+```
 npm install @syncfusion/ej2-react-pptxeditor --save
 ```
 
@@ -60,7 +60,7 @@ Themes for PPTX Editor can be applied using CSS or SASS files from the [npm them
 
 This guide uses the `Tailwind 3` theme as an example, sourced from the theme package. To install the [Tailwind 3](https://www.npmjs.com/package/@syncfusion/ej2-tailwind3-theme) theme package, use the following command:
 
-```bash
+```
 npm install @syncfusion/ej2-tailwind3-theme
 ```
 
@@ -113,7 +113,7 @@ export default App;
 
 Run the application using the following command:
 
-```bash
+```
 npm run dev
 ```
 
