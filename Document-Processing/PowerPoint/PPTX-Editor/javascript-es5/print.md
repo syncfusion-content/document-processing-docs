@@ -25,10 +25,7 @@ ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Print);
 
 var pptxeditor = new ej.pptxeditor.PptxEditor({
     enablePrint: true,
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx',
-    created: function () {
-        pptxeditor.print();
-    }
+    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
 

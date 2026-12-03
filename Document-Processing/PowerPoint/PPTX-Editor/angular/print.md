@@ -32,7 +32,7 @@ import {
     selector: 'app-root',
     template: `
     <div>
-        <button (click)="onCreated()">Print</button>
+        <button (click)="printPresentation()">Print</button>
         <ejs-pptxeditor
             #pptx_editor
             id="pptx-editor"
@@ -49,7 +49,7 @@ export class AppComponent {
     @ViewChild('pptx_editor')
     public pptxEditor?: PptxEditorComponent;
 
-    public onCreated(): void {
+    public printPresentation(): void {
         // Print the pptx document.
         this.pptxEditor?.print();
     }
@@ -82,7 +82,7 @@ import {
     selector: 'app-root',
     template: `
     <div>
-        <button id="printPresentation" (click)="printPresentation()">Print</button>
+        <button (click)="printPresentation()">Print</button>
         <ejs-pptxeditor
             #pptx_editor
             id="pptx-editor"
@@ -130,7 +130,7 @@ import {
     selector: 'app-root',
     template: `
     <div>
-        <button (click)="onPrint()">Print</button>
+        <button (click)="printPresentation()">Print</button>
         <ejs-pptxeditor
             #pptx_editor
             id="pptx-editor"
@@ -147,7 +147,7 @@ export class AppComponent {
     @ViewChild('pptx_editor')
     public pptxEditor?: PptxEditorComponent;
 
-    public onPrint(): void {
+    public printPresentation(): void {
         let printWindow: Window | null = window.open('', 'print', 'height=452,width=1024,tabbar=no');
         if (printWindow) {
             this.pptxEditor?.print(printWindow);

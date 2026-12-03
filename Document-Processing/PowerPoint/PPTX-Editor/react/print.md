@@ -29,18 +29,17 @@ PptxEditorComponent.Inject(Print);
 
 function App() {
     let editor: PptxEditorComponent;
-    function onCreated(): void {
+    function printPresentation(): void {
         editor.print();
     }
     return (
        <div>
-          <button onClick={onCreated}>Print</button>   
+          <button onClick={printPresentation}>Print</button>   
           <PptxEditorComponent
             id="pptx-editor"
             ref={(scope: PptxEditorComponent) => { editor = scope; }}
             documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"
             enablePrint={true}
-            created={onCreated}
            />
         </div>
     );
@@ -70,7 +69,7 @@ function App() {
     }
     return (
       <div>
-        <button id="printPresentation" onClick={printPresentation}>Print</button>
+        <button onClick={printPresentation}>Print</button>
          <PptxEditorComponent
             id="pptx-editor"
             ref={(scope: PptxEditorComponent) => { editor = scope; }}

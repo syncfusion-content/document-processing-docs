@@ -27,10 +27,7 @@ PptxEditor.Inject(Print);
 
 let pptxeditor: PptxEditor = new PptxEditor({
     enablePrint: true,
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx',
-    created: (): void => {
-        pptxeditor.print();
-    }
+    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
 
