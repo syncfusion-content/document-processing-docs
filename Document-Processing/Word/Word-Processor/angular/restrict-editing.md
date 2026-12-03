@@ -328,3 +328,7 @@ The following code shows Restrict Editing Pane. To unprotect the document, use p
 {% previewsample "/document-processing/samples/document-editor/angular/document-editor-container-cs1" %}
 
 N> The hosted Web API URL is for demo and evaluation purposes only. For production, host your own web service using the [GitHub Web Service example](https://github.com/SyncfusionExamples/EJ2-DocumentEditor-WebServices) or the [Docker image](https://hub.docker.com/r/syncfusion/word-processor-server).
+
+## See Also
+
+[How to implement user based restrict editing and approval workflow in Angular DOCX Editor](https://support.syncfusion.com/kb/article/26170/)
