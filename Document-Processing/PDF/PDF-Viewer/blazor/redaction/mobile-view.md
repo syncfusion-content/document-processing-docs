@@ -168,6 +168,6 @@ N> After redactions are applied they become part of the PDF content and cannot b
 
 ## See also
 
-* [Mobile Toolbar](../toolbar-customization/mobile-toolbar)
+* [Mobile Toolbar](../toolbar/mobile-toolbar)
 * [Annotation in Mobile View](../annotation/annotations-in-mobile-view)
 * [Form Designer in Mobile View](../form-designer/form-designer-in-mobile-view)

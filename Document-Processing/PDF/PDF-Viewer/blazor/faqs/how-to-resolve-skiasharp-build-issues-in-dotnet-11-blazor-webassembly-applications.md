@@ -51,7 +51,7 @@ dotnet restore
 
 * [Getting Started with the Blazor PDF Viewer in a Blazor Web App](../getting-started/web-app)
 * [Getting Started with the Blazor PDF Viewer in a Blazor WebAssembly App](../getting-started/web-assembly-application)
-* [How to Reduce slowness when running the WASM sample in Visual Studio](./how-to-reduce-slowness-while-running-the-wasm-sample-in-Visual-Studio)
+* [How to Reduce slowness when running the WASM sample in Visual Studio](./how-to-reduce-slowness-while-running-the-wasm-sample-in-visual-studio)
 * [.NET 9 Native Linking Issues with SkiaSharp and Emscripten 3.1.56](https://help.syncfusion.com/document-processing/faq/how-to-fix-skiasharp-native-reference-issue-in-blazor-net90-app)
 * [SkiaSharp.NativeAssets.WebAssembly no longer compatible with .NET 11 WASM](https://github.com/mono/SkiaSharp/issues/5082)
 * [Unable to Build Blazor WASM Application on .NET 11 with SkiaSharp.Views.Blazor](https://github.com/mono/SkiaSharp/issues/5467)

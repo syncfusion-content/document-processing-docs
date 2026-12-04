@@ -22,7 +22,7 @@ The PDF Viewer provides a complete set of annotation tools for reviewing, measur
 - Links: [Link](../annotation/annotation-types/link-annotation)
 - Drawing: [Ink](../annotation/annotation-types/ink-annotation) (freehand), [Freehand Highlight](../annotation/annotation-types/freehand-highlight-annotation)
 - Stamps: [Standard and custom stamps](../annotation/annotation-types/stamp-annotation)
-- Notes: [Sticky Notes](../annotation/annotation-types/sticky-notes-annotation) (comments)
+- Notes: [Sticky Notes](../annotation/annotation-types/sticky-notes) (comments)
 - Redaction: Mark and apply [redactions](../annotation/annotation-types/redaction-annotation)
 - Measurement: [Distance](../annotation/annotation-types/distance-annotation), [Perimeter](../annotation/annotation-types/perimeter-annotation), [Area](../annotation/annotation-types/area-annotation), [Radius](../annotation/annotation-types/radius-annotation), [Volume](../annotation/annotation-types/volume-annotation)
 
