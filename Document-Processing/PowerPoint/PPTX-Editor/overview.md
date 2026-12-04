@@ -28,21 +28,27 @@ keywords: PowerPoint, PPTX, SDK, view, read, slide, presentation
 
 {% enddoccards %}
 
-Syncfusion<sup>&reg;</sup> PPTX Editor component is a Microsoft PowerPoint-like GUI component used to view and print PowerPoint presentations in JavaScript, Angular, React, and Vue applications that works without Microsoft Office dependencies. It eases you developers to just integrate this PowerPoint editor component to achieve the required presentation viewing functionalities and concentrate on core logics of your application.
+Syncfusion<sup>&reg;</sup> PPTX Editor component is a Microsoft PowerPoint-like GUI component used to create, edit, view, present, print, and export PowerPoint presentations in JavaScript, Angular, React, and Vue applications that works without Microsoft Office dependencies. It eases you developers to just integrate this PowerPoint editor component to achieve the required presentation viewing functionalities and concentrate on core logics of your application.
 
 ## Key features
 
-* **Document elements and formatting** – View PPTX presentations containing the following elements:
-    * **Textboxes and placeholders** – Display textboxes and placeholders with their content and formatting.
-    * **Basic auto-shapes** – Render basic auto-shapes with fill and outline formatting.
-    * **Images** – Display images embedded in slides.
-    * **Tables** – Display tables with their content and formatting.
+* **Document elements and formatting** – Create, edit, and view PowerPoint presentations with support for the following elements and formatting options:
+    * **Text Boxes and Placeholders** – Add, edit, resize, move, and format text boxes and placeholders.
+    * **Basic Auto Shapes** – Add, edit, resize, move, and format basic auto shapes, including rectangles, ellipses, triangles, and lines.
+    * **Images** – Add, replace, resize, move, and delete images.
     * **Chart** – Supports charts rendered in the slides.
-    * **Paragraph and text formatting** – Display alignment, indentation, bold, italic, underline, font, size, and color.
-* **Viewer ribbon interface** – Access viewing commands through a familiar, tab-based interface.
-* **Slide navigation** – Navigate between slides using thumbnails, touch, keyboard, and mouse interactions.
-* **Zoom** – Zoom in and out of a presentation.
-* **Slideshow mode** – Present slides in full-screen mode.
-* **Slide notes** – View notes associated with each slide.
-* **Presenter view** – Use speaker notes while presenting.
-* **Print** – Print the presentation with the default print settings.
+    * **Tables** – Add, edit, resize, and format tables, including row and column operations.
+    * **Basic Paragraph and Text Formatting** – Supports font name, font size, increase/decrease font size, bold, italic, underline, strikethrough, text color,   alignment, indentation, bullets, and numbering.
+    * **Speaker Notes** – Add and edit slide notes.
+* **Basic editor ribbon interface** – Provides a Microsoft PowerPoint-like ribbon interface with tab-based commands for editing, formatting, navigation, and presentation operations.
+* **Slide management** – Allows adding, deleting, and reordering slides using predefined slide layouts.
+* **Clipboard operations** – Supports cut, copy, and paste operations.
+* **Undo and redo** – Allows reverting or reapplying recent actions.
+* **Slide navigation** – Allows navigating through slides using touch, keyboard, and mouse interactions.
+* **Zoom** – Allows zooming in and out of the presentation for a better viewing and editing experience.
+* **Slideshow mode** – Supports slideshow mode to present slides in full-screen.
+* **Slide notes** – Supports viewing and editing slide notes for each slide.
+* **Presenter view** – Supports presenter view with speaker notes while presenting.
+* **Print** – Allows printing the presentation with the default print settings.
+* **Export** – Allows exporting presentations in PowerPoint formats such as .pptx, .pptm, .potx, and .potm.
+* **High performance** – Uses slide virtualization and optimized rendering for improved performance with large presentations.
