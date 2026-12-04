@@ -55,11 +55,9 @@ spreadsheet.DeleteNamedRange(name);
 
 ## Formula Auto-Completion
 
-SfSpreadsheet provides Formula Auto-Completion to assist users when entering formulas in both the Formula Bar and in-cell editing. When you type `=` followed by characters, a suggestion popup displays matching built-in functions and defined named ranges.
+SfSpreadsheet provides formula auto-completion to simplify formula entry in both the formula bar and in-cell editing. When a user types = followed by one or more characters, a suggestion popup displays matching built-in functions and defined named ranges, making it easier to find and select formulas.
 
-### Enable or disable formula auto-completion
-
-Formula Auto-Completion is enabled by default. You can enable or disable it by setting the `AllowFormulaAutoComplete` boolean property on `SfSpreadsheet`.
+Formula auto-completion is enabled by default. You can enable or disable this behavior by using the AllowFormulaAutoComplete property of SfSpreadsheet.
 
 {% tabs %}
 {% highlight c# %}
