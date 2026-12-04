@@ -53,4 +53,4 @@ The following features have some limitations in the Chart:
 ## See Also
 * [Images](../illustrations)
 * [Formatting](../formatting)
-* [Rows and columns](../rows-and-columns)
+* [Rows and columns](../rows-and-columns/overview)
