@@ -29,7 +29,6 @@ Learn more about:
 - [Document SDK Skills](https://help.syncfusion.com/document-processing/skills/document-sdk)
 - [PDF Viewer SDK Skills](https://help.syncfusion.com/document-processing/skills/pdf-viewer-sdk/component-skills)
 - [DOCX Editor SDK Skills](https://help.syncfusion.com/document-processing/skills/docx-editor-sdk/component-skills)
-- [PPTX Editor SDK Skills](https://help.syncfusion.com/document-processing/skills/pptx-editor-sdk/component-skills)
 - [Spreadsheet Editor SDK Skills](https://help.syncfusion.com/document-processing/skills/spreadsheet-editor-sdk/component-skills)
 
 ### Agentic UI Builder
