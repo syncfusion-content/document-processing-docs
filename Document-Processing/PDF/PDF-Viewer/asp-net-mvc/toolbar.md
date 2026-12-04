@@ -576,7 +576,7 @@ N>The icons are embedded in the font file used in above code snippet.
 
 ![ASP.NET MVC PDF Viewer primary toolbar with customized items](./images/pdfviewer-primary-toolbar.png)
 
-* [Get more info about primary toolbar customization](./toolbar-customization/primary-toolbar-customization)
+* [Get more info about primary toolbar customization](./toolbar-customization/primary-toolbar)
 
 ## Annotation toolbar in ASP.NET MVC PDF Viewer Component
 
@@ -594,7 +594,7 @@ The Annotation toolbar appears below the primary toolbar when annotation feature
 
 ![ASP.NET MVC PDF Viewer annotation toolbar](./images/annotation-toolbar.png)
 
-* [Get more info about annotation toolbar customization](./toolbar-customization/annotation-toolbar-customization)
+* [Get more info about annotation toolbar customization](./toolbar-customization/annotation-toolbar)
 
 ## Form Designer toolbar in ASP.NET MVC PDF Viewer Component
 
@@ -612,5 +612,5 @@ Use the Form Designer toolbar to add and configure interactive form fields in th
 
 * [Mobile toolbar](./toolbar-customization/mobile-toolbar)
 * [Adding the shape annotation in PDF viewer](./annotation/shape-annotation)
-* [Form designer in PDF viewer](./form-designer/create-programmatically)
+* [Form designer in PDF viewer](./forms/form-designer)
 * [Feature Modules](./feature-module)
