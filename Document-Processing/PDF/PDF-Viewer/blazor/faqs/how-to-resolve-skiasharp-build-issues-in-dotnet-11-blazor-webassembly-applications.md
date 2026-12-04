@@ -9,7 +9,7 @@ documentation: ug
 
 # Resolve SkiaSharp Build Issues in .NET 11 Blazor WebAssembly
 
-Currently, SkiaSharp does not officially support .NET 11. In addition, Syncfusion<sup style="font-size:70%">&reg;</sup> uses the older SkiaSharp 4.157.0 packages. As a workaround, the Blazor WebAssembly sample can be built and run successfully by manually upgrading the SkiaSharp packages to 4.157.0.
+Currently, SkiaSharp does not officially support .NET 11. In addition, Syncfusion<sup style="font-size:70%">&reg;</sup> uses the older SkiaSharp 4.150.1 packages. As a workaround, the Blazor WebAssembly sample can be built and run successfully by manually upgrading the SkiaSharp packages to 4.157.0.
 
 This workaround enables the Blazor WebAssembly sample to work with .NET 11 until official .NET 11 support is provided by the SkiaSharp team.
 
