@@ -91,6 +91,7 @@ The following topics describe common operations that apply across annotation typ
 | [Show and Hide Annotations](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/show-hide) | Toggle visibility of annotations without removing them. |
 | [Import and Export Annotations](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/import-export-annotations) | Import/export annotation data in XFDF, FDF, JSON, and XML formats. |
 | [Undo and Redo](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/undo-redo) | Reverse or reapply recent annotation changes. |
+| [Annotation Appearance Rendering](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/annotations-appearance-rendering) | Show existing annotations from the appearance stored in the PDF. |
 | [Comments](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/annotations-comment) | Add review comments and replies to annotations. |
 
 ## See Also
