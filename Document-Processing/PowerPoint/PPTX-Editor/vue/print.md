@@ -26,7 +26,7 @@ The following example injects the `Print` module, loads a presentation from `doc
 <template>
     <div id="app">
         <div>
-            <button @click="print">Print</button>
+            <button @click="printPresentation">Print</button>
         </div>
         <ejs-pptxeditor
             ref="pptxeditor"
@@ -49,7 +49,7 @@ const documentPath ='https://document.syncfusion.com/content/pptxeditor-resource
 provide('pptxeditor', [Print]);
 
 // Print button click
-const print = () => {
+const printPresentation = () => {
     pptxeditor.value.print();
 };
 </script>
@@ -64,7 +64,7 @@ const print = () => {
 <template>
     <div id="app">
         <div>
-            <button v-on:click="print">Print</button>
+            <button v-on:click="printPresentation">Print</button>
         </div>
         <ejs-pptxeditor ref="pptxeditor" :enablePrint="true" style="width: 100%;" :documentPath="documentPath" :created="onCreated"></ejs-pptxeditor>
     </div>
@@ -93,7 +93,7 @@ export default {
     },
 
     methods: {
-        print() {
+        printPresentation() {
             // Print the pptx document.
             this.$refs.pptxeditor.print();
         }
@@ -119,7 +119,7 @@ Set `enablePrint` to `false` to hide the print workflow. The File menu **Print**
 <template>
     <div id="app">
         <div>
-            <button id="printPresentation" v-on:click="printPresentation">Print</button>
+            <button v-on:click="printPresentation">Print</button>
         </div>
 
         <ejs-pptxeditor
@@ -159,7 +159,7 @@ const printPresentation = () => {
 <template>
     <div id="app">
         <div>
-            <button id="printPresentation" v-on:click="printPresentation">Print</button>
+            <button v-on:click="printPresentation">Print</button>
         </div>
 
         <ejs-pptxeditor
@@ -240,7 +240,7 @@ const documentPath =
 // Inject Print module
 provide("pptxeditor", [Print]);
 
-const print = () => {
+const printPresentation = () => {
     const printWindow = window.open(
         "",
         "print",
@@ -263,7 +263,7 @@ const print = () => {
 <template>
     <div id="app">
         <div>
-            <button v-on:click="print">Print</button>
+            <button v-on:click="printPresentation">Print</button>
         </div>
 
         <ejs-pptxeditor
@@ -296,7 +296,7 @@ export default {
     },
 
     methods: {
-        print() {
+        printPresentation() {
             const printWindow = window.open(
                 '',
                 'print',
