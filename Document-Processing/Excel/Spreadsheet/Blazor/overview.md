@@ -33,7 +33,9 @@ The [Blazor Spreadsheet Editor](https://www.syncfusion.com/spreadsheet-editor-sd
 * [Protection](protection): Robust workbook and sheet protection with password, permissions, and selective locking
 * [Borders](formatting#borders): Provides the option to customize cell gridlines such as color and its style for enhanced UI.
 * [Show/hide](worksheet#hide-sheet): Provides the option to show/hide sheets.
-* [Rows and columns](rows-and-columns/overview): Provides the option to insert, delete, hide, and show rows and columns.
+* [Insert](rows-and-columns#insert): Provides the option to insert rows and columns.
+* [Delete](rows-and-columns#delete): Provides the option to delete rows and columns.
+* [Hide and Show](rows-and-columns#hide-and-show): Provides the option to hide and show rows and columns.
 * [Merge cells](merge-cell): Provides the option to combine two or more cells located in the same row or column into a single cell.
 * [Conditional formatting](formatting#conditional-formatting): Provides the option to format a cell or range of cells based on conditions applied.
 * [Autofill](cell-range#autofill): Provides the option to fill or copy a series or pattern of values and formats into adjacent cells in any direction.
