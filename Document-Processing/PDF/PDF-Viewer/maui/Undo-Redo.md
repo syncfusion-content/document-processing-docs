@@ -81,6 +81,7 @@ N> The undo/redo stack is also cleared when a new document is loaded.
 ## See Also
 
 - [Annotations Overview](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/annotations-overview)
+- [Undo and Redo Page Changes](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-undo-redo)
 - [Add, Remove, and Edit Annotations](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/add-remove-modify-annotations)
 - [Keyboard Shortcuts](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/keyboard-shortcuts)
 - [Redaction](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/redaction)

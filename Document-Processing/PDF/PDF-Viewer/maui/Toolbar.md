@@ -115,6 +115,14 @@ The names of these toolbars and their description are listed in the following se
 <td>StickyNoteIconsToolbar</td>
 <td>The toolbar for editing sticky note icons appears at the bottom of the mobile PDF viewer.</td>
 </tr>
+<tr>
+<td>PageOrganizerMobileCommandToolbar</td>
+<td>The toolbar at the top of the Organize Pages view on mobile, which contains the select all, undo, redo, and more options buttons.</td>
+</tr>
+<tr>
+<td>PageOrganizerMobileOperationsToolbar</td>
+<td>The toolbar at the bottom of the Organize Pages view on mobile, which contains the rotate, duplicate, and delete buttons.</td>
+</tr>
 </table>
 
 ### Desktop toolbar names 
@@ -201,6 +209,18 @@ The names of these toolbars and their description are listed in the following se
 <tr>
 <td>StampAnnotationEditToolbar</td>
 <td>The toolbar for editing stamp annotations appears at the bottom of the desktop PDF viewer.</td>
+</tr>
+<tr>
+<td>VerticalToolbar</td>
+<td>The vertical toolbar appears on the left side of the desktop PDF viewer and contains the page thumbnail, outline, and Organize Pages buttons.</td>
+</tr>
+<tr>
+<td>PageOrganizerCommandToolbar</td>
+<td>The toolbar at the top of the Organize Pages view on desktop, which contains the select all, undo, redo, rotate, duplicate, delete, import, and extract buttons.</td>
+</tr>
+<tr>
+<td>PageOrganizerFooterToolbar</td>
+<td>The toolbar at the bottom of the Organize Pages view on desktop, which contains the page count, save, and save as buttons.</td>
 </tr>
 </table>
 
@@ -493,6 +513,11 @@ The names of these toolbar items, along with their descriptions and availability
 <td>MoreOptionToolbar</td>
 </tr>
 <tr>
+<td>OrganizePages</td>
+<td>The button that appears in the more option toolbar opens the Organize Pages view to rearrange, rotate, insert, delete, duplicate, import, and extract pages.</td>
+<td>MoreOptionToolbar</td>
+</tr>
+<tr>
 <td>SearchBackIcon</td>
 <td>The button that appears in the search toolbar allows you to navigate back from the search toolbar. </td>
 <td>SearchToolbar</td>
@@ -755,10 +780,109 @@ The names of these toolbar items, along with their descriptions and availability
 <tr>
 <td>MoreOptionSeparator</td>
 <td>The separator that appears in the primary toolbar is positioned before the page layout mode.</td>
+</tr>
+<tr>
+<td>OrganizePages</td>
+<td>The button that appears in the vertical toolbar opens the Organize Pages view to rearrange, rotate, insert, delete, duplicate, import, and extract pages.</td>
+<td>VerticalToolbar</td>
 <td>PrimaryToolbar</td>
 </tr>
 </table>
 
+
+### Organize Pages toolbar item names
+
+The Organize Pages view has its own toolbars. Use the item names in the following table to hide or reorder the buttons in these toolbars. For details, see [Toolbar Customization](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar-customization). For the tasks each button performs, see [Organize Pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-overview).
+
+N> The **Undo** and **Redo** items in the Organize Pages toolbars apply to page changes. The **Undo** and **Redo** items in the primary toolbar apply to annotations.
+
+<table>
+<tr>
+<td>Keys</td>
+<td>Description</td>
+<td>Item available in toolbars</td>
+</tr>
+<tr>
+<td>SelectAll</td>
+<td>The check box and label at the start of the command toolbar select or clear all pages in the Organize Pages view.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileCommandToolbar</td>
+</tr>
+<tr>
+<td>SelectionSeparator</td>
+<td>The separator that appears in the command toolbar is positioned after the SelectAll item.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileCommandToolbar</td>
+</tr>
+<tr>
+<td>Undo</td>
+<td>The button that appears in the command toolbar reverts the most recent page change.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileCommandToolbar</td>
+</tr>
+<tr>
+<td>Redo</td>
+<td>The button that appears in the command toolbar reapplies the most recently undone page change.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileCommandToolbar</td>
+</tr>
+<tr>
+<td>RotateLeft</td>
+<td>The button that appears in the command toolbar rotates the selected pages a quarter turn counterclockwise.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileOperationsToolbar</td>
+</tr>
+<tr>
+<td>RotateRight</td>
+<td>The button that appears in the command toolbar rotates the selected pages a quarter turn clockwise. It is positioned after the RotateLeft item.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileOperationsToolbar</td>
+</tr>
+<tr>
+<td>RotationSeparator</td>
+<td>The separator that appears in the toolbar is positioned after the RotateRight item.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileOperationsToolbar</td>
+</tr>
+<tr>
+<td>Duplicate</td>
+<td>The button that appears in the toolbar duplicates the selected pages.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileOperationsToolbar</td>
+</tr>
+<tr>
+<td>DuplicateSeparator</td>
+<td>The separator that appears in the toolbar is positioned after the Duplicate item.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileOperationsToolbar</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>The button that appears in the toolbar deletes the selected pages.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileOperationsToolbar</td>
+</tr>
+<tr>
+<td>Import</td>
+<td>The button that appears in the toolbar imports pages from another PDF file. It is positioned after the Delete item.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileOperationsToolbar</td>
+</tr>
+<tr>
+<td>Extract</td>
+<td>The button that appears in the toolbar extracts the selected pages into a new PDF. It is positioned after the Import item.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileOperationsToolbar</td>
+</tr>
+<tr>
+<td>PageCount</td>
+<td>The label that appears in the footer shows the total number of pages in the Organize Pages view.</td>
+<td>PageOrganizerFooterToolbar</td>
+</tr>
+<tr>
+<td>Save</td>
+<td>The button that appears in the footer applies the page changes to the open document. On mobile, the same action is available in the more options menu.</td>
+<td>PageOrganizerFooterToolbar</td>
+</tr>
+<tr>
+<td>SaveAs</td>
+<td>The button that appears in the footer generates a new PDF from the page changes. It is positioned after the Save item. On mobile, the same action is available in the more options menu.</td>
+<td>PageOrganizerFooterToolbar</td>
+</tr>
+<tr>
+<td>MoreOptions</td>
+<td>The button that appears at the end of the mobile command toolbar opens the more options menu, which contains the Save and Save As actions.</td>
+<td>PageOrganizerMobileCommandToolbar</td>
+</tr>
+</table>
 
 ## See Also
 - [Toolbar Customization](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar-customization)

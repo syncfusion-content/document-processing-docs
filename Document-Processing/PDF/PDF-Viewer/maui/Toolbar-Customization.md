@@ -260,6 +260,24 @@ for (int i = 0; i < pdfViewer?.Toolbars?.Count; i++)
 
 N> You can identify items that appear in multiple toolbars by checking the availability column in [Mobile toolbar item names](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar#mobile-toolbar-item-names) and [Desktop toolbar item names](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar#desktop-toolbar-item-names).
 
+## Customize Organize Pages toolbars
+
+The Organize Pages view has its own toolbars, named `PageOrganizerCommandToolbar` and `PageOrganizerFooterToolbar` on desktop, and `PageOrganizerMobileCommandToolbar` and `PageOrganizerMobileOperationsToolbar` on mobile. Use the same `GetByName` method to access their items. The following example hides the **Delete** button in the desktop command toolbar.
+
+{% tabs %}
+{% highlight C# %}
+ToolbarItem? deleteItem = PdfViewer.Toolbars?
+    .GetByName("PageOrganizerCommandToolbar")?
+    .Items?
+    .GetByName("Delete");
+
+if (deleteItem != null)
+    deleteItem.IsVisible = false;
+{% endhighlight %}
+{% endtabs %}
+
+N> Hiding an item removes its button from the toolbar. To keep the button visible but unavailable, disable the operation with [PageOrganizerSettings](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-overview). For the full list of Organize Pages item names, see [Toolbar](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar#organize-pages-toolbar-item-names).
+
 ## See Also
 - [Toolbar](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar)
 - [UI Customization](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/ui-customization)

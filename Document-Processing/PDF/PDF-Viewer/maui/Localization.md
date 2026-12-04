@@ -180,6 +180,10 @@ The following table contains the default name and value details used in the SfPd
 <td>Arrow</td>
 </tr>
 <tr>
+<td>AtLeastOnePageRequired</td>
+<td>At least one page must remain in the document.</td>
+</tr>
+<tr>
 <td>Back</td>
 <td>Back</td>
 </tr>
@@ -218,6 +222,10 @@ The following table contains the default name and value details used in the SfPd
 <tr>
 <td>Close</td>
 <td>CLOSE</td>
+</tr>
+<tr>
+<td>ClosePageOrganizerHint</td>
+<td>Closes Page Organizer</td>
 </tr>
 <tr>
 <td>Cloud</td>
@@ -280,8 +288,28 @@ The following table contains the default name and value details used in the SfPd
 <td>Delete</td>
 </tr>
 <tr>
+<td>DeletePage</td>
+<td>Delete page</td>
+</tr>
+<tr>
+<td>DeletePageAfterExtracting</td>
+<td>Delete Page After Extracting</td>
+</tr>
+<tr>
 <td>DeleteSeparator</td>
 <td>Delete Separator</td>
+</tr>
+<tr>
+<td>DeselectPage</td>
+<td>Deselect page</td>
+</tr>
+<tr>
+<td>DeselectPageHint</td>
+<td>Deselect this page</td>
+</tr>
+<tr>
+<td>Discard</td>
+<td>Discard</td>
 </tr>
 <tr>
 <td>DocumentLoadFailed</td>
@@ -335,6 +363,14 @@ The following table contains the default name and value details used in the SfPd
 <td>DrawSquareToastMessage</td>
 <td>Drag to draw a square</td>
 </tr>
+<tr>
+<td>Duplicate</td>
+<td>Duplicate</td>
+</tr>
+<tr>
+<td>DuplicatePage</td>
+<td>Duplicate page</td>
+</tr>
 <tr> 
 <td>Edit</td>
 <td>Edit</td> 
@@ -362,6 +398,30 @@ The following table contains the default name and value details used in the SfPd
 <tr> 
 <td>EvenPagesOnly</td> 
 <td>Even pages only</td> 
+</tr>
+<tr>
+<td>Extract</td>
+<td>Extract</td>
+</tr>
+<tr>
+<td>ExtractFailed</td>
+<td>Unable to extract the selected pages.</td>
+</tr>
+<tr>
+<td>ExtractPagesAsSeparateFiles</td>
+<td>Extract Pages As Separate Files</td>
+</tr>
+<tr>
+<td>ExtractWriteFailed</td>
+<td>Unable to save the extracted PDF.</td>
+</tr>
+<tr>
+<td>ExtractedPageFileName</td>
+<td>Extracted_Page_{0}.pdf</td>
+</tr>
+<tr>
+<td>ExtractedPagesFileName</td>
+<td>Extracted_Pages.pdf</td>
 </tr>
 <tr>
 <td>Fill</td>
@@ -420,6 +480,26 @@ The following table contains the default name and value details used in the SfPd
 <td>Highlight</td>
 </tr>
 <tr>
+<td>ImportDocument</td>
+<td>Import Document</td>
+</tr>
+<tr>
+<td>ImportFailed</td>
+<td>Unable to import the selected PDF.</td>
+</tr>
+<tr>
+<td>ImportPdf</td>
+<td>Import PDF</td>
+</tr>
+<tr>
+<td>ImportSourceEmpty</td>
+<td>The source PDF does not contain any pages to import.</td>
+</tr>
+<tr>
+<td>ImportSourceOpenFailed</td>
+<td>Unable to open the source PDF for import. The file may be corrupt or require a password.</td>
+</tr>
+<tr>
 <td>Ink</td>
 <td>Ink</td>
 </tr>
@@ -432,8 +512,24 @@ The following table contains the default name and value details used in the SfPd
 <td>Insert</td>
 </tr>
 <tr>
+<td>InsertAfter</td>
+<td>Insert after</td>
+</tr>
+<tr>
+<td>InsertBefore</td>
+<td>Insert before</td>
+</tr>
+<tr>
+<td>InsertBlankPage</td>
+<td>Insert Blank Page</td>
+</tr>
+<tr>
 <td>InvalidPageNumber</td>
 <td>Invalid page number</td>
+</tr>
+<tr>
+<td>InvalidPageRange</td>
+<td>Enter a valid page range.</td>
 </tr>
 <tr>
 <td>InvalidPasswordError</td>
@@ -460,12 +556,20 @@ The following table contains the default name and value details used in the SfPd
 <td>Match Case</td>
 </tr>
 <tr>
+<td>More</td>
+<td>More</td>
+</tr>
+<tr>
 <td>MoreItems</td>
 <td>More items</td>
 </tr>
 <tr>
 <td>MoreOptionSeparator</td>
 <td>More Option Separator</td>
+</tr>
+<tr>
+<td>MoreOptions</td>
+<td>More Options</td>
 </tr>
 <tr>
 <td>NewParagraph</td>
@@ -510,6 +614,254 @@ The following table contains the default name and value details used in the SfPd
 <tr> 
 <td>OddPagesOnly</td>
 <td>Odd pages only</td> 
+</tr>
+<tr>
+<td>OpenPageOrganizerHint</td>
+<td>Opens Page Organizer</td>
+</tr>
+<tr>
+<td>OrganizePages</td>
+<td>Organize Pages</td>
+</tr>
+<tr>
+<td>OrganizedDocumentFileName</td>
+<td>Organized_Document.pdf</td>
+</tr>
+<tr>
+<td>PageDeleteDisabled</td>
+<td>Page deletion is disabled by PageOrganizerSettings.</td>
+</tr>
+<tr>
+<td>PageDeleteFailed</td>
+<td>Unable to delete the specified pages. At least one page must remain.</td>
+</tr>
+<tr>
+<td>PageDuplicateDisabled</td>
+<td>Page duplication is disabled by PageOrganizerSettings.</td>
+</tr>
+<tr>
+<td>PageDuplicateFailed</td>
+<td>Unable to duplicate the specified pages.</td>
+</tr>
+<tr>
+<td>PageExtractDisabled</td>
+<td>Page extraction is disabled by PageOrganizerSettings.</td>
+</tr>
+<tr>
+<td>PageImportDisabled</td>
+<td>Page import is disabled.</td>
+</tr>
+<tr>
+<td>PageImportFailed</td>
+<td>Unable to import pages from the source PDF.</td>
+</tr>
+<tr>
+<td>PageIndexOutOfRange</td>
+<td>Page index is outside the active organize projection.</td>
+</tr>
+<tr>
+<td>PageIndexRequired</td>
+<td>At least one page index is required.</td>
+</tr>
+<tr>
+<td>PageIndexesUnique</td>
+<td>Duplicate page indexes are not allowed.</td>
+</tr>
+<tr>
+<td>PageIndexesZeroBased</td>
+<td>Page indexes must be zero-based non-negative values.</td>
+</tr>
+<tr>
+<td>PageInsertDisabled</td>
+<td>Blank-page insertion is disabled by PageOrganizerSettings.</td>
+</tr>
+<tr>
+<td>PageInsertFailed</td>
+<td>Unable to insert blank pages.</td>
+</tr>
+<tr>
+<td>PageMoveFailed</td>
+<td>Unable to move the specified pages.</td>
+</tr>
+<tr>
+<td>PageN</td>
+<td>Page {0}</td>
+</tr>
+<tr>
+<td>PageNSelected</td>
+<td>Page {0}, selected</td>
+</tr>
+<tr>
+<td>PageNotSelectedHint</td>
+<td>Page not selected</td>
+</tr>
+<tr>
+<td>PageOrganizer</td>
+<td>Page Organizer</td>
+</tr>
+<tr>
+<td>PageOrganizerBuildPageRequired</td>
+<td>At least one page is required to build a PDF.</td>
+</tr>
+<tr>
+<td>PageOrganizerDisabled</td>
+<td>Page Organizer is disabled.</td>
+</tr>
+<tr>
+<td>PageOrganizerDocumentRequired</td>
+<td>A document must be loaded before Page Organizer operations can run.</td>
+</tr>
+<tr>
+<td>PageOrganizerExtractDocumentRequired</td>
+<td>A document must be loaded before pages can be extracted.</td>
+</tr>
+<tr>
+<td>PageOrganizerExtractPagesTitle</td>
+<td>Extract Pages</td>
+</tr>
+<tr>
+<td>PageOrganizerNotInitialized</td>
+<td>Page Organizer is not initialized.</td>
+</tr>
+<tr>
+<td>PageOrganizerSaveDocumentRequired</td>
+<td>A document must be loaded before organizer changes can be saved.</td>
+</tr>
+<tr>
+<td>PageOrganizerSessionCreationFailed</td>
+<td>Unable to create a Page Organizer session.</td>
+</tr>
+<tr>
+<td>PagePreviewDescription</td>
+<td>Page {0} preview</td>
+</tr>
+<tr>
+<td>PageRangeExample</td>
+<td>Example: 1-3, 5-10</td>
+</tr>
+<tr>
+<td>PageRangeOutOfRange</td>
+<td>Page numbers must be between 1 and the document page count.</td>
+</tr>
+<tr>
+<td>PageRearrangeDisabled</td>
+<td>Page rearrangement is disabled by PageOrganizerSettings.</td>
+</tr>
+<tr>
+<td>PageRedoFailed</td>
+<td>Unable to redo the latest Page Organizer operation.</td>
+</tr>
+<tr>
+<td>PageRedoUnavailable</td>
+<td>No Page Organizer operation is available to redo.</td>
+</tr>
+<tr>
+<td>PageRotationDisabled</td>
+<td>Page rotation is disabled by PageOrganizerSettings.</td>
+</tr>
+<tr>
+<td>PageRotationFailed</td>
+<td>Unable to rotate the specified pages.</td>
+</tr>
+<tr>
+<td>PageRotationInvalid</td>
+<td>Page rotation is invalid.</td>
+</tr>
+<tr>
+<td>PageRotationToAngleFailed</td>
+<td>Unable to rotate the specified pages to the requested angle.</td>
+</tr>
+<tr>
+<td>PageSelectedHint</td>
+<td>Page selected</td>
+</tr>
+<tr>
+<td>PageSourceIndexInvalid</td>
+<td>A page source reference is outside its source document.</td>
+</tr>
+<tr>
+<td>PageSourceUnavailable</td>
+<td>A page source document is no longer available.</td>
+</tr>
+<tr>
+<td>PageUndoFailed</td>
+<td>Unable to undo the latest Page Organizer operation.</td>
+</tr>
+<tr>
+<td>PageUndoUnavailable</td>
+<td>No Page Organizer operation is available to undo.</td>
+</tr>
+<tr>
+<td>RotateLeft</td>
+<td>Rotate Left</td>
+</tr>
+<tr>
+<td>RotateRight</td>
+<td>Rotate Right</td>
+</tr>
+<tr>
+<td>SaveAs</td>
+<td>Save As</td>
+</tr>
+<tr>
+<td>SaveAsCancelled</td>
+<td>Save As was cancelled or failed while writing the file.</td>
+</tr>
+<tr>
+<td>SaveAsHandlerRequired</td>
+<td>Handle the SaveAsRequested event to choose where to save the organized PDF.</td>
+</tr>
+<tr>
+<td>SaveFailed</td>
+<td>Unable to save the page organizer changes.</td>
+</tr>
+<tr>
+<td>SelectAll</td>
+<td>Select All</td>
+</tr>
+<tr>
+<td>SelectAllCheckedHint</td>
+<td>All pages selected</td>
+</tr>
+<tr>
+<td>SelectAllIndeterminateHint</td>
+<td>Some pages selected</td>
+</tr>
+<tr>
+<td>SelectAllUncheckedHint</td>
+<td>No pages selected</td>
+</tr>
+<tr>
+<td>SelectPage</td>
+<td>Select page</td>
+</tr>
+<tr>
+<td>SelectPageHint</td>
+<td>Select this page</td>
+</tr>
+<tr>
+<td>SelectedPagesCount</td>
+<td>{0} of {1} pages selected</td>
+</tr>
+<tr>
+<td>SelectedPagesFormat</td>
+<td>{0} of {1} pages selected</td>
+</tr>
+<tr>
+<td>TotalPages</td>
+<td>Total {0} pages</td>
+</tr>
+<tr>
+<td>TotalPagesFormat</td>
+<td>Total {0} pages</td>
+</tr>
+<tr>
+<td>UnsavedChanges</td>
+<td>Unsaved changes</td>
+</tr>
+<tr>
+<td>UnsavedChangesMessage</td>
+<td>You have unsaved page organizer changes. Discard them and close?</td>
 </tr>
 <tr>
 <td>of</td>

@@ -20,6 +20,7 @@ Build powerful PDF experiences into your .NET MAUI app with the [SfPdfViewer](ht
 | [Open a Document](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/open-a-document) | Load documents from streams, local storage, URLs, Base64 strings, or password-protected files. |
 | [Annotations Overview](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/annotations-overview) | Add, edit, import, and export highlights, shapes, ink, stamps, sticky notes, and more. |
 | [Form Filling Overview](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/form-filling-overview) | Fill, edit, import, and export PDF form fields including text boxes, checkboxes, and signatures. |
+| [Organize Pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-overview) | Rearrange, rotate, insert, delete, duplicate, import, extract, undo, redo, and save pages. |
 | [Text Search](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/text-search) | Search for text and navigate all occurrences in a document. |
 | [Save a Document](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/save-a-document) | Save modified documents to a file stream, with optional annotation flattening. |
 | [Toolbar](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar) | Reference guide to all built-in toolbar names and toolbar item names. |
@@ -69,6 +70,10 @@ Build powerful PDF experiences into your .NET MAUI app with the [SfPdfViewer](ht
 * **Form filling** - Fill, modify, import, export, and save form data from PDF documents. This feature helps to digitize the manual process of filling out paper forms. This can be used for filling out job applications, registration forms, medical forms, etc. Supported form fields are text box, checkbox, radio button, combo box, list box, button (only GoTo actions), and signature.
 * **Electronic signatures** - Add, remove, and modify electronic signatures in PDF files that include freehand-drawn, text, and image signatures. It can be used to sign contracts and agreements digitally, eliminating the need for physical signatures.
 
+### Page organization
+
+* **Organize pages** - Rearrange, rotate, insert, delete, and duplicate pages, import pages from another PDF, and extract selected pages into a new PDF. Undo and redo page changes, and save the result to the open document or as a new PDF.
+
 ### Toolbar and customization
 
 * **Built-in toolbar** - The PDF Viewer control includes a built-in toolbar, offering a seamless user experience with essential functions such as page navigation, text search, page layout mode adjustments, and various annotation tools. The toolbar's visibility can also be customized according to user preferences.
@@ -90,4 +95,5 @@ Build powerful PDF experiences into your .NET MAUI app with the [SfPdfViewer](ht
 - [Save a Document](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/save-a-document)
 - [Print a Document](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/print-a-document)
 - [Toolbar](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar)
+- [Organize Pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-overview)
 - [Redaction](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/redaction)
