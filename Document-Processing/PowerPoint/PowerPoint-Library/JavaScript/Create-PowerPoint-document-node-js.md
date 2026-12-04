@@ -66,6 +66,16 @@ The following packages are required to use the [JavaScript PowerPoint Library](h
 - `@syncfusion/ej2-pptx` — the core JavaScript PowerPoint Library
 - `express` — HTTP server used to expose the PowerPoint generation endpoint
 
+## Add the Syncfusion License Key
+
+If your project requires a Syncfusion<sup>&reg;</sup> license, register the license key before using the PowerPoint API. Add the following line near the top of your server file, before creating a presentation.
+
+```js
+require('@syncfusion/ej2-base').registerLicense('YOUR_LICENSE_KEY');
+```
+
+Replace `YOUR_LICENSE_KEY` with the key from your Syncfusion account. If the license is not registered, the generated presentations include a trial watermark. For more information, see the [Syncfusion licensing documentation](https://help.syncfusion.com/document-processing/licensing/overview).
+
 ## Create a Node.js Server Application to Generate a PowerPoint Presentation
 
 * Create a `public` folder inside the project root. The Express server uses `express.static('public')` to serve files from this folder.
