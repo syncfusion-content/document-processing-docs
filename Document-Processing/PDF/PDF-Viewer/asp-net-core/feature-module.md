@@ -16,7 +16,7 @@ PDF Viewer features are organized into individual feature modules to enable sele
 * [**Magnification**](./magnification):- Perform zooming operation for better viewing experience.
 * [**Navigation**](./interactive-pdf-navigation/page-navigation):- Easy navigation across the PDF pages.
 * [**LinkAnnotation**](./interactive-pdf-navigation/table-of-content-navigation):- Easy navigation within and outside of the PDF document.
-* [**ThumbnailView**](./interactive-pdf-navigation/page-thumbnail-navigation):- Easy navigation with in the PDF document.
+* [**ThumbnailView**](./interactive-pdf-navigation/page-thumbnail-navigation):- Easy navigation within the PDF document.
 * [**BookmarkView**](./interactive-pdf-navigation/bookmark-navigation):- Easy navigation based on the bookmark content of the PDF document.
 * [**TextSelection**](./textselection):- Select and copy text from a PDF file.
 * [**TextSearch**](./text-search):- Search a text easily across the PDF document.
