@@ -71,9 +71,7 @@ The Blazor Spreadsheet supports keyboard shortcuts for performing clipboard, und
 | Windows | MAC | Actions |
 |-----|----- | -----|
 | <kbd>Ctrl</kbd> + <kbd>9</kbd> | <kbd>⌘</kbd> + <kbd>9</kbd> | Hides the selected rows. |
-| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>9</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>9</kbd> | Shows the hidden rows in the selection. |
 | <kbd>Ctrl</kbd> + <kbd>0</kbd> | <kbd>⌘</kbd> + <kbd>0</kbd> | Hides the selected columns. |
-| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>0</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>0</kbd> | Shows the hidden columns in the selection. |
 
 <b>Navigation</b>
 

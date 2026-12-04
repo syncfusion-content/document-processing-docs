@@ -9,9 +9,7 @@ documentation: ug
 
 # Delete Rows and Columns in Blazor Spreadsheet
 
-You can delete rows or columns that are no longer needed from a spreadsheet. The rows below the deleted rows move up, and the columns to the right of the deleted columns move left. Formulas, cell references, named ranges, and formatting are updated automatically.
-
-Delete operations can be undone and redone. For more information, see [Undo and Redo](../undo-redo).
+Delete support provides an option for deleting the rows and columns in the spreadsheet. Use [`allowDelete`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_AllowDelete) property to enable or disable the delete option in Spreadsheet.
 
 ## Row
 
@@ -139,6 +137,6 @@ Using the [DeleteColumnAsync()](https://help.syncfusion.com/cr/blazor/Syncfusion
 {% endhighlight %}
 {% endtabs %}
 
-N> The delete menu items are disabled and the delete methods do nothing when the `AllowDelete` property is set to `false`.
-
 N> When the sheet is protected, deleting rows is available only when the **Delete Rows** permission is enabled, and deleting columns is available only when the **Delete Columns** permission is enabled in the **Protect Sheet** dialog. For more information, see [Protection](../protection).
+
+![Hide Headers option](images/delete-row-and-column.gif)
