@@ -97,6 +97,10 @@ Create `index.html` in your project root with a button to generate the PowerPoin
 
 N> The `save()` method saves the presentation to the specified file.
 
+## License Registration
+
+N> If you switch to the NPM-based packages, add a `registerLicense('YOUR_LICENSE_KEY')` call from `@syncfusion/ej2-base` in your entry script. If the license is not registered, the generated presentations include a trial watermark. For more information, see the [Syncfusion licensing documentation](https://help.syncfusion.com/document-processing/licensing/overview).
+
 ## Run the Application
 
 Update the `package.json` to add a Dev script for Parcel:

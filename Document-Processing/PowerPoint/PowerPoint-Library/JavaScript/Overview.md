@@ -35,4 +35,12 @@ The following are the key features of the [JavaScript PowerPoint Library](https:
 | React | [Create PowerPoint in React](https://help.syncfusion.com/document-processing/powerpoint/powerpoint-library/javascript/getting-started) |
 | Vue | [Create PowerPoint in Vue](https://help.syncfusion.com/document-processing/powerpoint/powerpoint-library/javascript/create-powerpoint-document-vue) |
 
-N> 1. The current version of the [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library) supports the .PPTX file format.
+N> 1. The current version of Essential<sup>&reg;</sup> Presentation supports the .PPTX, .PPTM, .POTX, .POTM file formats only.
+
+## Licensing
+
+A valid Syncfusion license is required to use the JavaScript PowerPoint Library in commercial applications. A free community license is available for individuals and small businesses; trial licenses are available for evaluation.
+
+* [Generate a license key](https://help.syncfusion.com/document-processing/licensing/overview)
+
+If the license is not registered, the generated presentations include a trial watermark.
