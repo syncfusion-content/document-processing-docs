@@ -108,12 +108,16 @@ The following table contains the default name and value details used in the SfPd
 <th>Value</th>
 </tr>
 <tr>
-<td>Add Signature</td>
-<td>Add Signature</td>
+<td>AcceptButtonText</td>
+<td>Accept</td>
 </tr>
 <tr>
 <td>AddBookmark</td>
 <td>Add bookmark</td>
+</tr>
+<tr>
+<td>AddFreeTextCalloutToastMessage</td>
+<td>Drag to add a free text callout</td>
 </tr>
 <tr>
 <td>AddFreeTextToastMessage</td>
@@ -155,7 +159,7 @@ The following table contains the default name and value details used in the SfPd
 <td>AddUnderlineToastMessage</td>
 <td>Drag over a text to underline it</td>
 </tr>
-<tr> 
+<tr>
 <td>AddYourComment</td>
 <td>Add a comment...</td>
 </tr>
@@ -212,20 +216,72 @@ The following table contains the default name and value details used in the SfPd
 <td>Do you want to open</td>
 </tr>
 <tr>
+<td>CancelDialogHint</td>
+<td>Closes the signature dialog without saving</td>
+</tr>
+<tr>
+<td>CertificateInformation</td>
+<td>Certificate Information</td>
+</tr>
+<tr>
+<td>CertificateInformationButton</td>
+<td>Certificate Information...</td>
+</tr>
+<tr>
 <td>Circle</td>
 <td>Circle</td>
 </tr>
 <tr>
 <td>Clear</td>
 <td>Clear</td>
+</tr>
+<tr>
+<td>ClearImageHint</td>
+<td>Removes the selected signature image</td>
+</tr>
+<tr>
+<td>ClickHereToBrowse</td>
+<td>Click here to Browse</td>
+</tr>
+<tr>
+<td>ClickHereToBrowseHint</td>
+<td>Opens a file picker to select a signature image</td>
+</tr>
+<tr>
+<td>ClickHereToDrawSignature</td>
+<td>Click here to Draw Signature</td>
+</tr>
+<tr>
+<td>ClickHereToDrawSignatureHint</td>
+<td>Opens the signature drawing pad</td>
 </tr>
 <tr>
 <td>Close</td>
 <td>CLOSE</td>
 </tr>
 <tr>
+<td>CloseDialog</td>
+<td>Close</td>
+</tr>
+<tr>
+<td>CloseDialogHint</td>
+<td>Closes the signature dialog without saving</td>
+</tr>
+<tr>
+<td>CloseOutlineHint</td>
+<td>Closes Outline</td>
+</tr>
+<tr>
 <td>ClosePageOrganizerHint</td>
 <td>Closes Page Organizer</td>
+</tr>
+<tr>
+<td>ClosePageThumbnailHint</td>
+<td>Closes Page Thumbnail</td>
+</tr>
+<tr>
+<td>CloseSignaturePanel</td>
+<td>Close</td>
 </tr>
 <tr>
 <td>Cloud</td>
@@ -247,9 +303,17 @@ The following table contains the default name and value details used in the SfPd
 <td>Comment</td>
 <td>Comment</td>
 </tr>
-<tr> 
+<tr>
 <td>Comments</td>
 <td>Comments</td>
+</tr>
+<tr>
+<td>CommonName</td>
+<td>Common Name</td>
+</tr>
+<tr>
+<td>ContactInformation</td>
+<td>Contact Information</td>
 </tr>
 <tr>
 <td>ContinuousPage</td>
@@ -271,9 +335,9 @@ The following table contains the default name and value details used in the SfPd
 <td>CreateStamps</td>
 <td>Create Stamps</td>
 </tr>
-<tr> 
-<td>CurrentPage</td> 
-<td>Current page</td> 
+<tr>
+<td>CurrentPage</td>
+<td>Current page</td>
 </tr>
 <tr>
 <td>CustomStamps</td>
@@ -282,6 +346,14 @@ The following table contains the default name and value details used in the SfPd
 <tr>
 <td>CustomText</td>
 <td>Custom text</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>Date</td>
+</tr>
+<tr>
+<td>DeclineButtonText</td>
+<td>Decline</td>
 </tr>
 <tr>
 <td>Delete</td>
@@ -308,6 +380,10 @@ The following table contains the default name and value details used in the SfPd
 <td>Deselect this page</td>
 </tr>
 <tr>
+<td>DigestAlgorithm</td>
+<td>Digest Algorithm</td>
+</tr>
+<tr>
 <td>Discard</td>
 <td>Discard</td>
 </tr>
@@ -316,7 +392,27 @@ The following table contains the default name and value details used in the SfPd
 <td>Failed to load the PDF document.</td>
 </tr>
 <tr>
-<td>Drag and drop an image here</td>
+<td>DocumentModified</td>
+<td>Document has been modified after signing</td>
+</tr>
+<tr>
+<td>DocumentModifiedSince</td>
+<td>The document has been altered or corrupted since the Signature was applied.</td>
+</tr>
+<tr>
+<td>DocumentNotModified</td>
+<td>Document has not been modified since this signature was applied</td>
+</tr>
+<tr>
+<td>DocumentNotModifiedSince</td>
+<td>The document has not been modified since this signature was applied.</td>
+</tr>
+<tr>
+<td>DocumentValidationNotAvailable</td>
+<td>Document validation status is not available</td>
+</tr>
+<tr>
+<td>DragAndDropImage</td>
 <td>Drag and drop an image here</td>
 </tr>
 <tr>
@@ -360,6 +456,10 @@ The following table contains the default name and value details used in the SfPd
 <td>Tap to begin drawing a polyline</td>
 </tr>
 <tr>
+<td>DrawSignature</td>
+<td>Draw Signature</td>
+</tr>
+<tr>
 <td>DrawSquareToastMessage</td>
 <td>Drag to draw a square</td>
 </tr>
@@ -371,13 +471,13 @@ The following table contains the default name and value details used in the SfPd
 <td>DuplicatePage</td>
 <td>Duplicate page</td>
 </tr>
-<tr> 
+<tr>
 <td>Edit</td>
-<td>Edit</td> 
+<td>Edit</td>
 </tr>
-<tr> 
-<td>EditYourComment</td> 
-<td>Edit a comment...</td> 
+<tr>
+<td>EditYourComment</td>
+<td>Edit a comment...</td>
 </tr>
 <tr>
 <td>Enter</td>
@@ -395,9 +495,13 @@ The following table contains the default name and value details used in the SfPd
 <td>Error</td>
 <td>Error</td>
 </tr>
-<tr> 
-<td>EvenPagesOnly</td> 
-<td>Even pages only</td> 
+<tr>
+<td>EvenPagesOnly</td>
+<td>Even pages only</td>
+</tr>
+<tr>
+<td>ExpandOrCollapseSignature</td>
+<td>Expand or collapse signature</td>
 </tr>
 <tr>
 <td>Extract</td>
@@ -427,13 +531,13 @@ The following table contains the default name and value details used in the SfPd
 <td>Fill</td>
 <td>Fill</td>
 </tr>
-<tr> 
-<td>FillColor</td> 
-<td>Fill color</td> 
+<tr>
+<td>FillColor</td>
+<td>Fill color</td>
 </tr>
-<tr> 
-<td>FillOpacity</td> 
-<td>Fill opacity</td> 
+<tr>
+<td>FillOpacity</td>
+<td>Fill opacity</td>
 </tr>
 <tr>
 <td>FitToPage</td>
@@ -460,6 +564,10 @@ The following table contains the default name and value details used in the SfPd
 <td>Free text</td>
 </tr>
 <tr>
+<td>FreeTextCallout</td>
+<td>Text Callout</td>
+</tr>
+<tr>
 <td>FreeTextEditorPlaceHolder</td>
 <td>Text…</td>
 </tr>
@@ -467,9 +575,9 @@ The following table contains the default name and value details used in the SfPd
 <td>GoToPage</td>
 <td>Go to Page</td>
 </tr>
-<tr> 
-<td>GuestUser</td> 
-<td>Guest User</td> 
+<tr>
+<td>GuestUser</td>
+<td>Guest User</td>
 </tr>
 <tr>
 <td>Help</td>
@@ -498,6 +606,10 @@ The following table contains the default name and value details used in the SfPd
 <tr>
 <td>ImportSourceOpenFailed</td>
 <td>Unable to open the source PDF for import. The file may be corrupt or require a password.</td>
+</tr>
+<tr>
+<td>IncludeText</td>
+<td>Include Text</td>
 </tr>
 <tr>
 <td>Ink</td>
@@ -536,24 +648,44 @@ The following table contains the default name and value details used in the SfPd
 <td>Can't open an encrypted document. The password is invalid.</td>
 </tr>
 <tr>
+<td>IssuerName</td>
+<td>Issuer Name</td>
+</tr>
+<tr>
 <td>Key</td>
 <td>Key</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Label</td>
+</tr>
+<tr>
+<td>LastChecked</td>
+<td>Last Checked</td>
 </tr>
 <tr>
 <td>Line</td>
 <td>Line</td>
 </tr>
 <tr>
-<td>MarkForRedaction</td>
-<td>Mark for Redaction</td>
+<td>Location</td>
+<td>Location</td>
 </tr>
-<tr> 
-<td>MarkPageRange</td> 
-<td>Mark page range</td> 
+<tr>
+<td>LocationHint</td>
+<td>Enter the signing location</td>
+</tr>
+<tr>
+<td>MarkPageRange</td>
+<td>Mark page range</td>
 </tr>
 <tr>
 <td>MatchCase</td>
 <td>Match Case</td>
+</tr>
+<tr>
+<td>Message</td>
+<td>Message</td>
 </tr>
 <tr>
 <td>More</td>
@@ -572,16 +704,20 @@ The following table contains the default name and value details used in the SfPd
 <td>More Options</td>
 </tr>
 <tr>
+<td>Name</td>
+<td>Name</td>
+</tr>
+<tr>
+<td>NameHint</td>
+<td>Enter the signer name</td>
+</tr>
+<tr>
 <td>NewParagraph</td>
 <td>New Paragraph</td>
 </tr>
 <tr>
 <td>NextPage</td>
 <td>Next page</td>
-</tr>
-<tr> 
-<td>NoBookmark</td> 
-<td>No Bookmark</td> 
 </tr>
 <tr>
 <td>NoBookmarks</td>
@@ -591,9 +727,13 @@ The following table contains the default name and value details used in the SfPd
 <td>NoColor</td>
 <td>No Color</td>
 </tr>
-<tr> 
-<td>NoComments</td> 
-<td>No Comments available</td> 
+<tr>
+<td>NoComments</td>
+<td>No Comments available</td>
+</tr>
+<tr>
+<td>NoDigitalSignaturesFound</td>
+<td>No digital signatures found</td>
 </tr>
 <tr>
 <td>NoMatchesWereFoundToastMessage</td>
@@ -608,16 +748,40 @@ The following table contains the default name and value details used in the SfPd
 <td>No outline</td>
 </tr>
 <tr>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr>
+<td>NotAvailable</td>
+<td>Not available</td>
+</tr>
+<tr>
 <td>Note</td>
 <td>Note</td>
 </tr>
-<tr> 
+<tr>
 <td>OddPagesOnly</td>
-<td>Odd pages only</td> 
+<td>Odd pages only</td>
+</tr>
+<tr>
+<td>OpenOutlineHint</td>
+<td>Opens Outline</td>
 </tr>
 <tr>
 <td>OpenPageOrganizerHint</td>
 <td>Opens Page Organizer</td>
+</tr>
+<tr>
+<td>OpenPageThumbnailHint</td>
+<td>Opens Page Thumbnail</td>
+</tr>
+<tr>
+<td>Organization</td>
+<td>Organization</td>
+</tr>
+<tr>
+<td>OrganizationalUnit</td>
+<td>Organization Unit</td>
 </tr>
 <tr>
 <td>OrganizePages</td>
@@ -784,12 +948,24 @@ The following table contains the default name and value details used in the SfPd
 <td>A page source document is no longer available.</td>
 </tr>
 <tr>
+<td>PageThumbnails</td>
+<td>Page Thumbnails</td>
+</tr>
+<tr>
 <td>PageUndoFailed</td>
 <td>Unable to undo the latest Page Organizer operation.</td>
 </tr>
 <tr>
 <td>PageUndoUnavailable</td>
 <td>No Page Organizer operation is available to undo.</td>
+</tr>
+<tr>
+<td>Reason</td>
+<td>Reason</td>
+</tr>
+<tr>
+<td>ReasonHint</td>
+<td>Enter the reason for signing</td>
 </tr>
 <tr>
 <td>RotateLeft</td>
@@ -848,6 +1024,126 @@ The following table contains the default name and value details used in the SfPd
 <td>{0} of {1} pages selected</td>
 </tr>
 <tr>
+<td>SerialNumber</td>
+<td>Serial Number</td>
+</tr>
+<tr>
+<td>Sign</td>
+<td>Sign</td>
+</tr>
+<tr>
+<td>SignHint</td>
+<td>Applies the digital signature to the document</td>
+</tr>
+<tr>
+<td>SignatureAlgorithm</td>
+<td>Signature Algorithm</td>
+</tr>
+<tr>
+<td>SignatureDetails</td>
+<td>Signature Details</td>
+</tr>
+<tr>
+<td>SignatureInvalidHeading</td>
+<td>Signature is INVALID.</td>
+</tr>
+<tr>
+<td>SignatureIsInvalid</td>
+<td>Signature is invalid</td>
+</tr>
+<tr>
+<td>SignatureIsValid</td>
+<td>Signature is valid</td>
+</tr>
+<tr>
+<td>SignatureModeTabsDescription</td>
+<td>Signature mode tabs</td>
+</tr>
+<tr>
+<td>SignatureModeTabsHint</td>
+<td>Swipe left or right to change the signature mode</td>
+</tr>
+<tr>
+<td>SignatureStatusInvalid</td>
+<td>The document has been digitally signed and at least one signature is invalid.</td>
+</tr>
+<tr>
+<td>SignatureStatusInvalidModified</td>
+<td>The document has been digitally signed, but it has been modified since it was signed and at least one signature is invalid.</td>
+</tr>
+<tr>
+<td>SignatureStatusUnknown</td>
+<td>The document has been digitally signed and at least one signature has problem.</td>
+</tr>
+<tr>
+<td>SignatureStatusValid</td>
+<td>The document has been digitally signed and all the signatures are valid.</td>
+</tr>
+<tr>
+<td>SignatureUnknownHeading</td>
+<td>Signature validity is UNKNOWN</td>
+</tr>
+<tr>
+<td>SignatureValidHeading</td>
+<td>Signature is VALID</td>
+</tr>
+<tr>
+<td>SignatureValidHeadingWithSigner</td>
+<td>Signature is VALID, signed by {0}</td>
+</tr>
+<tr>
+<td>SignatureValidationTitle</td>
+<td>Signature Validation Status</td>
+</tr>
+<tr>
+<td>SignatureValidityUnknown</td>
+<td>Signature validity is unknown</td>
+</tr>
+<tr>
+<td>SignedBy</td>
+<td>Signed by</td>
+</tr>
+<tr>
+<td>SignedOn</td>
+<td>Signed on: {0}</td>
+</tr>
+<tr>
+<td>SignerIdentityNotAvailable</td>
+<td>Signer identity is not available</td>
+</tr>
+<tr>
+<td>SignerIdentityUnknownTrust</td>
+<td>The signer's identity is unknown because it has not been included in your list of trusted certificates and none of its parent certificates are trusted certificates.</td>
+</tr>
+<tr>
+<td>SignerIdentityValid</td>
+<td>The signer's identity is valid and trusted.</td>
+</tr>
+<tr>
+<td>SigningCertificateRequired</td>
+<td>A certificate or signing provider is required.</td>
+</tr>
+<tr>
+<td>SigningFailed</td>
+<td>Signing Failed</td>
+</tr>
+<tr>
+<td>SubjectName</td>
+<td>Subject Name</td>
+</tr>
+<tr>
+<td>Thumbnail</td>
+<td>Page Thumbnail</td>
+</tr>
+<tr>
+<td>Thumbprint</td>
+<td>Thumbprint</td>
+</tr>
+<tr>
+<td>Title</td>
+<td>Title</td>
+</tr>
+<tr>
 <td>TotalPages</td>
 <td>Total {0} pages</td>
 </tr>
@@ -856,12 +1152,32 @@ The following table contains the default name and value details used in the SfPd
 <td>Total {0} pages</td>
 </tr>
 <tr>
+<td>Unknown</td>
+<td>Unknown</td>
+</tr>
+<tr>
 <td>UnsavedChanges</td>
 <td>Unsaved changes</td>
 </tr>
 <tr>
 <td>UnsavedChangesMessage</td>
 <td>You have unsaved page organizer changes. Discard them and close?</td>
+</tr>
+<tr>
+<td>UnsignedSignatureField</td>
+<td>Unsigned signature field</td>
+</tr>
+<tr>
+<td>UnsignedSignatureFields</td>
+<td>Unsigned Signature Fields</td>
+</tr>
+<tr>
+<td>ValidFrom</td>
+<td>Valid From</td>
+</tr>
+<tr>
+<td>ValidTo</td>
+<td>Valid To</td>
 </tr>
 <tr>
 <td>of</td>
@@ -887,9 +1203,9 @@ The following table contains the default name and value details used in the SfPd
 <td>Outline</td>
 <td>Outline</td>
 </tr>
-<tr> 
-<td>OutlineColor</td> 
-<td>Outline color</td> 
+<tr>
+<td>OutlineColor</td>
+<td>Outline color</td>
 </tr>
 <tr>
 <td>Page</td>
@@ -959,11 +1275,11 @@ The following table contains the default name and value details used in the SfPd
 <td>RedactArea</td>
 <td>Redact area</td>
 </tr>
-<tr> 
-<td>RedactedAreaFillColor</td> 
-<td>Redacted area fill color</td> 
+<tr>
+<td>RedactedAreaFillColor</td>
+<td>Redacted area fill color</td>
 </tr>
-<tr> 
+<tr>
 <td>Redaction</td>
 <td>Redaction</td>
 </tr>
@@ -973,7 +1289,7 @@ The following table contains the default name and value details used in the SfPd
 </tr>
 <tr>
 <td>RedactionProperties</td>
-<td>Redaction properties</td> 
+<td>Redaction properties</td>
 </tr>
 <tr>
 <td>RedactionSeparator</td>
@@ -1035,9 +1351,9 @@ The following table contains the default name and value details used in the SfPd
 <td>Signature</td>
 <td>Signature</td>
 </tr>
-<tr> 
-<td>SpecificPage</td> 
-<td>Specific page</td> 
+<tr>
+<td>SpecificPage</td>
+<td>Specific page</td>
 </tr>
 <tr>
 <td>Square</td>
@@ -1104,10 +1420,6 @@ The following table contains the default name and value details used in the SfPd
 <td>Type</td>
 </tr>
 <tr>
-<td>Type your signature</td>
-<td>Type your signature</td>
-</tr>
-<tr>
 <td>TypeSignaturePlaceHolder</td>
 <td>Type your signature</td>
 </tr>
@@ -1122,10 +1434,6 @@ The following table contains the default name and value details used in the SfPd
 <tr>
 <td>Upload</td>
 <td>Upload</td>
-</tr>
-<tr>
-<td>Upload an image</td>
-<td>Upload an image</td>
 </tr>
 <tr>
 <td>UploadImage</td>
