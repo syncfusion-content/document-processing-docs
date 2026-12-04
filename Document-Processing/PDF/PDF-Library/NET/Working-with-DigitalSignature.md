@@ -26,7 +26,7 @@ Signing and validation run in managed .NET code on Windows, Linux, macOS, and Do
 * Install the [Syncfusion.Pdf.Net.Core](https://www.nuget.org/packages/Syncfusion.Pdf.Net.Core/) NuGet package for .NET (Core) projects, or [Syncfusion.Pdf.WinForms](https://www.nuget.org/packages/Syncfusion.Pdf.WinForms/) / [Syncfusion.Pdf.Wpf](https://www.nuget.org/packages/Syncfusion.Pdf.Wpf/) for Windows-specific projects. See [NuGet packages required](https://help.syncfusion.com/document-processing/pdf/pdf-library/net/nuget-packages-required) for the full list.
 * To sign, you need a certificate with a private key, either a PFX file or a key held by an external signer.
 * For timestamps, LTV, online revocation checks, and online trusted lists, the application needs network access to the timestamp authority, OCSP responders, CRL distribution points, and trusted-list URLs. For offline environments, see [Load trusted lists offline](#load-trusted-lists-offline), [External OCSP and CRL data](#external-ocsp-and-crl-data-for-pdf-signature-validation), and [Create offline LTV](#create-offline-ltv-using-document-security-store-data).
-* [Register a license key](https://help.syncfusion.com/document-processing/licensing/overview) in your application. See [Adding multiple signatures to a PDF document](#adding-multiple-signatures-to-a-pdf-document).
+* Register a valid Syncfusion<sup>&reg;</sup> license key in your application before you use the library. For details, see [Licensing overview](https://help.syncfusion.com/document-processing/licensing/overview).
 
 ## Supported signature levels (PAdES)
 
@@ -4905,7 +4905,7 @@ Next
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Validate-the-digitally-signed-PDF-signature/.NET).
 
-## Understand validation results
+## Understand signature validation results
 
 The [PdfSignatureValidationResult](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureValidationResult.html) class returned by `ValidateSignature` and `ValidateSignatures` exposes the following properties.
 
@@ -5381,7 +5381,7 @@ End If
 
 {% endtabs %}
 
-N> Successful loading does not mean a certificate is trusted. Inspect `PdfTrustedListValidationResult.Status`, `Service`, `Path`, and `Log`. Certificate trust alone proves neither PDF signature validity nor qualified electronic signature status.
+N> Successful loading does not mean a certificate is trusted. Inspect `PdfTrustedListValidationResult.IsTrusted`, `IsQualified`, `TrustedService`, `CertificatePath`, `Errors`, and `Warnings`. Certificate trust alone proves neither PDF signature validity nor qualified electronic signature status.
 
 
 ### Load trusted lists offline
@@ -5559,7 +5559,7 @@ End If
 
 {% endtabs %}
 
-N> List downloads and revocation checks have separate settings. This example disables both online list fetching and online revocation requests; it does not skip revocation checking. Missing revocation information does not prove that a certificate has not been revoked. Inspect path statuses and logs before accepting the result.
+N> This example disables only online list fetching. Trusted-list validation does not check certificate revocation. To check revocation offline, use [Validate using caller-supplied certificates and revocation data](#validate-using-caller-supplied-certificates-and-revocation-data). Inspect `CertificatePath`, `Errors`, and `Warnings` before accepting the result.
 
 
 ### Use trusted lists during PDF signature validation

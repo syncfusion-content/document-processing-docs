@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Resolve SkiaSharp Build Issues in .NET 11 WASM | Syncfusion
-description: Learn how to build the Blazor PDF Viewer on .NET 11 by upgrading the SkiaSharp packages to 4.156.0 and including the required native static libraries.
+description: Learn how to build the Blazor PDF Viewer on .NET 11 by upgrading the SkiaSharp packages to 4.157.0 and including the required native static libraries.
 platform: document-processing
 control: SfPdfViewer
 documentation: ug
@@ -9,20 +9,20 @@ documentation: ug
 
 # Resolve SkiaSharp Build Issues in .NET 11 Blazor WebAssembly
 
-Currently, SkiaSharp does not officially support .NET 11. In addition, Syncfusion<sup style="font-size:70%">&reg;</sup> uses the older SkiaSharp 4.150.1 packages. As a workaround, the Blazor WebAssembly sample can be built and run successfully by manually upgrading the SkiaSharp packages to 4.156.0.
+Currently, SkiaSharp does not officially support .NET 11. In addition, Syncfusion<sup style="font-size:70%">&reg;</sup> uses the older SkiaSharp 4.150.1 packages. As a workaround, the Blazor WebAssembly sample can be built and run successfully by manually upgrading the SkiaSharp packages to 4.157.0.
 
 This workaround enables the Blazor WebAssembly sample to work with .NET 11 until official .NET 11 support is provided by the SkiaSharp team.
 
 ## Upgrade the SkiaSharp packages
 
-Upgrade the following SkiaSharp packages to version `4.156.0` in your project.
+Upgrade the following SkiaSharp packages to version `4.157.0` in your project.
 
 {% tabs %}
 {% highlight xml tabtitle=".csproj" %}
 
-<PackageReference Include="SkiaSharp.HarfBuzz" Version="4.156.0" />
-<PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.156.0" />
-<PackageReference Include="SkiaSharp.Views.Blazor" Version="4.156.0" />
+<PackageReference Include="SkiaSharp.HarfBuzz" Version="4.157.0" />
+<PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.157.0" />
+<PackageReference Include="SkiaSharp.Views.Blazor" Version="4.157.0" />
 
 {% endhighlight %}
 {% endtabs %}
@@ -32,16 +32,16 @@ Alternatively, you can use the following package manager commands.
 {% tabs %}
 {% highlight C# tabtitle="Package Manager" %}
 
-Install-Package SkiaSharp.HarfBuzz -Version 4.156.0
-Install-Package SkiaSharp.NativeAssets.Linux -Version 4.156.0
-Install-Package SkiaSharp.Views.Blazor -Version 4.156.0
+Install-Package SkiaSharp.HarfBuzz -Version 4.157.0
+Install-Package SkiaSharp.NativeAssets.Linux -Version 4.157.0
+Install-Package SkiaSharp.Views.Blazor -Version 4.157.0
 
 {% endhighlight %}
 {% highlight c# tabtitle=".NET CLI" %}
 
-dotnet add package SkiaSharp.HarfBuzz -v 4.156.0
-dotnet add package SkiaSharp.NativeAssets.Linux -v 4.156.0
-dotnet add package SkiaSharp.Views.Blazor -v 4.156.0
+dotnet add package SkiaSharp.HarfBuzz -v 4.157.0
+dotnet add package SkiaSharp.NativeAssets.Linux -v 4.157.0
+dotnet add package SkiaSharp.Views.Blazor -v 4.157.0
 dotnet restore
 
 {% endhighlight %}
