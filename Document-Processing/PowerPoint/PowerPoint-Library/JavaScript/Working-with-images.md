@@ -18,6 +18,7 @@ The [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/java
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation, SlideLayoutType } from '@syncfusion/ej2-pptx';
+
 // pictureBytes is a base64 string of a PNG, JPEG, or GIF image.
 let pictureBytes = '/9j/4AAQSkZJRgABAQEAkACQAAD/4....QB//Z';
 // Creates an instance of Presentation.
@@ -57,7 +58,7 @@ The following code example demonstrates how to replace an existing image in a sl
 {% tabs %}
 {% highlight js tabtitle="TypeScript" %}
 
-import { Presentation, PictureShape } from '@syncfusion/ej2-pptx';
+import { Presentation, Picture } from '@syncfusion/ej2-pptx';
 
 // data is a Uint8Array or Base64 string of an existing .pptx file.
 // newImageBytes is a base64 string of a PNG, JPEG, or GIF image.
@@ -67,7 +68,7 @@ let pptxDoc = await Presentation.open(data);
 // Retrieves the first slide from the Presentation.
 let slide = pptxDoc.slides[0];
 // Gets the picture from the slide.
-let picture = slide.shapes[4] as PictureShape;
+let picture = slide.shapes[4] as Picture;
 // Replaces the existing embedded image with the new image.
 picture.replaceImageData({ data: newImageBytes });
 // Saves the Presentation to the file system.
@@ -98,14 +99,15 @@ You can remove an image from a slide by passing its instance to `slide.shapes.re
 {% tabs %}
 {% highlight js tabtitle="TypeScript" %}
 
-import { Presentation, PictureShape } from '@syncfusion/ej2-pptx';
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file.
+import { Presentation, Picture } from '@syncfusion/ej2-pptx';
+
+// data is a Uint8Array or Base64 string of an existing .pptx file.
 // Opens an existing PowerPoint Presentation.
 let pptxDoc = await Presentation.open(data);
 // Retrieves the first slide from the Presentation.
 let slide = pptxDoc.slides[0];
 // Gets the picture from the slide.
-let picture = slide.shapes[4] as PictureShape;
+let picture = slide.shapes[4] as Picture;
 // Removes the picture from the slide.
 slide.shapes.remove(picture);
 // Saves the Presentation to the file system.
@@ -113,8 +115,7 @@ await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file.
-
+// data is a Uint8Array or Base64 string of an existing .pptx file.
 // Opens an existing PowerPoint Presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Retrieves the first slide from the Presentation.

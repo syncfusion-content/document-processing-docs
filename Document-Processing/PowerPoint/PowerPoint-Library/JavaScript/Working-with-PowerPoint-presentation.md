@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Working with PowerPoint Presentation in JavaScript PowerPoint | Syncfusion
-description: Learn how to read and modify the built-in document properties and add, access, and update the custom document properties of a PowerPoint presentation using the Syncfusion JavaScript PowerPoint Library.
+title: PowerPoint Presentation Properties in JavaScript | Syncfusion
+description: Learn how to read and modify built-in and custom document properties of a PowerPoint presentation using Syncfusion JavaScript PowerPoint Library.
 platform: document-processing
 control: PowerPoint
 documentation: ug
@@ -85,30 +85,26 @@ The following code example demonstrates how to open an existing presentation and
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array, ArrayBuffer, or base64 string of an .pptx file.
+// data is a Uint8Array or Base64 string of an .pptx file.
 // Loads or opens a PowerPoint presentation.
 let pptxDoc = await Presentation.open(data);
-
 // Reads the built-in document properties.
 // Absence is undefined, not an inherited default.
 let title = pptxDoc.builtInProperties.get('title');
 let author = pptxDoc.builtInProperties.get('creator');
-
 // Saves the presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
-// data is a Uint8Array, ArrayBuffer, or base64 string of an .pptx file.
+// data is a Uint8Array or Base64 string of an .pptx file.
 // Loads or opens a PowerPoint presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
-
 // Reads the built-in document properties.
 // Absence is undefined, not an inherited default.
 var title = pptxDoc.builtInProperties.get('title');
 var author = pptxDoc.builtInProperties.get('creator');
-
 // Saves the presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
@@ -126,30 +122,26 @@ The following code example demonstrates how to modify the built-in document prop
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array, ArrayBuffer, or base64 string of an .pptx file.
+// data is a Uint8Array or Base64 string of an .pptx file.
 // Loads or opens a PowerPoint presentation.
 let pptxDoc = await Presentation.open(data);
-
 // Modifies the built-in document properties.
 pptxDoc.builtInProperties.set('category', 'Sales reports');
 pptxDoc.builtInProperties.set('Company', 'Northwind traders');
 pptxDoc.builtInProperties.set('modified', new Date());
-
 // Saves the modified presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
-// data is a Uint8Array, ArrayBuffer, or base64 string of an .pptx file.
+// data is a Uint8Array or Base64 string of an .pptx file.
 // Loads or opens a PowerPoint presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
-
 // Modifies the built-in document properties.
 pptxDoc.builtInProperties.set('category', 'Sales reports');
 pptxDoc.builtInProperties.set('Company', 'Northwind traders');
 pptxDoc.builtInProperties.set('modified', new Date());
-
 // Saves the modified presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
@@ -177,11 +169,9 @@ import { Presentation } from '@syncfusion/ej2-pptx';
 
 // Creates a new PowerPoint presentation.
 let pptxDoc = Presentation.create();
-
 // Adds custom document properties.
 pptxDoc.customProperties.add('PropertyA', '@!123');
 pptxDoc.customProperties.add('PropertyB', 'B');
-
 // Saves the presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
@@ -190,11 +180,9 @@ await pptxDoc.save('Output.pptx');
 
 // Creates a new PowerPoint presentation.
 var pptxDoc = ej.pptx.Presentation.create();
-
 // Adds custom document properties.
 pptxDoc.customProperties.add('PropertyA', '@!123');
 pptxDoc.customProperties.add('PropertyB', 'B');
-
 // Saves the presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
@@ -212,42 +200,34 @@ The following code example demonstrates how to access, modify, and remove an exi
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array, ArrayBuffer, or base64 string of an .pptx file.
+// data is a Uint8Array or Base64 string of an .pptx file.
 // Loads or opens a PowerPoint presentation.
 let pptxDoc = await Presentation.open(data);
-
 // Checks and reads an existing custom document property.
 if (pptxDoc.customProperties.contains('PropertyA')) {
   let property = pptxDoc.customProperties.get('PropertyA');
 }
-
 // Updates the value of an existing custom document property.
 pptxDoc.customProperties.set('PropertyA', 'Hello world');
-
 // Removes a custom document property.
 pptxDoc.customProperties.remove('PropertyB');
-
 // Saves the modified presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
-// data is a Uint8Array, ArrayBuffer, or base64 string of an .pptx file.
+// data is a Uint8Array or Base64 string of an .pptx file.
 // Loads or opens a PowerPoint presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
-
 // Checks and reads an existing custom document property.
 if (pptxDoc.customProperties.contains('PropertyA')) {
   var property = pptxDoc.customProperties.get('PropertyA');
 }
-
 // Updates the value of an existing custom document property.
 pptxDoc.customProperties.set('PropertyA', 'Hello world');
-
 // Removes a custom document property.
 pptxDoc.customProperties.remove('PropertyB');
-
 // Saves the modified presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
