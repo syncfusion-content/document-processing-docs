@@ -19,6 +19,14 @@ The Blazor Spreadsheet supports keyboard shortcuts for performing clipboard, und
 | <kbd>Ctrl</kbd> + <kbd>U</kbd> | <kbd>⌘</kbd> + <kbd>U</kbd> | Applies or removes underline formatting from the selected cells. |
 | <kbd>Ctrl</kbd> + <kbd>I</kbd> | <kbd>⌘</kbd> + <kbd>I</kbd> | Applies or removes italic formatting from the selected cells. |
 | <kbd>Ctrl</kbd> + <kbd>5</kbd> | <kbd>⌘</kbd> + <kbd>5</kbd> | Applies or removes strikethrough formatting from the selected cells. |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>$</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>$</kbd> | Applies the Currency format to the selected cells. |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>%</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>%</kbd> | Applies the Percentage format to the selected cells. |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>#</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>#</kbd> | Applies the Date format to the selected cells. |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>@</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>@</kbd> | Applies the Time format to the selected cells. |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>!</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>!</kbd> | Applies the Number format to the selected cells. |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>^</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>^</kbd> | Applies the Scientific format to the selected cells. |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>~</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>~</kbd> | Applies the General format to the selected cells. |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>&</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>&</kbd> | Applies an outline border to the selected cells. |
 
 <b>Autofill</b>
 
@@ -51,6 +59,19 @@ The Blazor Spreadsheet supports keyboard shortcuts for performing clipboard, und
 | <kbd>Ctrl</kbd> + <kbd>Space</kbd> | <kbd>⌘</kbd> + <kbd>Space</kbd> | Selects the active column. |
 | <kbd>Shift</kbd> + <kbd>Space</kbd> | <kbd>⇧</kbd> + <kbd>Space</kbd> | Selects the active row. |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>Space</kbd> | Selects all cells in the worksheet. |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Up Arrow</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>Up Arrow</kbd> | Extends the selection to the edge of the current data region in the up direction. The active cell remains fixed. |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Down Arrow</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>Down Arrow</kbd> | Extends the selection to the edge of the current data region in the down direction. The active cell remains fixed. |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Left Arrow</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>Left Arrow</kbd> | Extends the selection to the edge of the current data region in the left direction. The active cell remains fixed. |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Right Arrow</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>Right Arrow</kbd> | Extends the selection to the edge of the current data region in the right direction. The active cell remains fixed. |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Home</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>Home</kbd> | Extends the selection from the active cell to the beginning of the worksheet. |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>End</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>End</kbd> | Extends the selection from the active cell to the last used cell. |
+
+<b>Rows and Columns</b>
+
+| Windows | MAC | Actions |
+|-----|----- | -----|
+| <kbd>Ctrl</kbd> + <kbd>9</kbd> | <kbd>⌘</kbd> + <kbd>9</kbd> | Hides the selected rows. |
+| <kbd>Ctrl</kbd> + <kbd>0</kbd> | <kbd>⌘</kbd> + <kbd>0</kbd> | Hides the selected columns. |
 
 <b>Navigation</b>
 
@@ -103,6 +124,8 @@ The Blazor Spreadsheet supports keyboard shortcuts for performing clipboard, und
 | Windows | MAC | Actions |
 |-----|----- | -----|
 | <kbd>Shift</kbd> + <kbd>F11</kbd> | <kbd>Shift</kbd> + <kbd>F11</kbd> | Adds a new worksheet. |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Page Up</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>Page Up</kbd> | Moves to the previous visible worksheet. Ignored while a cell is in edit mode. |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Page Down</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>Page Down</kbd> | Moves to the next visible worksheet. Ignored while a cell is in edit mode. |
 
 <b>Filtering</b>
 
