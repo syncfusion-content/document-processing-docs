@@ -53,6 +53,23 @@ spreadsheet.DeleteNamedRange(name);
 {% endhighlight %}
 {% endtabs %}
 
+## Formula Auto-Completion
+
+SfSpreadsheet provides Formula Auto-Completion to assist users when entering formulas in both the Formula Bar and in-cell editing. When you type `=` followed by characters, a suggestion popup displays matching built-in functions and defined named ranges.
+
+### Enable or disable formula auto-completion
+
+Formula Auto-Completion is enabled by default. You can enable or disable it by setting the `AllowFormulaAutoComplete` boolean property on `SfSpreadsheet`.
+
+{% tabs %}
+{% highlight c# %}
+// Disable Formula Auto-Completion
+spreadsheet.AllowFormulaAutoComplete = false;
+{% endhighlight %}
+{% endtabs %}
+
+![Formula Auto Completion](images/formula-auto-completion.gif)
+
 ## ExcelLikeComputations
 
 To make formula computations match Microsoft Excel's behavior, set the bool property [ExcelLikeComputations](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.CellGrid.FormulaEngine.html#Syncfusion_UI_Xaml_CellGrid_FormulaEngine_ExcelLikeComputations) is set to true.
