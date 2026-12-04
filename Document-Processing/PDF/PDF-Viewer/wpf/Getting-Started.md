@@ -230,5 +230,5 @@ N>[View Sample in GitHub.](https://github.com/SyncfusionExamples/WPF-PDFViewer-E
 
 ## See Also
 - [Viewing PDF Files](./viewing-pdf-files)
-- [Themes](./Themes)
+- [Themes](./themes)
 
