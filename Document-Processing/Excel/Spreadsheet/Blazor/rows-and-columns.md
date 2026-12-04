@@ -296,7 +296,7 @@ Using the [DeleteColumnAsync()](https://help.syncfusion.com/cr/blazor/Syncfusion
 
 N> When the sheet is protected, deleting rows is available only when the **Delete Rows** permission is enabled, and deleting columns is available only when the **Delete Columns** permission is enabled in the **Protect Sheet** dialog. For more information, see [Protection](../protection).
 
-![Hide Headers option](images/delete-row-and-column.gif)
+![Delete](images/delete-row-and-column.gif)
 
 ## Hide and Show
 
