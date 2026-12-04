@@ -18,17 +18,17 @@ The ribbon is available when the `Toolbar` module is injected and `enableToolbar
 
 To enable the ribbon, inject the `Toolbar` module and add the dependent component styles from the **../node_modules/@syncfusion** package folder.
 
-```css
+```
 @import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 ```
 
 The following code shows how to enable the ribbon in the PPTX Editor.
 
-```html
+```
 <div id="pptx-editor"></div>
 ```
 
-```ts
+```
 import { PptxEditor, Toolbar } from '@syncfusion/ej2-pptxeditor';
 
 PptxEditor.Inject(Toolbar);
@@ -48,11 +48,11 @@ The PPTX Editor provides two ribbon layouts:
 
 The following code shows how to configure the Classic ribbon layout.
 
-```html
+```
 <div id="pptx-editor"></div>
 ```
 
-```ts
+```
 import { PptxEditor, Toolbar } from '@syncfusion/ej2-pptxeditor';
 
 PptxEditor.Inject(Toolbar);
@@ -66,7 +66,7 @@ pptxEditor.appendTo('#pptx-editor');
 
 You can also switch the layout after the component is created:
 
-```ts
+```
 pptxEditor.ribbonLayout = 'Simplified';
 pptxEditor.dataBind();
 ```
@@ -93,7 +93,7 @@ The PPTX Editor provides the `showRibbonTab` and `hideRibbonTab` APIs to control
 
 The following code example demonstrates how to show or hide an existing ribbon tab using a built-in RibbonTabId or a custom tab ID.
 
-```ts
+```
 import { RibbonTabId } from '@syncfusion/ej2-pptxeditor';
 
 // Show the View tab.
@@ -108,7 +108,7 @@ pptxEditor.hideRibbonTab('custom_tab');
 
 `disableRibbonTab` keeps the tab header visible but not selectable. `enableRibbonTab` makes it selectable again.
 
-```ts
+```
 pptxEditor.disableRibbonTab(RibbonTabId.SlideShow);
 pptxEditor.enableRibbonTab(RibbonTabId.SlideShow);
 ```
@@ -117,11 +117,11 @@ pptxEditor.enableRibbonTab(RibbonTabId.SlideShow);
 
 `addRibbonTab` inserts a `RibbonTabInfo` tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab. Invoke the method from a button click handler or any custom action after the PPTX Editor instance is available.
 
-```html
+```
 <div id="pptx-editor"></div>
 ```
 
-```ts
+```
 import { PptxEditor, RibbonTabId, Toolbar } from '@syncfusion/ej2-pptxeditor';
 
 PptxEditor.Inject(Toolbar);
@@ -172,7 +172,7 @@ The PPTX Editor provides the `showRibbonGroup` and `hideRibbonGroup` APIs to sho
 
 The following code example demonstrates how to show or hide a built-in or custom ribbon group:
 
-```ts
+```
 import { RibbonGroupId } from '@syncfusion/ej2-pptxeditor';
 
 // Show the Home Font group.
@@ -187,7 +187,7 @@ pptxEditor.hideRibbonGroup('custom_group');
 
 `disableRibbonGroup` and `enableRibbonGroup` leave the group visible and change whether its commands can be used.
 
-```ts
+```
 pptxEditor.disableRibbonGroup(RibbonGroupId.Clipboard);
 pptxEditor.enableRibbonGroup(RibbonGroupId.Clipboard);
 ```
@@ -196,11 +196,11 @@ pptxEditor.enableRibbonGroup(RibbonGroupId.Clipboard);
 
 The PPTX Editor provides the `addRibbonGroup` API to add a custom ribbon group to a tab. Specify an existing group ID as the third argument to insert the group before it. If not provided, the group is appended to the end of the tab.
 
-```html
+```
 <div id="pptx-editor"></div>
 ```
 
-```ts
+```
 import { PptxEditor, RibbonGroupId, RibbonTabId, Toolbar } from '@syncfusion/ej2-pptxeditor';
 
 PptxEditor.Inject(Toolbar);
@@ -244,7 +244,7 @@ The PPTX Editor provides the `showRibbonItem` and `hideRibbonItem` APIs to show 
 
 The following code example demonstrates how to show or hide a ribbon item:
 
-```ts
+```
 import { RibbonItemId } from '@syncfusion/ej2-pptxeditor';
 
 // Show Copy.
@@ -259,7 +259,7 @@ pptxEditor.hideRibbonItem('custom_item');
 
 ### Enable or disable an item
 
-```ts
+```
 import { RibbonItemId } from '@syncfusion/ej2-pptxeditor';
 
 // Enable Copy.
@@ -278,11 +278,11 @@ Disabling a ribbon item does not change the matching editor property. `disableRi
 
 The PPTX Editor provides the `addRibbonItem` API, which allows you to add a custom ribbon item to a group using a `RibbonItemInfo` configuration. You can specify an existing item ID as the third argument to insert the new item before that item. If the third argument is not provided, the item is added to the end of the group. The new item is added to the group's first collection.
 
-```html
+```
 <div id="pptx-editor"></div>
 ```
 
-```ts
+```
 import { PptxEditor, RibbonGroupId, RibbonItemId, Toolbar } from '@syncfusion/ej2-pptxeditor';
 
 PptxEditor.Inject(Toolbar);
@@ -316,13 +316,13 @@ Custom items added with this method are buttons. The built-in ribbon uses combo 
 
 The ribbon is rendered only when the `Toolbar` module is injected and `enableToolbar` is `true`. Set `enableToolbar` to `false` and call `dataBind()` to remove it. Set it back to `true` to show it again.
 
-```html
+```
 <button id="disable-ribbon">Disable ribbon</button>
 <button id="enable-ribbon">Enable ribbon</button>
 <div id="pptx-editor"></div>
 ```
 
-```ts
+```
 import { PptxEditor, Toolbar } from '@syncfusion/ej2-pptxeditor';
 
 PptxEditor.Inject(Toolbar);
