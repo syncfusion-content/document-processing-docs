@@ -9,9 +9,9 @@ keywords: Skills, AI Assistants, PPTX Editor SDK, Agent Skills
 
 # PPTX Editor SDK Agent Skills for AI Assistants
 
-**Syncfusion PPTX Editor SDK Skills** are packaged reference knowledge that lets AI assistants such as GitHub Copilot, Code Studio, Cursor, and Claude write correct code for the Syncfusion<sup style="font-size:70%">&reg;</sup> PPTX Editor SDK. With the skills installed, the assistant can help you embed a slide editor in your app, configure its ribbon and shortcuts, and wire up printing without guessing at API names.
+This guide explains how to install and use **Syncfusion<sup style="font-size:70%">&reg;</sup> PPTX Editor SDK Skills**, a curated knowledge package that helps AI assistants such as GitHub Copilot, Cursor, Claude, and Syncfusion Code Studio generate accurate, framework-specific PPTX Editor code. In addition to code generation, these skills enable assistants to understand Syncfusion APIs, recommended implementation patterns, and platform-specific configuration requirements.
 
-Without this grounding, assistants often invent properties or mix up framework syntax. The skills anchor the assistant to the real PPTX Editor APIs, supported features, and setup steps for each of the following platforms:
+By providing AI assistants with authoritative Syncfusion<sup style="font-size:70%">&reg;</sup> PPTX Editor SDK knowledge, these skills help reduce inaccurate suggestions, improve code quality, and streamline development workflows. The skill pack includes dedicated support for React, Angular, ASP.NET Core, ASP.NET MVC, JavaScript, and Vue applications, ensuring that generated solutions align with supported Syncfusion features and best practices.
 
 | Framework  | Skills |
 |---|---|
@@ -24,16 +24,16 @@ Without this grounding, assistants often invent properties or mix up framework s
 
 ## Prerequisites
 
-Before installing Syncfusion<sup style="font-size:70%">&reg;</sup> PPTX Editor SDK Skills, make sure your machine has the following:
+Before installing Syncfusion<sup style="font-size:70%">&reg;</sup> PPTX Editor SDK Skills, ensure the following tools are available on your machine:
 
-- **[Node.js](https://nodejs.org/en)** (v18 or later) — Needed to run the `npx` commands that install the skills.
-- An AI agent or IDE that works with the Skills CLI, such as VS Code, Syncfusion® Code Studio, or Cursor.
+- **[Node.js](https://nodejs.org/en)** (v18 or later) — Required to run `npx` commands for installing skills.
+- A supported AI agent or IDE that integrates with the Skills CLI (VS Code, Syncfusion® Code Studio, Cursor, etc.)
 
 ## Installation
 
-Install [Syncfusion<sup style="font-size:70%">&reg;</sup> PPTX Editor SDK Skills](https://github.com/syncfusion/pptx-editor-sdk-skills) with any of the commands below. The full Syncfusion<sup style="font-size:70%">&reg;</sup> catalog is also available in the [marketplace](https://skills.sh/syncfusion/).
+Use one of the following commands to install [Syncfusion<sup style="font-size:70%">&reg;</sup> PPTX Editor SDK Skills](https://github.com/syncfusion/pptx-editor-sdk-skills). You can also browse Syncfusion<sup style="font-size:70%">&reg;</sup> skills in the [marketplace](https://skills.sh/syncfusion/).
 
-Run this command to add every PPTX Editor SDK skill in one step:
+To install all PPTX Editor SDK skills at once, use the following command:
 
 {% tabs %}
 {% highlight bash tabtitle="npm" %}
@@ -43,7 +43,7 @@ npx skills add syncfusion/pptx-editor-sdk-skills -y
 {% endhighlight %}
 {% endtabs %}
 
-If you only need one framework, name it with `--skill`. The following example installs the React skill:
+To install a specific platform skill, use the following command (for example, to install PPTX editor React skills):
 
 {% tabs %}
 {% highlight bash tabtitle="npm" %}
@@ -53,7 +53,7 @@ npx skills add syncfusion/pptx-editor-sdk-skills --skill syncfusion-react-pptx-e
 {% endhighlight %}
 {% endtabs %}
 
-To pick skills from a menu instead, run the command without options:
+Choose and install skills interactively from the terminal:
 
 {% tabs %}
 {% highlight bash tabtitle="npm" %}
@@ -63,7 +63,7 @@ npx skills add syncfusion/pptx-editor-sdk-skills
 {% endhighlight %}
 {% endtabs %}
 
-The CLI lists the available skills. Move with the arrow keys, press Space to mark the ones you want, and press Enter to continue.
+The terminal will show a list of available skills. Use the arrow keys to navigate, space bar to select the skills you want, and Enter to confirm.
 
 {% tabs %}
 {% highlight bash tabtitle="npm" %}
@@ -80,7 +80,7 @@ Select skills to install (space to toggle)
 {% endhighlight %}
 {% endtabs %}
 
-Then choose the AI agents that should receive the skills.
+Next, select which AI agent you're using and where to store the skills.
 {% tabs %}
 {% highlight bash tabtitle="npm" %}
 
@@ -101,7 +101,7 @@ Then choose the AI agents that should receive the skills.
 {% endhighlight %}
 {% endtabs %}
 
-Finally, decide whether the skills apply to the current project or to every project (global), and confirm.
+Choose your installation scope (project-level or global), then confirm to complete the installation.
 
 {% tabs %}
 {% highlight bash tabtitle="npm" %}
@@ -116,39 +116,39 @@ Finally, decide whether the skills apply to the current project or to every proj
 {% endhighlight %}
 {% endtabs %}
 
-After installation, the skills are available to your assistant and load on demand in tools such as [Code Studio](https://help.syncfusion.com/code-studio/reference/configure-properties/skills), [Visual Studio Code](https://code.visualstudio.com/docs/copilot/customization/agent-skills), and [Cursor](https://cursor.com/docs/skills).
+This registers the Syncfusion<sup style="font-size:70%">&reg;</sup> skill pack so your AI assistant can automatically load it in supported IDEs such as [Code Studio](https://help.syncfusion.com/code-studio/reference/configure-properties/skills), [Visual Studio Code](https://code.visualstudio.com/docs/copilot/customization/agent-skills), and [Cursor](https://cursor.com/docs/skills).
 
-For details on the CLI itself, see the [Skills CLI documentation](https://skills.sh/docs).
+To learn more about the Skills CLI, refer [here](https://skills.sh/docs).
 
 ## How Syncfusion<sup style="font-size:70%">&reg;</sup> PPTX Editor SDK Agent Skills Work
 
-1. **Matches your request to a skill** - When you ask about the slide editor, the assistant opens the installed Syncfusion<sup style="font-size:70%">&reg;</sup> skill that fits your project or prompt, such as React or ASP.NET Core, and reads its reference files.
-2. **Applies Syncfusion<sup style="font-size:70%">&reg;</sup> conventions** including:
-   - Recommending the npm or NuGet packages that suit the detected project type.
-   - Limiting suggestions to the APIs and patterns documented in the skill references.
-   - Reading the license key from `SyncfusionLicense.txt` or the `SYNCFUSION_LICENSE_KEY` environment variable.
-3. **Writes code for your platform** based on what you ask:
-   - Adds ready-to-use React, Angular, Vue, JavaScript, ASP.NET Core, or ASP.NET MVC code to your project files.
-   - Activates on request phrases such as `"create"`, `"add"`, `"insert"`, `"apply"`, `"code"`, `"snippet"`, `"how to"`, `"show me"`, `"sample"`, or `"example"`.
+1. **Read the relevant skill files and choose modes based on the user's query** - The assistant retrieves component APIs and code patterns from the installed Syncfusion<sup style="font-size:70%">&reg;</sup> Skills, automatically selecting the appropriate platform based on your workspace or prompt.
+2. **Enforces Syncfusion<sup style="font-size:70%">&reg;</sup> best practices** including:
+   - Suggesting the correct NuGet or npm packages based on the detected application type.
+   - Using only APIs and code patterns explicitly present in the skill reference files.
+   - Configuring the Syncfusion<sup style="font-size:70%">&reg;</sup> license key from `SyncfusionLicense.txt` or the `SYNCFUSION_LICENSE_KEY` environment variable.
+3. **Generates platform-specific code** based on the user's intent:
+   - Produces production-ready React, Angular, ASP.NET Core, ASP.NET MVC, JavaScript, or Vue code and inserts it into the user's project files.
+   - Triggered by keywords such as `"create"`, `"add"`, `"insert"`, `"apply"`, `"code"`, `"snippet"`, `"how to"`, `"show me"`, `"sample"`, or `"example"`.
 
 ## Using the AI Assistant
 
-With the skills in place, describe the presentation editing experience you want in plain language. The following prompts show typical requests.
+Once skills are installed, the assistant can generate pptx editor code. Below are some example prompts.
 
 **Example Prompts:**
 
-- "Add a PPTX Editor to my Vue app and open a sample presentation"
-- "How to customize the ribbon tabs in the Angular PPTX editor?"
-- "How to override the default keyboard shortcuts in the React PPTX editor?"
-- "How to print slides from the ASP.NET Core PPTX editor?"
+- "Create a PPTX Editor and load a presentation from a file"
+- "How to customize the ribbon in Angular PPTX editor?"
+- "How to override keyboard shortcuts in React PPTX editor?"
+- "How to print slides in ASP.NET Core PPTX editor?"
 
 ## Skills CLI Commands
 
-Use these commands to maintain your installed Syncfusion<sup style="font-size:70%">&reg;</sup> Agent Skills:
+After installation, manage Syncfusion<sup style="font-size:70%">&reg;</sup> Agent Skills using the following commands:
 
 ### List Skills
 
-Show the skills installed in the current project or globally:
+View all installed skills in your current project or global environment:
 
 {% tabs %}
 {% highlight bash tabtitle="NPM" %}
@@ -160,7 +160,7 @@ npx skills list
 
 ### Remove a Skill
 
-Delete a skill you no longer need:
+Uninstall a specific skill from your environment:
 
 {% tabs %}
 {% highlight bash tabtitle="NPM" %}
@@ -170,11 +170,11 @@ npx skills remove <skill-name>
 {% endhighlight %}
 {% endtabs %}
 
-Replace `<skill-name>` with the skill to delete, for example `syncfusion-vue-pptx-editor`.
+Replace `<skill-name>` with the name of the skill you want to remove (for example, `syncfusion-react-pptx-editor`).
 
 ### Check for Updates
 
-See whether newer versions of your installed skills exist:
+Check if updates are available for your installed skills:
 
 {% tabs %}
 {% highlight bash tabtitle="NPM" %}
@@ -186,7 +186,7 @@ npx skills check
 
 ### Update All Skills
 
-Bring every installed skill up to the latest version:
+Update all installed skills to their latest versions:
 
 {% tabs %}
 {% highlight bash tabtitle="NPM" %}
@@ -194,25 +194,25 @@ Bring every installed skill up to the latest version:
 npx skills update
 
 {% endhighlight %}
-{% endtabs %}
+{% endtabs %} 
 
 ## FAQ
 
-**Which agents and IDEs can use these skills?**
+**Which agents and IDEs are supported?**
 
-Any agent or IDE that reads local skill files, including Visual Studio Code, Cursor, and Code Studio.
+Any Skills compatible agent or IDE that loads local skill files (Visual Studio Code, Cursor, CodeStudio, etc.).
 
-**Do I need to load the skills manually?**
+**Are skills loaded automatically?**
 
-No. Compatible agents detect the installed skills and use them whenever a question involves Syncfusion components.
+Yes. Once installed, supported agents automatically detect and load relevant skills for Syncfusion‑related queries without requiring additional configuration.
 
-**The assistant is not using the skills. What should I check?**
+**Skills are not being loaded**
 
-Confirm the skills were installed into the folder your agent reads, restart the IDE, and verify that your agent supports external skill files.
+Verify that skills are installed in the correct agent directory, restart the IDE, and confirm that the agent supports external skill files.
 
 ## See also
 
 - [Syncfusion PPTX Editor Documentation](https://help.syncfusion.com/document-processing/powerpoint/pptx-editor/overview)
 - [Agent Skills Standards](https://agentskills.io/home)
-- [Skills CLI](https://skills.sh/docs)
+- [SKills CLI](https://skills.sh/docs)
 
