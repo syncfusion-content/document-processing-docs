@@ -77,6 +77,6 @@ this.$refs.documenteditor.ej2Instances.editor.setFieldInfo(fieldInfo);
 >Note: For a nested field, the entire field gets replaced completely with the specified field information.
 
 ## See Also
-
-[Mail merge using DocIO](https://help.syncfusion.com/file-formats/docio/working-with-mail-merge)
-[Mail merge demo](https://github.com/SyncfusionExamples/EJ2-Document-Editor-Web-Services/blob/master/ASP.NET%20Core/src/Controllers/DocumentEditorController.cs#L114)
+- [How to perform mail merge in Vue DOCX Editor](./how-to/perform-mail-merge-in-document-editor)
+- [Mail merge using DocIO](https://help.syncfusion.com/file-formats/docio/working-with-mail-merge)
+- [Mail merge demo](https://github.com/SyncfusionExamples/EJ2-Document-Editor-Web-Services/blob/master/ASP.NET%20Core/src/Controllers/DocumentEditorController.cs#L114)
