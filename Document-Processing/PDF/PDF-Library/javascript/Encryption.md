@@ -42,7 +42,12 @@ const page = document.addPage();
 // Embed the standard font used to draw text
 const font: PdfStandardFont = document.embedFont(PdfFontFamily.helvetica, 12, PdfFontStyle.regular);
 // Draw text on the page
-page.graphics.drawString('Encrypted with RC4 128-bit encryption', font, { x: 10, y: 20, width: 300, height: 50 }, new PdfBrush({ r: 0, g: 0, b: 0 }));
+page.graphics.drawString(
+    'Encrypted with RC4 128-bit encryption',
+    font,
+    { x: 10, y: 20, width: 300, height: 50 },
+    new PdfBrush({ r: 0, g: 0, b: 0 })
+);
 // Configure RC4 security using a user password
 const options: PdfSecurityOptions = {
     encryptionType: PdfEncryptionType.rc4Bit128,
@@ -64,7 +69,12 @@ const page = document.addPage();
 // Embed the standard font used to draw text
 const font = document.embedFont(ej.pdf.PdfFontFamily.helvetica, 12, ej.pdf.PdfFontStyle.regular);
 // Draw text on the page
-page.graphics.drawString('Encrypted with RC4 128-bit encryption', font, { x: 10, y: 20, width: 300, height: 50 }, new ej.pdf.PdfBrush({ r: 0, g: 0, b: 0 }));
+page.graphics.drawString(
+    'Encrypted with RC4 128-bit encryption',
+    font,
+    { x: 10, y: 20, width: 300, height: 50 },
+    new ej.pdf.PdfBrush({ r: 0, g: 0, b: 0 })
+);
 // Configure RC4 security using a user password
 document.setSecurity({
     encryptionType: ej.pdf.PdfEncryptionType.rc4Bit128,
