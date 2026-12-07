@@ -199,6 +199,256 @@ document.destroy();
 {% endhighlight %}
 {% endtabs %}
 
+## Encryption Options
+
+Encryption options decide which parts of a PDF document are encrypted. Set the `encryptionOptions` field of `PdfSecurityOptions` to one of these values to choose what to encrypt:
+
+* **Encrypt all contents** — encrypts every part of the document (default).
+* **Encrypt all contents except Metadata** — encrypts every part of the document except the document information dictionary (metadata).
+* **Encrypt only attachments** — encrypts only the embedded file attachments and leaves the rest of the document unencrypted.
+
+The default value of `encryptionOptions` is `PdfEncryptionOptions.EncryptAllContents`.
+
+### Encrypt all contents
+
+Set `encryptionOptions` to `PdfEncryptionOptions.EncryptAllContents` to encrypt the whole document. The following example encrypts a new PDF document using AES 256-bit Revision 5 encryption with a user password.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+
+import { PdfBrush, PdfDocument, PdfEncryptionOptions, PdfEncryptionType, PdfFontFamily, PdfFontStyle, PdfSecurityOptions, PdfStandardFont } from '@syncfusion/ej2-pdf';
+
+// Create a new PDF document
+const document: PdfDocument = new PdfDocument();
+// Add a page to the document
+const page = document.addPage();
+// Embed the standard font used to draw text
+const font: PdfStandardFont = document.embedFont(
+    PdfFontFamily.helvetica,
+    20,
+    PdfFontStyle.bold
+);
+// Draw the title text
+page.graphics.drawString(
+    'Encrypted with AES 256bit',
+    font,
+    { x: 0, y: 40, width: 300, height: 30 },
+    new PdfBrush({ r: 0, g: 0, b: 0 })
+);
+// Configure AES 256-bit Revision 5 encryption with a user password
+const options: PdfSecurityOptions = {
+    encryptionType: PdfEncryptionType.aesBit256Rev5,
+    encryptionOptions: PdfEncryptionOptions.EncryptAllContents,
+    userPassword: 'password'
+};
+document.setSecurity(options);
+// Save the encrypted PDF document
+document.save('Output.pdf');
+// Destroy the document and release its resources
+document.destroy();
+
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+
+// Create a new PDF document
+const document = new ej.pdf.PdfDocument();
+// Add a page to the document
+const page = document.addPage();
+// Embed the standard font used to draw text
+const font = document.embedFont(ej.pdf.PdfFontFamily.helvetica, 20, ej.pdf.PdfFontStyle.bold);
+// Draw the title text
+page.graphics.drawString(
+    'Encrypted with AES 256bit',
+    font,
+    { x: 0, y: 40, width: 300, height: 30 },
+    new ej.pdf.PdfBrush({ r: 0, g: 0, b: 0 })
+);
+// Configure AES 256-bit Revision 5 encryption with a user password
+document.setSecurity({
+    encryptionType: ej.pdf.PdfEncryptionType.aesBit256Rev5,
+    encryptionOptions: ej.pdf.PdfEncryptionOptions.EncryptAllContents,
+    userPassword: 'password'
+});
+// Save the encrypted PDF document
+document.save('Output.pdf');
+// Destroy the document and release its resources
+document.destroy();
+
+{% endhighlight %}
+{% endtabs %}
+
+### Encrypt all contents except Metadata
+
+Set `encryptionOptions` to `PdfEncryptionOptions.EncryptAllContentsExceptMetadata` to encrypt the whole document except the document information dictionary. The following example encrypts a new PDF document using AES 128-bit encryption with an owner password.
+
+N&gt; This option is supported only with AES 128-bit, AES 256-bit Revision 5, and AES 256-bit Revision 6 encryption.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+
+import { PdfBrush, PdfDocument, PdfEncryptionOptions, PdfEncryptionType, PdfFontFamily, PdfFontStyle, PdfSecurityOptions, PdfStandardFont } from '@syncfusion/ej2-pdf';
+
+// Create a new PDF document
+const document: PdfDocument = new PdfDocument();
+// Add a page to the document
+const page = document.addPage();
+// Embed the standard font used to draw text
+const font: PdfStandardFont = document.embedFont(
+    PdfFontFamily.helvetica,
+    20,
+    PdfFontStyle.bold
+);
+// Draw the title text
+page.graphics.drawString(
+    'Encrypted with AES 128bit except Metadata',
+    font,
+    { x: 0, y: 40, width: 400, height: 30 },
+    new PdfBrush({ r: 0, g: 0, b: 0 })
+);
+// Configure AES 128-bit encryption with an owner password and exclude metadata
+const options: PdfSecurityOptions = {
+    encryptionType: PdfEncryptionType.aesBit128,
+    encryptionOptions: PdfEncryptionOptions.EncryptAllContentsExceptMetadata,
+    ownerPassword: 'password'
+};
+document.setSecurity(options);
+// Save the encrypted PDF document
+document.save('Output.pdf');
+// Destroy the document and release its resources
+document.destroy();
+
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+
+// Create a new PDF document
+const document = new ej.pdf.PdfDocument();
+// Add a page to the document
+const page = document.addPage();
+// Embed the standard font used to draw text
+const font = document.embedFont(ej.pdf.PdfFontFamily.helvetica, 20, ej.pdf.PdfFontStyle.bold);
+// Draw the title text
+page.graphics.drawString(
+    'Encrypted with AES 128bit except Metadata',
+    font,
+    { x: 0, y: 40, width: 400, height: 30 },
+    new ej.pdf.PdfBrush({ r: 0, g: 0, b: 0 })
+);
+// Configure AES 128-bit encryption with an owner password and exclude metadata
+document.setSecurity({
+    encryptionType: ej.pdf.PdfEncryptionType.aesBit128,
+    encryptionOptions: ej.pdf.PdfEncryptionOptions.EncryptAllContentsExceptMetadata,
+    ownerPassword: 'password'
+});
+// Save the encrypted PDF document
+document.save('Output.pdf');
+// Destroy the document and release its resources
+document.destroy();
+
+{% endhighlight %}
+{% endtabs %}
+
+### Encrypt only attachments
+
+Set `encryptionOptions` to `PdfEncryptionOptions.EncryptOnlyAttachments` to encrypt only the embedded file attachments. The rest of the document is saved unencrypted. The following example creates a new PDF document with a text attachment and encrypts only that attachment using AES 256-bit Revision 5 encryption.
+
+N&gt; A user password is mandatory for this option. This option is supported only with AES 128-bit, AES 256-bit Revision 5, and AES 256-bit Revision 6 encryption.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+
+import { PdfAttachment, PdfBrush, PdfDocument, PdfEncryptionOptions, PdfEncryptionType, PdfFontFamily, PdfFontStyle, PdfSecurityOptions, PdfStandardFont } from '@syncfusion/ej2-pdf';
+
+// Create a new PDF document
+const document: PdfDocument = new PdfDocument();
+// Add a page to the document
+const page = document.addPage();
+// Embed the standard font used to draw text
+const font: PdfStandardFont = document.embedFont(
+    PdfFontFamily.helvetica,
+    20,
+    PdfFontStyle.bold
+);
+// Draw the title text
+page.graphics.drawString(
+    'Encrypted only attachments with AES 256bit',
+    font,
+    { x: 0, y: 40, width: 400, height: 30 },
+    new PdfBrush({ r: 0, g: 0, b: 0 })
+);
+// Build a small UTF-8 attachment payload ("Hello, attachment!")
+const attachmentData: Uint8Array = new Uint8Array([
+    72, 101, 108, 108, 111, 44, 32, 97, 116, 116, 97, 99, 104, 109, 101, 110, 116, 33
+]);
+// Create the attachment
+const attachment: PdfAttachment = new PdfAttachment(
+    attachmentData,
+    'Greeting.txt',
+    {
+        description: 'Greeting',
+        mimeType: 'application/txt',
+        modificationDate: new Date()
+    }
+);
+// Add the attachment to the document
+document.addAttachment(attachment);
+// Configure AES 256-bit Revision 5 encryption and encrypt only the attachments
+const options: PdfSecurityOptions = {
+    encryptionType: PdfEncryptionType.aesBit256Rev5,
+    encryptionOptions: PdfEncryptionOptions.EncryptOnlyAttachments,
+    userPassword: 'password'
+};
+document.setSecurity(options);
+// Save the encrypted PDF document
+document.save('Output.pdf');
+// Destroy the document and release its resources
+document.destroy();
+
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+
+// Create a new PDF document
+const document = new ej.pdf.PdfDocument();
+// Add a page to the document
+const page = document.addPage();
+// Embed the standard font used to draw text
+const font = document.embedFont(ej.pdf.PdfFontFamily.helvetica, 20, ej.pdf.PdfFontStyle.bold);
+// Draw the title text
+page.graphics.drawString(
+    'Encrypted only attachments with AES 256bit',
+    font,
+    { x: 0, y: 40, width: 400, height: 30 },
+    new ej.pdf.PdfBrush({ r: 0, g: 0, b: 0 })
+);
+// Build a small UTF-8 attachment payload ("Hello, attachment!")
+const attachmentData = new Uint8Array([
+    72, 101, 108, 108, 111, 44, 32, 97, 116, 116, 97, 99, 104, 109, 101, 110, 116, 33
+]);
+// Create the attachment
+const attachment = new ej.pdf.PdfAttachment(
+    attachmentData,
+    'Greeting.txt',
+    {
+        description: 'Greeting',
+        mimeType: 'application/txt',
+        modificationDate: new Date()
+    }
+);
+// Add the attachment to the document
+document.addAttachment(attachment);
+// Configure AES 256-bit Revision 5 encryption and encrypt only the attachments
+document.setSecurity({
+    encryptionType: ej.pdf.PdfEncryptionType.aesBit256Rev5,
+    encryptionOptions: ej.pdf.PdfEncryptionOptions.EncryptOnlyAttachments,
+    userPassword: 'password'
+});
+// Save the encrypted PDF document
+document.save('Output.pdf');
+// Destroy the document and release its resources
+document.destroy();
+
+{% endhighlight %}
+{% endtabs %}
+
 ## Decrypting an encrypted PDF document
 
 Decryption allows you to remove password protection from a PDF document by clearing both the user and owner passwords and restoring full permissions. This is useful when you need to access or modify a previously secured document, or when you need to change the security settings.
