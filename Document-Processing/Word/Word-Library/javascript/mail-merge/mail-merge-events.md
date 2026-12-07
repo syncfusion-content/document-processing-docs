@@ -84,7 +84,7 @@ let document = WordDocument.open(data);
 // Uses the mail merge event handler for image fields
 document.mailMerge.mergeImageField = (sender, args) => {
     if (args.fieldName === 'Logo') {
-        args.imageStream = readFileSync(`./MailMerge/${args.fieldValue}`);
+        args.imageStream = imageStream;
         // Gets the picture to be merged for image merge field
         let picture = args.picture;
         // Resizes the picture
