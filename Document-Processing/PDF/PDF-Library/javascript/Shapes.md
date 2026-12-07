@@ -460,7 +460,7 @@ document.destroy();
 
 ## Shape Pagination
 
-Shape pagination automatically continues large shapes across multiple PDF pages. Use a `PdfShapeElement`, to define the shape and pagination behavior, then draw it with `PdfPage.drawShapeElement`.The resulting `PdfLayoutResult` contains the last page and layout bounds.
+Shape pagination automatically continues large shapes across multiple PDF pages. Use a `PdfShapeElement` to define the shape and pagination behavior, then draw it using the `drawShapeElement` method of `PdfPage`. The resulting `PdfLayoutResult` contains the last page and layout bounds.
 
 This example demonstrates how to draw an ellipse across multiple pages when it does not fit on a single page.
 

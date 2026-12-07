@@ -336,9 +336,9 @@ document.destroy();
 
 ### Drawing text using OpenType fonts
 
-This example shows how to draw text in a PDF document using an OpenType (`.otf`) font. Use the [`PdfDocument.embedFont()`](https://ej2.syncfusion.com/documentation/api/pdf/pdfdocument#embedfont) method to embed the font data and obtain a [`PdfTrueTypeFont`](https://ej2.syncfusion.com/documentation/api/pdf/pdftruetypefont) instance. Pass the embedded font to the [`PdfGraphics.drawString()`](https://ej2.syncfusion.com/documentation/api/pdf/pdfgraphics#drawstring) method to render the text.
+This example shows how to draw text in a PDF document using an OpenType (`.otf`) font. Use the [`embedFont`](https://ej2.syncfusion.com/documentation/api/pdf/pdfdocument#embedfont) method of [`PdfDocument`](https://ej2.syncfusion.com/documentation/api/pdf/pdfdocument) to embed the font data and obtain a [`PdfTrueTypeFont`](https://ej2.syncfusion.com/documentation/api/pdf/pdftruetypefont) instance. Pass the embedded font to the [`drawString`](https://ej2.syncfusion.com/documentation/api/pdf/pdfgraphics#drawstring) method of [`PdfGraphics`](https://ej2.syncfusion.com/documentation/api/pdf/pdfgraphics) to render the text.
 
-Provide the font data as either a `Uint8Array` containing the raw `.otf` bytes or a base64-encoded `string`. The second argument to `embedFont()` specifies the font size in points.
+Provide the font data as either a `Uint8Array` containing the raw `.otf` bytes or a base64-encoded `string`. The second argument specifies the font size in points.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
@@ -626,7 +626,7 @@ document.destroy();
 
 ## Complex script text rendering
 
-This example shows how to draw complex-script text, such as Tamil, Hindi, Marathi, and Malayalam, in a PDF document. Set the `complexScript` property of the [`PdfStringFormat`](https://ej2.syncfusion.com/documentation/api/pdf/pdfstringformat) class to `true` and pass the format to the [`PdfGraphics.drawString()`](https://ej2.syncfusion.com/documentation/api/pdf/pdfgraphics#drawstring) method. Use a Unicode TrueType font that contains the required glyphs.
+This example shows how to draw complex-script text, such as Tamil, Hindi, Marathi, and Malayalam, in a PDF document. Set the `complexScript` property of the [`PdfStringFormat`](https://ej2.syncfusion.com/documentation/api/pdf/pdfstringformat) class to `true` and pass the format to the [`drawString`](https://ej2.syncfusion.com/documentation/api/pdf/pdfgraphics#drawstring) method of [`PdfGraphics`](https://ej2.syncfusion.com/documentation/api/pdf/pdfgraphics). Use a Unicode TrueType font that contains the required glyphs.
 
 
 {% tabs %}
