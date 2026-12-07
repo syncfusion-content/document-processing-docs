@@ -42,12 +42,7 @@ const page = document.addPage();
 // Embed the standard font used to draw text
 const font: PdfStandardFont = document.embedFont(PdfFontFamily.helvetica, 12, PdfFontStyle.regular);
 // Draw text on the page
-page.graphics.drawString(
-    'Encrypted with RC4 128-bit encryption',
-    font,
-    { x: 10, y: 20, width: 300, height: 50 },
-    new PdfBrush({ r: 0, g: 0, b: 0 })
-);
+page.graphics.drawString('Encrypted with RC4 128-bit encryption', font, { x: 10, y: 20, width: 300, height: 50 }, new PdfBrush({ r: 0, g: 0, b: 0 }));
 // Configure RC4 security using a user password
 const options: PdfSecurityOptions = {
     encryptionType: PdfEncryptionType.rc4Bit128,
@@ -69,12 +64,7 @@ const page = document.addPage();
 // Embed the standard font used to draw text
 const font = document.embedFont(ej.pdf.PdfFontFamily.helvetica, 12, ej.pdf.PdfFontStyle.regular);
 // Draw text on the page
-page.graphics.drawString(
-    'Encrypted with RC4 128-bit encryption',
-    font,
-    { x: 10, y: 20, width: 300, height: 50 },
-    new ej.pdf.PdfBrush({ r: 0, g: 0, b: 0 })
-);
+page.graphics.drawString('Encrypted with RC4 128-bit encryption', font, { x: 10, y: 20, width: 300, height: 50 }, new ej.pdf.PdfBrush({ r: 0, g: 0, b: 0 }));
 // Configure RC4 security using a user password
 document.setSecurity({
     encryptionType: ej.pdf.PdfEncryptionType.rc4Bit128,
@@ -219,12 +209,7 @@ const page = document.addPage();
 // Embed the standard font used to draw text
 const font: PdfStandardFont = document.embedFont(PdfFontFamily.helvetica, 20, PdfFontStyle.bold);
 // Draw the title text
-page.graphics.drawString(
-    'Encrypted with AES 256bit',
-    font,
-    { x: 0, y: 40, width: 300, height: 30 },
-    new PdfBrush({ r: 0, g: 0, b: 0 })
-);
+page.graphics.drawString('Encrypted with AES 256bit', font, { x: 0, y: 40, width: 300, height: 30 }, new PdfBrush({ r: 0, g: 0, b: 0 }));
 // Configure AES 256-bit Revision 5 encryption with a user password
 const options: PdfSecurityOptions = {
     encryptionType: PdfEncryptionType.aesBit256Rev5,
@@ -247,12 +232,7 @@ const page = document.addPage();
 // Embed the standard font used to draw text
 const font = document.embedFont(ej.pdf.PdfFontFamily.helvetica, 20, ej.pdf.PdfFontStyle.bold);
 // Draw the title text
-page.graphics.drawString(
-    'Encrypted with AES 256bit',
-    font,
-    { x: 0, y: 40, width: 300, height: 30 },
-    new ej.pdf.PdfBrush({ r: 0, g: 0, b: 0 })
-);
+page.graphics.drawString('Encrypted with AES 256bit', font, { x: 0, y: 40, width: 300, height: 30 }, new ej.pdf.PdfBrush({ r: 0, g: 0, b: 0 }));
 // Configure AES 256-bit Revision 5 encryption with a user password
 document.setSecurity({
     encryptionType: ej.pdf.PdfEncryptionType.aesBit256Rev5,
@@ -285,12 +265,7 @@ const page = document.addPage();
 // Embed the standard font used to draw text
 const font: PdfStandardFont = document.embedFont(PdfFontFamily.helvetica, 20, PdfFontStyle.bold);
 // Draw the title text
-page.graphics.drawString(
-    'Encrypted with AES 128bit except Metadata',
-    font,
-    { x: 0, y: 40, width: 400, height: 30 },
-    new PdfBrush({ r: 0, g: 0, b: 0 })
-);
+page.graphics.drawString('Encrypted with AES 128bit except Metadata', font, { x: 0, y: 40, width: 400, height: 30 }, new PdfBrush({ r: 0, g: 0, b: 0 }));
 // Configure AES 128-bit encryption with an owner password and exclude metadata
 const options: PdfSecurityOptions = {
     encryptionType: PdfEncryptionType.aesBit128,
@@ -313,12 +288,7 @@ const page = document.addPage();
 // Embed the standard font used to draw text
 const font = document.embedFont(ej.pdf.PdfFontFamily.helvetica, 20, ej.pdf.PdfFontStyle.bold);
 // Draw the title text
-page.graphics.drawString(
-    'Encrypted with AES 128bit except Metadata',
-    font,
-    { x: 0, y: 40, width: 400, height: 30 },
-    new ej.pdf.PdfBrush({ r: 0, g: 0, b: 0 })
-);
+page.graphics.drawString('Encrypted with AES 128bit except Metadata', font, { x: 0, y: 40, width: 400, height: 30 }, new ej.pdf.PdfBrush({ r: 0, g: 0, b: 0 }));
 // Configure AES 128-bit encryption with an owner password and exclude metadata
 document.setSecurity({
     encryptionType: ej.pdf.PdfEncryptionType.aesBit128,
@@ -351,26 +321,11 @@ const page = document.addPage();
 // Embed the standard font used to draw text
 const font: PdfStandardFont = document.embedFont(PdfFontFamily.helvetica, 20, PdfFontStyle.bold);
 // Draw the title text
-page.graphics.drawString(
-    'Encrypted only attachments with AES 256bit',
-    font,
-    { x: 0, y: 40, width: 400, height: 30 },
-    new PdfBrush({ r: 0, g: 0, b: 0 })
-);
+page.graphics.drawString('Encrypted only attachments with AES 256bit', font, { x: 0, y: 40, width: 400, height: 30 }, new PdfBrush({ r: 0, g: 0, b: 0 }));
 // Build a small UTF-8 attachment payload ("Hello, attachment!")
-const attachmentData: Uint8Array = new Uint8Array([
-    72, 101, 108, 108, 111, 44, 32, 97, 116, 116, 97, 99, 104, 109, 101, 110, 116, 33
-]);
+const attachmentData: Uint8Array = new Uint8Array([72, 101, 108, 108, 111, 44, 32, 97, 116, 116, 97, 99, 104, 109, 101, 110, 116, 33]);
 // Create the attachment
-const attachment: PdfAttachment = new PdfAttachment(
-    attachmentData,
-    'Greeting.txt',
-    {
-        description: 'Greeting',
-        mimeType: 'application/txt',
-        modificationDate: new Date()
-    }
-);
+const attachment: PdfAttachment = new PdfAttachment(attachmentData, 'Greeting.txt', { description: 'Greeting', mimeType: 'application/txt', modificationDate: new Date() });
 // Add the attachment to the document
 document.addAttachment(attachment);
 // Configure AES 256-bit Revision 5 encryption and encrypt only the attachments
@@ -395,26 +350,11 @@ const page = document.addPage();
 // Embed the standard font used to draw text
 const font = document.embedFont(ej.pdf.PdfFontFamily.helvetica, 20, ej.pdf.PdfFontStyle.bold);
 // Draw the title text
-page.graphics.drawString(
-    'Encrypted only attachments with AES 256bit',
-    font,
-    { x: 0, y: 40, width: 400, height: 30 },
-    new ej.pdf.PdfBrush({ r: 0, g: 0, b: 0 })
-);
+page.graphics.drawString('Encrypted only attachments with AES 256bit', font, { x: 0, y: 40, width: 400, height: 30 }, new ej.pdf.PdfBrush({ r: 0, g: 0, b: 0 }));
 // Build a small UTF-8 attachment payload ("Hello, attachment!")
-const attachmentData = new Uint8Array([
-    72, 101, 108, 108, 111, 44, 32, 97, 116, 116, 97, 99, 104, 109, 101, 110, 116, 33
-]);
+const attachmentData = new Uint8Array([72, 101, 108, 108, 111, 44, 32, 97, 116, 116, 97, 99, 104, 109, 101, 110, 116, 33]);
 // Create the attachment
-const attachment = new ej.pdf.PdfAttachment(
-    attachmentData,
-    'Greeting.txt',
-    {
-        description: 'Greeting',
-        mimeType: 'application/txt',
-        modificationDate: new Date()
-    }
-);
+const attachment = new ej.pdf.PdfAttachment(attachmentData, 'Greeting.txt', { description: 'Greeting', mimeType: 'application/txt', modificationDate: new Date() });
 // Add the attachment to the document
 document.addAttachment(attachment);
 // Configure AES 256-bit Revision 5 encryption and encrypt only the attachments
