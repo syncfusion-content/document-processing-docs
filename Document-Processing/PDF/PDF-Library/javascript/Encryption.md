@@ -138,8 +138,6 @@ document.destroy();
 {% endhighlight %}
 {% endtabs %}
 
-N> When both user and owner passwords are specified, use different values for the two passwords.
-
 ## Working with AES encryption
 
 AES (Advanced Encryption Standard) encryption provides modern, strong encryption for your PDF documents. It offers multiple bit strengths (128-bit, 256-bit Revision 5, and 256-bit Revision 6) to balance security requirements with compatibility. AES is the recommended encryption method for new applications and sensitive documents.
@@ -777,8 +775,6 @@ console.log('Password protected: ' + isPasswordProtected);
 
 {% endhighlight %}
 {% endtabs %}
-
-N> A loading error can also occur for a damaged or unsupported PDF document. If an application needs to distinguish these cases, inspect the reported error and handle other load failures separately.
 
 ## How to determine whether a PDF document is protected by a user or owner password
 
