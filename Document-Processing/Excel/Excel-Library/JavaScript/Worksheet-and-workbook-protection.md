@@ -313,23 +313,19 @@ Pass the password as the second argument of `Workbook.open`. The data can be a f
 
 {% tabs %}
 {% highlight javascript tabtitle="JavaScript" %}
-import { Workbook, InvalidPasswordError } from '@syncfusion/ej2-xlsx';
+import { Workbook } from '@syncfusion/ej2-xlsx';
 
-try {
-  const workbook = await Workbook.open('./Encrypted.xlsx', 'open-secret');
-  const text = workbook.sheet(0).cell('A1').value;
+const workbook = await Workbook.open('./Encrypted.xlsx', 'open-secret');
+const text = workbook.sheet(0).cell('A1').value;
 
-  // A workbook opened with a password stays encrypted when saved
-  await workbook.save('StillEncrypted.xlsx');
+// A workbook opened with a password stays encrypted when saved
+await workbook.save('StillEncrypted.xlsx');
 
-  // Remove the encryption
-  workbook.passwordToOpen = undefined;
-  await workbook.save('Decrypted.xlsx');
-} catch (error) {
-  if (error instanceof InvalidPasswordError) {
-    console.log('The password is missing or incorrect.');
-  }
-}
+// Remove the encryption
+workbook.passwordToOpen = undefined;
+
+// Save the workbook.
+await workbook.save('Decrypted.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
