@@ -1136,8 +1136,8 @@ The following table contains the default name and value details used in the SfPd
 <td>Page Thumbnail</td>
 </tr>
 <tr>
-<td>Thumbprint</td>
-<td>Thumbprint</td>
+<td>ThumbPrint</td>
+<td>ThumbPrint</td>
 </tr>
 <tr>
 <td>Title</td>
