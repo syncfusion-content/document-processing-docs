@@ -85,24 +85,6 @@ if (toolbar != null)
 
 N> For the full list of toolbar names, see [Mobile toolbar names](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar#mobile-toolbar-names) and [Desktop toolbar names](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar#desktop-toolbar-names).
 
-### Show and hide the vertical toolbar
-
-On Windows and macOS (Mac Catalyst), the vertical toolbar contains the Thumbnail, Outline, and Organize Pages buttons. Its visibility is set with the `IsVisible` property of the `VerticalToolbar` in the `Toolbars` collection, in the same way as other toolbars. The following example hides the vertical toolbar.
-
-{% tabs %}
-{% highlight C# %}
-var verticalToolbar = pdfViewer.Toolbars?.GetByName("VerticalToolbar");
-if (verticalToolbar != null)
-{
-    verticalToolbar.IsVisible = false;
-}
-{% endhighlight %}
-{% endtabs %}
-
-N> The vertical toolbar is shown only when a document is loaded and the Organize Pages view is closed. While the Organize Pages view is open, the vertical toolbar is hidden, whatever its `IsVisible` value.
-
-N> On Windows and macOS (Mac Catalyst), setting the [ShowToolbars](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.SfPdfViewer.html#Syncfusion_Maui_PdfViewer_SfPdfViewer_ShowToolbars) property to `false` also hides the vertical toolbar.
-
 ## Manage toolbar items
 
 In addition to customizing the visibility of toolbars, you can customize the items within each toolbar. This includes adding new items, removing existing ones, or rearranging their order to suit your app's workflow better.
@@ -201,7 +183,7 @@ Use the [GetByName](https://help.syncfusion.com/cr/document-processing/Syncfusio
 var item = pdfViewer.Toolbars?.GetByName("PrimaryToolbar")?.Items?.GetByName("Search");
 if (item != null)
 {
-    pdfViewer.Toolbars?.GetByName("VerticalToolbar")?.Items?.Remove(item);
+    pdfViewer.Toolbars?.GetByName("PrimaryToolbar")?.Items?.Remove(item);
 }
 {% endhighlight %}
 {% endtabs %}
