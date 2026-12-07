@@ -117,7 +117,7 @@ document.destroy();
 
 ## Drawing Multi-Frame TIFF Images
 
-Use the [`PdfTiffImage`](https://ej2.syncfusion.com/documentation/api/pdf/pdftiffimage) class to inspect the number of frames in a TIFF image and switch between frames before drawing. You can also load a specific zero-based frame directly using the [`PdfBitmap`](https://ej2.syncfusion.com/documentation/api/pdf/pdfbitmap) constructor by passing the image data and frame index.
+Use the `PdfTiffImage` class to inspect the number of frames in a TIFF image and switch between frames before drawing. You can also load a specific zero-based frame directly using the `PdfBitmap` constructor by passing the image data and frame index.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
