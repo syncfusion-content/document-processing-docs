@@ -37,8 +37,8 @@ Measurement annotations:
 - Distance: [Distance annotation](./annotation-types/distance-annotation)
 - Perimeter: [Perimeter annotation](./annotation-types/perimeter-annotation)
 - Area: [Area annotation](./annotation-types/area-annotation)
-- Radius: [Radius annotation](./annotation-types/ra)
-- Volume: [Volume annotation](./annotation-types/vo)
+- Radius: [Radius annotation](./annotation-types/radius-annotation)
+- Volume: [Volume annotation](./annotation-types/volume-annotation)
 
 Other annotations:
 
@@ -48,7 +48,7 @@ Other annotations:
 - Ink (Freehand): [Ink annotation](./annotation-types/ink-annotation)
 - Freehand Highlight: [Freehand Highlight annotation](./annotation-types/freehand-highlight-annotation)
 - Stamp: [Stamp annotation](./annotation-types/stamp-annotation)
-- Sticky Notes: [Sticky notes annotation](./annotation-types/sticky-notes-annotation)
+- Sticky Notes: [Sticky notes annotation](./annotation-types/sticky-notes)
 
 N> Each annotation type page includes both UI steps and programmatic examples specific to that type.
 
