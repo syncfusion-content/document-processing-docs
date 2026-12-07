@@ -138,6 +138,8 @@ document.destroy();
 {% endhighlight %}
 {% endtabs %}
 
+N> When both user and owner passwords are specified, use different values for the two passwords.
+
 ## Working with AES encryption
 
 AES (Advanced Encryption Standard) encryption provides modern, strong encryption for your PDF documents. It offers multiple bit strengths (128-bit, 256-bit Revision 5, and 256-bit Revision 6) to balance security requirements with compatibility. AES is the recommended encryption method for new applications and sensitive documents.
@@ -199,13 +201,7 @@ document.destroy();
 
 ## Encryption Options
 
-Encryption options decide which parts of a PDF document are encrypted. Set the `encryptionOptions` field of `PdfSecurityOptions` to one of these values to choose what to encrypt:
-
-* **Encrypt all contents** — encrypts every part of the document (default).
-* **Encrypt all contents except Metadata** — encrypts every part of the document except the document information dictionary (metadata).
-* **Encrypt only attachments** — encrypts only the embedded file attachments and leaves the rest of the document unencrypted.
-
-The default value of `encryptionOptions` is `PdfEncryptionOptions.EncryptAllContents`.
+Encryption options decide which parts of a PDF document are encrypted. Set the `encryptionOptions` field of `PdfSecurityOptions` to one of these values to choose what to encrypt: **Encrypt all contents** (default, encrypts every part of the document), **Encrypt all contents except Metadata** (encrypts every part of the document except the document information dictionary), or **Encrypt only attachments** (encrypts only the embedded file attachments and leaves the rest of the document unencrypted).
 
 ### Encrypt all contents
 
