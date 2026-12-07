@@ -1,14 +1,14 @@
 ---
 layout: post
-title: About Syncfusion .NET MAUI PDF Viewer Control | Syncfusion
-description: Learn about the introduction and overview of the Syncfusion .NET MAUI PDF Viewer control, its key features, capabilities, and usage.
+title: Form Filling in .NET MAUI PDF Viewer | Syncfusion
+description: Learn how to fill, edit, import, and export PDF form fields using the Syncfusion® .NET MAUI PDF Viewer (SfPdfViewer) control.
 platform: document-processing
 control: SfPdfViewer
 documentation: ug
 keywords: .net maui pdf viewer, .net maui view pdf, pdf viewer in .net maui, .net maui open pdf, maui pdf viewer, maui pdf view
 ---
 
-# About Syncfusion .NET MAUI PDF Viewer Control
+# Form Filling in .NET MAUI PDF Viewer
 
 The .NET MAUI PDF Viewer [SfPdfViewer](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.SfPdfViewer.html) enables users to view and fill AcroForm-based PDF forms across mobile and desktop apps. It supports interactive form filling through the built-in UI, and developers can access and modify form data programmatically using the [FormFields](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.SfPdfViewer.html#Syncfusion_Maui_PdfViewer_SfPdfViewer_FormFields) API.
 

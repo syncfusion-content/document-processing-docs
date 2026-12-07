@@ -1,14 +1,14 @@
 ---
 layout: post
-title: About Syncfusion .NET MAUI PDF Viewer Control | Syncfusion
-description: Learn about the introduction and overview of the Syncfusion .NET MAUI PDF Viewer control, its key features, capabilities, and usage.
+title: Annotations in .NET MAUI PDF Viewer | Syncfusion
+description: Learn how to add, edit, import, and export annotations using the Syncfusion® .NET MAUI PDF Viewer (SfPdfViewer) control.
 platform: document-processing
 control: SfPdfViewer
 documentation: ug
 keywords: .net maui pdf viewer, .net maui view pdf, pdf viewer in .net maui, .net maui open pdf, maui pdf viewer, maui pdf view
 ---
 
-# About Syncfusion .NET MAUI PDF Viewer Control
+# Annotations in .NET MAUI PDF Viewer
 
 The [SfPdfViewer](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.SfPdfViewer.html) allows you to add, remove, and modify annotations in PDF documents. Annotations are useful for marking up document content — for example, highlighting important text, drawing shapes to indicate areas of interest, adding sticky notes for reviewer comments, or stamping a document with a status indicator.
 

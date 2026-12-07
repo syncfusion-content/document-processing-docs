@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Programmatic Support for Organize Pages in .NET MAUI PDF Viewer | Syncfusion
+title: Organize Pages API in .NET MAUI PDF Viewer | Syncfusion
 description: Learn how to open and close the Organize Pages view, configure its operations, and read the page selection in code in the Syncfusion® .NET MAUI PDF Viewer.
 platform: document-processing
 control: SfPdfViewer
@@ -8,7 +8,7 @@ documentation: ug
 keywords: .net maui pdf viewer, .net maui view pdf, pdf viewer in .net maui, .net maui open pdf, maui pdf viewer, maui pdf view
 ---
 
-# Programmatic Support for Organize Pages in .NET MAUI PDF Viewer
+# Organize Pages API in .NET MAUI PDF Viewer
 
 Use code when your app needs to control the Organize Pages view itself: open or close it, turn operations on or off, read the selected pages, or run a page operation without the user interface. Every operation has a method on the [PageOrganizer](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html) class, and each method is described on its own topic page.
 
