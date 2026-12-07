@@ -217,11 +217,7 @@ const document: PdfDocument = new PdfDocument();
 // Add a page to the document
 const page = document.addPage();
 // Embed the standard font used to draw text
-const font: PdfStandardFont = document.embedFont(
-    PdfFontFamily.helvetica,
-    20,
-    PdfFontStyle.bold
-);
+const font: PdfStandardFont = document.embedFont(PdfFontFamily.helvetica, 20, PdfFontStyle.bold);
 // Draw the title text
 page.graphics.drawString(
     'Encrypted with AES 256bit',
@@ -287,11 +283,7 @@ const document: PdfDocument = new PdfDocument();
 // Add a page to the document
 const page = document.addPage();
 // Embed the standard font used to draw text
-const font: PdfStandardFont = document.embedFont(
-    PdfFontFamily.helvetica,
-    20,
-    PdfFontStyle.bold
-);
+const font: PdfStandardFont = document.embedFont(PdfFontFamily.helvetica, 20, PdfFontStyle.bold);
 // Draw the title text
 page.graphics.drawString(
     'Encrypted with AES 128bit except Metadata',
@@ -357,11 +349,7 @@ const document: PdfDocument = new PdfDocument();
 // Add a page to the document
 const page = document.addPage();
 // Embed the standard font used to draw text
-const font: PdfStandardFont = document.embedFont(
-    PdfFontFamily.helvetica,
-    20,
-    PdfFontStyle.bold
-);
+const font: PdfStandardFont = document.embedFont(PdfFontFamily.helvetica, 20, PdfFontStyle.bold);
 // Draw the title text
 page.graphics.drawString(
     'Encrypted only attachments with AES 256bit',
