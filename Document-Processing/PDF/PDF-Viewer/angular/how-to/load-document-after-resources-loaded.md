@@ -1,6 +1,6 @@
 ---
 layout: post
-title: How to Load a Document After Resources Are Ready in Angular PDF Viewer | Syncfusion
+title: Load a PDF After Resources Are Ready in Angular PDF Viewer | Syncfusion
 description: Load a PDF only after PDFium resources are ready in the standalone Angular PDF Viewer by using the resourcesLoaded event handler.
 platform: document-processing
 control: PDF Viewer 
