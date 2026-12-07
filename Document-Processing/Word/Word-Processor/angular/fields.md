@@ -78,5 +78,6 @@ N> For nested field, entire field gets replaced completely with the specified fi
 
 ## See Also
 
-[Mail merge using Word library (DocIO)](https://help.syncfusion.com/file-formats/docio/working-with-mail-merge)
-[Mail merge demo](https://github.com/SyncfusionExamples/EJ2-DocumentEditor-WebServices)
+- [How to perform mail merge in Angular DOCX Editor](./how-to/perform-mail-merge-in-document-editor)
+- [Mail merge using Word library (DocIO)](https://help.syncfusion.com/file-formats/docio/working-with-mail-merge)
+- [Mail merge demo](https://github.com/SyncfusionExamples/EJ2-DocumentEditor-WebServices)
