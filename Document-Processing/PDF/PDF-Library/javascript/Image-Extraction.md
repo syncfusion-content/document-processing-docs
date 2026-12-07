@@ -11,6 +11,12 @@ documentation: UG
 
 The JavaScript PDF Library enables you to extract embedded images from PDF documents and retrieve properties such as image format, page index, occurrence index, bounds, resource name, interpolation settings, masking flags, and physical dimensions.
 
+## Video Tutorial
+
+Watch the following video to learn how to extract images from a PDF document using the JavaScript PDF Library.
+
+{% youtube "https://www.youtube.com/watch?v=01aArUvYF7c" %}
+
 ## Extract Images from a PDF
 
 This section demonstrates how to extract embedded images and their metadata from a PDF using [PdfDataExtractor](https://ej2.syncfusion.com/documentation/api/pdf-data-extract/pdfdataextractor). It loads a PDF, retrieves all [PdfEmbeddedImage](https://ej2.syncfusion.com/documentation/api/pdf-data-extract/pdfembeddedimage) entries across pages, accesses the first image's raw byte data, and reads its properties before disposing of the document.
@@ -25,7 +31,7 @@ const document = new PdfDocument(data);
 // Create a PdfDataExtractor instance
 const extractor = new PdfDataExtractor(document);
 // Extract images from all pages
-const imageInfoCollection: PdfEmbeddedImage[] = extractor.extractImages({
+const imageInfoCollection: PdfEmbeddedImage[] = await extractor.extractImages({
   startPageIndex: 0,
   endPageIndex: document.pageCount - 1
 });
@@ -61,7 +67,7 @@ var document = new ej.pdf.PdfDocument(data);
 // Create a PdfDataExtractor instance
 var extractor = new ej.pdfdataextract.PdfDataExtractor(document);
 // Extract images from all pages
-var imageInfoCollection = extractor.extractImages({
+var imageInfoCollection = await extractor.extractImages({
   startPageIndex: 0,
   endPageIndex: document.pageCount - 1
 });
@@ -112,4 +118,4 @@ document.destroy();
 - [JavaScript PDF Library](https://www.syncfusion.com/document-sdk/javascript-pdf-library)
 - [JavaScript PDF Library documentation](https://help.syncfusion.com/document-processing/pdf/pdf-library/javascript/overview)
 - [JavaScript PDF Library API reference](https://ej2.syncfusion.com/documentation/api/pdf)
-- [JavaScript PDF Library examples](https://document.syncfusion.com/demos/pdf/javascript/#/tailwind3/pdf/default)
+- [JavaScript PDF Library examples](https://document.syncfusion.com/demos/document-library/javascript/#/tailwind3/pdf/default)

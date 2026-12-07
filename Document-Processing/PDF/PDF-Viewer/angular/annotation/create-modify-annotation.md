@@ -28,6 +28,7 @@ Jump directly to a specific annotation type for detailed usage and examples:
 - Rectangle: [Rectangle annotation](./annotation-types/rectangle-annotation)
 - Circle: [Circle annotation](./annotation-types/circle-annotation)
 - Polygon: [Polygon annotation](./annotation-types/polygon-annotation)
+- Cloud: [Cloud annotation](./annotation-types/cloud-annotation)
 
 **Measurement annotations:**
 - Distance: [Distance annotation](./annotation-types/distance-annotation)
@@ -41,6 +42,7 @@ Jump directly to a specific annotation type for detailed usage and examples:
 - Free Text: [Free text annotation](./annotation-types/free-text-annotation)
 - Link: [Link annotation](./annotation-types/link-annotation)
 - Ink (Freehand): [Ink annotation](./annotation-types/ink-annotation)
+- Freehand Highlight: [Freehand Highlight annotation](./annotation-types/freehand-highlight-annotation)
 - Stamp: [Stamp annotation](./annotation-types/stamp-annotation)
 - Sticky Notes: [Sticky notes annotation](./annotation-types/sticky-notes-annotation)
 
@@ -191,6 +193,7 @@ N> For type-specific edit examples (for example, editing line endings, moving st
 - [Annotation Types](../annotation/annotation-types/area-annotation)
 - [Annotation Toolbar](../toolbar-customization/annotation-toolbar)
 - [Customize Annotation](../annotation/customize-annotation)
+- [Resize and Move Annotations](../annotation/resize-move-annotations)
 - [Remove Annotation](../annotation/delete-annotation)
 - [Handwritten Signature](../annotation/signature-annotation)
 - [Export and Import Annotation](../annotation/export-import/export-annotation)
@@ -198,3 +201,4 @@ N> For type-specific edit examples (for example, editing line endings, moving st
 - [Annotation in Mobile View](../annotation/annotations-in-mobile-view)
 - [Annotation Events](../annotation/annotation-event)
 - [Annotation API](../annotation/annotations-api)
+- [Read Only mode for Annotations, Forms, and Comments](../how-to/read-only-settings)

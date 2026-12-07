@@ -152,7 +152,8 @@ const exportBlob = function () {
 }
 </script>
 <style>
-@import "../node_modules/@syncfusion/ej2-vue-documenteditor/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/document-editor/index.css";
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/document-editor-container/index.css";
 </style>
 
 {% endhighlight %}
@@ -193,7 +194,8 @@ export default {
 }
 </script>
 <style>
-@import "../node_modules/@syncfusion/ej2-vue-documenteditor/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/document-editor/index.css";
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/document-editor-container/index.css";
 </style>
 
 {% endhighlight %}
@@ -281,7 +283,9 @@ function download(fileName: string, extension: string, buffer: Blob, downloadLin
 
 Explore how to export Word documents in various formats using the Vue DOCX Editor in this live demo [here](https://document.syncfusion.com/demos/docx-editor/vue/#/tailwind3/document-editor/advanced-exporting.html).
 
-## See Also
+## See also
 
 * [Feature modules](./feature-module)
-* [How to export the document as pdf](./how-to/export-document-as-pdf).
+* [Export the document as PDF](./how-to/export-document-as-pdf)
+* [Auto save the document in server](./how-to/auto-save-document)
+* [Auto save the document in AWS S3](./how-to/auto-save-document-in-document-editor)

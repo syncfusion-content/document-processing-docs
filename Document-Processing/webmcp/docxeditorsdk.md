@@ -43,17 +43,18 @@ WebMCP integrates seamlessly into Syncfusion Document Editor applications across
 
 ### Supported Platforms
 
-- **WebMCP Integration for React DOCX Editor** — React-based Document Editor
-- **WebMCP Integration for Angular DOCX Editor** — Angular-based Document Editor
-- **WebMCP Integration for Vue DOCX Editor** — Vue.js-based Document Editor
-- **WebMCP Integration for TypeScript DOCX Editor** — TypeScript/ES6 Document Editor
-- **WebMCP Integration for JavaScript DOCX Editor** — Vanilla JavaScript/ES5 Document Editor
+- **[WebMCP Integration for React DOCX Editor](../Word/Word-Processor/react/webmcp)** — React-based Document Editor
+- **[WebMCP Integration for Angular DOCX Editor](../Word/Word-Processor/angular/webmcp)** — Angular-based Document Editor
+- **[WebMCP Integration for Vue DOCX Editor](../Word/Word-Processor/vue/webmcp)** — Vue.js-based Document Editor
+- **[WebMCP Integration for TypeScript DOCX Editor](../Word/Word-Processor/javascript-es6/webmcp)** — TypeScript/ES6 Document Editor
+- **[WebMCP Integration for JavaScript DOCX Editor](../Word/Word-Processor/javascript-es5/webmcp)** — Vanilla JavaScript/ES5 Document Editor
+- **[WebMCP Integration for Blazor DOCX Editor](../Word/Word-Processor/blazor/webmcp)** — Blazor-based Document Editor
 
 ## Why Use WebMCP for Document Editor?
 
 Syncfusion DOCX Editor integration with WebMCP provides significant benefits for building AI-powered document editor applications:
 
-### ✅ Key Benefits
+### Key Benefits
 
 - **Universal Tool Access** — AI agents, LLMs, and any MCP-compatible client can discover and invoke document editing operations
 - **Zero Custom Integration** — Inject the WebMcpAdapter module, call `registerWebMcpTools()`, and all tool registration, schema binding, and life cycle management is automatic
@@ -126,24 +127,20 @@ When you invoke a WebMCP tool, the following happens behind the scenes:
 
 ## Common Use Cases
 
-### Multi-Step Document Workflows
- 
+### Multi-Step Document Workflows 
 Combine multiple WebMCP tools to automate complex document operations in sequence based on user intent.
  
 **Example:** "Find all occurrences of 'Demo', highlight each occurrence in yellow, insert a bookmark for each occurrence, and save the document as a DOCX file."
  
-### Document Navigation and Selection
- 
+### Document Navigation and Selection 
 Navigate through pages and bookmarks, or select words, paragraphs, ranges, and the entire document for subsequent operations.
  
 **Example:** "Go to page 5, select the first paragraph, and make the text bold."
 
- ### Document Search and Content Updates
- 
+### Document Search and Content Updates 
 Quickly locate specific words and perform document-wide updates using search and replace operations.
  
 **Example:** "Find all occurrences of 'customer' and replace them with 'client' throughout the document."
-
 
 ## Supported Features
 

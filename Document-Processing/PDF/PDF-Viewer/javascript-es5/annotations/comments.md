@@ -318,6 +318,7 @@ document.getElementById('checkComments').addEventListener('click', function () {
 - [Annotation Toolbar](../toolbar-customization/annotation-toolbar)
 - [Create and Modify Annotation](../annotations/create-modify-annotation)
 - [Customize Annotation](../annotations/customize-annotation)
+- [Resize and Move Annotations](../annotations/resize-move-annotations)
 - [Remove Annotation](../annotations/delete-annotation)
 - [Handwritten Signature](../annotations/signature-annotation)
 - [Export and Import Annotation](../annotations/export-import/export-annotation)
@@ -325,3 +326,4 @@ document.getElementById('checkComments').addEventListener('click', function () {
 - [Annotation in Mobile View](../annotations/annotations-in-mobile-view)
 - [Annotation Events](../annotations/annotation-event)
 - [Annotation API](../annotations/annotations-api)
+- [Read Only mode for Annotations, Forms, and Comments](../how-to/read-only-settings)

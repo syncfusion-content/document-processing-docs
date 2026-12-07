@@ -10,7 +10,7 @@ domainurl: ##DomainURL##
 
 # Form Designer in React PDF Viewer
 
-When **Form Designer mode** is enabled in the Syncfusion [React PDF Viewer](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/react/overview), a default [Form Designer user interface (UI)](https://document.syncfusion.com/demos/pdf-viewer/react/#/tailwind3/pdfviewer/form-designer) is displayed. This UI includes a built-in toolbar for adding form fields such as text boxes, password fields, check boxes, radio buttons, drop down lists, list boxes, and signature and initial fields.
+When **Form Designer mode** is enabled in the Syncfusion [React PDF Viewer](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/react/overview), a default [Form Designer user interface (UI)](https://document.syncfusion.com/demos/pdf-viewer/react/#/tailwind3/pdfviewer/form-designer) is displayed. This UI includes a built-in toolbar for adding form fields such as text boxes, password fields, check boxes, radio buttons, drop down lists, list boxes, signature and initial fields, DateTime picker, button, and barcode fields.
 
 Using the Form Designer UI, users can place form fields on the PDF, move and resize them, configure field and widget properties, preview the designed form, and remove fields when required. The Form Designer toolbar can also be shown or hidden and customized to control the available tools based on application requirements, enabling flexible and interactive form design directly within the viewer.
 
@@ -27,6 +27,9 @@ The following form fields can be added to the PDF:
 - [List box](../forms/manage-form-fields/create-form-fields#add-listbox)
 - [Signature field](../forms/manage-form-fields/create-form-fields#add-signature-field)
 - [Initial field](../forms/manage-form-fields/create-form-fields#add-initial-field)
+- [DateTime picker](../forms/manage-form-fields/create-form-fields#add-datetime-picker)
+- [Button](../forms/manage-form-fields/create-form-fields#add-button)
+- [Barcode](../forms/manage-form-fields/create-form-fields#add-barcode)
 
 **Edit Form Fields:**
 Form fields can be moved, resized, aligned, distributed, copied, pasted, and have changes undone or redone.
@@ -96,6 +99,9 @@ The **Form Designer toolbar** appears at the top of the PDF Viewer and provides 
 - [List box](../forms/manage-form-fields/create-form-fields#add-listbox)
 - [Signature field](../forms/manage-form-fields/create-form-fields#add-signature-field)
 - [Initial field](../forms/manage-form-fields/create-form-fields#add-initial-field)
+- [DateTime picker](../forms/manage-form-fields/create-form-fields#add-datetime-picker)
+- [Button](../forms/manage-form-fields/create-form-fields#add-button)
+- [Barcode](../forms/manage-form-fields/create-form-fields#add-barcode)
 
 #### Show or Hide the Built-in Form Designer Toolbar
 
@@ -150,10 +156,11 @@ For more information, see  [Deleting Form Fields](./manage-form-fields/remove-fo
 ## See Also
 
 - [Filling PDF Forms](./form-filling)
-- [Create](./manage-form-fields/create-form-fields), [edit](./manage-form-fields/modify-form-fields), [style](./manage-form-fields/style-form-fields) and [remove](./manage-form-fields/remove-form-fields) form fields
+- [Create](./manage-form-fields/create-form-fields), [edit](./manage-form-fields/modify-form-fields), [style](./manage-form-fields/modify-form-fields) and [remove](./manage-form-fields/remove-form-fields) form fields
 - [Grouping form fields](./group-form-fields)
 - [Form Constrains](./form-constrain)
 - [Form Validation](./form-validation)
 - [Custom Data](./custom-data)
 - [Import](./import-export-form-fields/import-form-fields)/[Export Form Data](./import-export-form-fields/export-form-fields)
 - [Form field events](./form-field-events)
+- [Read Only mode for Annotations, Forms, and Comments](../how-to/read-only-settings)

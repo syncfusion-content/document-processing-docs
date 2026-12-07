@@ -64,7 +64,8 @@ onMounted(function () {
 })
 </script>
 <style>
-@import "../node_modules/@syncfusion/ej2-vue-documenteditor/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/document-editor/index.css";
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/document-editor-container/index.css";
 </style>
 
 {% endhighlight %}
@@ -125,7 +126,8 @@ export default {
 }
 </script>
 <style>
-@import "../node_modules/@syncfusion/ej2-vue-documenteditor/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/document-editor/index.css";
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/document-editor-container/index.css";
 </style>
 
 {% endhighlight %}
@@ -246,3 +248,9 @@ Using the exposed APIs, you can customize the find and replace functionality in 
 {% endtabs %}
         
 {% previewsample "/document-processing/code-snippet/document-editor/vue/replace-all-cs1" %}
+
+## See Also
+
+* [Options pane](./dialog#options-pane)
+* [Feature modules](./feature-module)
+* [Change the default search highlight color](./how-to/change-the-default-search-highlight-color)

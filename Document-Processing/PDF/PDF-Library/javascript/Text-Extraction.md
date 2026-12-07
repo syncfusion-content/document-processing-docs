@@ -18,6 +18,12 @@ The JavaScript PDF library allows you to extract text from a particular page or 
 
 N> The `@syncfusion/ej2-pdf-data-extract` add-on package also powers the redaction features available in the JavaScript PDF Library.
 
+## Video Tutorial
+
+Watch the following video to learn how to extract text from a PDF document using the JavaScript PDF Library.
+
+{% youtube "https://www.youtube.com/watch?v=ccY8FEaCUQs" %}
+
 ## Working with basic text extraction synchronously
 
 The `extractTextSync` method provides the simplest way to retrieve all text content from a PDF document in a single operation. This synchronous approach is ideal when you need immediate access to the complete text and your document size permits blocking execution.
@@ -161,8 +167,8 @@ The following example demonstrates line-level text extraction:
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
-import { PdfDocument } from '@syncfusion/ej2-pdf';
-import { PdfDataExtractor, TextLine, TextWord, TextGlyph, PdfFontStyle, Rectangle } from '@syncfusion/ej2-pdf-data-extract';
+import { PdfDocument, PdfFontStyle, Rectangle } from '@syncfusion/ej2-pdf';
+import { PdfDataExtractor, TextLine, TextWord, TextGlyph } from '@syncfusion/ej2-pdf-data-extract';
 
 // Load an existing PDF document
 let document: PdfDocument = new PdfDocument(data);
@@ -236,8 +242,8 @@ The following example demonstrates how to access and process word-level data:
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
-import { PdfDocument } from '@syncfusion/ej2-pdf';
-import { PdfDataExtractor, TextLine, TextWord, TextGlyph, PdfFontStyle, Rectangle } from '@syncfusion/ej2-pdf-data-extract';
+import { PdfDocument, PdfFontStyle, Rectangle } from '@syncfusion/ej2-pdf';
+import { PdfDataExtractor, TextLine, TextWord, TextGlyph } from '@syncfusion/ej2-pdf-data-extract';
 
 // Load an existing PDF document
 let document: PdfDocument = new PdfDocument(data);
@@ -314,8 +320,8 @@ The following example demonstrates character-level extraction:
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
-import { PdfDocument, PdfColor, Rectangle } from '@syncfusion/ej2-pdf';
-import { PdfDataExtractor, TextLine, TextWord, TextGlyph, PdfFontStyle } from '@syncfusion/ej2-pdf-data-extract';
+import { PdfDocument, PdfColor, Rectangle, PdfFontStyle } from '@syncfusion/ej2-pdf';
+import { PdfDataExtractor, TextLine, TextWord, TextGlyph } from '@syncfusion/ej2-pdf-data-extract';
 
 // Load an existing PDF document
 let document: PdfDocument = new PdfDocument(data);
@@ -438,8 +444,8 @@ The following code example demonstrates how to search for multiple text values s
 
 {% highlight typescript tabtitle="TypeScript" %}
 
-import { PdfDocument } from '@syncfusion/ej2-pdf';
-import { PdfDataExtractor, TextSearchResult, Rectangle } from '@syncfusion/ej2-pdf-data-extract';
+import { PdfDocument, Rectangle } from '@syncfusion/ej2-pdf';
+import { PdfDataExtractor, TextSearchResult } from '@syncfusion/ej2-pdf-data-extract';
 
 // Load an existing PDF document
 let document: PdfDocument = new PdfDocument(data);
@@ -452,7 +458,7 @@ textSearchResults.forEach((textSearch: TextSearchResult) => {
     // Get the searched text
     let searchText: string = textSearch.searchText;
     // Get the matching bounds grouped by page number
-    let searchResults: Map<number, Rectangle[]>; = textSearch.searchResults;
+    let searchResults: Map<number, Rectangle[]> = textSearch.searchResults;
     // Process the results for each search term
     searchResults.forEach((bounds: Rectangle[], pageIndex: number) => {
         // Access bounds for each matching occurrence
@@ -530,4 +536,4 @@ Use the following table for text search options in the find text method.        
 - [JavaScript PDF Library](https://www.syncfusion.com/document-sdk/javascript-pdf-library)
 - [JavaScript PDF Library documentation](https://help.syncfusion.com/document-processing/pdf/pdf-library/javascript/overview)
 - [JavaScript PDF Library API reference](https://ej2.syncfusion.com/documentation/api/pdf)
-- [JavaScript PDF Library examples](https://document.syncfusion.com/demos/pdf/javascript/#/tailwind3/pdf/default.html)
+- [JavaScript PDF Library examples](https://document.syncfusion.com/demos/document-library/javascript/#/tailwind3/pdf/default)

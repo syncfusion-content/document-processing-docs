@@ -80,9 +80,15 @@ The following code indicates that the text following the column break will begin
 
 ```javascript
 this.$refs.documentEditor.ej2Instances.editor.insertColumnBreak();
-```a next-page section break to start the new section on the next page.
+```
 
-The following code example illustrates how to insert a next-ion on the next page.
+You can insert a page break to move the content following the cursor to the next page.
+
+```javascript
+this.$refs.documentEditor.ej2Instances.editor.insertPageBreak();
+```
+
+You can insert a next-page section break to start the new section on the next page.
 
 The following code example illustrates how to insert a next page section break.
 
@@ -102,6 +108,8 @@ this.$refs.documentEditor.ej2Instances.editor.insertSectionBreak(SectionBreakTyp
 
 Explore how to apply section formatting in Word documents using the Vue DOCX Editor in this live demo [here](https://document.syncfusion.com/demos/docx-editor/vue/#/tailwind3/document-editor/section-formatting.html).
 
-## See also
+## See Also
 
 * [Page setup dialog](./dialog#page-setup-dialog)
+* [Set the default format in document editor](./how-to/set-default-format-in-document-editor)
+* [Insert page number and navigate to specific page](./how-to/insert-page-number-and-navigate-to-page)

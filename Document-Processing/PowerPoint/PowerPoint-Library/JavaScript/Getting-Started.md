@@ -10,9 +10,9 @@ keywords: javascript, powerpoint, react
 
 # Getting Started with JavaScript PowerPoint Library in React app
 
-The `JavaScript PowerPoint Library` facilitates the creation of a simple PowerPoint presentation with basic elements from scratch.
+The [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library) facilitates the creation of a simple PowerPoint presentation with basic elements from scratch.
 
-This guide explains how to integrate the `JavaScript PowerPoint Library` into a React application that runs in the browser. The generated PowerPoint presentation is downloaded directly from the browser; no server-side PowerPoint rendering is required.
+This guide explains how to integrate the [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library) into a React application. The sample saves the generated PowerPoint presentation with `save('Output.pptx')`.
 
 ## Prerequisites
 
@@ -50,7 +50,7 @@ npm install
 
 All Syncfusion<sup>&reg;</sup> JS 2 packages are published in the `npmjs.com` registry. The `npm install` command below resolves `@syncfusion/ej2-pptx` to the latest stable version compatible with React 18 or later.
 
-* To install the `JavaScript PowerPoint Library`, use the following command.
+* To install the [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library), use the following command.
 
 ```bash
 npm install @syncfusion/ej2-pptx --save
@@ -68,36 +68,35 @@ import React from 'react';
 import { Presentation, HorizontalAlignmentType } from '@syncfusion/ej2-pptx';
 
 export default function App() {
-const createPPTX = async () => {
-// Creates a Presentation instance.
-const pptxDoc = Presentation.create();
-// Adds a slide to the PowerPoint presentation.
-const slide = pptxDoc.slides.add();
-// Adds a textbox for the title.
-const titleShape = slide.shapes.addTextBox({
-    name: 'Title',
-    bounds: {
-                x: 55,
-                y: 25,
-                width: 850,
-                height: 72,
-        },
-    });
-const paragraph = titleShape.textBody.addParagraph();
-paragraph.horizontalAlignment = HorizontalAlignmentType.Center; 
-const textPart1 = paragraph.addTextPart('Hello World!!!');
-textPart1.font.fontName = 'Calibri';
-textPart1.font.bold = true;
-textPart1.font.fontSize = 36;
- 
-const bytes = await pptxDoc.save("Output.pptx");
-};
-  return (
-    <div style={{ padding: '1.5rem' }}>
-      <button onClick={createPPTX}>Create PowerPoint document</button>
-    </div>
-  );
-}
+	const createPPTX = async () => {
+		// Creates a Presentation instance.
+		const pptxDoc = Presentation.create();
+		// Adds a slide to the PowerPoint presentation.
+		const slide = pptxDoc.slides.add();
+		// Adds a textbox for the title.
+		const titleShape = slide.shapes.addTextBox({
+			bounds: {
+				x: 55,
+          		y: 25,
+          		width: 850,
+          		height: 72
+				}
+			});
+		const paragraph = titleShape.textBody.addParagraph();
+		paragraph.horizontalAlignment = HorizontalAlignmentType.Center; 
+		const textPart1 = paragraph.addTextPart('Hello World!!!');
+		textPart1.font.fontName = 'Calibri';
+		textPart1.font.bold = true;
+		textPart1.font.fontSize = 36;
+        // Saves the Presentation to the file system.
+        await pptxDoc.save('Output.pptx');
+    };
+    return (
+        <div style={{ padding: '1.5rem' }}>
+            <button onClick={createPPTX}>Create PowerPoint document</button>
+        </div>
+    );
+}​‌
 
 {% endraw %}
 {% endhighlight %}
@@ -113,7 +112,7 @@ Open a terminal in the project root and start the Vite development server:
 npm run dev
 ```
 
-Vite serves the application at `http://localhost:5173`. Open this URL in a browser and click **Create PowerPoint document** to download the generated file as `Output.pptx`.
+Vite serves the application at `http://localhost:5173`. Open this URL in a browser and click **Create PowerPoint document**. The sample saves the presentation as `Output.pptx`.
 
 The generated PowerPoint presentation contains a single slide with the text "Hello World!!!".
 

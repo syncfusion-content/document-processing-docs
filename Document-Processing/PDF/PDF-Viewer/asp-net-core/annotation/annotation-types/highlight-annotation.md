@@ -232,7 +232,7 @@ For full details on supported formats and steps to export or import annotations,
 ## See Also
 
 - [Annotation Toolbar](../../toolbar-customization/annotation-toolbar)
-- [Customize Context Menu](../../context-menu/custom-context-menu)
+- [Customize Context Menu](../../how-to/custom-context-menu)
 - [Comments Panel](../comments)
 - [Annotation Events](../annotation-event)
 - [Export and Import annotations](../export-import/export-annotation)

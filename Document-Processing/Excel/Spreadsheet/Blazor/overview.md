@@ -21,7 +21,7 @@ The [Blazor Spreadsheet Editor](https://www.syncfusion.com/spreadsheet-editor-sd
 * [Clipboard](clipboard): Powerful cut, copy, and paste with cross-platform compatibility (Excel, Google Sheets)
 * [Cell formatting](cell-range#cell-formatting): Rich cell formatting options including fonts, colors, borders, alignment, and styling
 * [Number formatting](formatting#number-formatting): Provides the option to format the cell value.
-* [Open and save](open-and-save): Seamless support for Excel files (.xlsx, .xls) with local and Base64 operations
+* [Open and save](open-and-save): Open `.xls`, `.xlsx`, `.csv`, `.xlsm`, and `.xlsb` files from local paths or Base64 strings, and save as `.xlsx`, `.xls`, `.csv`, or `.pdf`.
 * [Sorting](sorting): Efficient data sorting in ascending and descending order for quick organization
 * [Filtering](filtering): Advanced filtering with support for text, numbers, dates, and custom condition
 * [Undo Redo](undo-redo): Fast error correction with history tracking up to 25 actions
@@ -41,6 +41,7 @@ The [Blazor Spreadsheet Editor](https://www.syncfusion.com/spreadsheet-editor-sd
 * [Aggregates](formulas#aggregates): Provides the option to check the sum, average, count, and more for the selected cells or range in the sheet.
 * [Picture](illustrations): Allows you to view, insert, and modify a picture in a Spreadsheet with customizing options.
 * [Chart](charts-and-visualization/overview): Transforms your Spreadsheet data to an intuitive overview for better understanding and to make smart business decisions.
+* [Freeze panes](freeze-pane): Allows you to keep the specified rows and columns always visible at the top and left side of the sheet while scrolling through the sheet.
 * [Password protection](protection#workbook-protection): Allows you to protect the workbook with a password.
 * [Cell range](cell-range): Boost efficiency with auto-fill, wrap text, and quick content clearing
 * [Context Menu](contextmenu): Speed up workflows with instant access to key actions via smart menus

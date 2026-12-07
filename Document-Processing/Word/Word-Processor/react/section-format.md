@@ -82,6 +82,12 @@ The following code indicates that the text following the column break will begin
 documenteditor.editor.insertColumnBreak();
 ```
 
+You can insert a page break to move the content following the cursor to the next page.
+
+```typescript
+documenteditor.editor.insertPageBreak();
+```
+
 You can insert a next-page section break to start the new section on the next page.
 
 The following code example illustrates how to insert a next-page section break.
@@ -106,3 +112,5 @@ Explore how to apply section formatting in Word documents using the React DOCX E
 ## See Also
 
 * [Page setup dialog](./dialog#page-setup-dialog)
+* [Set the default format in document editor](./how-to/set-default-format-in-document-editor)
+* [Insert page number and navigate to specific page](./how-to/insert-page-number-and-navigate-to-page)

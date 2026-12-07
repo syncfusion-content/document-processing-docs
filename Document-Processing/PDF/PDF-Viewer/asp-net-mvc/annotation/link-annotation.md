@@ -238,8 +238,8 @@ The PDF Viewer raises annotation life cycle events that can be used to monitor w
 ## See Also
 
 - [Annotation Toolbar](../toolbar-customization/annotation-toolbar)
-- [Customize Context Menu](../context-menu/custom-context-menu)
+- [Customize Context Menu](../how-to/custom-context-menu)
 - [Hyperlink Navigation](../interactive-pdf-navigation/hyperlink)
-- [Annotation Events](../annotation-event)
-- [Export and Import Annotation](../export-import/export-annotation)
-- [Delete Annotation](../delete-annotation)
+- [Annotation Events](./annotation-event)
+- [Export and Import Annotation](../how-to/import-export-annotation)
+- [Delete Annotation](../how-to/delete-annotation)

@@ -8,6 +8,8 @@ documentation: UG
 keywords: Assemblies
 ---
 
+> With the Essential Studio 2027 Volume 1 release, we will discontinue support for .NET 8.0 and .NET 9.0 in ASP.NET Core, Blazor, .NET MAUI, WinUI, WinForms, WPF, and Document Processing Libraries. Please plan to upgrade to .NET 10.0 or higher.
+
 # About Syncfusion .NET Smart Data Extraction Library
 
 .NET **Smart Data Extractor** is a high‑performance, deterministic C# library for extracting structured document content from **PDFs** and **images**. Tailored for modern .NET workflows, it interprets visual layout patterns—lines, boxes, labels, and alignment—to accurately identify and extract **tables**, **text elements**, **images**, **headers**, **footers**, **barcodes**, and **form fields**. Each extracted element includes per‑field confidence scores, ensuring reliable validation, seamless export, and smooth integration into applications.
@@ -22,6 +24,7 @@ The following list highlights the core capabilities of the Syncfusion<sup>&reg;<
 * **Form recognition:** detects and extracts form fields (text inputs, checkboxes, radio buttons) with field types and values.  
 * **Page‑level control:** extract data from specific pages or defined page ranges.  
 * **Confidence thresholding:** filters results based on a configurable confidence score (0.0–1.0).  
+* **Document type detection:** classifies a PDF or image as an invoice, receipt, contract, or other type, with a confidence score and the matched keywords, so you can route files before extraction.  
 * **Deterministic performance:** ensures predictable, repeatable extraction across environments including Windows, Linux, Azure, and Docker.  
  
 ## JSON Output Structure and Attributes

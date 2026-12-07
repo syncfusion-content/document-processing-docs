@@ -26,16 +26,8 @@ By default, `toolbarMode` is `Toolbar`.
 To use Ribbon mode, add the DOCX Editor component and its dependent component styles available in the **../node_modules/@syncfusion** package folder. This can be referenced in [src/styles.css] using the following code.
 
 ```css
-@import '../node_modules/@syncfusion/ej2-base/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-buttons/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-inputs/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-popups/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-lists/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-navigations/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-splitbuttons/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-dropdowns/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-angular-documenteditor/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-ribbon/styles/material.css';/* Required for Ribbon */
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/document-editor/index.css";
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/document-editor-container/index.css";
 ```
 
 The following code shows how to enable the `Ribbon` in the DOCX Editor.
@@ -77,7 +69,36 @@ DOCX Editor provides two different Ribbon layouts:
 - **Classic**: A traditional Office-like ribbon with detailed grouping and larger icons
 - **Simplified**: A more compact ribbon design with streamlined controls
 
-By default, `ribbonLayout` is set to `Simplified`. 
+By default, `ribbonLayout` is set to `Simplified`.
+
+### Classic Ribbon
+
+The Classic Ribbon displays commands in labeled groups, providing greater command visibility and quick access to document editing features.
+
+![Classic Ribbon](images/classic-ribbon.png)
+
+### Simplified Ribbon
+
+The Simplified Ribbon reduces ribbon height and organizes items and groups into a single row, creating a more compact interface, providing more room for the document.
+
+![Simplified Ribbon](images/simplified-ribbon.png)
+
+### Ribbon Layout Comparison
+
+| Classic Ribbon | Simplified Ribbon |
+|----------------|-------------------|
+| Grouped commands with section labels. | Compact single-row command layout. |
+| Higher command visibility. | More document workspace. |
+| Best for advanced editing. | Best for focused editing. |
+
+### Choose a Layout
+
+| Scenario | Recommended Layout |
+|-----------|-------------------|
+| Advanced editing and formatting | Classic |
+| Reading and reviewing documents | Simplified |
+| Maximum command visibility | Classic |
+| Maximum document workspace | Simplified |
 
 The following code shows how to configure the ribbon layout in the DOCX Editor:
 

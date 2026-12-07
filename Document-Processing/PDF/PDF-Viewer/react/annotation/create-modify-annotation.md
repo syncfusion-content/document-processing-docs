@@ -30,20 +30,22 @@ Shape annotations:
 - Rectangle: [Rectangle annotation](./annotation-types/rectangle-annotation)
 - Circle: [Circle annotation](./annotation-types/circle-annotation)
 - Polygon: [Polygon annotation](./annotation-types/polygon-annotation)
+- Cloud: [Cloud annotation](./annotation-types/cloud-annotation)
 
 Measurement annotations:
 
 - Distance: [Distance annotation](./annotation-types/distance-annotation)
 - Perimeter: [Perimeter annotation](./annotation-types/perimeter-annotation)
 - Area: [Area annotation](./annotation-types/area-annotation)
-- Radius: [Radius annotation](./annotation-types/ra)
-- Volume: [Volume annotation](./annotation-types/vo)
+- Radius: [Radius annotation](./annotation-types/radius-annotation)
+- Volume: [Volume annotation](./annotation-types/volume-annotation)
 
 Other annotations:
 
 - Redaction: [Redaction annotation](./annotation-types/redaction-annotation)
 - Free Text: [Free text annotation](./annotation-types/free-text-annotation)
 - Ink (Freehand): [Ink annotation](./annotation-types/ink-annotation)
+- Freehand Highlight: [Freehand Highlight annotation](./annotation-types/freehand-highlight-annotation)
 - Stamp: [Stamp annotation](./annotation-types/stamp-annotation)
 - Sticky Notes: [Sticky notes annotation](./annotation-types/sticky-notes-annotation)
 
@@ -185,10 +187,12 @@ N> For type-specific edit examples (for example, editing line endings, moving st
 
 ## See also
 
+- [Read Only mode for Annotations, Forms, and Comments](../how-to/read-only-settings)
 - [Annotation Overview](../overview)
 - [Annotation Types](../annotation/annotation-types/area-annotation)
 - [Annotation Toolbar](../toolbar-customization/annotation-toolbar)
 - [Customize Annotation](../annotation/customize-annotation)
+- [Resize and Move Annotations](../annotation/resize-move-annotations)
 - [Remove Annotation](../annotation/delete-annotation)
 - [Handwritten Signature](../annotation/signature-annotation)
 - [Export and Import Annotation](../annotation/export-import/export-annotation)

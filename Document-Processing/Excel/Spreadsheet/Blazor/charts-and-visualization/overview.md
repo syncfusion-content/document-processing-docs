@@ -47,6 +47,8 @@ The following features have some limitations in the Chart:
 * Insert row/delete row between the chart data source will not reflect the chart.
 * Copy/paste into the chart data source will not reflect the chart.
 * Corner resizing option in chart element.
+* Retaining chart theme changes after save and reopen is not supported.
+* Custom chart template as default chart style is not supported.
 
 ## See Also
 * [Images](../illustrations)
