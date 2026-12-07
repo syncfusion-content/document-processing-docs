@@ -1,7 +1,7 @@
 ---
 title: PDF Images in JavaScript PDF | Syncfusion
 canonical_url: https://www.syncfusion.com/document-sdk/javascript-pdf-library
-description: Add, insert, and customize JPEG, PNG, BMP, GIF, ICO, TIFF, and WMF images in PDF documents using the Syncfusion JavaScript PDF Library.
+description: Add, insert, and customize JPEG and PNG images in PDF documents using the Syncfusion JavaScript PDF Library.
 platform: document-processing
 control: PDF
 documentation: UG
@@ -9,29 +9,15 @@ documentation: UG
 
 # PDF Images in JavaScript PDF
 
-Syncfusion's [JavaScript PDF library](https://www.syncfusion.com/document-sdk/javascript-pdf-library) supports adding **JPEG**, **PNG**, **BMP**, **GIF**, **ICO**, **TIFF**, and **WMF** images to PDF documents.
+Syncfusion's [JavaScript PDF library](https://www.syncfusion.com/document-sdk/javascript-pdf-library) supports adding **JPEG** and **PNG** images.
 
-Images are represented by the abstract [PdfImage](https://ej2.syncfusion.com/documentation/api/pdf/pdfimage) base class. The [PdfBitmap](https://ej2.syncfusion.com/documentation/api/pdf/pdfbitmap) class extends `PdfImage` to load images from a Base64 string or `Uint8Array`. For multi-frame TIFF images, use the `PdfTiffImage` class, which extends `PdfBitmap` with frame selection and frame count properties.
-
-## Supported Image Formats
-
-The following table lists the image formats supported by `PdfBitmap` and `PdfTiffImage`:
-
-| Format | Class | Input Type | Notes |
-| --- | --- | --- | --- |
-| JPEG | `PdfBitmap` | Base64 string or `Uint8Array` | Supports EXIF orientation (values 1–8). |
-| PNG | `PdfBitmap` | Base64 string or `Uint8Array` | Preserves transparency and indexed color palettes. |
-| BMP | `PdfBitmap` | Base64 string or `Uint8Array` | Supports uncompressed BMP images. |
-| GIF | `PdfBitmap` | Base64 string or `Uint8Array` | Preserves transparency; loads the first frame. |
-| ICO | `PdfBitmap` | Base64 string or `Uint8Array` | Supports standard and PNG-backed icon entries. |
-| TIFF | `PdfBitmap`, `PdfTiffImage` | Base64 string or `Uint8Array` | Supports single-frame and multi-frame TIFF images. |
-| WMF | `PdfBitmap` | Base64 string or `Uint8Array` | Drawn as vector graphics when passed to `PdfGraphics.drawImage`. |
+Images are supported through the [PdfImage](https://ej2.syncfusion.com/documentation/api/pdf/pdfimage) class, which is an abstract base class. The [PdfBitmap](https://ej2.syncfusion.com/documentation/api/pdf/pdfbitmap) class derives from `PdfImage` and is used to load and draw raster images in a PDF.
 
 ## Adding an Image to a PDF Document
 
-The following example demonstrates how to add an image to a new PDF document using the [PdfBitmap](https://ej2.syncfusion.com/documentation/api/pdf/pdfbitmap) class and the [draw](https://ej2.syncfusion.com/documentation/api/pdf/pdfimage#draw) method of the [PdfImage](https://ej2.syncfusion.com/documentation/api/pdf/pdfimage) class. You can load the image from a Base64 string or a `Uint8Array`.
+The following example demonstrates how to add an image to a new PDF document using the [PdfBitmap](https://ej2.syncfusion.com/documentation/api/pdf/pdfbitmap) class and the [draw](https://ej2.syncfusion.com/documentation/api/pdf/pdfimage#draw) method of the [PdfImage](https://ej2.syncfusion.com/documentation/api/pdf/pdfimage) class. The image is loaded from a `Uint8Array` or file and drawn at the specified coordinates on the page.
 
-To draw the image at a specific size, use the [drawImage](https://ej2.syncfusion.com/documentation/api/pdf/pdfgraphics#drawimage) method of [PdfGraphics](https://ej2.syncfusion.com/documentation/api/pdf/pdfgraphics) with a `Rectangle` (`{ x, y, width, height }`). If you pass a `Point` (`{ x, y }`) or call `image.draw(graphics, location)`, the library draws the image at its original dimensions.
+The `draw` method also accepts optional `width` and `height` parameters to resize the image. If omitted, the image is drawn at its original size.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
@@ -43,34 +29,33 @@ let document: PdfDocument = new PdfDocument();
 let page: PdfPage = document.addPage();
 // Get graphics from the page
 let graphics: PdfGraphics = page.graphics;
-// Load the image (Base64 string or Uint8Array)
+// Load the image(base64 / Uint8Array)
 let image: PdfImage = new PdfBitmap('/9j/4AAQSkZJRgABAQEAkACQAAD/4....QB//Z');
-// Draw the image at its original size
-image.draw(graphics, { x: 10, y: 10 });
-// Or draw the image scaled to specific bounds
-graphics.drawImage(image, { x: 10, y: 150, width: 200, height: 100 });
+// Draw the image.
+image.draw(graphics, { x: 10, y: 10});
 // Save the document
 document.save('Output.pdf');
 // Close the document
 document.destroy();
+
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
+
 // Create a new PDF document
 var document = new ej.pdf.PdfDocument();
 // Add a page
 var page = document.addPage();
 // Get graphics from the page
 var graphics = page.graphics;
-// Load the image (Base64 string or Uint8Array)
+// Load the image (base64 / Uint8Array)
 var image = new ej.pdf.PdfBitmap('/9j/4AAQSkZJRgABAQEAkACQAAD/4....QB//Z');
-// Draw the image at its original size
+// Draw the image
 image.draw(graphics, { x: 10, y: 10 });
-// Or draw the image scaled to specific bounds
-graphics.drawImage(image, { x: 10, y: 150, width: 200, height: 100 });
 // Save the document
 document.save('Output.pdf');
 // Close the document
 document.destroy();
+
 {% endhighlight %}
 {% endtabs %}
 
@@ -84,108 +69,37 @@ import { PdfDocument, PdfPage, PdfGraphics, PdfImage, PdfBitmap } from '@syncfus
 
 // Load an existing PDF document
 let document: PdfDocument = new PdfDocument(data);
-// Access the first page
+// Access first page
 let page: PdfPage = document.getPage(0);
 // Get graphics from the page
 let graphics: PdfGraphics = page.graphics;
-// Load the image (Base64 string or Uint8Array)
+// Load the image (base64 / Uint8Array)
 let image: PdfImage = new PdfBitmap('/9j/4AAQSkZJRgABAQEAkACQAAD/4....QB//Z');
-// Draw the image
+// Draw the image.
 image.draw(graphics, { x: 10, y: 10 });
 // Save the document
 document.save('Output.pdf');
 // Close the document
 document.destroy();
+
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
+
 // Load an existing PDF document
 var document = new ej.pdf.PdfDocument(data);
-// Access the first page
+// Access first page
 var page = document.getPage(0);
 // Get graphics from the page
 var graphics = page.graphics;
-// Load the image (Base64 string or Uint8Array)
+// Load the image (base64 / Uint8Array)
 var image = new ej.pdf.PdfBitmap('/9j/4AAQSkZJRgABAQEAkACQAAD/4....QB//Z');
-// Draw the image
+// Draw the image.
 image.draw(graphics, { x: 10, y: 10 });
 // Save the document
 document.save('Output.pdf');
 // Close the document
 document.destroy();
-{% endhighlight %}
-{% endtabs %}
 
-## Drawing Multi-Frame TIFF Images
-
-Use the `PdfTiffImage` class to inspect the number of frames in a TIFF image and switch between frames before drawing. You can also load a specific zero-based frame directly using the `PdfBitmap` constructor by passing the image data and frame index.
-
-{% tabs %}
-{% highlight typescript tabtitle="TypeScript" %}
-import { PdfDocument, PdfTiffImage } from '@syncfusion/ej2-pdf';
-
-// Create a new PDF document
-let document: PdfDocument = new PdfDocument();
-// Load a multi-frame TIFF image from Uint8Array or Base64 string
-let tiffImage: PdfTiffImage = new PdfTiffImage(tiffBytes);
-// Get the total number of frames
-let totalFrames: number = tiffImage.frameCount;
-// Draw each frame on its own page
-for (let i: number = 0; i < totalFrames; i++) {
-    tiffImage.activeFrameIndex = i;
-    document.addPage().graphics.drawImage(
-        tiffImage,
-        { x: 10, y: 10, width: 200, height: 200 }
-    );
-}
-// Save the document
-document.save('Output.pdf');
-// Close the document
-document.destroy();
-{% endhighlight %}
-{% highlight javascript tabtitle="JavaScript" %}
-// Create a new PDF document
-var document = new ej.pdf.PdfDocument();
-// Load a multi-frame TIFF image from Uint8Array or Base64 string
-var tiffImage = new ej.pdf.PdfTiffImage(tiffBytes);
-// Get the total number of frames
-var totalFrames = tiffImage.frameCount;
-// Draw each frame on its own page
-for (var i = 0; i < totalFrames; i++) {
-    tiffImage.activeFrameIndex = i;
-    document.addPage().graphics.drawImage(
-        tiffImage,
-        { x: 10, y: 10, width: 200, height: 200 }
-    );
-}
-// Save the document
-document.save('Output.pdf');
-// Close the document
-document.destroy();
-{% endhighlight %}
-{% endtabs %}
-
-## Reading Image Dimensions
-
-The [PdfImage](https://ej2.syncfusion.com/documentation/api/pdf/pdfimage) class provides the `width`, `height`, and read-only `physicalDimension` properties, allowing you to retrieve an image's dimensions before drawing it in a PDF document. The `physicalDimension` property returns a `Size` object that contains the image width and height.
-
-{% tabs %}
-{% highlight typescript tabtitle="TypeScript" %}
-import { PdfBitmap, Size } from '@syncfusion/ej2-pdf';
-
-// Load an image from Uint8Array or Base64 string
-let image: PdfBitmap = new PdfBitmap(imageBytes);
-// Retrieve image dimensions
-let width: number = image.width;
-let height: number = image.height;
-let dimension: Size = image.physicalDimension;
-{% endhighlight %}
-{% highlight javascript tabtitle="JavaScript" %}
-// Load an image from Uint8Array or Base64 string
-var image = new ej.pdf.PdfBitmap(imageBytes);
-// Retrieve image dimensions
-var width = image.width;
-var height = image.height;
-var dimension = image.physicalDimension;
 {% endhighlight %}
 {% endtabs %}
 
@@ -198,6 +112,7 @@ The following example demonstrates how to apply a clipping region and manage the
 - `PdfFillMode.alternate` — Uses the even-odd rule. A point is inside the region if a ray from it crosses the path an odd number of times. Suitable for paths with self-intersections or holes.
 - `PdfFillMode.winding` — Uses the non-zero winding rule. A point is inside the region if the winding number around it is non-zero. Suitable for nested and overlapping paths.
 
+
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
 import { PdfDocument, PdfPage, PdfGraphics, PdfImage, PdfBitmap, PdfGraphicsState, PdfFillMode } from '@syncfusion/ej2-pdf';
@@ -208,13 +123,13 @@ let document: PdfDocument = new PdfDocument();
 let page: PdfPage = document.addPage();
 // Get graphics from the page
 let graphics: PdfGraphics = page.graphics;
-// Load the image (Base64 string or Uint8Array)
+// Load the image (base64 / Uint8Array)
 let image: PdfImage = new PdfBitmap('/9j/4AAQSkZJRgABAQEAkACQAAD/4....QB//Z');
 // Save the current graphics state (to restore later)
 let state: PdfGraphicsState = graphics.save();
 // Define a clip region partially overlapping the image
 graphics.setClip({ x: 10, y: 10, width: 200, height: 80 }, PdfFillMode.alternate);
-// Draw the image
+// Draw the image.
 graphics.drawImage(image, { x: 10, y: 10, width: 200, height: 100 });
 // Restore the graphics state to remove the clipping region
 graphics.restore(state);
@@ -222,21 +137,23 @@ graphics.restore(state);
 document.save('Output.pdf');
 // Close the document
 document.destroy();
+
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
+
 // Create a new PDF document
 var document = new ej.pdf.PdfDocument();
 // Add a page
 var page = document.addPage();
 // Get graphics from the page
 var graphics = page.graphics;
-// Load the image (Base64 string or Uint8Array)
+// Load the image (base64 / Uint8Array)
 var image = new ej.pdf.PdfBitmap('/9j/4AAQSkZJRgABAQEAkACQAAD/4....QB//Z');
 // Save the current graphics state (to restore later)
 var state = graphics.save();
 // Define a clip region partially overlapping the image
 graphics.setClip({ x: 10, y: 10, width: 200, height: 80 }, ej.pdf.PdfFillMode.alternate);
-// Draw the image
+// Draw the image.
 graphics.drawImage(image, { x: 10, y: 10, width: 200, height: 100 });
 // Restore the graphics state to remove the clipping region
 graphics.restore(state);
@@ -244,6 +161,7 @@ graphics.restore(state);
 document.save('Output.pdf');
 // Close the document
 document.destroy();
+
 {% endhighlight %}
 {% endtabs %}
 
@@ -261,50 +179,53 @@ let document: PdfDocument = new PdfDocument();
 let page: PdfPage = document.addPage();
 // Get graphics from the page
 let graphics: PdfGraphics = page.graphics;
-// Load the image (Base64 string or Uint8Array)
+// Load the image (base64 / Uint8Array)
 let image: PdfImage = new PdfBitmap('/9j/4AAQSkZJRgABAQEAkACQAAD/4....QB//Z');
 // Save the current graphics state (to restore later)
 let state: PdfGraphicsState = graphics.save();
-// Translate the coordinate system to the required position
-graphics.translateTransform({ x: 100, y: 100 });
-// Apply transparency
+//Translate the coordinate system to the  required position
+graphics.translateTransform({ x: 100, y: 100});
+//Apply transparency
 graphics.setTransparency(0.5);
-// Rotate the coordinate system
+//Rotate the coordinate system
 graphics.rotateTransform(-45);
-// Draw the image
-image.draw(graphics, { x: 10, y: 20 });
-// Restore the graphics state
+// Draw the image.
+image.draw(graphics,{ x: 10, y: 20});
+// Restore the graphics state to remove the clipping region
 graphics.restore(state);
 // Save the document
 document.save('Output.pdf');
 // Close the document
 document.destroy();
+
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
+
 // Create a new PDF document
 var document = new ej.pdf.PdfDocument();
 // Add a page
 var page = document.addPage();
 // Get graphics from the page
 var graphics = page.graphics;
-// Load the image (Base64 string or Uint8Array)
+// Load the image (base64 / Uint8Array)
 var image = new ej.pdf.PdfBitmap('/9j/4AAQSkZJRgABAQEAkACQAAD/4....QB//Z');
 // Save the current graphics state (to restore later)
 var state = graphics.save();
 // Translate the coordinate system to the required position
-graphics.translateTransform({ x: 100, y: 100 });
+graphics.translateTransform({x: 100, y: 100});
 // Apply transparency
 graphics.setTransparency(0.5);
 // Rotate the coordinate system
 graphics.rotateTransform(-45);
-// Draw the image
-image.draw(graphics, { x: 10, y: 20 });
-// Restore the graphics state
+// Draw the image.
+image.draw(graphics, {x: 10, y: 20});
+// Restore the graphics state to remove the clipping region
 graphics.restore(state);
 // Save the document
 document.save('Output.pdf');
 // Close the document
 document.destroy();
+
 {% endhighlight %}
 {% endtabs %}
 
