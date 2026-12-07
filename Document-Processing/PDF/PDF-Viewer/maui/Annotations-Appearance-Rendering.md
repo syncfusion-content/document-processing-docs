@@ -47,23 +47,6 @@ To return to the default behavior, set the property to `false` before you load t
 
 N> Changing `RenderAnnotationAppearance` after a document is loaded does not update the annotations that are already on the pages. The new value applies the next time a document is loaded.
 
-## Supported annotation types
-
-When the feature is enabled, the PDF Viewer uses the stored appearance for annotations that come from the loaded document, for the following types.
-
-| Annotation type | Appearance rendering |
-|---|---|
-| Square and rectangle | Supported |
-| Circle and ellipse | Supported |
-| Line and arrow | Supported |
-| Polyline | Supported when the annotation has a name stored in the PDF |
-| Polygon | Supported when the annotation has a name stored in the PDF |
-| Ink | Supported |
-| Stamp | Supported, for icon stamps and vector stamps |
-| Free text | Supported |
-| Text markup (highlight, underline, strikeout, and squiggly) | Not affected. The viewer draws these annotations from their properties. |
-| Sticky note | Not affected. The viewer draws these annotations from their properties. |
-
 ## Usage notes
 
 * The feature applies only to annotations that are in the loaded document. Annotations that you add in the viewer, or with the [Annotations](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.SfPdfViewer.html) collection, are drawn from their properties.
