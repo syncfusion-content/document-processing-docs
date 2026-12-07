@@ -710,6 +710,8 @@ console.log('Password protected: ' + isPasswordProtected);
 {% endhighlight %}
 {% endtabs %}
 
+N> A loading error can also occur for a damaged or unsupported PDF document. If an application needs to distinguish these cases, inspect the reported error and handle other load failures separately.
+
 ## How to determine whether a PDF document is protected by a user or owner password
 
 The following table describes the values available after loading a secured PDF document with either its user password or owner password. No code sample is required for this behavior.
