@@ -10,12 +10,19 @@ keywords: .net maui pdf viewer, .net maui view pdf, pdf viewer in .net maui, .ne
 
 # Annotation Appearance Rendering in .NET MAUI PDF Viewer
 
-Each annotation in a PDF file can store an appearance stream, which is the drawing that the application that created the annotation saved in the file. By default, the PDF Viewer draws existing annotations from their properties, which can make them look different from the original. Annotation appearance rendering tells the viewer to draw supported annotations from the stored appearance stream, so they match the document as it was created.
+Appearance-based annotation rendering enables the .NET MAUI PDF Viewer to display the annotations of a loaded PDF with the appearance that is already stored in the document. Instead of rebuilding each annotation from its properties, the viewer draws the stored appearance, so every annotation is shown the way its author created it. Enable this behavior by setting the [RenderAnnotationAppearance](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.AnnotationSettings.html#Syncfusion_Maui_PdfViewer_AnnotationSettings_RenderAnnotationAppearance) property of the [AnnotationSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.AnnotationSettings.html) to `true`.
 
-## Benefits
+## Why appearance rendering is required
 
-* Existing annotations, such as stamps, shapes, ink, and free text, keep the design that is stored in the document.
-* Annotations created by other tools are shown as the tool drew them, instead of being redrawn from the properties that the viewer reads.
+A PDF annotation can optionally include a custom appearance. This appearance holds the pre-rendered graphics of the annotation, such as a stamp with a company logo, a highlight drawn with a specific transparency, or a free text annotation whose text was drawn with an embedded font.
+
+When a viewer ignores the stored appearance, it rebuilds the annotation from its basic properties. The custom graphics are then lost, the styling differs from the original document, and the annotation can look different across viewers and platforms. Appearance rendering keeps the original look of these annotations in the .NET MAUI PDF Viewer.
+
+## Custom appearance (AP) entry
+
+The custom appearance of an annotation is stored in the `/AP` entry of the PDF annotation. An annotation that carries this entry contains graphics that are defined only inside the appearance. For example, a stamp annotation may embed a company logo, a border, and a signature line that are not described by any annotation property.
+
+When `RenderAnnotationAppearance` is `true`, the viewer displays that custom appearance, so the annotation is shown with the logo, border, and signature line as they were authored. When it is `false`, which is the default, the viewer draws the annotation from its properties.
 
 ## Default rendering behavior
 

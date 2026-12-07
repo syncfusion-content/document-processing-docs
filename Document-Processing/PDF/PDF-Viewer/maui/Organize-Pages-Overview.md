@@ -12,6 +12,8 @@ keywords: .net maui pdf viewer, .net maui view pdf, pdf viewer in .net maui, .ne
 
 The Organize Pages view helps you prepare a PDF before you share it. It shows every page as a thumbnail, so you can reorder, rotate, insert, remove, and duplicate pages, import pages from another PDF, and extract pages into a new PDF. Undo and redo let you step back from a mistake. When the pages are ready, save the result to the open document or as a new PDF.
 
+![Organize Pages in .NET MAUI PDF Viewer](Images/organize-pdf-pages-maui-demo.gif)
+
 ## Open the Organize Pages view
 
 Load a document first, because the view opens only after a document is loaded.
