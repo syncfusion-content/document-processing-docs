@@ -462,8 +462,7 @@ let bookmarkNavigator = new BookmarksNavigator(document);
 bookmarkNavigator.moveToBookmark('Northwind');
 
 let picture = bookmarkNavigator.insertParagraphItem(ParagraphItemType.Image) as Picture;
-let response = await fetch('Northwind.png');
-let imageBytes = new Uint8Array(await response.arrayBuffer());
+let imageBytes = imageStream;
 picture.loadImage(imageBytes);
 picture.width = 40;
 picture.height = 30;
@@ -480,8 +479,7 @@ let bookmarkNavigator = new ej.docx.BookmarksNavigator(document);
 bookmarkNavigator.moveToBookmark('Northwind');
 
 let picture = bookmarkNavigator.insertParagraphItem(ej.docx.ParagraphItemType.Image);
-let response = await fetch('Northwind.png');
-let imageBytes = new Uint8Array(await response.arrayBuffer());
+let imageBytes = imageStream;
 picture.loadImage(imageBytes);
 picture.width = 40;
 picture.height = 30;
