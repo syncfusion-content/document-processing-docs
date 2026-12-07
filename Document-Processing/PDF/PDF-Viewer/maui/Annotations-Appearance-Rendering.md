@@ -34,6 +34,8 @@ PdfViewer.LoadDocument(pdfDocumentStream);
 {% endhighlight %}
 {% endtabs %}
 
+![Circle annotation with appearance rendering in .NET MAUI PDF Viewer](Images/Annotations/circle-annotation-with-custom-appearance.png)
+
 To return to the default behavior, set the property to `false` before you load the document.
 
 N> Changing `RenderAnnotationAppearance` after a document is loaded does not update the annotations that are already on the pages. The new value applies the next time a document is loaded.

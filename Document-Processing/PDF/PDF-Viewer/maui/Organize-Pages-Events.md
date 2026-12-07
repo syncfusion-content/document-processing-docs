@@ -10,125 +10,122 @@ keywords: .net maui pdf viewer, .net maui view pdf, pdf viewer in .net maui, .ne
 
 # Organize Pages Events in .NET MAUI PDF Viewer
 
-The [PagesModified](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html#Syncfusion_Maui_PdfViewer_PageOrganizer_PagesModified) event tells your app when the page order, rotation, or content changes in the Organize Pages view. Use it to update your own UI, track changes, or log the operations that users perform. The event is raised for page changes, undo, and redo.
+Use the Organize Pages events to keep your app in step with the pages. The [PagesModified](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html) event is raised after each change to the pages, whether the change was made in the view or in code. It tells you which pages changed, how they changed, and whether the change was an undo or a redo. The SaveAsRequested event is raised when Save As generates a new PDF. See Save pages.
 
-## Respond to page changes
+## Subscribe to PagesModified
 
-Subscribe to the `PagesModified` event on the [PageOrganizer](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html) instance. The handler receives a [PagesModifiedEventArgs](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PagesModifiedEventArgs.html) object that describes the change.
+Subscribe to the event on the [PageOrganizer](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html) instance. The handler receives a [PagesModifiedEventArgs](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PagesModifiedEventArgs.html) object that describes the change.
 
 {% tabs %}
-{% highlight C# hl_lines="1 3 5" %}
+{% highlight C# hl_lines="1 4" %}
 PdfViewer.PageOrganizer.PagesModified += OnPagesModified;
 
 private void OnPagesModified(object? sender, PagesModifiedEventArgs e)
 {
-    if (e.OperationType == PageOrganizerOperationType.Rotate)
-    {
-        // Handle page rotation.
-    }
+    // Respond to the change, for example by updating a page count label.
+    System.Diagnostics.Debug.WriteLine($"Operation: {e.OperationType}");
 }
 {% endhighlight %}
 {% endtabs %}
 
-N> The event is not raised when an operation does not change the document, for example when pages are already in the requested position or rotation.
+## Event arguments
 
-## PagesModifiedEventArgs members
-
-The following table lists the members of the `PagesModifiedEventArgs` class.
+The `PagesModifiedEventArgs` class provides the following members.
 
 <table>
 <tr>
 <th>Member</th>
-<th>Type</th>
 <th>Description</th>
 </tr>
 <tr>
 <td>OperationType</td>
-<td>PageOrganizerOperationType</td>
-<td>The operation that modified the document.</td>
+<td>The kind of change. See the list of operation types below.</td>
 </tr>
 <tr>
 <td>OldPageIndexes</td>
-<td>IReadOnlyList&lt;int&gt;</td>
-<td>The zero-based page indexes before the operation was applied.</td>
+<td>The zero-based indexes of the affected pages before the change.</td>
 </tr>
 <tr>
 <td>NewPageIndexes</td>
-<td>IReadOnlyList&lt;int&gt;</td>
-<td>The zero-based page indexes after the operation was applied.</td>
+<td>The zero-based indexes of the affected pages after the change.</td>
 </tr>
 <tr>
 <td>OldRotations</td>
-<td>IReadOnlyList&lt;PageRotation&gt;</td>
-<td>The rotation of the affected pages before the operation was applied.</td>
+<td>The rotation of each affected page before the change.</td>
 </tr>
 <tr>
 <td>NewRotations</td>
-<td>IReadOnlyList&lt;PageRotation&gt;</td>
-<td>The rotation of the affected pages after the operation was applied.</td>
+<td>The rotation of each affected page after the change.</td>
 </tr>
 <tr>
 <td>IsUndo</td>
-<td>bool</td>
-<td><code>true</code> when the change was produced by an undo.</td>
+<td>True when the change was made by an undo.</td>
 </tr>
 <tr>
 <td>IsRedo</td>
-<td>bool</td>
-<td><code>true</code> when the change was produced by a redo.</td>
+<td>True when the change was made by a redo.</td>
 </tr>
 </table>
 
 Use `OldPageIndexes` and `NewPageIndexes` together to compare page positions before and after the change.
 
-{% tabs %}
-{% highlight C# hl_lines="3 4" %}
-private void OnPagesModified(object? sender, PagesModifiedEventArgs e)
-{
-    IReadOnlyList<int> previousIndexes = e.OldPageIndexes;
-    IReadOnlyList<int> updatedIndexes = e.NewPageIndexes;
-}
-{% endhighlight %}
-{% endtabs %}
-
-## PageOrganizerOperationType values
+## Operation types
 
 The [PageOrganizerOperationType](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerOperationType.html) enumeration identifies the operation in `OperationType`.
 
 <table>
 <tr>
 <th>Value</th>
-<th>Operation</th>
+<th>Change</th>
 </tr>
 <tr>
 <td>Rotate</td>
-<td>Rotating pages.</td>
+<td>Pages were rotated.</td>
 </tr>
 <tr>
 <td>Insert</td>
-<td>Inserting blank pages.</td>
+<td>Blank pages were inserted.</td>
 </tr>
 <tr>
 <td>Delete</td>
-<td>Deleting pages.</td>
+<td>Pages were removed.</td>
 </tr>
 <tr>
 <td>Move</td>
-<td>Rearranging pages.</td>
+<td>Pages were reordered.</td>
 </tr>
 <tr>
 <td>Import</td>
-<td>Importing pages from another PDF.</td>
+<td>Pages were imported from another PDF.</td>
 </tr>
 <tr>
 <td>Duplicate</td>
-<td>Duplicating pages.</td>
+<td>Pages were duplicated.</td>
 </tr>
 </table>
+
+{% tabs %}
+{% highlight C# %}
+private void OnPagesModified(object? sender, PagesModifiedEventArgs e)
+{
+    if (e.OperationType == PageOrganizerOperationType.Delete)
+    {
+        // Pages were removed. Refresh any page list in your app.
+    }
+
+    if (e.IsUndo || e.IsRedo)
+    {
+        // The change came from undo or redo, not from a new edit.
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+N> The event is raised for each change, including changes made by undo and redo. Use `IsUndo` and `IsRedo` to tell them apart from new edits.
 
 ## See Also
 
 - Organize Pages in .NET MAUI PDF Viewer
-- Edit pages
 - Undo and redo pages
+- Programmatic support for Organize Pages
 - Save pages

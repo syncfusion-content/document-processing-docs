@@ -123,22 +123,6 @@ The names of these toolbars and their description are listed in the following se
 <td>PageOrganizerMobileOperationsToolbar</td>
 <td>The toolbar at the bottom of the Organize Pages view on mobile, which contains the rotate, duplicate, and delete buttons.</td>
 </tr>
-<tr>
-<td>ColorPickerToolbar</td>
-<td>The toolbar for selecting colors appears on the mobile PDF viewer.</td>
-</tr>
-<tr>
-<td>PageSettingsToolbar</td>
-<td>The toolbar for choosing the page layout mode appears on the mobile PDF viewer.</td>
-</tr>
-<tr>
-<td>RedactionToolbar</td>
-<td>The toolbar for redacting content appears on the mobile PDF viewer.</td>
-</tr>
-<tr>
-<td>ZoomToolbars</td>
-<td>The toolbar for choosing the zoom mode appears on the mobile PDF viewer.</td>
-</tr>
 </table>
 
 ### Desktop toolbar names 
@@ -239,9 +223,6 @@ The names of these toolbars and their description are listed in the following se
 <td>The toolbar at the bottom of the Organize Pages view on desktop, which contains the page count, save, and save as buttons.</td>
 </tr>
 <tr>
-<td>RedactionToolbar</td>
-<td>The toolbar for redacting content appears on the desktop PDF viewer.</td>
-</tr>
 </table>
 
 ### Toolbar customization

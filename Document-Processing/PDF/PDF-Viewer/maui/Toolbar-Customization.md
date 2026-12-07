@@ -193,12 +193,12 @@ if (topToolbar != null)
 
 ### Remove a toolbar item by name
 
-Use the [GetByName](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.ToolbarItemCollection.html#Syncfusion_Maui_PdfViewer_ToolbarItemCollection_GetByName_System_String) method to access a specific item and then call [Remove](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.ToolbarItemCollection.html#Syncfusion_Maui_PdfViewer_ToolbarItemCollection_Remove_Syncfusion_Maui_PdfViewer_ToolbarItem) to remove it. On Windows and macOS (Mac Catalyst), the `Outline` item is in the `VerticalToolbar`. The following example removes it from that toolbar.
+Use the [GetByName](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.ToolbarItemCollection.html#Syncfusion_Maui_PdfViewer_ToolbarItemCollection_GetByName_System_String) method to access a specific item and then call [Remove](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.ToolbarItemCollection.html#Syncfusion_Maui_PdfViewer_ToolbarItemCollection_Remove_Syncfusion_Maui_PdfViewer_ToolbarItem) to remove it. On Windows and macOS (Mac Catalyst), the `Search` item is in the `PrimaryToolbar`. The following example removes it from that toolbar.
 
 {% tabs %}
 {% highlight C# %}
-// Access the Outline item in VerticalToolbar and remove it.
-var item = pdfViewer.Toolbars?.GetByName("VerticalToolbar")?.Items?.GetByName("Outline");
+// Access the Search item in PrimaryToolbar and remove it.
+var item = pdfViewer.Toolbars?.GetByName("PrimaryToolbar")?.Items?.GetByName("Search");
 if (item != null)
 {
     pdfViewer.Toolbars?.GetByName("VerticalToolbar")?.Items?.Remove(item);
@@ -295,55 +295,6 @@ if (deleteItem != null)
 {% endtabs %}
 
 N> Hiding an item removes its button from the toolbar. To keep the button visible but unavailable, disable the operation with `PageOrganizerSettings`. For the full list of Organize Pages item names, see [Toolbar](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar#organize-pages-toolbar-item-names).
-
-### Enable or disable Organize Pages operations
-
-Each Organize Pages operation is enabled by default. To disable an operation, set the matching property of the [PageOrganizerSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html) class to `false`.
-
-<table>
-<tr>
-<th>Property</th>
-<th>Operation</th>
-</tr>
-<tr>
-<td>CanRearrange</td>
-<td>Rearranging pages by dragging them.</td>
-</tr>
-<tr>
-<td>CanRotate</td>
-<td>Rotating pages.</td>
-</tr>
-<tr>
-<td>CanDelete</td>
-<td>Deleting pages.</td>
-</tr>
-<tr>
-<td>CanDuplicate</td>
-<td>Duplicating pages.</td>
-</tr>
-<tr>
-<td>CanInsert</td>
-<td>Inserting blank pages.</td>
-</tr>
-<tr>
-<td>CanImport</td>
-<td>Importing pages from another PDF.</td>
-</tr>
-<tr>
-<td>CanExtractPages</td>
-<td>Extracting pages into a new PDF.</td>
-</tr>
-</table>
-
-{% tabs %}
-{% highlight C# hl_lines="1 2 3" %}
-PdfViewer.PageOrganizerSettings.CanDelete = false;
-PdfViewer.PageOrganizerSettings.CanRotate = true;
-PdfViewer.PageOrganizerSettings.CanExtractPages = false;
-{% endhighlight %}
-{% endtabs %}
-
-N> When an operation is disabled, its button is disabled in the Organize Pages view. Calling the matching method in code throws an `InvalidOperationException`.
 
 ## See Also
 - [Toolbar](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar)
