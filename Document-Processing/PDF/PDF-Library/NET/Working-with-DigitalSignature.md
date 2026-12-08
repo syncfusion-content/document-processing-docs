@@ -15,6 +15,7 @@ To quickly get started with digitally signing a PDF document and validating sign
 The Syncfusion<sup>&reg;</sup> .NET PDF Library signs PDF documents, adds timestamps, keeps signatures verifiable over time, and validates signed documents.
 
 * **Sign** with PFX files, X509Certificate2, the Windows certificate store, or external signers such as HSMs, smart cards, USB tokens, and cloud key vaults. Signatures support RSA, DSA, and ECDSA keys, CMS and CAdES formats, and SHA-256, SHA-384, and SHA-512.
+* **Sign with post-quantum algorithms** (ML-DSA and composite ML-DSA) and validate them. See [Post-Quantum Cryptography (ML-DSA) and Composite ML-DSA Digital Signatures](#post-quantum-cryptography-ml-dsa-and-composite-ml-dsa-digital-signatures).
 * **Timestamp** signatures and documents with RFC 3161 timestamp authorities.
 * **Keep signatures verifiable** with long-term validation (PAdES B-LT) and archive timestamps (PAdES B-LTA).
 * **Validate** document integrity, certificate chains, timestamps, and revocation status, against your own trusted roots or the EU List of Trusted Lists.
@@ -54,6 +55,7 @@ The following table lists the digital signature standards and their support stat
 | OCSP (RFC 6960) / CRL | Online checks, embedded evidence, supplied data | Revocation checking during signing and validation, including offline | Supported |
 | EU trusted lists (ETSI TS 119 612) | EU LOTL and national trusted lists, online or offline | Checking whether a certificate comes from a listed, qualified trust service | Supported |
 | ISO 32000 (PDF 1.7 / 2.0) | Signature fields, certification, DSS, incremental updates | Core PDF signature structures | Supported |
+| ML-DSA (FIPS 204) and composite ML-DSA | ML-DSA-65, composite ML-DSA-44 with Ed25519; signing and validation | Post-quantum signatures that resist attacks from quantum computers | Supported |
 | PDF/A (ISO 19005) | Creation: 1a–4f. Conversion: 1b, 2b, 2u, 3b, 3u, 4, 4e, 4f | Archival document format to sign and preserve | Supported |
 
 ## Recommended order of operations
@@ -6645,10 +6647,24 @@ You can download a complete working sample from [GitHub](https://github.com/Sync
 
 Post-quantum cryptography (PQC) protects signed documents against attacks from future quantum computers. The Syncfusion PDF library supports ML-DSA (Module-Lattice-Based Digital Signature Algorithm) for PDF signing. You can sign with a pure ML-DSA key or with a composite key that combines ML-DSA and a classical algorithm.
 
+* **ML-DSA**: a pure post-quantum signature, for example `PdfSignatureAlgorithm.MLDsa65`.
+* **Composite ML-DSA**: one signature that combines an ML-DSA key with a classical key, such as Ed25519, for example `PdfSignatureAlgorithm.MLDsa44Ed25519Sha512`. A composite signature stays secure as long as either algorithm is unbroken.
+
+The examples below use the following files. Replace the file names with your own, and keep private keys outside source control.
+
+| File | Content |
+|---|---|
+| `mldsa65-chain.pem` | ML-DSA-65 certificate chain in PEM format |
+| `mldsa65-key.pem` | ML-DSA-65 private key in PEM format |
+| `composite-key.p8` | Composite private key in PKCS#8 DER format |
+| `composite-leaf.der` | Composite signing certificate in DER format |
+| `composite-ca.der` | Issuing CA certificate in DER format |
+
+N> The examples are provided for C# (cross-platform and Windows-specific) and VB.NET, and use the same .NET PDF Library packages listed in the [Prerequisites](#prerequisites).
 
 ### Sign a PDF with an ML-DSA-65 certificate
 
-Load an ML-DSA-65 certificate and private key from PEM files using the PdfCertificate.FromPem API. Configure the signature to use the MLDsa65 algorithm with the SHAKE256 digest and apply a timestamp to create a quantum-safe digital signature.
+Load an ML-DSA-65 certificate and private key from PEM files using the `PdfCertificate.FromPem` API. Configure the signature to use the `MLDsa65` algorithm with the `SHAKE256` digest and the CAdES standard, and apply a timestamp to create a quantum-safe digital signature.
 
 The following example signs a PDF document using an ML-DSA-65 certificate and saves the signed PDF.
 
@@ -6664,8 +6680,8 @@ using Syncfusion.Pdf.Graphics;
 using Syncfusion.Pdf.Security;
 
 //Load the certificate chain and the private key from PEM files
-string certificatePem = File.ReadAllText(@"Data\Certificates\mldsa65-chain.pem");
-string privateKeyPem = File.ReadAllText(@"Data\Certificates\mldsa65-key.pem");
+string certificatePem = File.ReadAllText(@"mldsa65-chain.pem");
+string privateKeyPem = File.ReadAllText(@"mldsa65-key.pem");
 
 PdfCertificate certificate = PdfCertificate.FromPem(certificatePem, privateKeyPem);
 
@@ -6707,8 +6723,8 @@ using Syncfusion.Pdf.Graphics;
 using Syncfusion.Pdf.Security;
 
 //Load the certificate chain and the private key from PEM files
-string certificatePem = File.ReadAllText(@"Data\Certificates\mldsa65-chain.pem");
-string privateKeyPem = File.ReadAllText(@"Data\Certificates\mldsa65-key.pem");
+string certificatePem = File.ReadAllText(@"mldsa65-chain.pem");
+string privateKeyPem = File.ReadAllText(@"mldsa65-key.pem");
 
 PdfCertificate certificate = PdfCertificate.FromPem(certificatePem, privateKeyPem);
 
@@ -6750,8 +6766,8 @@ Imports Syncfusion.Pdf.Graphics
 Imports Syncfusion.Pdf.Security
 
 ' Load the certificate chain and the private key from PEM files
-Dim certificatePem As String = File.ReadAllText("Data\Certificates\mldsa65-chain.pem")
-Dim privateKeyPem As String = File.ReadAllText("Data\Certificates\mldsa65-key.pem")
+Dim certificatePem As String = File.ReadAllText("mldsa65-chain.pem")
+Dim privateKeyPem As String = File.ReadAllText("mldsa65-key.pem")
 
 Dim certificate As PdfCertificate = PdfCertificate.FromPem(certificatePem, privateKeyPem)
 
@@ -6787,8 +6803,7 @@ document.Close(True)
 
 ### Sign a PDF with a composite ML-DSA-44 and Ed25519 certificate
 
-A composite certificate holds two keys: one ML-DSA key and one Ed25519 key. Load the PKCS#8 private key as DER bytes, and pass the certificate chain as a list of DER-encoded certificates.
-
+A composite certificate holds two keys: one ML-DSA key and one Ed25519 key. Load the PKCS#8 private key as DER bytes, and pass the certificate chain as a list of DER-encoded certificates. The second argument of `PdfCertificate.FromPkcs8` is the private key password; pass `null` (`Nothing` in VB.NET) when the key is not encrypted.
 
 {% tabs %}
 
@@ -6803,12 +6818,12 @@ using Syncfusion.Pdf.Graphics;
 using Syncfusion.Pdf.Security;
 
 //Load the PKCS#8 private key and the DER-encoded certificate chain
-byte[] privateKeyDer = File.ReadAllBytes(@"Data\Certificates\composite-key.p8");
+byte[] privateKeyDer = File.ReadAllBytes(@"composite-key.p8");
 
 List<byte[]> certificates = new List<byte[]>
 {
-    File.ReadAllBytes(@"Data\Certificates\composite-leaf.der"),
-    File.ReadAllBytes(@"Data\Certificates\composite-ca.der")
+    File.ReadAllBytes(@"composite-leaf.der"),
+    File.ReadAllBytes(@"composite-ca.der")
 };
 
 PdfCertificate certificate = PdfCertificate.FromPkcs8(privateKeyDer, null, certificates);
@@ -6844,12 +6859,12 @@ using Syncfusion.Pdf.Graphics;
 using Syncfusion.Pdf.Security;
 
 //Load the PKCS#8 private key and the DER-encoded certificate chain
-byte[] privateKeyDer = File.ReadAllBytes(@"Data\Certificates\composite-key.p8");
+byte[] privateKeyDer = File.ReadAllBytes(@"composite-key.p8");
 
 List<byte[]> certificates = new List<byte[]>
 {
-    File.ReadAllBytes(@"Data\Certificates\composite-leaf.der"),
-    File.ReadAllBytes(@"Data\Certificates\composite-ca.der")
+    File.ReadAllBytes(@"composite-leaf.der"),
+    File.ReadAllBytes(@"composite-ca.der")
 };
 
 PdfCertificate certificate = PdfCertificate.FromPkcs8(privateKeyDer, null, certificates);
@@ -6885,11 +6900,11 @@ Imports Syncfusion.Pdf.Graphics
 Imports Syncfusion.Pdf.Security
 
 ' Load the PKCS#8 private key and the DER-encoded certificate chain
-Dim privateKeyDer As Byte() = File.ReadAllBytes("Data\Certificates\composite-key.p8")
+Dim privateKeyDer As Byte() = File.ReadAllBytes("composite-key.p8")
 
 Dim certificates As New List(Of Byte()) From {
-    File.ReadAllBytes("Data\Certificates\composite-leaf.der"),
-    File.ReadAllBytes("Data\Certificates\composite-ca.der")
+    File.ReadAllBytes("composite-leaf.der"),
+    File.ReadAllBytes("composite-ca.der")
 }
 
 Dim certificate As PdfCertificate = PdfCertificate.FromPkcs8(privateKeyDer, Nothing, certificates)
@@ -6916,15 +6931,13 @@ document.Close(True)
 
 {% endtabs %}
 
- ### Validate Post-Quantum (PQC) PDF Signatures with ML-DSA and Composite Certificates
+### Validate post-quantum PDF signatures
 
-Post-quantum cryptography (PQC) enables validation of PDF signatures created using ML-DSA and Composite ML-DSA certificates, providing cryptographic verification, algorithm identification, and integrity validation for quantum-resistant digital signatures.
+The Syncfusion<sup>&reg;</sup> PDF library validates PDF signatures created with ML-DSA and composite ML-DSA certificates. The validation APIs verify the signature and document integrity, identify the signature algorithm, report the algorithm details of each composite component and of the timestamp signature, and indicate whether the signature is quantum resistant.
 
-The Syncfusion PDF library provides APIs to validate quantum-safe signatures, inspect signature algorithm metadata and composite signature components, verify timestamp signatures, and assess the post-quantum readiness of signed PDF documents.
+### Validate an ML-DSA signed PDF document
 
-### Load and Validate ML-DSA Signed PDF Documents
-
-Load ML-DSA certificates from PEM or PKCS#8 sources, sign PDF documents, and validate the generated signatures. The validation APIs provide signature status, algorithm details, timestamp information, and quantum-resistance metadata.
+Open the signed PDF document and validate a signature field. The validation result provides the signature status, algorithm details, timestamp information, and quantum-resistance metadata.
 
 The example below validates the first signature field in the document. Set `ValidateRevocationStatus` to `false` when the machine cannot reach the revocation servers.
 
@@ -7072,11 +7085,11 @@ End Using
 
 {% endtabs %}
 
-### Load and Validate Composite ML-DSA Signed PDF Documents
+### Validate a composite ML-DSA signed PDF document
 
-Load a Composite ML-DSA certificate and sign a PDF document. After signing, validate the signature to verify its validity and view details about each signature component, such as the ML-DSA and Ed25519 algorithms.
+Validate the signature of a composite ML-DSA signed PDF document to verify its validity and view details about each signature component, such as the ML-DSA and Ed25519 algorithms.
 
-The following example validates a Composite ML-DSA signed PDF document and displays information about the signature and its components.
+The following example validates a composite ML-DSA signed PDF document and displays information about the signature and its components.
 
 {% tabs %}
 
