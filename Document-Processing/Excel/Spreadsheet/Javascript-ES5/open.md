@@ -7,7 +7,7 @@ control: Open
 documentation: ug
 ---
 
-# Open in Javascript Spreadsheet 
+# Open in JavaScript Spreadsheet 
 
 The Spreadsheet control opens an Excel document with its data, style, format, and more. To enable this feature, set [`allowOpen`](../api/spreadsheet#allowopen) to `true` and assign service url to the [`openUrl`](../api/spreadsheet#openurl) property.
 

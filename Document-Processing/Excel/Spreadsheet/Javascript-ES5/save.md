@@ -7,7 +7,7 @@ control: Save
 documentation: ug
 ---
 
-# Save in Javascript Spreadsheet 
+# Save in JavaScript Spreadsheet 
 
 The Spreadsheet control saves its data, style, format, and more as Excel file document. To enable this feature, set [`allowSave`](../api/spreadsheet#allowsave) to `true` and assign service url to the [`saveUrl`](../api/spreadsheet#saveurl) property.
 
