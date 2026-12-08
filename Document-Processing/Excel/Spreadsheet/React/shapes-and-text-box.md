@@ -11,7 +11,7 @@ documentation: ug
 
 **Shapes** are drawn objects that you place on a worksheet over the cells. A **Text Box** is a Shape of the Text Box type that holds text in a rectangle. Shapes are separate from cell values, so they do not change the data in the cells.
 
-You can insert a Shape from the ribbon, move and resize it, change its type and format, edit its text, and delete it. You can also insert, select, and delete Shapes in code. Shapes are saved in the worksheet model, and you can open and save them in Excel files with server-side processing.
+You can insert a Shape from the ribbon, move and resize it, change its type and format, edit its text, and delete it. You can also insert and delete Shapes in code. Shapes are saved in the worksheet model, and you can open and save them in Excel files with server-side processing.
 
 ![Shapes and a Text Box in React Spreadsheet](./images/spreadsheet-shapes-and-text-box.png)
 
@@ -39,6 +39,8 @@ The Shapes gallery groups the Shapes by category. Each name in the gallery is th
 * **Block Arrows**: Right Arrow, Left Arrow, Up Arrow, Down Arrow, Left Right Arrow, Up Down Arrow, Quad Arrow, Notched Right Arrow, Striped Right Arrow, Home Plate, Chevron, Callout Right Arrow, Callout Left Arrow, Callout Up Arrow, Callout Down Arrow
 * **Equation Shapes**: Plus Equation, Minus Equation, Multiply Equation, Division Equation, Equal To Equation
 * **Stars**: 4 Point Star, 5 Point Star, 6 Point Star, 7 Point Star, 8 Point Star, 10 Point Star, 12 Point Star, 16 Point Star, 24 Point Star, 32 Point Star
+* **Callouts**: Rectangular Callout, Rounded Rectangular Callout
+* **Flowchart**: Flowchart Process, Flowchart Alternate Process, Flowchart Decision, Flowchart Data, Flowchart Terminator, Flowchart Connector, Flowchart Off Page Connector, Flowchart Delay
 
 Only the Shapes in this gallery are supported for insertion. To hide the Shapes gallery, set the [allowShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#allowshape) property to `false`.
 
@@ -55,7 +57,7 @@ Click a Shape to select it. A selected Shape shows resize handles on its top, ri
 
 ## Shape Format tab
 
-The **Shape Format** tab appears when you select a Shape. The tab is removed when you deselect the Shape. The tab contains the following controls:
+The **Shape Format** tab appears when you select a Shape. The tab contains the following controls:
 
 * **Change Shape**: Changes the Shape type. See [Change a Shape type](#change-a-shape-type).
 * **Shape Styles**: Applies a preset style to the Shape. See [Shape Styles](#shape-styles).
@@ -82,7 +84,7 @@ Each row has seven color options: Neutral, Blue, Orange, Green, Cyan, Purple, an
 
 ## Shape Fill and Shape Outline
 
-Use **Shape Fill** to change the fill color of the selected Shape, and **Shape Outline** to change its outline color. Both controls open a color palette.
+Use **Shape Fill** to change the fill color of the selected Shape, and **Shape Outline** to change its outline color. Both controls open a color palette. The background color picker in the **Home** tab also changes the fill color of the selected Shape.
 
 In the **Format Shape** pane, the **Shape Options** tab gives more control over the Shape's line:
 
@@ -112,7 +114,7 @@ To add text to a Shape:
 2. Type the text.
 3. Press <kbd>Enter</kbd> to finish editing. Press <kbd>Shift</kbd> + <kbd>Enter</kbd> to add a line break.
 
-To cancel your changes, press <kbd>Escape</kbd>. The text returns to its value before you started editing.
+To finish editing, you can also click outside the Shape. To cancel your changes, press <kbd>Escape</kbd>. The text returns to its value before you started editing.
 
 ### Format Shape text
 
@@ -155,7 +157,15 @@ To delete a Shape or Text Box:
 * Select the Shape or Text Box, and then press <kbd>Delete</kbd>.
 * Right-click the Shape or Text Box, and then select **Delete**.
 
-The context menu of a Shape also contains **Cut**, **Copy**, **Edit Text**, and **Shape Format**. Use **Cut** or **Copy**, and then paste, to move or duplicate a Shape.
+## Context menu and clipboard actions
+
+Right-click a selected Shape to open its context menu. The menu contains these actions:
+
+* **Cut**: Cuts the Shape. Paste it to place the Shape on the worksheet.
+* **Copy**: Copies the Shape. Paste it to place a copy on the worksheet.
+* **Delete**: Deletes the Shape.
+* **Edit Text**: Opens the Shape for text editing.
+* **Shape Format**: Opens the **Format Shape** pane.
 
 ## Undo and Redo
 
@@ -194,16 +204,14 @@ The following example adds a Rounded Rectangle and a Text Box to the first sheet
 
 {% previewsample "/document-processing/code-snippet/spreadsheet/react/shapes-cs1" %}
 
-### Insert, select, and delete a Shape with methods
+### Insert and delete Shapes with methods
 
 Use the following methods to change Shapes from code:
 
 * [insertShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#insertshape): Inserts one or more Shapes into the active sheet.
-* [selectShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#selectshape): Selects a Shape by its `id`. If you omit the `id`, the last Shape on the active sheet is selected.
-* [deselectShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#deselectshape): Removes the selection from the active Shape.
-* [deleteShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#deleteshape): Deletes a Shape by its `id` from the active sheet, or from the sheet that you pass as the second argument.
+* [deleteShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#deleteshape): Deletes a Shape by its `id`.
 
-The following example inserts an Ellipse, selects it, and deletes it with buttons.
+The following example inserts an Ellipse and deletes it with buttons.
 
 {% tabs %}
 {% highlight js tabtitle="app.jsx" %}
@@ -228,6 +236,7 @@ The following properties of the `ShapeModel` control a Shape:
 | `width`, `height` | The size of the Shape in pixels. |
 | `text` | The plain text of the Shape. |
 | `isTextBox` | Set to `true` for a Text Box. |
+| `rotation` | The rotation angle in degrees. Positive values rotate the Shape clockwise. Rotation is available only through the model. The Spreadsheet has no UI option to rotate a Shape. |
 | `style` | The visual style. See the properties below. |
 
 The `style` object (`ShapeStyleModel`) contains these properties:
@@ -241,6 +250,48 @@ The `style` object (`ShapeStyleModel`) contains these properties:
 | `fontWeight` | `normal` or `bold`. |
 | `fontStyle` | `normal` or `italic`. |
 | `textDecoration` | `none`, `underline`, `line-through`, or `underline line-through`. |
+
+The following TypeScript declarations show the public Shape API.
+
+```ts
+interface ShapeModel {
+    id: string;
+    type: string;
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+    text?: string;
+    isTextBox?: boolean;
+    rotation?: number;
+    style?: ShapeStyleModel;
+    richText?: RichTextModel[];
+}
+```
+
+```ts
+interface ShapeStyleModel {
+    fillColor?: string;
+    outline?: string;
+    color?: string;
+    fontFamily?: string;
+    fontSize?: string;
+    fontWeight?: string;
+    fontStyle?: string;
+    textDecoration?: string;
+}
+```
+
+```ts
+// Sheet.shapes stores the Shapes of a worksheet.
+shapes: ShapeModel[];
+
+// Spreadsheet.allowShape enables or disables Shape support.
+allowShape: boolean;
+
+insertShape(shapes: ShapeModel[]): void;
+deleteShape(id: string): void;
+```
 
 ## Open and save Shapes and Text Boxes
 
@@ -263,8 +314,8 @@ Excel shapes that cannot be converted are skipped when the file is opened or sav
 ## Notes and limitations
 
 * **Shape types**: Only the Shapes in the gallery are documented as supported. Shape types outside the gallery are not documented.
-* **Change Shape**: The Text Box type is not listed in the **Change Shape** gallery.
-* **Selection**: Only one Shape can be selected at a time.
+* **Corner resizing**: Shapes cannot be resized from their corners. Use the edge handles.
+* **Rotation**: The Spreadsheet has no UI option to rotate a Shape. Rotation is available only through the model.
 
 ## See Also
 
