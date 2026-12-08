@@ -156,53 +156,48 @@ export class App implements AfterViewInit {
   }
 
   async createPowerPoint(): Promise<void> {
-    try {
-      // Creates a Presentation instance
-      const pptxDoc = Presentation.create();
-      // Adds a slide to the presentation
-      const slide = pptxDoc.slides.add({
-        layout: SlideLayoutType.Blank
-      });
-      // Adds a textbox for the title
-      const titleShape = slide.shapes.addTextBox({
-        name: 'Title',
-        bounds: {
-          x: 55,
-          y: 25,
-          width: 850,
-          height: 72
-        }
-      });
-      // Adds a paragraph to the textbox
-      const paragraph = titleShape.textBody?.addParagraph();
-      if (paragraph) {
-        paragraph.horizontalAlignment = HorizontalAlignmentType['Center'];
-        // Adds text to the paragraph
-        const textPart = paragraph.addTextPart('Hello World!!!');
-        textPart.font.fontName = 'Calibri';
-        textPart.font.bold = true;
-        textPart.font.fontSize = 36;
+    // Creates a Presentation instance
+    const pptxDoc = Presentation.create();
+    // Adds a slide to the presentation
+    const slide = pptxDoc.slides.add({
+      layout: SlideLayoutType.Blank
+    });
+    // Adds a textbox for the title
+    const titleShape = slide.shapes.addTextBox({
+      name: 'Title',
+      bounds: {
+        x: 55,
+        y: 25,
+        width: 850,
+        height: 72
       }
-      // Saves the presentation
-      const bytes = await pptxDoc.save();
-      // Creates a blob from the bytes
-      const blob = new Blob([bytes as BlobPart], {
-        type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-      });
-      // Creates a download link
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'Output.pptx';
-      // Triggers the download
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-      console.log('PowerPoint file created and downloaded successfully!');
-    } catch (error) {
-      console.error('Error creating PowerPoint file:', error);
+    });
+    // Adds a paragraph to the textbox
+    const paragraph = titleShape.textBody?.addParagraph();
+    if (paragraph) {
+      paragraph.horizontalAlignment = HorizontalAlignmentType['Center'];
+      // Adds text to the paragraph
+      const textPart = paragraph.addTextPart('Hello World!!!');
+      textPart.font.fontName = 'Calibri';
+      textPart.font.bold = true;
+      textPart.font.fontSize = 36;
     }
+    // Saves the presentation
+    const bytes = await pptxDoc.save();
+    // Creates a blob from the bytes
+    const blob = new Blob([bytes as BlobPart], {
+      type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+    });
+    // Creates a download link
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Output.pptx';
+    // Triggers the download
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
   }
 }
 {% endhighlight %}
