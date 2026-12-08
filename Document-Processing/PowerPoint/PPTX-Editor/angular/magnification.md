@@ -30,16 +30,7 @@ To enable magnification, provide the `MagnificationService` and add the dependen
 
 {% tabs %}
 {% highlight css tabtitle="CSS" %}
-@import '../node_modules/@syncfusion/ej2-base/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-buttons/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-popups/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-splitbuttons/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-inputs/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-lists/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-navigations/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-dropdowns/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-ribbon/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-pptxeditor/styles/material3.css';
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 {% endhighlight %}
 {% endtabs %}
 
@@ -53,7 +44,7 @@ The following code shows how to enable magnification and zoom from the editor in
 
 {% tabs %}
 {% highlight ts tabtitle="TypeScript" %}
-import { AfterViewInit, Component, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { MagnificationService, PptxEditorComponent, PptxEditorModule } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -64,11 +55,11 @@ import { MagnificationService, PptxEditorComponent, PptxEditorModule } from '@sy
     standalone: true,
     imports: [PptxEditorModule]
 })
-export class AppComponent implements AfterViewInit {
+export class AppComponent implements OnInit {
     @ViewChild('pptxeditor')
     public pptxEditor: PptxEditorComponent;
 
-    ngAfterViewInit(): void {
+    ngOnInit(): void {
         setTimeout(() => {
             // Status-bar - and + use the same 10-point step.
             this.pptxEditor.zoomIn();
@@ -102,7 +93,7 @@ The following code fits the slide to the window from the editor instance. `fitWi
 
 {% tabs %}
 {% highlight ts tabtitle="TypeScript" %}
-import { AfterViewInit, Component, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { MagnificationService, PptxEditorComponent, PptxEditorModule } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -113,11 +104,11 @@ import { MagnificationService, PptxEditorComponent, PptxEditorModule } from '@sy
     standalone: true,
     imports: [PptxEditorModule]
 })
-export class AppComponent implements AfterViewInit {
+export class AppComponent implements OnInit {
     @ViewChild('pptxeditor')
     public pptxEditor: PptxEditorComponent;
 
-    ngAfterViewInit(): void {
+    ngOnInit(): void {
         setTimeout(() => {
             // Fit the whole slide in the view area.
             this.pptxEditor.fitToWindow();
@@ -152,7 +143,7 @@ The same actions are available from the editor instance.
 
 {% tabs %}
 {% highlight ts tabtitle="TypeScript" %}
-import { AfterViewInit, Component, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { MagnificationService, PptxEditorComponent, PptxEditorModule, ToolbarService } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -163,11 +154,11 @@ import { MagnificationService, PptxEditorComponent, PptxEditorModule, ToolbarSer
     standalone: true,
     imports: [PptxEditorModule]
 })
-export class AppComponent implements AfterViewInit {
+export class AppComponent implements OnInit {
     @ViewChild('pptxeditor')
     public pptxEditor: PptxEditorComponent;
 
-    ngAfterViewInit(): void {
+    ngOnInit(): void {
         setTimeout(() => {
             this.pptxEditor.setZoom(200);
             // Use and set the required zoom option based on your viewing preference.
