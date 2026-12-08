@@ -13,7 +13,6 @@ documentation: ug
 
 You can insert a Shape from the ribbon, move and resize it, change its type and format, edit its text, and delete it. You can also insert, select, and delete Shapes in code. Shapes are saved in the worksheet model, and you can open and save them in Excel files with server-side processing.
 
-<!-- TODO: Manually capture a worksheet with multiple supported Shapes, one Text Box, and one selected Shape showing its resize handles. Save as ./images/spreadsheet-shapes-and-text-box.png in the React Spreadsheet images folder. -->
 ![Shapes and a Text Box in React Spreadsheet](./images/spreadsheet-shapes-and-text-box.png)
 
 ## Insert a Shape
@@ -29,7 +28,6 @@ If you click without dragging, the Shape is inserted at the default size of 200 
 
 A new Shape uses a solid blue fill (`#176481`) and a 2-pixel black outline. A new Text Box uses a white fill and a 1-pixel light gray outline (`#BCBCBC`).
 
-<!-- TODO: Manually capture a GIF that shows Insert > Shapes, selecting a supported Shape such as Rounded Rectangle, clicking and dragging on the worksheet, releasing the mouse, and displaying the completed Shape. Save as ./images/spreadsheet-insert-shape.gif. -->
 ![Inserting a Shape in React Spreadsheet](./images/spreadsheet-insert-shape.gif)
 
 ### Supported Shape categories
@@ -53,7 +51,6 @@ Click a Shape to select it. A selected Shape shows resize handles on its top, ri
 * **Move**: Drag the selected Shape to a new position on the worksheet.
 * **Resize**: Drag one of the edge handles. Drag the right or left handle to change the width, and the top or bottom handle to change the height.
 
-<!-- TODO: Manually capture a GIF that shows selecting a Shape, dragging it to a new position, and then resizing it by dragging the right and bottom handles. Save as ./images/spreadsheet-move-resize-shape.gif. -->
 ![Moving and resizing a Shape in React Spreadsheet](./images/spreadsheet-move-resize-shape.gif)
 
 ## Shape Format tab
@@ -71,7 +68,6 @@ The **Format Shape** pane has two tabs:
 * **Shape Options**: Fill, Line, Width, and Dash Type settings for the Shape.
 * **Text Options**: Text color, font size, font family, font style, and font weight for the Shape text.
 
-<!-- TODO: Manually capture an image of a selected Shape with the Shape Format tab open. Show the Shape Styles, Shape Fill, and Shape Outline controls. Optionally open the Format Shape pane in the same image. Save as ./images/spreadsheet-shape-format-options.png. -->
 ![Shape Format options in React Spreadsheet](./images/spreadsheet-shape-format-options.png)
 
 ## Shape Styles
@@ -106,7 +102,6 @@ To change the type of a selected Shape without losing its content:
 
 The Shape keeps its position, size, text, and style. The Text Box type is not listed in the **Change Shape** gallery, so you cannot change a Shape into a Text Box. A Text Box can be changed into another Shape type and keeps its Text Box behavior. See [Insert and edit a Text Box](#insert-and-edit-a-text-box).
 
-<!-- TODO: Manually capture a GIF that shows a selected Shape that contains text, selecting Change Shape > Ellipse, and then displaying the Ellipse with the same text and fill color. Save as ./images/spreadsheet-change-shape.gif. -->
 ![Changing a Shape type in React Spreadsheet](./images/spreadsheet-change-shape.gif)
 
 ## Add and edit text in a Shape
@@ -151,7 +146,6 @@ A Text Box has a white fill and a 1-pixel light gray outline by default. You can
 
 A Text Box keeps its Text Box behavior when you change its geometry. For example, after you change a Text Box to a Hexagon with **Change Shape**, the Shape still works as a Text Box for text editing and saving.
 
-<!-- TODO: Manually capture a GIF that shows Insert > Shapes > Text Box, drawing the Text Box, clicking it, typing text, applying bold and a font color to part of the text, and clicking outside to show the final selection handles. Save as ./images/spreadsheet-insert-text-box.gif. -->
 ![Inserting and editing a Text Box in React Spreadsheet](./images/spreadsheet-insert-text-box.gif)
 
 ## Delete a Shape or Text Box
