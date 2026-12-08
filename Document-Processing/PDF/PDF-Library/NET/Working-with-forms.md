@@ -2013,18 +2013,16 @@ using Syncfusion.Drawing;
 using Syncfusion.Pdf;
 using Syncfusion.Pdf.Barcode;
 using Syncfusion.Pdf.Interactive;
-using System.IO;
 
-//Create a new PDF document.
 PdfDocument document = new PdfDocument();
-//Enable the default appearance for form fields.
-document.Form.SetDefaultAppearance(true);
+//Disable the default appearance for form fields.
+document.Form.SetDefaultAppearance(false);
 //Add a new page to the PDF document.
 PdfPage page = document.Pages.Add();
 
 //Create two text box fields whose values are encoded into the barcode.
-PdfTextBoxField sourceA = new PdfTextBoxField(page, "TabSourceA") { Text = "ValueA" };
-PdfTextBoxField sourceB = new PdfTextBoxField(page, "TabSourceB") { Text = "ValueB" };
+PdfTextBoxField sourceA = new PdfTextBoxField(page, "TabSourceA") { Text = "ValueA", Bounds = new RectangleF(0, 0, 100, 20) };
+PdfTextBoxField sourceB = new PdfTextBoxField(page, "TabSourceB") { Text = "ValueB", Bounds = new RectangleF(0, 40, 100, 20) };
 //Add the text box fields to the document.
 document.Form.Fields.Add(sourceA);
 document.Form.Fields.Add(sourceB);
@@ -2032,18 +2030,15 @@ document.Form.Fields.Add(sourceB);
 //Create a PDF417 barcode field, bind it to the text box fields, and set the payload text.
 PdfBarcodeField barcode = new PdfBarcodeField(page, "TabBarcode", new Pdf417Options(Pdf417ErrorCorrectionLevel.Level2, 3, 4f))
 {
-    Bounds = new RectangleF(0, 0, 144, 72),
+    Bounds = new RectangleF(100, 100, 144, 72),
     Fields = new[] { "TabSourceA", "TabSourceB" },
     Text = "Payload"
 };
 //Add the barcode field to the document.
 document.Form.Fields.Add(barcode);
 
-//Save the document into stream.
-MemoryStream stream = new MemoryStream();
-document.Save(stream);
-//Close the document.
-document.Close(true);
+//Save the document.
+document.Save("Output.pdf");
 
 {% endhighlight %}
 
@@ -2053,18 +2048,16 @@ using System.Drawing;
 using Syncfusion.Pdf;
 using Syncfusion.Pdf.Barcode;
 using Syncfusion.Pdf.Interactive;
-using System.IO;
 
-//Create a new PDF document.
 PdfDocument document = new PdfDocument();
-//Enable the default appearance for form fields.
-document.Form.SetDefaultAppearance(true);
+//Disable the default appearance for form fields.
+document.Form.SetDefaultAppearance(false);
 //Add a new page to the PDF document.
 PdfPage page = document.Pages.Add();
 
 //Create two text box fields whose values are encoded into the barcode.
-PdfTextBoxField sourceA = new PdfTextBoxField(page, "TabSourceA") { Text = "ValueA" };
-PdfTextBoxField sourceB = new PdfTextBoxField(page, "TabSourceB") { Text = "ValueB" };
+PdfTextBoxField sourceA = new PdfTextBoxField(page, "TabSourceA") { Text = "ValueA", Bounds = new RectangleF(0, 0, 100, 20) };
+PdfTextBoxField sourceB = new PdfTextBoxField(page, "TabSourceB") { Text = "ValueB", Bounds = new RectangleF(0, 40, 100, 20) };
 //Add the text box fields to the document.
 document.Form.Fields.Add(sourceA);
 document.Form.Fields.Add(sourceB);
@@ -2072,16 +2065,15 @@ document.Form.Fields.Add(sourceB);
 //Create a PDF417 barcode field, bind it to the text box fields, and set the payload text.
 PdfBarcodeField barcode = new PdfBarcodeField(page, "TabBarcode", new Pdf417Options(Pdf417ErrorCorrectionLevel.Level2, 3, 4f))
 {
-    Bounds = new RectangleF(0, 0, 144, 72),
+    Bounds = new RectangleF(100, 100, 144, 72),
     Fields = new[] { "TabSourceA", "TabSourceB" },
     Text = "Payload"
 };
 //Add the barcode field to the document.
 document.Form.Fields.Add(barcode);
 
-//Save the document into stream.
-MemoryStream stream = new MemoryStream();
-document.Save(stream);
+//Save the document.
+document.Save("Output.pdf");
 //Close the document.
 document.Close(true);
 
@@ -2090,37 +2082,34 @@ document.Close(true);
 {% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
 
 Imports System.Drawing
-Imports System.IO
 Imports Syncfusion.Pdf
 Imports Syncfusion.Pdf.Barcode
 Imports Syncfusion.Pdf.Interactive
 
-'Create a new PDF document.
 Dim document As New PdfDocument()
-'Enable the default appearance for form fields.
-document.Form.SetDefaultAppearance(True)
+'Disable the default appearance for form fields.
+document.Form.SetDefaultAppearance(False)
 'Add a new page to the PDF document.
 Dim page As PdfPage = document.Pages.Add()
 
 'Create two text box fields whose values are encoded into the barcode.
-Dim sourceA As New PdfTextBoxField(page, "TabSourceA") With {.Text = "ValueA"}
-Dim sourceB As New PdfTextBoxField(page, "TabSourceB") With {.Text = "ValueB"}
+Dim sourceA As New PdfTextBoxField(page, "TabSourceA") With {.Text = "ValueA", .Bounds = New RectangleF(0, 0, 100, 20)}
+Dim sourceB As New PdfTextBoxField(page, "TabSourceB") With {.Text = "ValueB", .Bounds = New RectangleF(0, 40, 100, 20)}
 'Add the text box fields to the document.
 document.Form.Fields.Add(sourceA)
 document.Form.Fields.Add(sourceB)
 
 'Create a PDF417 barcode field, bind it to the text box fields, and set the payload text.
 Dim barcode As New PdfBarcodeField(page, "TabBarcode", New Pdf417Options(Pdf417ErrorCorrectionLevel.Level2, 3, 4.0F)) With {
-    .Bounds = New RectangleF(0, 0, 144, 72),
+    .Bounds = New RectangleF(100, 100, 144, 72),
     .Fields = New String() {"TabSourceA", "TabSourceB"},
     .Text = "Payload"
 }
 'Add the barcode field to the document.
 document.Form.Fields.Add(barcode)
 
-'Save the document into stream.
-Dim stream As New MemoryStream()
-document.Save(stream)
+'Save the document.
+document.Save("Output.pdf")
 'Close the document.
 document.Close(True)
 
@@ -2139,51 +2128,6 @@ using Syncfusion.Pdf;
 using Syncfusion.Pdf.Barcode;
 using Syncfusion.Pdf.Interactive;
 using Syncfusion.Pdf.Parsing;
-using System.IO;
-
-//Load the PDF document.
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-//Create the form if the form does not exist in the loaded document.
-if (loadedDocument.Form == null)
-    loadedDocument.CreateForm();
-//Load the page.
-PdfLoadedPage loadedPage = loadedDocument.Pages[0] as PdfLoadedPage;
-//Disable the default appearance for form fields.
-loadedDocument.Form.SetDefaultAppearance(false);
-
-//Create two text box fields whose values are encoded into the barcode.
-PdfTextBoxField sourceA = new PdfTextBoxField(loadedPage, "TabSourceA") { Text = "ValueA" };
-PdfTextBoxField sourceB = new PdfTextBoxField(loadedPage, "TabSourceB") { Text = "ValueB" };
-//Add the text box fields to the existing PDF document.
-loadedDocument.Form.Fields.Add(sourceA);
-loadedDocument.Form.Fields.Add(sourceB);
-
-//Create a PDF417 barcode field, bind it to the text box fields, and set the payload text.
-PdfBarcodeField barcode = new PdfBarcodeField(loadedPage, "TabBarcode", new Pdf417Options(Pdf417ErrorCorrectionLevel.Level2, 3, 4f))
-{
-    Bounds = new RectangleF(0, 0, 144, 72),
-    Fields = new[] { "TabSourceA", "TabSourceB" },
-    Text = "Payload"
-};
-//Add the barcode field to the existing PDF document.
-loadedDocument.Form.Fields.Add(barcode);
-
-//Save the document into stream.
-MemoryStream stream = new MemoryStream();
-loadedDocument.Save(stream);
-//Close the document.
-loadedDocument.Close(true);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System.Drawing;
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Barcode;
-using Syncfusion.Pdf.Interactive;
-using Syncfusion.Pdf.Parsing;
-using System.IO;
 
 //Load the existing PDF document.
 PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
@@ -2196,25 +2140,66 @@ PdfLoadedPage loadedPage = loadedDocument.Pages[0] as PdfLoadedPage;
 loadedDocument.Form.SetDefaultAppearance(false);
 
 //Create two text box fields whose values are encoded into the barcode.
-PdfTextBoxField sourceA = new PdfTextBoxField(loadedPage, "TabSourceA") { Text = "ValueA" };
-PdfTextBoxField sourceB = new PdfTextBoxField(loadedPage, "TabSourceB") { Text = "ValueB" };
-//Add the text box fields to the existing PDF document.
+PdfTextBoxField sourceA = new PdfTextBoxField(loadedPage, "TabSourceA") { Text = "ValueA", Bounds = new RectangleF(0, 0, 100, 20) };
+PdfTextBoxField sourceB = new PdfTextBoxField(loadedPage, "TabSourceB") { Text = "ValueB", Bounds = new RectangleF(0, 40, 100, 20) };
+//Add the text box fields to the document.
 loadedDocument.Form.Fields.Add(sourceA);
 loadedDocument.Form.Fields.Add(sourceB);
 
 //Create a PDF417 barcode field, bind it to the text box fields, and set the payload text.
 PdfBarcodeField barcode = new PdfBarcodeField(loadedPage, "TabBarcode", new Pdf417Options(Pdf417ErrorCorrectionLevel.Level2, 3, 4f))
 {
-    Bounds = new RectangleF(0, 0, 144, 72),
+    Bounds = new RectangleF(100, 100, 144, 72),
     Fields = new[] { "TabSourceA", "TabSourceB" },
     Text = "Payload"
 };
-//Add the barcode field to the existing PDF document.
+//Add the barcode field to the document.
 loadedDocument.Form.Fields.Add(barcode);
 
-//Save the document into stream.
-MemoryStream stream = new MemoryStream();
-loadedDocument.Save(stream);
+//Save the document.
+loadedDocument.Save("Output.pdf");
+//Close the document.
+loadedDocument.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Barcode;
+using Syncfusion.Pdf.Interactive;
+using Syncfusion.Pdf.Parsing;
+
+//Load the existing PDF document.
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
+//Create the form if the form does not exist in the loaded document.
+if (loadedDocument.Form == null)
+    loadedDocument.CreateForm();
+//Load the page.
+PdfLoadedPage loadedPage = loadedDocument.Pages[0] as PdfLoadedPage;
+//Disable the default appearance for form fields.
+loadedDocument.Form.SetDefaultAppearance(false);
+
+//Create two text box fields whose values are encoded into the barcode.
+PdfTextBoxField sourceA = new PdfTextBoxField(loadedPage, "TabSourceA") { Text = "ValueA", Bounds = new RectangleF(0, 0, 100, 20) };
+PdfTextBoxField sourceB = new PdfTextBoxField(loadedPage, "TabSourceB") { Text = "ValueB", Bounds = new RectangleF(0, 40, 100, 20) };
+//Add the text box fields to the document.
+loadedDocument.Form.Fields.Add(sourceA);
+loadedDocument.Form.Fields.Add(sourceB);
+
+//Create a PDF417 barcode field, bind it to the text box fields, and set the payload text.
+PdfBarcodeField barcode = new PdfBarcodeField(loadedPage, "TabBarcode", new Pdf417Options(Pdf417ErrorCorrectionLevel.Level2, 3, 4f))
+{
+    Bounds = new RectangleF(100, 100, 144, 72),
+    Fields = new[] { "TabSourceA", "TabSourceB" },
+    Text = "Payload"
+};
+//Add the barcode field to the document.
+loadedDocument.Form.Fields.Add(barcode);
+
+//Save the document.
+loadedDocument.Save("Output.pdf");
 //Close the document.
 loadedDocument.Close(true);
 
@@ -2223,7 +2208,6 @@ loadedDocument.Close(true);
 {% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
 
 Imports System.Drawing
-Imports System.IO
 Imports Syncfusion.Pdf
 Imports Syncfusion.Pdf.Barcode
 Imports Syncfusion.Pdf.Interactive
@@ -2241,24 +2225,23 @@ Dim loadedPage As PdfLoadedPage = TryCast(loadedDocument.Pages(0), PdfLoadedPage
 loadedDocument.Form.SetDefaultAppearance(False)
 
 'Create two text box fields whose values are encoded into the barcode.
-Dim sourceA As New PdfTextBoxField(loadedPage, "TabSourceA") With {.Text = "ValueA"}
-Dim sourceB As New PdfTextBoxField(loadedPage, "TabSourceB") With {.Text = "ValueB"}
-'Add the text box fields to the existing PDF document.
+Dim sourceA As New PdfTextBoxField(loadedPage, "TabSourceA") With {.Text = "ValueA", .Bounds = New RectangleF(0, 0, 100, 20)}
+Dim sourceB As New PdfTextBoxField(loadedPage, "TabSourceB") With {.Text = "ValueB", .Bounds = New RectangleF(0, 40, 100, 20)}
+'Add the text box fields to the document.
 loadedDocument.Form.Fields.Add(sourceA)
 loadedDocument.Form.Fields.Add(sourceB)
 
 'Create a PDF417 barcode field, bind it to the text box fields, and set the payload text.
 Dim barcode As New PdfBarcodeField(loadedPage, "TabBarcode", New Pdf417Options(Pdf417ErrorCorrectionLevel.Level2, 3, 4.0F)) With {
-    .Bounds = New RectangleF(0, 0, 144, 72),
+    .Bounds = New RectangleF(100, 100, 144, 72),
     .Fields = New String() {"TabSourceA", "TabSourceB"},
     .Text = "Payload"
 }
-'Add the barcode field to the existing PDF document.
+'Add the barcode field to the document.
 loadedDocument.Form.Fields.Add(barcode)
 
-'Save the document into stream.
-Dim stream As New MemoryStream()
-loadedDocument.Save(stream)
+'Save the document.
+loadedDocument.Save("Output.pdf")
 'Close the document.
 loadedDocument.Close(True)
 
