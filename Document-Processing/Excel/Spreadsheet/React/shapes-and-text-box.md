@@ -187,81 +187,14 @@ The following example adds a Rounded Rectangle and a Text Box to the first sheet
 
 {% tabs %}
 {% highlight js tabtitle="app.jsx" %}
-import * as React from 'react';
-import { createRoot } from 'react-dom/client';
-import { SpreadsheetComponent } from '@syncfusion/ej2-react-spreadsheet';
-
-export default function App() {
-    const sheets = [{
-        shapes: [
-            {
-                id: 'shape-1',
-                type: 'Rounded Rectangle',
-                left: 50,
-                top: 50,
-                width: 200,
-                height: 120,
-                text: 'Rounded Rectangle',
-                style: { fillColor: '#176481', outline: '2px solid #000000', color: '#FFFFFF' }
-            },
-            {
-                id: 'text-box-1',
-                type: 'Text Box',
-                isTextBox: true,
-                left: 300,
-                top: 50,
-                width: 220,
-                height: 100,
-                text: 'Text Box content',
-                style: { fillColor: '#FFFFFF', outline: '1px solid #BCBCBC' }
-            }
-        ]
-    }];
-    return (
-        <SpreadsheetComponent sheets={sheets}></SpreadsheetComponent>
-    );
-}
-const root = createRoot(document.getElementById('root'));
-root.render(<App />);
+{% include code-snippet/spreadsheet/react/shapes-cs1/app/app.jsx %}
 {% endhighlight %}
 {% highlight ts tabtitle="app.tsx" %}
-import * as React from 'react';
-import { createRoot } from 'react-dom/client';
-import { SpreadsheetComponent, SheetModel, ShapeModel } from '@syncfusion/ej2-react-spreadsheet';
-
-export default function App() {
-    const shapes: ShapeModel[] = [
-        {
-            id: 'shape-1',
-            type: 'Rounded Rectangle',
-            left: 50,
-            top: 50,
-            width: 200,
-            height: 120,
-            text: 'Rounded Rectangle',
-            style: { fillColor: '#176481', outline: '2px solid #000000', color: '#FFFFFF' }
-        },
-        {
-            id: 'text-box-1',
-            type: 'Text Box',
-            isTextBox: true,
-            left: 300,
-            top: 50,
-            width: 220,
-            height: 100,
-            text: 'Text Box content',
-            style: { fillColor: '#FFFFFF', outline: '1px solid #BCBCBC' }
-        }
-    ];
-    const sheets: SheetModel[] = [{ shapes: shapes }];
-    return (
-        <SpreadsheetComponent sheets={sheets}></SpreadsheetComponent>
-    );
-}
-const root = createRoot(document.getElementById('root')!);
-root.render(<App />);
+{% include code-snippet/spreadsheet/react/shapes-cs1/app/app.tsx %}
 {% endhighlight %}
 {% endtabs %}
+
+{% previewsample "/document-processing/code-snippet/spreadsheet/react/shapes-cs1" %}
 
 ### Insert, select, and delete a Shape with methods
 
@@ -276,63 +209,14 @@ The following example inserts an Ellipse, selects it, and deletes it with button
 
 {% tabs %}
 {% highlight js tabtitle="app.jsx" %}
-import * as React from 'react';
-import { createRoot } from 'react-dom/client';
-import { SpreadsheetComponent } from '@syncfusion/ej2-react-spreadsheet';
-
-export default function App() {
-    const spreadsheetRef = React.useRef(null);
-    return (
-        <div>
-            <button onClick={() => spreadsheetRef.current?.insertShape([{
-                id: 'shape-2',
-                type: 'Ellipse',
-                left: 100,
-                top: 200,
-                width: 180,
-                height: 120,
-                style: { fillColor: '#F07132', outline: '2px solid #B6502B' }
-            }])}>Insert Shape</button>
-            <button onClick={() => spreadsheetRef.current?.selectShape('shape-2')}>Select Shape</button>
-            <button onClick={() => spreadsheetRef.current?.deselectShape()}>Deselect Shape</button>
-            <button onClick={() => spreadsheetRef.current?.deleteShape('shape-2')}>Delete Shape</button>
-            <SpreadsheetComponent ref={spreadsheetRef}></SpreadsheetComponent>
-        </div>
-    );
-}
-const root = createRoot(document.getElementById('root'));
-root.render(<App />);
+{% include code-snippet/spreadsheet/react/shapes-cs2/app/app.jsx %}
 {% endhighlight %}
 {% highlight ts tabtitle="app.tsx" %}
-import * as React from 'react';
-import { createRoot } from 'react-dom/client';
-import { SpreadsheetComponent, ShapeModel } from '@syncfusion/ej2-react-spreadsheet';
-
-export default function App() {
-    const spreadsheetRef = React.useRef<SpreadsheetComponent>(null);
-    const newShape: ShapeModel = {
-        id: 'shape-2',
-        type: 'Ellipse',
-        left: 100,
-        top: 200,
-        width: 180,
-        height: 120,
-        style: { fillColor: '#F07132', outline: '2px solid #B6502B' }
-    };
-    return (
-        <div>
-            <button onClick={() => spreadsheetRef.current?.insertShape([newShape])}>Insert Shape</button>
-            <button onClick={() => spreadsheetRef.current?.selectShape('shape-2')}>Select Shape</button>
-            <button onClick={() => spreadsheetRef.current?.deselectShape()}>Deselect Shape</button>
-            <button onClick={() => spreadsheetRef.current?.deleteShape('shape-2')}>Delete Shape</button>
-            <SpreadsheetComponent ref={spreadsheetRef}></SpreadsheetComponent>
-        </div>
-    );
-}
-const root = createRoot(document.getElementById('root')!);
-root.render(<App />);
+{% include code-snippet/spreadsheet/react/shapes-cs2/app/app.tsx %}
 {% endhighlight %}
 {% endtabs %}
+
+{% previewsample "/document-processing/code-snippet/spreadsheet/react/shapes-cs2" %}
 
 ### Shape model properties
 
