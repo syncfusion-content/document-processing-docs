@@ -8,7 +8,7 @@ documentation: ug
 keywords: javascript, powerpoint, react
 ---
 
-# Getting Started with JavaScript PowerPoint Library in React app
+# Getting Started with JavaScript PowerPoint in React app
 
 The [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library) facilitates the creation of a simple PowerPoint presentation with basic elements from scratch.
 
@@ -56,9 +56,20 @@ All Syncfusion<sup>&reg;</sup> JS 2 packages are published in the `npmjs.com` re
 npm install @syncfusion/ej2-pptx --save
 ```
 
-## Add the Syncfusion License Key
+### Required Dependencies
 
-If your project requires a Syncfusion<sup>&reg;</sup> license, register the license key before using the PowerPoint API. Add the license registration code in your entry file, such as `main.jsx`, before rendering the app.
+The following packages are required to use the [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library):
+
+- `@syncfusion/ej2-pptx` — the core JavaScript PowerPoint Library
+- `@syncfusion/ej2-file-utils` (`*`) — file utilities used by the PowerPoint Library
+- `@syncfusion/ej2-office-common` — common Office document utilities
+- `@syncfusion/ej2-xlsx` — Excel support used for chart data
+- `@syncfusion/ej2-base` — base utilities and license registration
+- `@syncfusion/ej2-compression` — compression support used internally by the PowerPoint Library
+
+## License Registration
+
+If your project requires a Syncfusion<sup>&reg;</sup> license, register the license key before using the PowerPoint API. Add the following code at the top of your entry point, such as `App.jsx`.
 
 ```js
 import { registerLicense } from '@syncfusion/ej2-base';
@@ -77,44 +88,59 @@ Replace the contents of `App.jsx` with the following code. The file imports the 
 {% raw %}
 
 import React from 'react';
-import { Presentation, HorizontalAlignmentType } from '@syncfusion/ej2-pptx';
+import { registerLicense } from '@syncfusion/ej2-base';
+import { Presentation, SlideLayoutType, HorizontalAlignmentType } from '@syncfusion/ej2-pptx';
+
+registerLicense('YOUR_LICENSE_KEY');
 
 export default function App() {
-	const createPPTX = async () => {
-		// Creates a Presentation instance.
-		const pptxDoc = Presentation.create();
-		// Adds a slide to the PowerPoint presentation.
-		const slide = pptxDoc.slides.add();
-		// Adds a textbox for the title.
-		const titleShape = slide.shapes.addTextBox({
-			bounds: {
-				x: 55,
-          		y: 25,
-          		width: 850,
-          		height: 72
-				}
-			});
-		const paragraph = titleShape.textBody.addParagraph();
-		paragraph.horizontalAlignment = HorizontalAlignmentType.Center; 
-		const textPart1 = paragraph.addTextPart('Hello World!!!');
-		textPart1.font.fontName = 'Calibri';
-		textPart1.font.bold = true;
-		textPart1.font.fontSize = 36;
-        // Saves the Presentation to the file system.
-        await pptxDoc.save('Output.pptx');
-    };
-    return (
-        <div style={{ padding: '1.5rem' }}>
-            <button onClick={createPPTX}>Create PowerPoint document</button>
-        </div>
-    );
-}​‌
+  const createPPTX = async () => {
+    // Creates a Presentation instance.
+    const pptxDoc = Presentation.create();
+    // Adds a slide to the PowerPoint presentation.
+    const slide = pptxDoc.slides.add({
+      layout: SlideLayoutType.Blank
+    });
+    // Adds a textbox for the title.
+    const titleShape = slide.shapes.addTextBox({
+      bounds: {
+        x: 55,
+        y: 25,
+        width: 850,
+        height: 72
+      }
+    });
+    const paragraph = titleShape.textBody.addParagraph();
+    paragraph.horizontalAlignment = HorizontalAlignmentType.Center;
+    const textPart1 = paragraph.addTextPart('Hello World!!!');
+    textPart1.font.fontName = 'Calibri';
+    textPart1.font.bold = true;
+    textPart1.font.fontSize = 36;
+    // Saves the Presentation to the file system.
+    await pptxDoc.save('Output.pptx');
+  };
+  return (
+    <div style={{ padding: '1.5rem' }}>
+      <button onClick={createPPTX}>Create PowerPoint document</button>
+    </div>
+  );
+}
 
 {% endraw %}
 {% endhighlight %}
 {% endtabs %}
 
 N> This sample uses **named imports** from the npm package (`import { Presentation, ... } from '@syncfusion/ej2-pptx'`). The npm package does not expose a global `ej` namespace; using `ej.pptx.Presentation` without an import will throw `ReferenceError: ej is not defined` in a Vite or Create-React-App build. If you prefer the UMD-style global, load `ej2.min.js` from the Syncfusion CDN in `index.html` instead of importing the npm package.
+
+## Code Explanation
+
+- `Presentation.create()` — creates a new PowerPoint presentation instance.
+- `slides.add({ layout: SlideLayoutType.Blank })` — adds a blank slide to the presentation.
+- `shapes.addTextBox({ bounds })` — adds a text box at the specified position and size.
+- `textBody.addParagraph()` — adds a paragraph to the text box.
+- `HorizontalAlignmentType.Center` — centers the paragraph horizontally.
+- `addTextPart(text)` — adds text to the paragraph; `font` sets the name, bold style, and size.
+- `save('Output.pptx')` — saves the presentation and triggers a browser download with the specified file name.
 
 ## Run the Application
 
@@ -128,4 +154,23 @@ Vite serves the application at `http://localhost:5173`. Open this URL in a brows
 
 The generated PowerPoint presentation contains a single slide with the text "Hello World!!!".
 
+![Output PowerPoint presentation](Getting_started_images/Output.png)
+
 N> If you used Create-React-App instead of Vite, the run command is `npm start` and the default URL is `http://localhost:3000`.
+
+## Troubleshooting
+
+| Problem | Cause | Resolution |
+|---|---|---|
+| `ReferenceError: ej is not defined` | The code uses the global `ej.pptx` namespace but the npm package does not expose it | Switch to named imports: `import { Presentation, ... } from '@syncfusion/ej2-pptx'` |
+| `Error: Cannot find module '@syncfusion/ej2-pptx'` | The package is not installed | Run `npm install @syncfusion/ej2-pptx --save` |
+| Button click does nothing | The click handler is not wired | Confirm the button uses `onClick={createPPTX}` and that `createPPTX` is defined in the same component |
+| `Output.pptx` does not download | The browser blocks the download | Check the browser's download settings and the downloads folder |
+| Trial watermark in the output | The license key is missing or invalid | Confirm the key is set in `App.jsx` and is the correct key for your Syncfusion account |
+| Vite dev server fails to start | Port `5173` is in use | Stop the conflicting process or change the port in `vite.config.js` |
+
+## See Also
+
+- [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library)
+- [JavaScript PowerPoint Library documentation](https://help.syncfusion.com/document-processing/powerpoint/powerpoint-library/javascript/overview)
+- [Syncfusion licensing documentation](https://help.syncfusion.com/document-processing/licensing/overview)

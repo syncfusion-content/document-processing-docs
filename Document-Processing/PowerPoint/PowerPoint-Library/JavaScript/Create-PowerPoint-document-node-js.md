@@ -64,11 +64,16 @@ npm install @syncfusion/ej2-pptx express --save
 The following packages are required to use the [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library) in a Node.js application:
 
 - `@syncfusion/ej2-pptx` — the core JavaScript PowerPoint Library
+- `@syncfusion/ej2-file-utils` (`*`) — file utilities used by the PowerPoint Library
+- `@syncfusion/ej2-office-common` — common Office document utilities
+- `@syncfusion/ej2-xlsx` — Excel support used for chart data
+- `@syncfusion/ej2-base` — base utilities and license registration
+- `@syncfusion/ej2-compression` — compression support used internally by the PowerPoint Library
 - `express` — HTTP server used to expose the PowerPoint generation endpoint
 
-## Add the Syncfusion License Key
+## License Registration
 
-If your project requires a Syncfusion<sup>&reg;</sup> license, register the license key before using the PowerPoint API. Add the following line near the top of your server file, before creating a presentation.
+If your project requires a Syncfusion<sup>&reg;</sup> license, register the license key before using the PowerPoint API. Add the following code at the top of `server.js`, before any other Syncfusion imports.
 
 ```js
 require('@syncfusion/ej2-base').registerLicense('YOUR_LICENSE_KEY');
@@ -116,13 +121,28 @@ mkdir public
 
 N> The `fetch` call uses a relative path (`/generate-powerpoint`) because the frontend is served by the same Express server. This avoids CORS configuration. If you host the frontend on a different origin, enable CORS in Express using the `cors` package and update the `fetch` URL to the full server origin.
 
+* Include the following namespaces in `server.js`. This guide uses CommonJS (the default `npm init` setting). If you prefer ESM, add `"type": "module"` to `package.json` and use the imports shown in the **Module imports (ESM)** tab below.
+
+{% tabs %}
+{% highlight javascript tabtitle="Module imports (ESM)" %}
+
+import { registerLicense } from '@syncfusion/ej2-base';
+import { Presentation, SlideLayoutType, HorizontalAlignmentType } from '@syncfusion/ej2-pptx';
+const pptxDoc = Presentation.create();
+
+{% endhighlight %}
+{% endtabs %}
+
 * Create a new file named `server.js` in the project root (`pptx-node-app/server.js`) and include the following code to generate a PowerPoint presentation in the Node.js environment. In Node.js, `save()` returns the presentation bytes; the PowerPoint Library does not write a filesystem path directly.
 
 {% tabs %}
 {% highlight javascript tabtitle="server.js" %}
 
+// Register the Syncfusion license key (required for commercial usage)
+require('@syncfusion/ej2-base').registerLicense('YOUR_LICENSE_KEY');
+
 const express = require('express');
-const { Presentation, HorizontalAlignmentType } = require('@syncfusion/ej2-pptx');
+const { Presentation, SlideLayoutType, HorizontalAlignmentType } = require('@syncfusion/ej2-pptx');
 
 const app = express();
 const PORT = 3000;
@@ -133,7 +153,9 @@ app.get('/generate-powerpoint', async (req, res) => {
   // Creates a Presentation instance
   const pptxDoc = Presentation.create();
   // Adds a slide to the PowerPoint presentation
-  const slide = pptxDoc.slides.add();
+  const slide = pptxDoc.slides.add({
+    layout: SlideLayoutType.Blank
+  });
   // Adds a textbox for the title
   const titleShape = slide.shapes.addTextBox({
     bounds: {
@@ -166,12 +188,10 @@ app.listen(PORT, () => {
 {% endhighlight %}
 {% endtabs %}
 
-N> If you prefer ESM, add `"type": "module"` to `package.json` and replace the `require` calls with `import express from 'express'` and `import { Presentation, HorizontalAlignmentType } from '@syncfusion/ej2-pptx'`.
-
 ### Code Explanation
 
 - `Presentation.create()` — creates a new PowerPoint presentation instance.
-- `slides.add()` — adds a slide to the presentation.
+- `slides.add({ layout: SlideLayoutType.Blank })` — adds a blank slide to the presentation.
 - `shapes.addTextBox({ bounds })` — adds a text box to the slide at the specified position and size.
 - `textBody.addParagraph()` — adds a paragraph to the text box.
 - `HorizontalAlignmentType.Center` — centers the paragraph horizontally.
@@ -195,6 +215,8 @@ N> If the port is already in use, stop the conflicting process or change `PORT` 
 ## Output
 
 Clicking **Create PowerPoint document** triggers the `fetch('/generate-powerpoint')` call. The server responds with the PPTX bytes and the `Content-Disposition: attachment; filename=Output.pptx` header causes the browser to download the file as `Output.pptx`. The file contains a single slide with the text "Hello World!!!".
+
+![Output PowerPoint presentation](Getting_started_images/Output.png)
 
 ## Troubleshooting
 
