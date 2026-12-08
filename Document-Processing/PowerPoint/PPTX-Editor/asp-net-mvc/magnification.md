@@ -28,7 +28,8 @@ These controls call the editor zoom APIs. You can use the same APIs from code.
 
 The following code shows how to enable magnification and zoom from the editor instance.
 
-```aspx-cs
+{% tabs %}
+{% highlight cshtml tabtitle="Razor" %}
 @Html.EJS().PptxEditor("pptxeditor").EnableMagnification(true).Render()
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification);
@@ -43,7 +44,8 @@ The following code shows how to enable magnification and zoom from the editor in
         pptxEditor.setZoom(250);
     });
 </script>
-```
+{% endhighlight %}
+{% endtabs %}
 
 `zoomIn` and `zoomOut` change the current zoom by 10 percentage points. `setZoom` sets an absolute percentage. `zoomTo100` sets the zoom to 100%.
 
@@ -57,7 +59,8 @@ The following code shows how to enable magnification and zoom from the editor in
 
 The following code fits the slide to the window from the editor instance. `fitWidth` fits the slide width instead, keeping the aspect ratio.
 
-```aspx-cs
+{% tabs %}
+{% highlight cshtml tabtitle="Razor" %}
 @Html.EJS().PptxEditor("pptxeditor").EnableMagnification(true).Render()
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification);
@@ -71,7 +74,8 @@ The following code fits the slide to the window from the editor instance. `fitWi
         // pptxEditor.fitWidth();
     });
 </script>
-```
+{% endhighlight %}
+{% endtabs %}
 
 ## Zooming via ribbon
 
@@ -87,7 +91,8 @@ The **View** tab **Zoom** group provides:
 
 The same actions are available from the editor instance.
 
-```aspx-cs
+{% tabs %}
+{% highlight cshtml tabtitle="Razor" %}
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).EnableMagnification(true).Render()
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.Magnification);
@@ -101,11 +106,13 @@ The same actions are available from the editor instance.
         // pptxEditor.zoomTo100();
     });
 </script>
-```
+{% endhighlight %}
+{% endtabs %}
 
 The `zoomChange` event is raised after the effective zoom percentage changes. `zoomType` is `percentage` for `setZoom`, `zoomIn`, `zoomOut`, and `zoomTo100`, and `fit` for a fit layout.
 
-```aspx-cs
+{% tabs %}
+{% highlight cshtml tabtitle="Razor" %}
 @Html.EJS().PptxEditor("pptxeditor").EnableMagnification(true).ZoomChange("onZoomChange").Render()
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification);
@@ -115,13 +122,15 @@ The `zoomChange` event is raised after the effective zoom percentage changes. `z
         console.log(args.previousZoom + ' -> ' + args.newZoom);
     }
 </script>
-```
+{% endhighlight %}
+{% endtabs %}
 
 ## Enable or disable zooming
 
 Zoom APIs and the status-bar zoom controls are active only when the `Magnification` module is injected and `enableMagnification` is `true`. Set `enableMagnification` to `false` to make zooming inert. The status-bar fit button, zoom step buttons, and zoom slider stay visible but are disabled.
 
-```aspx-cs
+{% tabs %}
+{% highlight cshtml tabtitle="Razor" %}
 <button id="disable-zoom">Disable zoom</button>
 <button id="enable-zoom">Enable zoom</button>
 @Html.EJS().PptxEditor("pptxeditor").EnableMagnification(true).Render()
@@ -137,7 +146,8 @@ Zoom APIs and the status-bar zoom controls are active only when the `Magnificati
         pptxEditor.enableMagnification = true;
     };
 </script>
-```
+{% endhighlight %}
+{% endtabs %}
 
 While `enableMagnification` is `false`, `setZoom`, `zoomIn`, `zoomOut`, `zoomTo100`, `fitToWindow`, and `fitWidth` do nothing. The `Magnification` module must stay injected if you turn zooming back on.
 

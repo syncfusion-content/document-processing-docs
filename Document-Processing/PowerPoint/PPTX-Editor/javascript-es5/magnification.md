@@ -28,7 +28,8 @@ These controls call the editor zoom APIs. You can use the same APIs from code.
 
 To enable magnification, inject the `Magnification` module and add the dependent component styles from the **../node_modules/@syncfusion** package folder.
 
-```css
+{% tabs %}
+{% highlight css tabtitle="CSS" %}
 @import '../node_modules/@syncfusion/ej2-base/styles/material3.css';
 @import '../node_modules/@syncfusion/ej2-buttons/styles/material3.css';
 @import '../node_modules/@syncfusion/ej2-popups/styles/material3.css';
@@ -39,15 +40,19 @@ To enable magnification, inject the `Magnification` module and add the dependent
 @import '../node_modules/@syncfusion/ej2-dropdowns/styles/material3.css';
 @import '../node_modules/@syncfusion/ej2-ribbon/styles/material3.css';
 @import '../node_modules/@syncfusion/ej2-pptxeditor/styles/material3.css';
-```
+{% endhighlight %}
+{% endtabs %}
 
 The following code shows how to enable magnification and zoom from the editor instance.
 
-```html
+{% tabs %}
+{% highlight html tabtitle="HTML" %}
 <div id="pptx-editor"></div>
-```
+{% endhighlight %}
+{% endtabs %}
 
-```js
+{% tabs %}
+{% highlight js tabtitle="JavaScript" %}
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification);
 
 var pptxEditor = new ej.pptxeditor.PptxEditor({
@@ -55,13 +60,17 @@ var pptxEditor = new ej.pptxeditor.PptxEditor({
     zoom: 100
 });
 pptxEditor.appendTo('#pptx-editor');
-// Status-bar - and + use the same 10-point step.
-pptxEditor.zoomIn();
-pptxEditor.zoomOut();
+setTimeout(function () {
+    // Status-bar - and + use the same 10-point step.
+    pptxEditor.zoomIn();
+    pptxEditor.zoomOut();
 
-// Set an explicit percentage. The value is clamped to 10-400.
-pptxEditor.setZoom(150);
-```
+    // Set an explicit percentage. The value is clamped to 10-400.
+    pptxEditor.setZoom(150);
+});
+
+{% endhighlight %}
+{% endtabs %}
 
 `zoomIn` and `zoomOut` change the current zoom by 10 percentage points. `setZoom` sets an absolute percentage. `zoomTo100` sets the zoom to 100%.
 
@@ -75,23 +84,30 @@ pptxEditor.setZoom(150);
 
 The following code fits the slide to the window from the editor instance. `fitWidth` fits the slide width instead, keeping the aspect ratio.
 
-```html
+{% tabs %}
+{% highlight html tabtitle="HTML" %}
 <div id="pptx-editor"></div>
-```
+{% endhighlight %}
+{% endtabs %}
 
-```js
+{% tabs %}
+{% highlight js tabtitle="JavaScript" %}
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification);
 
 var pptxEditor = new ej.pptxeditor.PptxEditor({
     enableMagnification: true
 });
 pptxEditor.appendTo('#pptx-editor');
-// Fit the whole slide in the view area.
-pptxEditor.fitToWindow();
+setTimeout(function () {
+    // Fit the whole slide in the view area.
+    pptxEditor.fitToWindow();
 
-// Fit the slide width in the view area.
-// pptxEditor.fitWidth();
-```
+    // Fit the slide width in the view area.
+    // pptxEditor.fitWidth();
+});
+
+{% endhighlight %}
+{% endtabs %}
 
 ## Zooming via ribbon
 
@@ -107,11 +123,14 @@ The **View** tab **Zoom** group provides:
 
 The same actions are available from the editor instance.
 
-```html
+{% tabs %}
+{% highlight html tabtitle="HTML" %}
 <div id="pptx-editor"></div>
-```
+{% endhighlight %}
+{% endtabs %}
 
-```js
+{% tabs %}
+{% highlight js tabtitle="JavaScript" %}
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.Magnification);
 
 var pptxEditor = new ej.pptxeditor.PptxEditor({
@@ -119,20 +138,27 @@ var pptxEditor = new ej.pptxeditor.PptxEditor({
     enableMagnification: true
 });
 pptxEditor.appendTo('#pptx-editor');
-pptxEditor.setZoom(200);
-// Use and set the required zoom option based on your viewing preference.
-// pptxEditor.fitToWindow();
-// pptxEditor.fitWidth();
-// pptxEditor.zoomTo100();
-```
+setTimeout(function () {
+    pptxEditor.setZoom(200);
+    // Use and set the required zoom option based on your viewing preference.
+    // pptxEditor.fitToWindow();
+    // pptxEditor.fitWidth();
+    // pptxEditor.zoomTo100();
+});
+
+{% endhighlight %}
+{% endtabs %}
 
 The `zoomChange` event is raised after the effective zoom percentage changes. `zoomType` is `percentage` for `setZoom`, `zoomIn`, `zoomOut`, and `zoomTo100`, and `fit` for a fit layout.
 
-```html
+{% tabs %}
+{% highlight html tabtitle="HTML" %}
 <div id="pptx-editor"></div>
-```
+{% endhighlight %}
+{% endtabs %}
 
-```js
+{% tabs %}
+{% highlight js tabtitle="JavaScript" %}
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification);
 
 var pptxEditor = new ej.pptxeditor.PptxEditor({
@@ -143,19 +169,23 @@ var pptxEditor = new ej.pptxeditor.PptxEditor({
     }
 });
 pptxEditor.appendTo('#pptx-editor');
-```
+{% endhighlight %}
+{% endtabs %}
 
 ## Enable or disable zooming
 
 Zoom APIs and the status-bar zoom controls are active only when the `Magnification` module is injected and `enableMagnification` is `true`. Set `enableMagnification` to `false` to make zooming inert. The status-bar fit button, zoom step buttons, and zoom slider stay visible but are disabled.
 
-```html
+{% tabs %}
+{% highlight html tabtitle="HTML" %}
 <button id="disable-zoom">Disable zoom</button>
 <button id="enable-zoom">Enable zoom</button>
 <div id="pptx-editor"></div>
-```
+{% endhighlight %}
+{% endtabs %}
 
-```js
+{% tabs %}
+{% highlight js tabtitle="JavaScript" %}
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification, ej.pptxeditor.Toolbar);
 
 var pptxEditor = new ej.pptxeditor.PptxEditor({
@@ -169,7 +199,8 @@ document.getElementById('disable-zoom').onclick = function () {
 document.getElementById('enable-zoom').onclick = function () {
     pptxEditor.enableMagnification = true;
 };
-```
+{% endhighlight %}
+{% endtabs %}
 
 While `enableMagnification` is `false`, `setZoom`, `zoomIn`, `zoomOut`, `zoomTo100`, `fitToWindow`, and `fitWidth` do nothing. The `Magnification` module must stay injected if you turn zooming back on.
 

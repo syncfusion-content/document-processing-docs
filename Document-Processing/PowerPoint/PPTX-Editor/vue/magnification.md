@@ -28,7 +28,8 @@ These controls call the editor zoom APIs. You can use the same APIs from code.
 
 To enable magnification, provide the `Magnification` module and add the dependent component styles from the **../node_modules/@syncfusion** package folder. Add the style references in **src/App.css**.
 
-```css
+{% tabs %}
+{% highlight css tabtitle="CSS" %}
 @import '../node_modules/@syncfusion/ej2-base/styles/material3.css';
 @import '../node_modules/@syncfusion/ej2-buttons/styles/material3.css';
 @import '../node_modules/@syncfusion/ej2-popups/styles/material3.css';
@@ -39,7 +40,8 @@ To enable magnification, provide the `Magnification` module and add the dependen
 @import '../node_modules/@syncfusion/ej2-dropdowns/styles/material3.css';
 @import '../node_modules/@syncfusion/ej2-ribbon/styles/material3.css';
 @import '../node_modules/@syncfusion/ej2-pptxeditor/styles/material3.css';
-```
+{% endhighlight %}
+{% endtabs %}
 
 The following code shows how to enable magnification and zoom from the editor instance.
 
@@ -50,13 +52,12 @@ The following code shows how to enable magnification and zoom from the editor in
   <div class="control-section">
     <ejs-pptxeditor
       ref="pptxeditor"
-      :enableMagnification="true"
-      :created="onCreated">
+      :enableMagnification="true">
     </ejs-pptxeditor>
   </div>
 </template>
 <script setup>
-import { ref, provide } from 'vue';
+import { onMounted, ref, provide } from 'vue';
 import {
   PptxEditorComponent as EjsPptxeditor,
   Magnification
@@ -65,12 +66,14 @@ import {
 const pptxeditor = ref(null);
 provide('PptxEditor', [Magnification]);
 
-const onCreated = () => {
-  const pptxEditor = pptxeditor.value.ej2Instances;
-  pptxEditor.zoomIn();
-  pptxEditor.zoomOut();
-  pptxEditor.setZoom(150);
-};
+onMounted(() => {
+  setTimeout(() => {
+    const pptxEditor = pptxeditor.value.ej2Instances;
+    pptxEditor.zoomIn();
+    pptxEditor.zoomOut();
+    pptxEditor.setZoom(150);
+  });
+});
 </script>
 
 <style>
@@ -82,7 +85,7 @@ const onCreated = () => {
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor ref="pptxeditor" :enableMagnification="true" :created="onCreated"></ejs-pptxeditor>
+        <ejs-pptxeditor ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
     </div>
 </template>
 <script>
@@ -95,8 +98,8 @@ export default {
     provide: {
         pptxeditor: [Magnification]
     },
-    methods: {
-        onCreated: function () {
+    mounted() {
+        setTimeout(() => {
             let pptxEditor = this.$refs.pptxeditor.ej2Instances;
             // Status-bar - and + use the same 10-point step.
             pptxEditor.zoomIn();
@@ -104,7 +107,7 @@ export default {
 
             // Set an explicit percentage. The value is clamped to 10-400.
             pptxEditor.setZoom(150);
-        }
+        });
     }
 };
 </script>
@@ -133,11 +136,11 @@ The following code fits the slide to the window from the editor instance. `fitWi
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor ref="pptxeditor" :enableMagnification="true" :created="onCreated"></ejs-pptxeditor>
+        <ejs-pptxeditor ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
     </div>
 </template>
 <script setup>
-import { provide, ref } from 'vue';
+import { onMounted, provide, ref } from 'vue';
 import {
     PptxEditorComponent as EjsPptxeditor,
     Magnification
@@ -146,14 +149,16 @@ import {
 const pptxeditor = ref(null);
 provide('pptxeditor', [Magnification]);
 
-const onCreated = () => {
-    const pptxEditor = pptxeditor.value.ej2Instances;
-    // Fit the whole slide in the view area.
-    pptxEditor.fitToWindow();
+onMounted(() => {
+    setTimeout(() => {
+        const pptxEditor = pptxeditor.value.ej2Instances;
+        // Fit the whole slide in the view area.
+        pptxEditor.fitToWindow();
 
-    // Fit the slide width in the view area.
-    // pptxEditor.fitWidth();
-};
+        // Fit the slide width in the view area.
+        // pptxEditor.fitWidth();
+    });
+});
 </script>
 
 <style>
@@ -165,11 +170,11 @@ const onCreated = () => {
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor ref="pptxeditor" :enableMagnification="true" :created="onCreated"></ejs-pptxeditor>
+        <ejs-pptxeditor ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
     </div>
 </template>
 <script setup>
-import { ref, provide } from 'vue';
+import { onMounted, ref, provide } from 'vue';
 import {
     PptxEditorComponent as EjsPptxeditor,
     Magnification
@@ -178,14 +183,16 @@ import {
 const pptxeditor = ref(null);
 provide('pptxeditor', [Magnification]);
 
-const onCreated = () => {
-    const pptxEditor = pptxeditor.value.ej2Instances;
-    // Fit the whole slide in the view area.
-    pptxEditor.fitToWindow();
+onMounted(() => {
+    setTimeout(() => {
+        const pptxEditor = pptxeditor.value.ej2Instances;
+        // Fit the whole slide in the view area.
+        pptxEditor.fitToWindow();
 
-    // Fit the slide width in the view area.
-    // pptxEditor.fitWidth();
-};
+        // Fit the slide width in the view area.
+        // pptxEditor.fitWidth();
+    });
+});
 </script>
 
 <style>
@@ -214,11 +221,11 @@ The same actions are available from the editor instance.
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true" :enableMagnification="true" :created="onCreated"></ejs-pptxeditor>
+        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true" :enableMagnification="true"></ejs-pptxeditor>
     </div>
 </template>
 <script setup>
-import { provide, ref } from 'vue';
+import { onMounted, provide, ref } from 'vue';
 import {
     PptxEditorComponent as EjsPptxeditor,
     Toolbar,
@@ -228,14 +235,16 @@ import {
 const pptxeditor = ref(null);
 provide('pptxeditor', [Toolbar, Magnification]);
 
-const onCreated = () => {
-    const pptxEditor = pptxeditor.value.ej2Instances;
-    pptxEditor.setZoom(200);
-    // Use and set the required zoom option based on your viewing preference.
-    // pptxEditor.fitToWindow();
-    // pptxEditor.fitWidth();
-    // pptxEditor.zoomTo100();
-};
+onMounted(() => {
+    setTimeout(() => {
+        const pptxEditor = pptxeditor.value.ej2Instances;
+        pptxEditor.setZoom(200);
+        // Use and set the required zoom option based on your viewing preference.
+        // pptxEditor.fitToWindow();
+        // pptxEditor.fitWidth();
+        // pptxEditor.zoomTo100();
+    });
+});
 </script>
 
 <style>
@@ -247,7 +256,7 @@ const onCreated = () => {
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true" :enableMagnification="true" :created="onCreated"></ejs-pptxeditor>
+        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true" :enableMagnification="true"></ejs-pptxeditor>
     </div>
 </template>
 <script>
@@ -260,15 +269,15 @@ export default {
     provide: {
         pptxeditor: [Toolbar, Magnification]
     },
-    methods: {
-        onCreated() {
+    mounted() {
+        setTimeout(() => {
             const pptxEditor = this.$refs.pptxeditor.ej2Instances;
             pptxEditor.setZoom(200);
             // Use and set the required zoom option based on your viewing preference.
             // pptxEditor.fitToWindow();
             // pptxEditor.fitWidth();
             // pptxEditor.zoomTo100();
-        }
+        });
     }
 };
 </script>
