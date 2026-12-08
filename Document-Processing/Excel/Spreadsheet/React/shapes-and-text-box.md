@@ -11,7 +11,7 @@ documentation: ug
 
 **Shapes** are drawn objects that you place on a worksheet over the cells. A **Text Box** is a Shape of the Text Box type that holds text in a rectangle. Shapes are separate from cell values, so they do not change the data in the cells.
 
-You can insert a Shape from the ribbon, move and resize it, change its type and format, edit its text, and delete it. You can also insert, select, and delete Shapes in code. Shapes are saved in the worksheet model, and you can open and save them in Excel files through the server library.
+You can insert a Shape from the ribbon, move and resize it, change its type and format, edit its text, and delete it. You can also insert, select, and delete Shapes in code. Shapes are saved in the worksheet model, and you can open and save them in Excel files with server-side processing.
 
 <!-- TODO: Manually capture a worksheet with multiple supported Shapes, one Text Box, and one selected Shape showing its resize handles. Save as ./images/spreadsheet-shapes-and-text-box.png in the React Spreadsheet images folder. -->
 ![Shapes and a Text Box in React Spreadsheet](./images/spreadsheet-shapes-and-text-box.png)
@@ -135,7 +135,7 @@ The **Format Shape** pane has a **Text Options** tab with the following settings
 * **Font Style**: **Normal** or **Italic**.
 * **Font Weight**: **Normal** or **Bold**.
 
-Rich text formatting is kept when you save and reopen the workbook. See [Open and save Shapes and Text Boxes](#open-and-save-shapes-and-text-boxes).
+With server-side processing, rich text formatting is kept when you save and reopen the workbook. See [Open and save Shapes and Text Boxes](#open-and-save-shapes-and-text-boxes).
 
 ## Insert and edit a Text Box
 
@@ -250,39 +250,26 @@ The `style` object (`ShapeStyleModel`) contains these properties:
 
 ## Open and save Shapes and Text Boxes
 
-The server library imports Shapes and Text Boxes from Excel files and exports them as native Excel shapes. To open and save a workbook through the server, see [Open Excel files](./open-excel-files) and [Save Excel files](./save-excel-files).
+Shapes and Text Boxes are opened and saved with server-side processing. For more information, see [Open Excel files](./open-excel-files) and [Save Excel files](./save-excel-files). This section describes server-side processing only.
 
-### Open an Excel file
+* **Open**: Supported Excel shapes open as Shapes. Text Boxes open as Text Boxes and keep their Text Box behavior.
+* **Save**: Shapes are saved as Excel shapes, and Text Boxes are saved as Excel text boxes.
 
-When the server library opens an Excel file:
+The following settings are kept when a file is opened and saved:
 
-* **AutoShapes** are imported as the gallery type that matches them, for example `Ellipse`, `Hexagon`, or `Right Arrow`.
-* **Text boxes** are imported as Text Boxes. The `isTextBox` flag is set, and the geometry is mapped to a gallery type. A text box with a rectangle geometry is imported as `Rectangle`, and one with a rounded rectangle geometry as `Rounded Rectangle`.
-* **Position and size** are imported in pixels.
-* **Text** is imported. Text runs with a font style are imported as rich text.
-* **Fill** is imported as the fill color.
-* **Outline** is imported as `<width>px <style> <color>`. The style is `solid`, `dashed`, or `dotted`. A dash-dot style is imported as `dashed`.
-* **Font properties** of each text run are imported: font family, font size, bold, italic, underline, strikethrough, font color, superscript, and subscript.
+* Position and size
+* Text and text formatting, such as bold, italic, underline, strikethrough, font family, font size, and font color
+* Fill color
+* Outline width, color, and dash style
 
-Excel shapes whose type the server library does not map are skipped.
+A dash-dot outline opens as a dashed outline. An outline with a dash style other than dashed or dotted is saved as a solid line.
 
-### Save an Excel file
-
-When the server library saves a workbook:
-
-* **Text Boxes** are saved as Excel text boxes, with the geometry that matches the Text Box type.
-* **Other Shapes** are saved as Excel AutoShapes of the matching type.
-* **Position, size, text, rich text, fill, and outline** are written. The outline keeps its width, color, and dash style. A dash style other than `dashed` or `dotted` is saved as a solid line.
-* **Font properties** of each text run are written.
-
-Shapes whose type the server library does not map are not saved.
+Excel shapes that cannot be converted are skipped when the file is opened or saved.
 
 ## Notes and limitations
 
-* **Shape types**: Only the Shapes in the gallery are documented as supported for insertion, editing, and save. Other Excel shape types are not documented here.
-* **Round-trip**: A Text Box with a star geometry, or with the Snip And Round Single Corner Rectangle geometry, is not confirmed to round-trip through open and save.
-* **Other properties**: Only the properties listed above are carried through open and save. Other Excel shape properties are not written.
-* **Change Shape**: The Text Box type cannot be selected in the **Change Shape** gallery.
+* **Shape types**: Only the Shapes in the gallery are documented as supported. Shape types outside the gallery are not documented.
+* **Change Shape**: The Text Box type is not listed in the **Change Shape** gallery.
 * **Selection**: Only one Shape can be selected at a time.
 
 ## See Also
