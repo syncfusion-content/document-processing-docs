@@ -44,7 +44,6 @@ notesSlide.notesTextBody.addParagraph('Notes content');
 // Saves the Presentation to the file system.
 await pptxDoc.save('PresentationWithNotesSlide.pptx');
 
-
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
@@ -58,7 +57,6 @@ var notesSlide = slide.addNotesSlide();
 notesSlide.notesTextBody.addParagraph('Notes content');
 // Saves the Presentation to the file system.
 await pptxDoc.save('PresentationWithNotesSlide.pptx');
-
 
 {% endhighlight %}
 {% endtabs %}
@@ -93,7 +91,6 @@ textpart.font.fontName = 'Times New Roman';
 textpart.font.fontSize = 20;
 // Saves the Presentation
 await pptxDoc.save('PresentationWithNotesText.pptx');
-
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
@@ -178,8 +175,6 @@ paragraph3.listFormat.size = 100;
 // Save the PowerPoint Presentation as Uint8Array
 let data = await pptxDoc.save();
 
-
-
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
@@ -252,7 +247,6 @@ slide.removeNotesSlide();
 // Saves the Presentation to the file system.
 await pptxDoc.save('PresentationWithNotesSlide.pptx');
 
-
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 
@@ -262,7 +256,6 @@ var pptxDoc = await ej.pptx.Presentation.open(data);
 var slide = pptxDoc.slides[0];
 // Removes the notes slide from the corresponding slide.
 slide.removeNotesSlide();
-
 // Saves the Presentation to the file system.
 await pptxDoc.save('PresentationWithNotesSlide.pptx');;
 

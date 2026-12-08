@@ -20,6 +20,7 @@ The following code example demonstrates how to add an AutoShape to the shape col
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation, SlideLayoutType, AutoShapeType } from '@syncfusion/ej2-pptx';
+
 // Creates an instance for PowerPoint.
 let pptxDoc = Presentation.create();
 // Adds a blank slide to the Presentation.
@@ -69,17 +70,17 @@ You can iterate through the shapes in a PowerPoint slide. The following code exa
 {% tabs %}
 {% highlight js tabtitle="TypeScript" %}
 
-import { Presentation } from '@syncfusion/ej2-pptx';
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file.
+import { Presentation, Picture, Shape } from '@syncfusion/ej2-pptx';
 
+// data is a Uint8Array or Base64 string of an existing .pptx file.
 // Loads or opens a PowerPoint Presentation.
 let pptxDoc = await Presentation.open(data);
 // Iterates through the shapes in a slide and detects their type.
 let slide = pptxDoc.slides[0];
 for (let shape of slide.shapes) {
-    if (shape.kind === 'picture') {
+    if (shape instanceof Picture) {
         // Picture shape detected.
-    } else if (shape.kind === 'shape') {
+    } else if (shape instanceof Shape) {
         // AutoShape detected.
     }
 }
@@ -88,17 +89,16 @@ await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file.
-
+// data is a Uint8Array or Base64 string of an existing .pptx file.
 // Loads or opens a PowerPoint Presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Iterates through the shapes in a slide and detects their type.
 var slide = pptxDoc.slides[0];
 for (var i = 0; i < slide.shapes.length; i++) {
     var shape = slide.shapes[i];
-    if (shape.kind === 'picture') {
+    if (shape instanceof ej.pptx.Picture) {
         // Picture shape detected.
-    } else if (shape.kind === 'shape') {
+    } else if (shape instanceof ej.pptx.Shape) {
         // AutoShape detected.
     }
 }
@@ -114,34 +114,31 @@ The shapes can be removed from a slide by its instance or by its index position 
 {% tabs %}
 {% highlight js tabtitle="TypeScript" %}
 
-import { Presentation } from '@syncfusion/ej2-pptx';
+import { Presentation, Shape } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file.
+// data is a Uint8Array or Base64 string of an existing .pptx file.
 // Loads or opens a PowerPoint Presentation.
 let pptxDoc = await Presentation.open(data);
+// Retrieves the first slide from the Presentation.
 let slide = pptxDoc.slides[0];
-for (let shape of slide.shapes) {
-    if (shape.kind === 'shape' && !shape.isPlaceholder) {
-        slide.shapes.remove(shape);
-        break;
-    }
-}
+// Retrieves the first shape.
+let shape = slide.shapes[0] as Shape;
+// Removes the shape from the shape collection.
+slide.shapes.remove(shape);
 // Saves the Presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file.
+// data is a Uint8Array or Base64 string of an existing .pptx file.
 // Loads or opens a PowerPoint Presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
+// Retrieves the first slide from the Presentation.
 var slide = pptxDoc.slides[0];
-for (var i = 0; i < slide.shapes.length; i++) {
-    var shape = slide.shapes[i];
-    if (shape.kind === 'shape' && !shape.isPlaceholder) {
-        slide.shapes.remove(shape);
-        break;
-    }
-}
+// Retrieves the first shape.
+var shape = slide.shapes[0];
+// Removes the shape from the shape collection.
+slide.shapes.remove(shape);
 // Saves the Presentation to the file system.
 await pptxDoc.save('Output.pptx');
 {% endhighlight %}
