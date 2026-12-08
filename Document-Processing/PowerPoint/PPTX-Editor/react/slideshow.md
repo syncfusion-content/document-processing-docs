@@ -24,6 +24,7 @@ The following example injects the `SlideShow` module and starts the presentation
 
 ```tsx
 import * as React from 'react';
+import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { PptxEditorComponent, SlideShow } from '@syncfusion/ej2-react-pptxeditor';
 
@@ -31,18 +32,17 @@ PptxEditorComponent.Inject(SlideShow);
 
 function App() {
     let editor: PptxEditorComponent;
-    function onCreated(): void {
+    useEffect(() => {
         setTimeout(() => {
-        editor.startSlideShowFromBeginning();
-    }, 1000);
-    }
+            editor.startSlideShowFromBeginning();
+        }, 1000);
+    }, []);
     return (
         <PptxEditorComponent
             id="pptx-editor"
             ref={(scope: PptxEditorComponent) => { editor = scope; }}
             documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"
             enableSlideShow={true}
-            created={onCreated}
         />
     );
 }
@@ -56,6 +56,7 @@ createRoot(document.getElementById('sample')).render(<App />);
 
 ```tsx
 import * as React from 'react';
+import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { PptxEditorComponent, SlideShow } from '@syncfusion/ej2-react-pptxeditor';
 
@@ -63,11 +64,11 @@ PptxEditorComponent.Inject(SlideShow);
 
 function App() {
     let editor: PptxEditorComponent;
-    function startFromCurrent(): void {
-         setTimeout(() => {
-        editor.startSlideShowFromCurrent();
-    }, 1000);
-    }
+    useEffect(() => {
+        setTimeout(() => {
+            editor.startSlideShowFromCurrent();
+        }, 1000);
+    }, []);
     return (
             <PptxEditorComponent
                 id="pptx-editor"
@@ -91,6 +92,7 @@ N> Presenter View is an in-page panel. It does not open a separate window.
 
 ```tsx
 import * as React from 'react';
+import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { PptxEditorComponent, SlideShow } from '@syncfusion/ej2-react-pptxeditor';
 
@@ -98,11 +100,11 @@ PptxEditorComponent.Inject(SlideShow);
 
 function App() {
     let editor: PptxEditorComponent;
-    function openPresenterView(): void {
+    useEffect(() => {
         setTimeout(() => {
-        editor.startPresenterView();
-    }, 1000);
-    }
+            editor.startPresenterView();
+        }, 1000);
+    }, []);
     return (
             <PptxEditorComponent
                 id="pptx-editor"
@@ -127,6 +129,7 @@ The following example demonstrates how to disable the slide show. `enableSlideSh
 
 ```tsx
 import * as React from 'react';
+import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { PptxEditorComponent, SlideShow } from '@syncfusion/ej2-react-pptxeditor';
 

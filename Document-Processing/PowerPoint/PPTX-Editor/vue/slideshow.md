@@ -32,14 +32,13 @@ The following example injects the `SlideShow` module and starts the presentation
             :enableSlideShow="true"
             height="590px"
             style="width: 100%;"
-            :documentPath="documentPath"
-            :created="onCreated">
+            :documentPath="documentPath">
         </ejs-pptxeditor>
     </div>
 </template>
 
 <script setup>
-import { provide, ref } from "vue";
+import { onMounted, provide, ref } from "vue";
 import {
     PptxEditorComponent as EjsPptxeditor,
     SlideShow
@@ -53,11 +52,11 @@ const documentPath =
 // Inject SlideShow module
 provide("pptxeditor", [SlideShow]);
 
-const onCreated = () => {
+onMounted(() => {
     setTimeout(() => {
         pptxeditor.value.startSlideShowFromBeginning();
     }, 1000);
-};
+});
 </script>
 
 <style>
@@ -74,8 +73,7 @@ const onCreated = () => {
             :enableSlideShow="true"
             height="590px"
             style="width: 100%;"
-            :documentPath="documentPath"
-            :created="onCreated">
+            :documentPath="documentPath">
         </ejs-pptxeditor>
     </div>
 </template>
@@ -100,12 +98,10 @@ export default {
         pptxeditor: [SlideShow]
     },
 
-    methods: {
-        onCreated() {
-            setTimeout(() => {
-                this.$refs.pptxeditor.startSlideShowFromBeginning();
-            }, 1000);
-        }
+    mounted() {
+        setTimeout(() => {
+            this.$refs.pptxeditor.startSlideShowFromBeginning();
+        }, 1000);
     }
 }
 </script>
@@ -131,14 +127,13 @@ export default {
             :enableSlideShow="true"
             height="590px"
             style="width: 100%;"
-            :documentPath="documentPath"
-            :created="onCreated">
+            :documentPath="documentPath">
         </ejs-pptxeditor>
     </div>
 </template>
 
 <script setup>
-import { provide, ref } from "vue";
+import { onMounted, provide, ref } from "vue";
 import {
     PptxEditorComponent as EjsPptxeditor,
     SlideShow
@@ -152,11 +147,11 @@ const documentPath =
 // Inject SlideShow module
 provide("pptxeditor", [SlideShow]);
 
-const onCreated = () => {
+onMounted(() => {
     setTimeout(() => {
         pptxeditor.value.startSlideShowFromCurrent();
     }, 1000);
-};
+});
 </script>
 
 <style>
@@ -173,8 +168,7 @@ const onCreated = () => {
             :enableSlideShow="true"
             height="590px"
             style="width: 100%;"
-            :documentPath="documentPath"
-            :created="onCreated">
+            :documentPath="documentPath">
         </ejs-pptxeditor>
     </div>
 </template>
@@ -199,12 +193,10 @@ export default {
         pptxeditor: [SlideShow]
     },
 
-    methods: {
-        onCreated() {
-            setTimeout(() => {
-                this.$refs.pptxeditor.startSlideShowFromCurrent();
-            }, 1000);
-        }
+    mounted() {
+        setTimeout(() => {
+            this.$refs.pptxeditor.startSlideShowFromCurrent();
+        }, 1000);
     }
 }
 </script>
@@ -234,14 +226,13 @@ N> Presenter View is an in-page panel. It does not open a separate window.
             :enableSlideShow="true"
             height="590px"
             style="width: 100%;"
-            :documentPath="documentPath"
-            :created="onCreated">
+            :documentPath="documentPath">
         </ejs-pptxeditor>
     </div>
 </template>
 
 <script setup>
-import { provide, ref } from "vue";
+import { onMounted, provide, ref } from "vue";
 import {
     PptxEditorComponent as EjsPptxeditor,
     SlideShow
@@ -255,11 +246,11 @@ const documentPath =
 // Inject SlideShow module
 provide("pptxeditor", [SlideShow]);
 
-const onCreated = () => {
+onMounted(() => {
     setTimeout(() => {
         pptxeditor.value.startPresenterView();
     }, 1000);
-};
+});
 </script>
 
 <style>
@@ -276,8 +267,7 @@ const onCreated = () => {
             :enableSlideShow="true"
             height="590px"
             style="width: 100%;"
-            :documentPath="documentPath"
-            :created="onCreated">
+            :documentPath="documentPath">
         </ejs-pptxeditor>
     </div>
 </template>
@@ -302,12 +292,10 @@ export default {
         pptxeditor: [SlideShow]
     },
 
-    methods: {
-        onCreated() {
-            setTimeout(() => {
-                this.$refs.pptxeditor.startPresenterView();
-            }, 1000);
-        }
+    mounted() {
+        setTimeout(() => {
+            this.$refs.pptxeditor.startPresenterView();
+        }, 1000);
     }
 }
 </script>

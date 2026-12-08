@@ -31,14 +31,13 @@ PptxEditor.Inject(SlideShow);
 
 let pptxeditor: PptxEditor = new PptxEditor({
     enableSlideShow: true,
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx',
-    created: (): void => {
-        setTimeout((): void => {
-            pptxeditor.startSlideShowFromBeginning();
-        }, 1000);
-    }
+    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
+
+setTimeout((): void => {
+    pptxeditor.startSlideShowFromBeginning();
+}, 1000);
 
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
@@ -78,14 +77,13 @@ PptxEditor.Inject(SlideShow);
 
 let pptxeditor: PptxEditor = new PptxEditor({
     enableSlideShow: true,
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx',
-    created: (): void => {
-        setTimeout((): void => {
-            pptxeditor.startSlideShowFromCurrent();
-        }, 1000);
-    }
+    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
+
+setTimeout((): void => {
+    pptxeditor.startSlideShowFromCurrent();
+}, 1000);
 
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
@@ -129,14 +127,13 @@ PptxEditor.Inject(SlideShow);
 
 let pptxeditor: PptxEditor = new PptxEditor({
     enableSlideShow: true,
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx',
-    created: (): void => {
-        setTimeout((): void => {
-            pptxeditor.startPresenterView();
-        }, 1000);
-    }
+    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
+
+setTimeout((): void => {
+    pptxeditor.startPresenterView();
+}, 1000);
 
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}

@@ -23,7 +23,7 @@ N> Slides are rendered as HTML, CSS, and SVG. Slide transitions and animations a
 The following example injects the `SlideShow` module and starts the presentation from the first slide after the presentation is created.
 
 ```ts
-import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
+import { Component, ViewEncapsulation, ViewChild, AfterViewInit } from '@angular/core';
 import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -35,19 +35,18 @@ import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-p
             id="pptx-editor"
             style="display:block"
             [enableSlideShow]="true"
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"
-            (created)="onCreated()">
+            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
         </ejs-pptxeditor>
     `,
     encapsulation: ViewEncapsulation.None,
     imports: [PptxEditorComponent],
     providers: [SlideShowService]
 })
-export class AppComponent {
+export class AppComponent implements AfterViewInit {
     @ViewChild('pptx_editor')
     public pptxEditor?: PptxEditorComponent;
 
-    public onCreated(): void {
+    public ngAfterViewInit(): void {
         setTimeout(() => {
             this.pptxEditor?.startSlideShowFromBeginning();
         }, 1000);
@@ -67,7 +66,7 @@ bootstrapApplication(AppComponent).catch((err) => console.error(err));
 **From Current Slide** starts the presentation at the slide that is currently selected in the editor.
 
 ```ts
-import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
+import { Component, ViewEncapsulation, ViewChild, AfterViewInit } from '@angular/core';
 import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -79,19 +78,18 @@ import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-p
             id="pptx-editor"
             style="display:block"
             [enableSlideShow]="true"
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"
-            (created)="onCreated()">
+            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
         </ejs-pptxeditor>
     `,
     encapsulation: ViewEncapsulation.None,
     imports: [PptxEditorComponent],
     providers: [SlideShowService]
 })
-export class AppComponent {
+export class AppComponent implements AfterViewInit {
     @ViewChild('pptx_editor')
     public pptxEditor?: PptxEditorComponent;
 
-    public onCreated(): void {
+    public ngAfterViewInit(): void {
         setTimeout(() => {
             this.pptxEditor?.startSlideShowFromCurrent();
         }, 1000);
@@ -115,7 +113,7 @@ Presenter View shows the current slide, the next slide, speaker notes when they 
 N> Presenter View is an in-page panel. It does not open a separate window.
 
 ```ts
-import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
+import { Component, ViewEncapsulation, ViewChild, AfterViewInit } from '@angular/core';
 import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -127,19 +125,18 @@ import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-p
             id="pptx-editor"
             style="display:block"
             [enableSlideShow]="true"
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"
-            (created)="onCreated()">
+            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
         </ejs-pptxeditor>
     `,
     encapsulation: ViewEncapsulation.None,
     imports: [PptxEditorComponent],
     providers: [SlideShowService]
 })
-export class AppComponent {
+export class AppComponent implements AfterViewInit {
     @ViewChild('pptx_editor')
     public pptxEditor?: PptxEditorComponent;
 
-    public onCreated(): void {
+    public ngAfterViewInit(): void {
         setTimeout(() => {
             this.pptxEditor?.startPresenterView();
         }, 1000);
@@ -164,7 +161,7 @@ The **Present** dropdown in the Slide Show toolbar provides the same three optio
 The following example demonstrates how to disable the slide show. `enableSlideShow` controls whether Slide Show is available. The default value is `true`, so Slide Show works when the `SlideShow` module is injected. Set `enableSlideShow` to `false` to disable it. Slide Show actions then do nothing.
 
 ```ts
-import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
+import { Component, ViewEncapsulation, ViewChild, AfterViewInit } from '@angular/core';
 import { PptxEditorComponent, SlideShowService, ToolbarService } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -183,7 +180,7 @@ import { PptxEditorComponent, SlideShowService, ToolbarService } from '@syncfusi
     imports: [PptxEditorComponent],
     providers: [SlideShowService, ToolbarService]
 })
-export class AppComponent {
+export class AppComponent implements AfterViewInit {
     @ViewChild('pptx_editor')
     public pptxEditor?: PptxEditorComponent;
 }

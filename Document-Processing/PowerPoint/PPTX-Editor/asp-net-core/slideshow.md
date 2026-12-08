@@ -31,8 +31,6 @@ The following example injects the `SlideShow` module and starts the presentation
                 documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
 </ejs-pptxeditor>
 
-@section Scripts {
-
 <script>
 
     ej.pptxeditor.PptxEditor.Inject(
@@ -55,8 +53,6 @@ The following example injects the `SlideShow` module and starts the presentation
     };
 
 </script>
-
-}
 
 {% endhighlight %}
 {% highlight c# tabtitle="HomeController.cs" %}
@@ -81,8 +77,6 @@ public IActionResult Index()
                 documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
 </ejs-pptxeditor>
 
-@section Scripts {
-
 <script>
 
     ej.pptxeditor.PptxEditor.Inject(
@@ -105,8 +99,6 @@ public IActionResult Index()
     };
 
 </script>
-
-}
 
 {% endhighlight %}
 {% highlight c# tabtitle="HomeController.cs" %}
@@ -136,8 +128,6 @@ N> Presenter View is an in-page panel. It does not open a separate window.
                 documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
 </ejs-pptxeditor>
 
-@section Scripts {
-
 <script>
 
     ej.pptxeditor.PptxEditor.Inject(
@@ -160,8 +150,6 @@ N> Presenter View is an in-page panel. It does not open a separate window.
     };
 
 </script>
-
-}
 
 {% endhighlight %}
 {% highlight c# tabtitle="HomeController.cs" %}
