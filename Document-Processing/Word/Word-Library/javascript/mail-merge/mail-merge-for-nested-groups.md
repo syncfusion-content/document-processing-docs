@@ -6,7 +6,7 @@ control: Word Library
 documentation: UG
 ---
 
-# Mail merge for nested groups in JavaScript Word Library
+# Mail Merge for nested groups in JavaScript Word Library
 
 You can perform mail merge for nested groups (hierarchical data) in a Word document using `MailMergeDataTable` and `executeNestedGroup`.
 

@@ -6,9 +6,9 @@ control: Word Library
 documentation: UG
 ---
 
-# Simple Mail merge in JavaScript Word Library
+# Simple Mail Merge in JavaScript Word Library
 
-Mail merge is a process of merging data from a data source into a Word template document. You can create a Word template with merge fields and execute mail merge using arrays of field names and values or collections of objects.
+Mail Merge is a process of merging data from a data source into a Word template document. You can create a Word template with merge fields and execute mail merge using arrays of field names and values or collections of objects.
 
 ## Create a Word document template
 
