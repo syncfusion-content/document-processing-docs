@@ -6654,8 +6654,8 @@ The examples below use the following files. Replace the file names with your own
 
 | File | Content |
 |---|---|
-| `mldsa65-chain.pem` | ML-DSA-65 certificate chain in 'PEM' format |
-| `mldsa65-key.pem` | ML-DSA-65 private key in 'PEM' format |
+| `mldsa65-chain.pem` | ML-DSA-65 certificate chain in 'Pemfile' format |
+| `mldsa65-key.pem` | ML-DSA-65 private key in 'Pemfile' format |
 | `composite-key.p8` | Composite private key in PKCS#8 DER format |
 | `composite-leaf.der` | Composite signing certificate in DER format |
 | `composite-ca.der` | Issuing CA certificate in DER format |
@@ -6664,7 +6664,7 @@ N> The examples are provided for C# (cross-platform and Windows-specific) and VB
 
 ### Sign a PDF with an ML-DSA-65 certificate
 
-Load an ML-DSA-65 certificate and private key from 'PEM' files using the `PdfCertificate.FromPem` API. Configure the signature to use the `MLDsa65` algorithm with the `SHAKE256` digest and the CAdES standard, and apply a timestamp to create a quantum-safe digital signature.
+Load an ML-DSA-65 certificate and private key from 'Pemfiles' using the `PdfCertificate.FromPem` API. Configure the signature to use the `MLDsa65` algorithm with the `SHAKE256` digest and the CAdES standard, and apply a timestamp to create a quantum-safe digital signature.
 
 The following example signs a PDF document using an ML-DSA-65 certificate and saves the signed PDF.
 
