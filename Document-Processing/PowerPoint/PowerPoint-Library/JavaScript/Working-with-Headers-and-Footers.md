@@ -24,6 +24,7 @@ The following code example adds a footer to a blank slide and places body text i
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation, SlideLayoutType } from '@syncfusion/ej2-pptx';
+
 // Creates an instance of Presentation.
 let pptxDoc = Presentation.create();
 // Adds a blank slide.
@@ -70,6 +71,7 @@ The following code example shows the date and time on a slide and sets its forma
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation, SlideLayoutType, DateTimeFormatType } from '@syncfusion/ej2-pptx';
+
 // Creates an instance of Presentation.
 let pptxDoc = Presentation.create();
 // Adds a blank slide.
@@ -116,6 +118,7 @@ The following code example shows the slide number on a slide. When no text is as
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation, SlideLayoutType } from '@syncfusion/ej2-pptx';
+
 // Creates an instance of Presentation.
 let pptxDoc = Presentation.create();
 // Adds a blank slide.
@@ -152,14 +155,15 @@ await pptxDoc.save('Sample.pptx');
 
 ### Add Footer to Master and Layout Slides
 
-The following code example sets footer and date and time content on the first master slide and on each of its layout slides. `data` is a `Uint8Array` or `ArrayBuffer` of an existing .pptx file.
+The following code example sets footer and date and time content on the first master slide and on each of its layout slides. `data` is a `Uint8Array` or Base64 string of an existing .pptx file.
 
 {% tabs %}
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation, DateTimeFormatType } from '@syncfusion/ej2-pptx';
+
 // Loads or opens a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 let pptxDoc = await Presentation.open(data);
 // Accesses the first master slide in the PowerPoint file.
 let masterSlide = pptxDoc.slideMasters[0];
@@ -188,7 +192,7 @@ await pptxDoc.save('Sample.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 // Loads or opens a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Accesses the first master slide in the PowerPoint file.
 var masterSlide = pptxDoc.slideMasters[0];
@@ -225,6 +229,7 @@ The following code example adds a header, date and time, and footer to a notes s
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation, SlideLayoutType, DateTimeFormatType } from '@syncfusion/ej2-pptx';
+
 // Creates an instance of Presentation.
 let pptxDoc = Presentation.create();
 // Adds a new slide with the blank slide layout type.
@@ -275,14 +280,15 @@ await pptxDoc.save('Sample.pptx');
 
 ### Edit Footer Text of an Existing Slide
 
-The following code example opens a presentation and replaces the footer text of the first slide. `data` is a `Uint8Array` or `ArrayBuffer` of an existing .pptx file. The footer must already be visible, or the text assignment is ignored.
+The following code example opens a presentation and replaces the footer text of the first slide. `data` is a `Uint8Array` or Base64 string of an existing .pptx file. The footer must already be visible, or the text assignment is ignored.
 
 {% tabs %}
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation } from '@syncfusion/ej2-pptx';
+
 // Loads or opens a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 let pptxDoc = await Presentation.open(data);
 // Gets the first slide from the PowerPoint presentation.
 let slide = pptxDoc.slides[0];
@@ -294,7 +300,7 @@ await pptxDoc.save('Sample.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 // Loads or opens a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Gets the first slide from the PowerPoint presentation.
 var slide = pptxDoc.slides[0];
@@ -307,14 +313,15 @@ await pptxDoc.save('Sample.pptx');
 
 ### Edit Header Text of an Existing Notes Slide
 
-The following code example opens a presentation and replaces the header text of the first slide's notes. `data` is a `Uint8Array` or `ArrayBuffer` of an existing .pptx file. `addNotesSlide()` returns the existing notes slide.
+The following code example opens a presentation and replaces the header text of the first slide's notes. `data` is a `Uint8Array` or Base64 string of an existing .pptx file. `addNotesSlide()` returns the existing notes slide.
 
 {% tabs %}
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation } from '@syncfusion/ej2-pptx';
+
 // Opens a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 let pptxDoc = await Presentation.open(data);
 // Gets the notes slide from the presentation.
 let notesSlide = pptxDoc.slides[0].addNotesSlide();
@@ -326,7 +333,7 @@ await pptxDoc.save('Sample.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 // Opens a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Gets the notes slide from the presentation.
 var notesSlide = pptxDoc.slides[0].addNotesSlide();
@@ -339,14 +346,15 @@ await pptxDoc.save('Sample.pptx');
 
 ### Modify Date and Time Format of an Existing Slide
 
-The following code example changes the date and time format of the first slide. `data` is a `Uint8Array` or `ArrayBuffer` of an existing .pptx file. Date and time must already be visible, or the format assignment is ignored.
+The following code example changes the date and time format of the first slide. `data` is a `Uint8Array` or Base64 string of an existing .pptx file. Date and time must already be visible, or the format assignment is ignored.
 
 {% tabs %}
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation, DateTimeFormatType } from '@syncfusion/ej2-pptx';
+
 // Loads or opens a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 let pptxDoc = await Presentation.open(data);
 // Gets the first slide from the PowerPoint presentation.
 let slide = pptxDoc.slides[0];
@@ -358,7 +366,7 @@ await pptxDoc.save('Sample.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 // Loads or opens a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Gets the first slide from the PowerPoint presentation.
 var slide = pptxDoc.slides[0];
@@ -371,14 +379,15 @@ await pptxDoc.save('Sample.pptx');
 
 ## Remove Headers and Footers from Title Slides
 
-The following code example hides the date and time, footer, and slide number on slides whose layout type is Title. `data` is a `Uint8Array` or `ArrayBuffer` of an existing .pptx file. Layout type is the `type` string on the layout slide (`title` for a title layout).
+The following code example hides the date and time, footer, and slide number on slides whose layout type is Title. `data` is a `Uint8Array` or Base64 string of an existing .pptx file. Layout type is the `type` string on the layout slide (`title` for a title layout).
 
 {% tabs %}
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation, SlideLayoutType } from '@syncfusion/ej2-pptx';
+
 // Loads or opens a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 let pptxDoc = await Presentation.open(data);
 // Iterates each slide in the presentation.
 for (let slide of pptxDoc.slides) {
@@ -398,7 +407,7 @@ await pptxDoc.save('Sample.pptx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 // Loads or opens a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Iterates each slide in the presentation.
 for (var i = 0; i < pptxDoc.slides.length; i++) {

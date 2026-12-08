@@ -24,6 +24,7 @@ The following code example adds a section, names it, and appends a new blank sli
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation, SlideLayoutType } from '@syncfusion/ej2-pptx';
+
 // Creates a PowerPoint presentation.
 let pptxDoc = Presentation.create();
 // Adds a section to the PowerPoint presentation.
@@ -70,6 +71,7 @@ The following code example creates two slides, places them in the first section,
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation } from '@syncfusion/ej2-pptx';
+
 // Creates a PowerPoint presentation.
 let pptxDoc = Presentation.create();
 // Adds slides to the presentation.
@@ -116,9 +118,10 @@ The following code example opens a presentation, appends a section, then moves t
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation } from '@syncfusion/ej2-pptx';
-// data is a Uint8Array or ArrayBuffer of PPTXWithSections.pptx.
+
+// data is a Uint8Array or Base64 string of PPTXWithSections.pptx.
 // Loads a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 let pptxDoc = await Presentation.open(data);
 // Creates a new section to insert.
 let section = pptxDoc.sections.add();
@@ -133,9 +136,9 @@ await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
-// data is a Uint8Array or ArrayBuffer of PPTXWithSections.pptx.
+// data is a Uint8Array or Base64 string of PPTXWithSections.pptx.
 // Loads a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Creates a new section to insert.
 var section = pptxDoc.sections.add();
@@ -160,9 +163,10 @@ N> `insert` reorders a section that is already in the presentation. The destinat
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation } from '@syncfusion/ej2-pptx';
-// data is a Uint8Array or ArrayBuffer of PPTXWithSections.pptx.
+
+// data is a Uint8Array or Base64 string of PPTXWithSections.pptx.
 // Loads a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 let pptxDoc = await Presentation.open(data);
 // Moves the section at index 2 to index 3.
 pptxDoc.sections.at(2).move(3);
@@ -171,9 +175,9 @@ await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
-// data is a Uint8Array or ArrayBuffer of PPTXWithSections.pptx.
+// data is a Uint8Array or Base64 string of PPTXWithSections.pptx.
 // Loads a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Moves the section at index 2 to index 3.
 pptxDoc.sections.at(2).move(3);
@@ -190,9 +194,10 @@ await pptxDoc.save('Output.pptx');
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation } from '@syncfusion/ej2-pptx';
-// data is a Uint8Array or ArrayBuffer of PPTXWithSections.pptx.
+
+// data is a Uint8Array or Base64 string of PPTXWithSections.pptx.
 // Loads a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 let pptxDoc = await Presentation.open(data);
 // Gets the first slide of the second section.
 let slide = pptxDoc.sections.at(1).slides[0];
@@ -203,9 +208,9 @@ await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
-// data is a Uint8Array or ArrayBuffer of PPTXWithSections.pptx.
+// data is a Uint8Array or Base64 string of PPTXWithSections.pptx.
 // Loads a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Gets the first slide of the second section.
 var slide = pptxDoc.sections.at(1).slides[0];
@@ -224,9 +229,10 @@ await pptxDoc.save('Output.pptx');
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation } from '@syncfusion/ej2-pptx';
-// data is a Uint8Array or ArrayBuffer of PPTXWithSections.pptx.
+
+// data is a Uint8Array or Base64 string of PPTXWithSections.pptx.
 // Loads a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 let pptxDoc = await Presentation.open(data);
 // Clones the slides in the third section.
 let slides = pptxDoc.sections.at(2).clone();
@@ -241,9 +247,9 @@ await destinationPptx.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
-// data is a Uint8Array or ArrayBuffer of PPTXWithSections.pptx.
+// data is a Uint8Array or Base64 string of PPTXWithSections.pptx.
 // Loads a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Clones the slides in the third section.
 var slides = pptxDoc.sections.at(2).clone();
@@ -266,9 +272,10 @@ await destinationPptx.save('Output.pptx');
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation } from '@syncfusion/ej2-pptx';
-// data is a Uint8Array or ArrayBuffer of PPTXWithSections.pptx.
+
+// data is a Uint8Array or Base64 string of PPTXWithSections.pptx.
 // Loads a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 let pptxDoc = await Presentation.open(data);
 // Removes the second section from the PowerPoint presentation.
 pptxDoc.sections.remove(pptxDoc.sections.at(1));
@@ -277,9 +284,9 @@ await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
-// data is a Uint8Array or ArrayBuffer of PPTXWithSections.pptx.
+// data is a Uint8Array or Base64 string of PPTXWithSections.pptx.
 // Loads a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Removes the second section from the PowerPoint presentation.
 pptxDoc.sections.remove(pptxDoc.sections.at(1));
@@ -296,9 +303,10 @@ await pptxDoc.save('Output.pptx');
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation } from '@syncfusion/ej2-pptx';
-// data is a Uint8Array or ArrayBuffer of PPTXWithSections.pptx.
+
+// data is a Uint8Array or Base64 string of PPTXWithSections.pptx.
 // Loads a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 let pptxDoc = await Presentation.open(data);
 // Removes all sections from the PowerPoint presentation.
 pptxDoc.sections.clear();
@@ -307,9 +315,9 @@ await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
-// data is a Uint8Array or ArrayBuffer of PPTXWithSections.pptx.
+// data is a Uint8Array or Base64 string of PPTXWithSections.pptx.
 // Loads a PowerPoint presentation.
-// data is a Uint8Array or ArrayBuffer
+// data is a Uint8Array or Base64 string
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Removes all sections from the PowerPoint presentation.
 pptxDoc.sections.clear();
