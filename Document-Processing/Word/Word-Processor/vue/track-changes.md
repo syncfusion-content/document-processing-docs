@@ -440,6 +440,6 @@ Explore how to track and review changes in Word documents using the Vue DOCX Edi
 
 Custom track changes colors are not stored in document formats. The Document Editor provides custom track changes colors as an editor-only feature. After export, track changes colors are determined by the application used to open the document.
 
-## Seel also
+## See also
 
 - [How to compare Word documents in Vue DOCX Editor](./how-to/compare-documents)
