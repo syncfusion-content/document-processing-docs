@@ -381,7 +381,7 @@ N> The limit applies to each individual decompressed stream, not to the PDF file
 
 The `MaxDecompressedStreamSize` property limits each stream on its own. A document that contains many streams can still expand to a large total size when every stream stays under the per-stream limit. To cap the combined decompressed size of all streams in a document, set the `MaxDocumentDecompressedSize` property of the [PdfLoadOptions](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadOptions.html) class to a value in bytes. The library adds up the decompressed size of all streams in the document. When the total exceeds the limit, the library throws a `PdfDecompressionLimitException`.
 
-Use both properties together to protect against different risks. The per-stream limit stops a single oversized stream, and the document-wide limit stops many streams that add up to a large total.
+Use both properties together to protect against different risks. The per-stream limit stops a single stream that exceeds the size limit, and the document-wide limit stops many streams that add up to a large total.
 
 | **Property**                  | **Scope**                                   | **Exception when the limit is exceeded** |
 | ----------------------------- | ------------------------------------------- | ---------------------------------------- |
