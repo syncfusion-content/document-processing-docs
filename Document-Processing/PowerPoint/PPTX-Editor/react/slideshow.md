@@ -22,7 +22,9 @@ N> Slides are rendered as HTML, CSS, and SVG. Slide transitions and animations a
 
 The following example injects the `SlideShow` module and starts the presentation from the first slide after the presentation is created.
 
-```tsx
+{% tabs %}
+{% highlight tsx tabtitle="App.tsx" %}
+
 import * as React from 'react';
 import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -48,13 +50,17 @@ function App() {
 }
 export default App;
 createRoot(document.getElementById('sample')).render(<App />);
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 ## From Current Slide
 
 **From Current Slide** starts the presentation at the slide that is currently selected in the editor.
 
-```tsx
+{% tabs %}
+{% highlight tsx tabtitle="App.tsx" %}
+
 import * as React from 'react';
 import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -80,7 +86,9 @@ function App() {
 }
 export default App;
 createRoot(document.getElementById('sample')).render(<App />);
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 ## Presenter View
 
@@ -90,7 +98,9 @@ Presenter View shows the current slide, the next slide, speaker notes when they 
 
 N> Presenter View is an in-page panel. It does not open a separate window.
 
-```tsx
+{% tabs %}
+{% highlight tsx tabtitle="App.tsx" %}
+
 import * as React from 'react';
 import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -116,7 +126,9 @@ function App() {
 }
 export default App;
 createRoot(document.getElementById('sample')).render(<App />);
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 
 ## Present Dropdown
@@ -127,7 +139,9 @@ The **Present** dropdown in the Slide Show toolbar provides the same three optio
 
 The following example demonstrates how to disable the slide show. `enableSlideShow` controls whether Slide Show is available. The default value is `true`, so Slide Show works when the `SlideShow` module is injected. Set `enableSlideShow` to `false` to disable it. Slide Show actions then do nothing.
 
-```tsx
+{% tabs %}
+{% highlight tsx tabtitle="App.tsx" %}
+
 import * as React from 'react';
 import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -146,4 +160,6 @@ function App() {
 }
 export default App;
 createRoot(document.getElementById('sample')).render(<App />);
-```
+
+{% endhighlight %}
+{% endtabs %}
