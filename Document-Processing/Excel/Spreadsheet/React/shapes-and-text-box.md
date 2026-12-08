@@ -181,7 +181,7 @@ Changes made through the [insertShape](https://ej2.syncfusion.com/react/document
 
 ### Add Shapes to the sheet model
 
-Set the `shapes` collection of a sheet to render Shapes when the sheet loads. Each Shape uses `left` and `top` in pixels from the top-left corner of the sheet. The `isTextBox` property must be `true` for a Text Box.
+Set the `shapes` collection of a sheet to render Shapes when the sheet loads. Each Shape uses `left` and `top` in pixels from the top-left corner of the sheet. For a Text Box, set `type` to `Text Box` and `isTextBox` to `true`.
 
 The following example adds a Rounded Rectangle and a Text Box to the first sheet.
 
@@ -249,7 +249,7 @@ The `style` object (`ShapeStyleModel`) contains these properties:
 Shapes and Text Boxes are included when you open and save an Excel workbook with server-side processing. For more information, see [Open Excel files](./open-excel-files) and [Save Excel files](./save-excel-files).
 
 * **Open**: Supported Excel AutoShapes and Text Boxes are read and converted to Shapes. Position, size, text, rich text, fill, and outline are kept. Text Boxes are identified, including Text Boxes that were changed to another geometry with **Change Shape** in Excel.
-* **Save**: Shapes are written back as Excel AutoShapes. Text Boxes are written as Text Boxes. A Shape with Text Box metadata is saved as a Text Box, and a Shape without it is saved as an AutoShape. The geometry, position, size, text, rich text, fill, and outline are kept.
+* **Save**: The Text Box metadata of a Shape decides whether Excel receives a Text Box or an AutoShape. A Text Box is saved as a Text Box, and other Shapes are saved as AutoShapes. The geometry, position, size, text, rich text, fill, and outline are kept.
 
 ## Notes and limitations
 
