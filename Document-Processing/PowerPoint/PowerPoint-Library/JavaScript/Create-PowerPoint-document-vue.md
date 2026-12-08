@@ -74,6 +74,29 @@ npm install @syncfusion/ej2-pptx --save
 yarn add @syncfusion/ej2-pptx
 ```
 
+### Required Dependencies
+
+The following packages are required to use the [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library):
+
+- `@syncfusion/ej2-pptx` — the core JavaScript PowerPoint Library
+- `@syncfusion/ej2-file-utils` (`*`) — file utilities used by the PowerPoint Library
+- `@syncfusion/ej2-office-common` — common Office document utilities
+- `@syncfusion/ej2-xlsx` — Excel support used for chart data
+- `@syncfusion/ej2-base` — base utilities and license registration
+- `@syncfusion/ej2-compression` — compression support used internally by the PowerPoint Library
+
+## License Registration
+
+If your project requires a Syncfusion<sup>&reg;</sup> license, register the license key before using the PowerPoint API. Add the following code at the top of your entry point, such as `main.js`.
+
+```js
+import { registerLicense } from '@syncfusion/ej2-base';
+
+registerLicense('YOUR_LICENSE_KEY');
+```
+
+Replace `YOUR_LICENSE_KEY` with the key from your Syncfusion account. If the license is not registered, the generated presentations include a trial watermark. For more information, see the [Syncfusion licensing documentation](https://help.syncfusion.com/document-processing/licensing/overview).
+
 ## Create a PowerPoint Document
 
 ### Step 1: Create the Vue Component
@@ -86,9 +109,11 @@ Replace the contents of `src/App.vue` with the following code. The script import
 import { registerLicense } from '@syncfusion/ej2-base';
 import {
   Presentation,
+  SlideLayoutType,
   HorizontalAlignmentType
 } from '@syncfusion/ej2-pptx';
 
+registerLicense('YOUR_LICENSE_KEY');
 
 export default {
   name: 'App',
@@ -98,7 +123,9 @@ export default {
       const pptxDoc = Presentation.create();
 
       // Adds a slide to the presentation
-      const slide = pptxDoc.slides.add();
+      const slide = pptxDoc.slides.add({
+        layout: SlideLayoutType.Blank
+      });
 
       // Adds a textbox for the title
       const titleShape = slide.shapes.addTextBox({
@@ -150,6 +177,10 @@ npm run dev
 ```
 
 Vite serves the application at `http://localhost:5173`. Open this URL in a browser and click **Create PowerPoint document**. The sample saves the presentation as `Output.pptx`.
+
+The generated PowerPoint presentation contains a single slide with the text "Hello World!!!".
+
+![Output PowerPoint presentation](Getting_started_images/Output.png)
 
 
 ## See Also
