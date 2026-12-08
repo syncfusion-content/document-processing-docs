@@ -61,13 +61,18 @@ Create `index.html` in your project root with a button to generate the PowerPoin
     <button id="createPptx">Generate PowerPoint Document</button>
 
     <script type="module">
-        import { Presentation, HorizontalAlignmentType } from '@syncfusion/ej2-pptx';
+        import { registerLicense } from '@syncfusion/ej2-base';
+        import { Presentation, SlideLayoutType, HorizontalAlignmentType } from '@syncfusion/ej2-pptx';
+
+        registerLicense('YOUR_LICENSE_KEY');
 
         document.getElementById('createPptx').addEventListener('click', async function () {
             // Creates a Presentation instance
             const pptxDoc = Presentation.create();
             // Adds a slide to the presentation
-            const slide = pptxDoc.slides.add();
+            const slide = pptxDoc.slides.add({
+                layout: SlideLayoutType.Blank
+            });
             // Adds a textbox for the title
             const titleShape = slide.shapes.addTextBox({
                 bounds: {
@@ -97,9 +102,28 @@ Create `index.html` in your project root with a button to generate the PowerPoin
 
 N> The `save()` method saves the presentation to the specified file.
 
+### Required Dependencies
+
+The following packages are required to use the [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library):
+
+- `@syncfusion/ej2-pptx` — the core JavaScript PowerPoint Library
+- `@syncfusion/ej2-file-utils` (`*`) — file utilities used by the PowerPoint Library
+- `@syncfusion/ej2-office-common` — common Office document utilities
+- `@syncfusion/ej2-xlsx` — Excel support used for chart data
+- `@syncfusion/ej2-base` — base utilities and license registration
+- `@syncfusion/ej2-compression` — compression support used internally by the PowerPoint Library
+
 ## License Registration
 
-N> If you switch to the NPM-based packages, add a `registerLicense('YOUR_LICENSE_KEY')` call from `@syncfusion/ej2-base` in your entry script. If the license is not registered, the generated presentations include a trial watermark. For more information, see the [Syncfusion licensing documentation](https://help.syncfusion.com/document-processing/licensing/overview).
+If your project requires a Syncfusion<sup>&reg;</sup> license, register the license key before using the PowerPoint API. Add the following code at the top of your entry point.
+
+```js
+import { registerLicense } from '@syncfusion/ej2-base';
+
+registerLicense('YOUR_LICENSE_KEY');
+```
+
+Replace `YOUR_LICENSE_KEY` with the key from your Syncfusion account. If the license is not registered, the generated presentations include a trial watermark. For more information, see the [Syncfusion licensing documentation](https://help.syncfusion.com/document-processing/licensing/overview).
 
 ## Run the Application
 
@@ -120,6 +144,25 @@ npm start
 Parcel serves the application at `http://localhost:5000`. Open this URL in a browser and click **Generate PowerPoint document**. The sample saves the presentation as `Output.pptx`.
 
 The generated PowerPoint presentation contains a single slide with the text "Hello World!!!".
+
+![Output PowerPoint presentation](Getting_started_images/Output.png)
+
+## Code Explanation
+
+- `Presentation.create()` — creates a new PowerPoint presentation instance.
+- `slides.add({ layout: SlideLayoutType.Blank })` — adds a blank slide to the presentation.
+- `shapes.addTextBox({ bounds })` — adds a text box at the specified position and size.
+- `textBody.addParagraph()` and `addTextPart(text)` — add a paragraph and its text; `font` sets the name, bold style, and size.
+- `save('Output.pptx')` — saves the presentation and triggers a browser download.
+
+## Troubleshooting
+
+| Problem | Cause | Resolution |
+|---|---|---|
+| `Failed to resolve '@syncfusion/ej2-pptx'` | The package is not installed | Run `npm install @syncfusion/ej2-pptx` |
+| Button click does nothing | The module script failed to load | Check the browser console and confirm the page is served by Parcel |
+| `Output.pptx` does not download | The browser blocks the download | Check the browser's download settings and the downloads folder |
+| Trial watermark in the output | The license key is missing or invalid | Confirm `registerLicense` is called with a valid key before creating the presentation |
 
 ## See Also
 

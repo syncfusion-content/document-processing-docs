@@ -1,131 +1,178 @@
 ---
 layout: post
-title: Getting Started with JavaScript PowerPoint in React app | Syncfusion
-description: Learn how to get started with the Syncfusion JavaScript PowerPoint Library in React and create PowerPoint presentations without Microsoft PowerPoint.
-control: PowerPoint
+title: Getting Started with JavaScript PowerPoint in JavaScript app | Syncfusion
+canonical_url: https://www.syncfusion.com/document-sdk/javascript-powerpoint-library
+description: Learn how to get started with the Syncfusion JavaScript PowerPoint Library in a JavaScript application and create PowerPoint presentations without Microsoft Office.
 platform: document-processing
+control: PowerPoint
 documentation: ug
-keywords: javascript, powerpoint, react
+keywords: javascript, powerpoint, cdn
 ---
 
-# Getting Started with JavaScript PowerPoint Library in React app
+# Getting Started with JavaScript PowerPoint in JavaScript app
 
-The [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library) facilitates the creation of a simple PowerPoint presentation with basic elements from scratch.
+Syncfusion<sup>&reg;</sup> JS 2 (global script) is an ES5-formatted distribution of the [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library) that runs directly in any modern web browser without a build step or bundler. The all-in-one `ej2.min.js` bundle exposes the `ej.pptx` namespace, which contains the presentation, slide, shape, and text classes.
 
-This guide explains how to integrate the [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library) into a React application. The sample saves the generated PowerPoint presentation with `save('Output.pptx')`.
+This guide explains how to integrate the [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library) into a static HTML page. The generated presentation is downloaded directly from the browser; no server-side processing is required.
 
 ## Prerequisites
 
-Before you begin, make sure you have the following installed:
+Before you begin, make sure you have the following:
 
-- Node.js 18 or later.
-- npm 9 or later, or Yarn 1.22 or later.
-- React 18 or later.
-- Visual Studio Code, Code Studio, or another code editor.
-- A supported browser such as the latest versions of Microsoft Edge, Google Chrome, or Mozilla Firefox.
+- A modern web browser such as the latest versions of Microsoft Edge, Google Chrome, Mozilla Firefox, or Safari.
+- A static file server. The page must be served over `http://` or `https://` (not opened directly from disk) because the CDN scripts and the file download use APIs that are restricted under the `file://` protocol.
+- A text editor such as Visual Studio Code, Code Studio, or Notepad.
 
-To verify your Node.js and npm versions, run:
+Common static-server options include:
 
-```bash
-node --version
-npm --version
-```
+- **Node.js** (recommended): `npx serve` (no install required)
+- **VS Code**: the [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) extension
 
-## Create a React Project
+## CDN Syntax
 
-This guide uses [Vite](https://vitejs.dev/) to scaffold the React project. Run the following command in a terminal:
+The JS 2 global scripts and styles are hosted on the Syncfusion CDN in the following format:
 
-```bash
-npm create vite@latest my-pptx-app -- --template react
-cd my-pptx-app
-```
+**Syntax:**
+> Script: `https://cdn.syncfusion.com/ej2/{Version}/dist/{PACKAGE_NAME}.min.js`
 
-After the project is created, install its dependencies:
+**Example:**
+> Script: [`https://cdn.syncfusion.com/ej2/31.2.15/dist/ej2.min.js`](https://cdn.syncfusion.com/ej2/31.2.15/dist/ej2.min.js)
 
-```bash
-npm install
-```
+N> The example uses the all-in-one `ej2.min.js` bundle, which exposes the `ej.pptx` namespace along with other Essential JS 2 controls. A PowerPoint-only CDN bundle is not provided separately. Replace `31.2.15` with the latest available version when starting a new project.
 
-## Install the JavaScript PowerPoint Library
+## Required Dependencies
 
-All Syncfusion<sup>&reg;</sup> JS 2 packages are published in the `npmjs.com` registry. The `npm install` command below resolves `@syncfusion/ej2-pptx` to the latest stable version compatible with React 18 or later.
+The following packages are required to use the [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library). The `ej2.min.js` bundle already includes them; install them individually only when you use the NPM packages.
 
-* To install the [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library), use the following command.
+- `@syncfusion/ej2-pptx` — the core JavaScript PowerPoint Library
+- `@syncfusion/ej2-file-utils` (`*`) — file utilities used by the PowerPoint Library
+- `@syncfusion/ej2-office-common` — common Office document utilities
+- `@syncfusion/ej2-xlsx` — Excel support used for chart data
+- `@syncfusion/ej2-base` — base utilities and license registration
+- `@syncfusion/ej2-compression` — compression support used internally by the PowerPoint Library
 
-```bash
-npm install @syncfusion/ej2-pptx --save
-```
+## Create the HTML Page
 
-## Add the Syncfusion License Key
+Step 1: Create a folder named `my-app` for your project.
 
-If your project requires a Syncfusion<sup>&reg;</sup> license, register the license key before using the PowerPoint API. Add the license registration code in your entry file, such as `main.jsx`, before rendering the app.
+Step 2: Add the CDN reference in the `<head>` of `index.html` (the file is created in the next step).
+
+{% tabs %}
+{% highlight html tabtitle="index.html" %}
+<head>
+    <!-- JavaScript PowerPoint Library (CDN) -->
+    <script src="https://cdn.syncfusion.com/ej2/31.2.15/dist/ej2.min.js"></script>
+</head>
+{% endhighlight %}
+{% endtabs %}
+
+Step 3: Create a complete `index.html` inside `my-app` with the following content. The CDN reference is loaded in the `<head>` and the presentation script is placed at the end of `<body>` so the button exists before the click handler is attached.
+
+{% tabs %}
+{% highlight html tabtitle="index.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create PowerPoint document</title>
+    <!-- JavaScript PowerPoint Library (CDN) -->
+    <script src="https://cdn.syncfusion.com/ej2/31.2.15/dist/ej2.min.js"></script>
+</head>
+<body>
+    <h1>Create PowerPoint document</h1>
+    <p>Click the button to generate and download a PowerPoint presentation.</p>
+    <button id="createPptx">Generate PowerPoint document</button>
+    <script>
+        // Register the Syncfusion license key
+        ej.base.registerLicense('YOUR_LICENSE_KEY');
+
+        document.getElementById('createPptx').addEventListener('click', async function () {
+            // Creates a Presentation instance
+            const pptxDoc = ej.pptx.Presentation.create();
+            // Adds a slide to the presentation
+            const slide = pptxDoc.slides.add({
+                layout: ej.pptx.SlideLayoutType.Blank
+            });
+            // Adds a textbox for the title
+            const titleShape = slide.shapes.addTextBox({
+                bounds: {
+                    x: 55,
+                    y: 25,
+                    width: 850,
+                    height: 72
+                }
+            });
+            // Adds a paragraph to the textbox
+            const paragraph = titleShape.textBody.addParagraph();
+            paragraph.horizontalAlignment = ej.pptx.HorizontalAlignmentType.Center;
+            // Adds text to the paragraph
+            const textPart = paragraph.addTextPart('Hello World!!!');
+            textPart.font.fontName = 'Calibri';
+            textPart.font.bold = true;
+            textPart.font.fontSize = 36;
+            // Saves and downloads the presentation (client-side)
+            await pptxDoc.save('Output.pptx');
+        });
+    </script>
+</body>
+</html>
+{% endhighlight %}
+{% endtabs %}
+
+N> The script tag is placed at the end of `<body>` so that `document.getElementById('createPptx')` finds the button. If you prefer to put the script in `<head>`, wrap the listener registration in a `DOMContentLoaded` event.
+
+## License Registration
+
+If your project requires a Syncfusion<sup>&reg;</sup> license, register the license key before using the PowerPoint API. Add the following code at the top of your script. When you use the NPM packages instead of the CDN bundle, import `registerLicense` from `@syncfusion/ej2-base`.
 
 ```js
-import { registerLicense } from '@syncfusion/ej2-base';
-
-registerLicense('YOUR_LICENSE_KEY');
+ej.base.registerLicense('YOUR_LICENSE_KEY');
 ```
 
 Replace `YOUR_LICENSE_KEY` with the key from your Syncfusion account. If the license is not registered, the generated presentations include a trial watermark. For more information, see the [Syncfusion licensing documentation](https://help.syncfusion.com/document-processing/licensing/overview).
 
-## Create a PowerPoint Presentation Document
+## Code Explanation
 
-Replace the contents of `App.jsx` with the following code. The file imports the Presentation classes as named exports from `@syncfusion/ej2-pptx` and creates a PowerPoint presentation.
+- `ej.pptx.Presentation.create()` — creates a new PowerPoint presentation instance.
+- `slides.add({ layout })` — adds a slide; `ej.pptx.SlideLayoutType.Blank` creates a blank slide.
+- `shapes.addTextBox({ bounds })` — adds a text box to the slide at the specified position and size, in points.
+- `textBody.addParagraph()` — adds a paragraph to the text box.
+- `ej.pptx.HorizontalAlignmentType.Center` — centers the paragraph horizontally.
+- `addTextPart(text)` — adds text content to the paragraph.
+- `font.fontName`, `font.bold`, and `font.fontSize` — set the font name, bold style, and size of the text.
+- `save('Output.pptx')` — saves the presentation and **triggers a client-side browser download** with the specified file name. Nothing is written to the server.
 
-{% tabs %}
-{% highlight js tabtitle="app.jsx" %}
-{% raw %}
+## Run the Sample
 
-import React from 'react';
-import { Presentation, HorizontalAlignmentType } from '@syncfusion/ej2-pptx';
+Step 4: Open a terminal in the `my-app` folder and start a static file server.
 
-export default function App() {
-	const createPPTX = async () => {
-		// Creates a Presentation instance.
-		const pptxDoc = Presentation.create();
-		// Adds a slide to the PowerPoint presentation.
-		const slide = pptxDoc.slides.add();
-		// Adds a textbox for the title.
-		const titleShape = slide.shapes.addTextBox({
-			bounds: {
-				x: 55,
-          		y: 25,
-          		width: 850,
-          		height: 72
-				}
-			});
-		const paragraph = titleShape.textBody.addParagraph();
-		paragraph.horizontalAlignment = HorizontalAlignmentType.Center; 
-		const textPart1 = paragraph.addTextPart('Hello World!!!');
-		textPart1.font.fontName = 'Calibri';
-		textPart1.font.bold = true;
-		textPart1.font.fontSize = 36;
-        // Saves the Presentation to the file system.
-        await pptxDoc.save('Output.pptx');
-    };
-    return (
-        <div style={{ padding: '1.5rem' }}>
-            <button onClick={createPPTX}>Create PowerPoint document</button>
-        </div>
-    );
-}​‌
-
-{% endraw %}
-{% endhighlight %}
-{% endtabs %}
-
-N> This sample uses **named imports** from the npm package (`import { Presentation, ... } from '@syncfusion/ej2-pptx'`). The npm package does not expose a global `ej` namespace; using `ej.pptx.Presentation` without an import will throw `ReferenceError: ej is not defined` in a Vite or Create-React-App build. If you prefer the UMD-style global, load `ej2.min.js` from the Syncfusion CDN in `index.html` instead of importing the npm package.
-
-## Run the Application
-
-Open a terminal in the project root and start the Vite development server:
+Using `npx serve` (no install required):
 
 ```bash
-npm run dev
+npx serve
 ```
 
-Vite serves the application at `http://localhost:5173`. Open this URL in a browser and click **Create PowerPoint document**. The sample saves the presentation as `Output.pptx`.
+Step 5: Open the served URL in your browser. For `npx serve`, the default URL is `http://localhost:3000`.
 
-The generated PowerPoint presentation contains a single slide with the text "Hello World!!!".
+Click **Generate PowerPoint document**. The browser downloads `Output.pptx`, which contains a single slide with the text "Hello World!!!".
 
-N> If you used Create-React-App instead of Vite, the run command is `npm start` and the default URL is `http://localhost:3000`.
+![Output PowerPoint presentation](Getting_started_images/Output.png)
+
+## Troubleshooting
+
+| Problem | Cause | Resolution |
+|---|---|---|
+| `ej is not defined` in the browser console | The CDN script tag is missing or blocked | Confirm the `<script src="https://cdn.syncfusion.com/ej2/.../ej2.min.js"></script>` reference is reachable and not blocked by an ad blocker or network policy |
+| `ej.pptx` is undefined | The CDN version does not include the PowerPoint library | Use a CDN version that includes the `ej.pptx` namespace |
+| Button click does nothing | The script runs before the button is in the DOM | Move the `<script>` tag to the end of `<body>`, or wrap the listener in a `DOMContentLoaded` event |
+| `Output.pptx` does not download | The browser blocks the download | Check the browser's download settings and the downloads folder |
+| CORS or `file://` errors | The page is opened directly from disk | Serve the folder over `http://` using `npx serve` or a similar static server |
+| Trial watermark in the output | The license key is missing or invalid | Confirm `ej.base.registerLicense` is called with a valid key before creating the presentation |
+
+## See Also
+
+- [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library)
+- [JavaScript PowerPoint Library documentation](https://help.syncfusion.com/document-processing/powerpoint/powerpoint-library/javascript/overview)
+- [Syncfusion licensing documentation](https://help.syncfusion.com/document-processing/licensing/overview)
+
+For build-tool-based workflows (React, Vue, Angular, TypeScript, Node.js), see the corresponding guides in the [JavaScript PowerPoint Library documentation](https://help.syncfusion.com/document-processing/powerpoint/powerpoint-library/javascript/overview).
