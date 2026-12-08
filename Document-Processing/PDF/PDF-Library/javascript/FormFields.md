@@ -1462,6 +1462,54 @@ document.destroy();
 {% endhighlight %}
 {% endtabs %}
 
+## Add button field with custom appearance
+
+You can customize the visual appearance of a [`PdfButtonField`](https://ej2.syncfusion.com/documentation/api/pdf/pdfbuttonfield) by drawing an image onto the `graphics` surface of its normal appearance template.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import {PdfDocument, PdfPage, PdfButtonField, PdfBitmap} from '@syncfusion/ej2-pdf';
+
+// Create a new PDF document
+let document: PdfDocument = new PdfDocument();
+// Add a page to the document
+let page: PdfPage = document.addPage();
+// Create a new button field
+let field: PdfButtonField = new PdfButtonField(page, 'Submit', { x: 50, y: 50, width: 120, height: 40 });
+// Load the image from a Uint8Array or base64 string
+let image: PdfBitmap = new PdfBitmap(imageData);
+// Draw the image onto the normal appearance of the button field
+field.appearance.normal.graphics.drawImage(image, { x: 0, y: 0, width: 120, height: 40 });
+// Add the button field to the form
+document.form.add(field);
+// Save the document
+document.save('output.pdf');
+// Destroy the document
+document.destroy();
+
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+
+// Create a new PDF document
+var document = new ej.pdf.PdfDocument();
+// Add a page to the document
+var page = document.addPage();
+// Create a new button field
+var field = new ej.pdf.PdfButtonField(page, 'Submit', { x: 50, y: 50, width: 120, height: 40 });
+// Load the image from a Uint8Array or base64 string
+var image = new ej.pdf.PdfBitmap(imageData);
+// Draw the image onto the normal appearance of the button field
+field.appearance.normal.graphics.drawImage(image, { x: 0, y: 0, width: 120, height: 40 });
+// Add the button field to the form
+document.form.add(field);
+// Save the document
+document.save('output.pdf');
+// Destroy the document
+document.destroy();
+
+{% endhighlight %}
+{% endtabs %}
+
 ## Additional Resources
 
 - [JavaScript PDF Library](https://www.syncfusion.com/document-sdk/javascript-pdf-library)
