@@ -22,7 +22,9 @@ N> Slides are rendered as HTML, CSS, and SVG. Slide transitions and animations a
 
 The following example injects the `SlideShow` module and starts the presentation from the first slide after the presentation is created.
 
-```ts
+{% tabs %}
+{% highlight ts tabtitle="app.component.ts" %}
+
 import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
 import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-pptxeditor';
 
@@ -52,20 +54,25 @@ export class AppComponent {
         }, 1000);
     }
 }
-```
 
-```ts
+{% endhighlight %}
+{% highlight ts tabtitle="main.ts" %}
+
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
 import 'zone.js';
 bootstrapApplication(AppComponent).catch((err) => console.error(err));
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 ## From Current Slide
 
 **From Current Slide** starts the presentation at the slide that is currently selected in the editor.
 
-```ts
+{% tabs %}
+{% highlight ts tabtitle="app.component.ts" %}
+
 import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
 import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-pptxeditor';
 
@@ -95,14 +102,17 @@ export class AppComponent {
         }, 1000);
     }
 }
-```
 
-```ts
+{% endhighlight %}
+{% highlight ts tabtitle="main.ts" %}
+
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
 import 'zone.js';
 bootstrapApplication(AppComponent).catch((err) => console.error(err));
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 ## Presenter View
 
@@ -112,7 +122,9 @@ Presenter View shows the current slide, the next slide, speaker notes when they 
 
 N> Presenter View is an in-page panel. It does not open a separate window.
 
-```ts
+{% tabs %}
+{% highlight ts tabtitle="app.component.ts" %}
+
 import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
 import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-pptxeditor';
 
@@ -142,14 +154,17 @@ export class AppComponent {
         }, 1000);
     }
 }
-```
 
-```ts
+{% endhighlight %}
+{% highlight ts tabtitle="main.ts" %}
+
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
 import 'zone.js';
 bootstrapApplication(AppComponent).catch((err) => console.error(err));
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 
 ## Present Dropdown
@@ -160,7 +175,9 @@ The **Present** dropdown in the Slide Show toolbar provides the same three optio
 
 The following example demonstrates how to disable the slide show. `enableSlideShow` controls whether Slide Show is available. The default value is `true`, so Slide Show works when the `SlideShow` module is injected. Set `enableSlideShow` to `false` to disable it. Slide Show actions then do nothing.
 
-```ts
+{% tabs %}
+{% highlight ts tabtitle="app.component.ts" %}
+
 import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
 import { PptxEditorComponent, SlideShowService, ToolbarService } from '@syncfusion/ej2-angular-pptxeditor';
 
@@ -184,4 +201,6 @@ export class AppComponent {
     @ViewChild('pptx_editor')
     public pptxEditor?: PptxEditorComponent;
 }
-```
+
+{% endhighlight %}
+{% endtabs %}
