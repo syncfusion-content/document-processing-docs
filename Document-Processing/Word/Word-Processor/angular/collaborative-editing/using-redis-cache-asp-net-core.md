@@ -737,4 +737,4 @@ N> [View sample in GitHub](https://github.com/SyncfusionExamples/EJ2-Document-Ed
 
 ## See Also
 
-- [Learn how to estimate Redis and Collaboration Server capacity for collaborative editing](../../../../Collaborator/faq#6-how-do-i-calculate-the-redis-and-server-configuration-for-collaborative-editing)
+- [Learn how to estimate Redis and Collaboration Server capacity for collaborative editing](../../../../Collaborator/faq#5-how-to-calculate-the-redis-and-server-configuration-for-collaborative-editing)
