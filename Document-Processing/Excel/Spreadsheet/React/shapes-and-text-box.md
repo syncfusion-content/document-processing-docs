@@ -9,9 +9,9 @@ documentation: ug
 
 # Shapes and Text Box in React Spreadsheet
 
-**Shapes** let you place drawn objects on a worksheet. Use a Shape to add a callout, a label, a diagram element, or a decorative element next to your data. A **Text Box** is a Shape that holds text in a plain rectangle, which makes it useful for notes and labels.
+**Shapes** are drawn objects that you place on a worksheet over the cells. A **Text Box** is a Shape of the Text Box type that holds text in a rectangle. Shapes are separate from cell values, so they do not change the data in the cells.
 
-Shapes float above the cells. They do not change cell values, and they stay at their position when you edit the data around them. You can insert a Shape from the ribbon, change its type and format, edit its text, and delete it. You can also insert, select, and delete Shapes in code.
+You can insert a Shape from the ribbon, move and resize it, change its type and format, edit its text, and delete it. You can also insert, select, and delete Shapes in code. Shapes are saved in the worksheet model, and you can open and save them in Excel files through the server library.
 
 <!-- TODO: Manually capture a worksheet with multiple supported Shapes, one Text Box, and one selected Shape showing its resize handles. Save as ./images/spreadsheet-shapes-and-text-box.png in the React Spreadsheet images folder. -->
 ![Shapes and a Text Box in React Spreadsheet](./images/spreadsheet-shapes-and-text-box.png)
@@ -42,7 +42,9 @@ The Shapes gallery groups the Shapes by category. Each name in the gallery is th
 * **Equation Shapes**: Plus Equation, Minus Equation, Multiply Equation, Division Equation, Equal To Equation
 * **Stars**: 4 Point Star, 5 Point Star, 6 Point Star, 7 Point Star, 8 Point Star, 10 Point Star, 12 Point Star, 16 Point Star, 24 Point Star, 32 Point Star
 
-Only the Shapes in this gallery are supported. To hide the Shapes gallery, set the [allowShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#allowshape) property to `false`.
+Only the Shapes in this gallery are supported for insertion. To hide the Shapes gallery, set the [allowShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#allowshape) property to `false`.
+
+Each Shape is drawn as an SVG path that matches its type. When you resize a Shape, the path is drawn again at the new size, and the outline keeps the same width.
 
 ## Select, move, and resize a Shape
 
@@ -62,7 +64,7 @@ The **Shape Format** tab appears when you select a Shape. The tab is removed whe
 * **Shape Styles**: Applies a preset style to the Shape. See [Shape Styles](#shape-styles).
 * **Shape Fill**: Sets the fill color of the Shape.
 * **Shape Outline**: Sets the outline color of the Shape.
-* **Shape Format**: Opens the **Format Shape** pane on the right side of the Spreadsheet.
+* **Shape Format**: Opens the **Format Shape** pane in the side panel of the Spreadsheet.
 
 The **Format Shape** pane has two tabs:
 
@@ -183,6 +185,8 @@ Changes made through the [insertShape](https://ej2.syncfusion.com/react/document
 
 Set the `shapes` collection of a sheet to render Shapes when the sheet loads. Each Shape uses `left` and `top` in pixels from the top-left corner of the sheet. For a Text Box, set `type` to `Text Box` and `isTextBox` to `true`.
 
+Shapes are stored in the `shapes` collection of each sheet, so they are part of the worksheet model. The JSON that `saveAsJson` returns includes them. Set `ignoreShape` to `true` in the options of `saveAsJson` or `openFromJson` to leave Shapes out of the JSON.
+
 The following example adds a Rounded Rectangle and a Text Box to the first sheet.
 
 {% tabs %}
@@ -246,15 +250,38 @@ The `style` object (`ShapeStyleModel`) contains these properties:
 
 ## Open and save Shapes and Text Boxes
 
-Shapes and Text Boxes are included when you open and save an Excel workbook with server-side processing. For more information, see [Open Excel files](./open-excel-files) and [Save Excel files](./save-excel-files).
+The server library imports Shapes and Text Boxes from Excel files and exports them as native Excel shapes. To open and save a workbook through the server, see [Open Excel files](./open-excel-files) and [Save Excel files](./save-excel-files).
 
-* **Open**: Supported Excel AutoShapes and Text Boxes are read and converted to Shapes. Position, size, text, rich text, fill, and outline are kept. Text Boxes are identified, including Text Boxes that were changed to another geometry with **Change Shape** in Excel.
-* **Save**: The Text Box metadata of a Shape decides whether Excel receives a Text Box or an AutoShape. A Text Box is saved as a Text Box, and other Shapes are saved as AutoShapes. The geometry, position, size, text, rich text, fill, and outline are kept.
+### Open an Excel file
+
+When the server library opens an Excel file:
+
+* **AutoShapes** are imported as the gallery type that matches them, for example `Ellipse`, `Hexagon`, or `Right Arrow`.
+* **Text boxes** are imported as Text Boxes. The `isTextBox` flag is set, and the geometry is mapped to a gallery type. A text box with a rectangle geometry is imported as `Rectangle`, and one with a rounded rectangle geometry as `Rounded Rectangle`.
+* **Position and size** are imported in pixels.
+* **Text** is imported. Text runs with a font style are imported as rich text.
+* **Fill** is imported as the fill color.
+* **Outline** is imported as `<width>px <style> <color>`. The style is `solid`, `dashed`, or `dotted`. A dash-dot style is imported as `dashed`.
+* **Font properties** of each text run are imported: font family, font size, bold, italic, underline, strikethrough, font color, superscript, and subscript.
+
+Excel shapes whose type the server library does not map are skipped.
+
+### Save an Excel file
+
+When the server library saves a workbook:
+
+* **Text Boxes** are saved as Excel text boxes, with the geometry that matches the Text Box type.
+* **Other Shapes** are saved as Excel AutoShapes of the matching type.
+* **Position, size, text, rich text, fill, and outline** are written. The outline keeps its width, color, and dash style. A dash style other than `dashed` or `dotted` is saved as a solid line.
+* **Font properties** of each text run are written.
+
+Shapes whose type the server library does not map are not saved.
 
 ## Notes and limitations
 
-* **Shape types**: Only the Shapes in the gallery are supported. Excel AutoShape types that Spreadsheet does not map are skipped when a file is opened.
-* **Formatting**: Only the fill, outline, text, and rich text properties of a Shape are carried through Open and Save. Other Excel formatting for a Shape may not be kept.
+* **Shape types**: Only the Shapes in the gallery are documented as supported for insertion, editing, and save. Other Excel shape types are not documented here.
+* **Round-trip**: A Text Box with a star geometry, or with the Snip And Round Single Corner Rectangle geometry, is not confirmed to round-trip through open and save.
+* **Other properties**: Only the properties listed above are carried through open and save. Other Excel shape properties are not written.
 * **Change Shape**: The Text Box type cannot be selected in the **Change Shape** gallery.
 * **Selection**: Only one Shape can be selected at a time.
 
