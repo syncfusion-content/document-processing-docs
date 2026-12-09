@@ -40,7 +40,7 @@ The following table describes the supported file formats and their conversions i
 {{'[DOTM](https://help.syncfusion.com/document-processing/word/conversions/word-file-formats-conversions#macros-docm-dotm)'| markdownify }}
 </th>
 <th>
-{{'[ODT](https://help.syncfusion.com/document-processing/word/conversions/word-to-odt-conversion)'| markdownify }}
+{{'[ODT](https://help.syncfusion.com/document-processing/word/conversions/odt-conversion)'| markdownify }}
 </th>
 <th>
 {{'[RTF](https://help.syncfusion.com/document-processing/word/conversions/rtf-conversions)'| markdownify }}

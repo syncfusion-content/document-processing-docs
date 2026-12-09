@@ -166,7 +166,9 @@ document.Close()
 
 {% endtabs %}
 
-The EPUB file is converted into a Word document (DOCX) that retains the text, paragraphs, and images of the EPUB content.
+You can download a complete working sample from GitHub.
+
+N> EPUB to Word conversion is supported only in Windows Forms, UWP, WPF, ASP.NET Web, and MVC platforms.
 
 ## Frequently Asked Questions
 

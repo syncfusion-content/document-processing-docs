@@ -60,6 +60,49 @@ document.Close()
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/DocIO-Examples/tree/main/Word-to-ODT-conversion/Convert-Word-to-ODT).
 
+## Convert ODT to Word Document
+
+The following code example shows how to convert an ODT file into a Word document.
+
+N> Refer to the appropriate tabs in the code snippet section: ***C# [Cross-platform]*** for ASP.NET Core, Blazor, Xamarin, UWP, .NET MAUI, and WinUI; ***C# [Windows-specific]*** for WinForms and WPF; ***VB.NET [Windows-specific]*** for VB.NET applications.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+FileStream fileStreamPath = new FileStream("Input.odt", FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+//Opens an existing ODT document from file system through constructor of WordDocument class
+using (WordDocument document = new WordDocument(fileStreamPath, FormatType.Odt))
+{
+    //Saves the Word document to MemoryStream
+    MemoryStream stream = new MemoryStream();
+    document.Save(stream, FormatType.Docx);
+    //Closes the Word document
+    document.Close();
+}
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+//Load the existing ODT document
+WordDocument document = new WordDocument("Input.odt", FormatType.Odt);
+//Save the document as a DOCX file
+document.Save("OdtToWord.docx", FormatType.Docx);
+//Close the document
+document.Close();
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+'Load the existing ODT document
+Dim document As New WordDocument("Input.odt", FormatType.Odt)
+'Save the document as a DOCX file
+document.Save("OdtToWord.docx", FormatType.Docx)
+'Close the document
+document.Close()
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from GitHub.
+
 ## Supported Document elements
 <table>
 <thead> 
@@ -757,49 +800,6 @@ Yes<br/><br/></td>
 </td>
 </tr>
 </table>
-
-## Convert ODT to Word Document
-
-The following code example shows how to convert an ODT file into a Word document.
-
-N> Refer to the appropriate tabs in the code snippet section: ***C# [Cross-platform]*** for ASP.NET Core, Blazor, Xamarin, UWP, .NET MAUI, and WinUI; ***C# [Windows-specific]*** for WinForms and WPF; ***VB.NET [Windows-specific]*** for VB.NET applications.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-FileStream fileStreamPath = new FileStream("Input.odt", FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-//Opens an existing ODT document from file system through constructor of WordDocument class
-using (WordDocument document = new WordDocument(fileStreamPath, FormatType.Odt))
-{
-    //Saves the Word document to MemoryStream
-    MemoryStream stream = new MemoryStream();
-    document.Save(stream, FormatType.Docx);
-    //Closes the Word document
-    document.Close();
-}
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-//Load the existing ODT document
-WordDocument document = new WordDocument("Input.odt", FormatType.Odt);
-//Save the document as a DOCX file
-document.Save("OdtToWord.docx", FormatType.Docx);
-//Close the document
-document.Close();
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-'Load the existing ODT document
-Dim document As New WordDocument("Input.odt", FormatType.Odt)
-'Save the document as a DOCX file
-document.Save("OdtToWord.docx", FormatType.Docx)
-'Close the document
-document.Close()
-{% endhighlight %}
-
-{% endtabs %}
-
-The ODT file is converted into a Word document (DOCX) that retains the text, paragraphs, and formatting of the ODT content.
 
 ## Online Demo
 

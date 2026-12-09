@@ -392,7 +392,7 @@ document.Close()
 
 {% endtabs %}
 
-The MHTML file is converted into a Word document (DOCX) that retains the text, paragraphs, tables, and images of the MHTML content.
+You can download a complete working sample from GitHub.
 
 ## Convert Word to HTML
 
@@ -719,7 +719,7 @@ document.Close()
 
 {% endtabs %}
 
-The Word document is converted into an MHTML web archive that contains the HTML content and its embedded images.
+You can download a complete working sample from GitHub.
 
 ## Supported and unsupported items
 
@@ -869,6 +869,16 @@ Yes<br/><br/></td>
 <br/><br/></td>
 <td>
 Scale<br/><br/></td>
+<td>
+Yes<br/><br/></td>
+<td>
+-<br/><br/></td>
+</tr>
+<tr>
+<td>
+<br/><br/></td>
+<td>
+SVG<br/><br/></td>
 <td>
 Yes<br/><br/></td>
 <td>
