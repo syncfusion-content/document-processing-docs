@@ -25,5 +25,3 @@ You can open files in any of these supported formats and perform presentation ed
 | PPTM | PowerPoint Macro-Enabled Presentation |
 | POTX | PowerPoint Template |
 | POTM | PowerPoint Macro-Enabled Template |
-
-> **Note:** The Angular PPTX Editor supports opening, editing, printing, and exporting presentations in `.pptx`, `.pptm`, `.potx`, and `.potm` formats.
