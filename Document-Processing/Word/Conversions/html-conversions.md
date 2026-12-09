@@ -351,6 +351,49 @@ You can download a complete working sample that includes all these CSS selectors
 
 N> DocIO supports only internally defined CSS selectors during HTML conversion and does not support external CSS selectors referenced in the HTML file.
 
+## Convert MHTML to Word
+
+The following code example shows how to convert the MHTML file into Word document.
+
+N> Refer to the appropriate tabs in the code snippets section: ***C# [Cross-platform]*** for ASP.NET Core, Blazor, Xamarin, UWP, .NET MAUI, and WinUI; ***C# [Windows-specific]*** for WinForms and WPF; ***VB.NET [Windows-specific]*** for VB.NET applications.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+FileStream fileStreamPath = new FileStream("Input.mhtml", FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+//Opens an existing MHTML document from file system through constructor of WordDocument class
+using (WordDocument document = new WordDocument(fileStreamPath, FormatType.Mhtml))
+{
+    //Saves the Word document to MemoryStream
+    MemoryStream stream = new MemoryStream();
+    document.Save(stream, FormatType.Docx);
+    //Closes the Word document
+    document.Close();
+}
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+//Loads the MHTML document
+WordDocument document = new WordDocument("Input.mhtml", FormatType.Mhtml);
+//Saves the Word document
+document.Save("MHTMLtoWord.docx", FormatType.Docx);
+//Closes the document
+document.Close();
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+'Loads the MHTML document
+Dim document As New WordDocument("Input.mhtml", FormatType.Mhtml)
+'Saves the Word document
+document.Save("MHTMLtoWord.docx", FormatType.Docx)
+'Closes the document
+document.Close()
+{% endhighlight %}
+
+{% endtabs %}
+
+The MHTML file is converted into a Word document (DOCX) that retains the text, paragraphs, tables, and images of the MHTML content.
+
 ## Convert Word to HTML
 
 The following code example shows how to convert the Word document into HTML.
@@ -634,6 +677,49 @@ document.Close()
 {% endtabs %}
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/DocIO-Examples/tree/main/HTML-conversions/Export-HTML-with-body-content)
+
+## Convert Word to MHTML
+
+The following code example shows how to convert the Word document into MHTML.
+
+N> Refer to the appropriate tabs in the code snippets section: ***C# [Cross-platform]*** for ASP.NET Core, Blazor, Xamarin, UWP, .NET MAUI, and WinUI; ***C# [Windows-specific]*** for WinForms and WPF; ***VB.NET [Windows-specific]*** for VB.NET applications.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+FileStream fileStreamPath = new FileStream("Template.docx", FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+//Opens an existing document from file system through constructor of WordDocument class
+using (WordDocument document = new WordDocument(fileStreamPath, FormatType.Docx))
+{
+    //Saves the Word document to MemoryStream
+    MemoryStream stream = new MemoryStream();
+    document.Save(stream, FormatType.Mhtml);
+    //Closes the Word document
+    document.Close();
+}
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+//Loads the template document
+WordDocument document = new WordDocument("Template.docx", FormatType.Docx);
+//Saves the document as MHTML file
+document.Save("WordToMHTML.mhtml", FormatType.Mhtml);
+//Closes the document
+document.Close();
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+'Loads the template document
+Dim document As New WordDocument("Template.docx", FormatType.Docx)
+'Saves the document as MHTML file
+document.Save("WordToMHTML.mhtml", FormatType.Mhtml)
+'Closes the document
+document.Close()
+{% endhighlight %}
+
+{% endtabs %}
+
+The Word document is converted into an MHTML web archive that contains the HTML content and its embedded images.
 
 ## Supported and unsupported items
 
