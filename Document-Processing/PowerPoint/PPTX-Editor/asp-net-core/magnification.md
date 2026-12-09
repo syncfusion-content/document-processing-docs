@@ -5,7 +5,7 @@ description: Zoom a presentation in the ASP.NET Core PPTX Editor from the status
 control: Magnification
 platform: document-processing
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Magnification in ASP.NET Core PPTX Editor
@@ -30,7 +30,7 @@ The following code shows how to enable magnification and zoom from the editor in
 
 {% tabs %}
 {% highlight cshtml tabtitle="Razor" %}
-<ejs-pptxeditor id="pptxeditor" enableMagnification="true"></ejs-pptxeditor>
+<ejs-pptxeditor id="pptxeditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" enableMagnification="true"></ejs-pptxeditor>
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification);
 
@@ -61,7 +61,7 @@ The following code fits the slide to the window from the editor instance. `fitWi
 
 {% tabs %}
 {% highlight cshtml tabtitle="Razor" %}
-<ejs-pptxeditor id="pptxeditor" enableMagnification="true"></ejs-pptxeditor>
+<ejs-pptxeditor id="pptxeditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" enableMagnification="true"></ejs-pptxeditor>
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification);
 
@@ -93,7 +93,7 @@ The same actions are available from the editor instance.
 
 {% tabs %}
 {% highlight cshtml tabtitle="Razor" %}
-<ejs-pptxeditor id="pptxeditor" enableToolbar="true" enableMagnification="true"></ejs-pptxeditor>
+<ejs-pptxeditor id="pptxeditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" enableToolbar="true" enableMagnification="true"></ejs-pptxeditor>
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.Magnification);
 
@@ -113,7 +113,7 @@ The `zoomChange` event is raised after the effective zoom percentage changes. `z
 
 {% tabs %}
 {% highlight cshtml tabtitle="Razor" %}
-<ejs-pptxeditor id="pptxeditor" enableMagnification="true" zoomChange="onZoomChange"></ejs-pptxeditor>
+<ejs-pptxeditor id="pptxeditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" enableMagnification="true" zoomChange="onZoomChange"></ejs-pptxeditor>
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification);
 
@@ -133,7 +133,7 @@ Zoom APIs and the status-bar zoom controls are active only when the `Magnificati
 {% highlight cshtml tabtitle="Razor" %}
 <button id="disable-zoom">Disable zoom</button>
 <button id="enable-zoom">Enable zoom</button>
-<ejs-pptxeditor id="pptxeditor" enableMagnification="true"></ejs-pptxeditor>
+<ejs-pptxeditor id="pptxeditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" enableMagnification="true"></ejs-pptxeditor>
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification, ej.pptxeditor.Toolbar);
 

@@ -5,7 +5,7 @@ description: Zoom a presentation in the Vue PPTX Editor from the status bar and 
 control: Magnification
 platform: document-processing
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Magnification in Vue PPTX Editor
@@ -41,7 +41,7 @@ The following code shows how to enable magnification and zoom from the editor in
 
 <template>
   <div class="control-section">
-    <ejs-pptxeditor
+    <ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
       ref="pptxeditor"
       :enableMagnification="true">
     </ejs-pptxeditor>
@@ -76,7 +76,7 @@ onMounted(() => {
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
+        <ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
     </div>
 </template>
 <script>
@@ -127,7 +127,7 @@ The following code fits the slide to the window from the editor instance. `fitWi
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
+        <ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
     </div>
 </template>
 <script setup>
@@ -161,7 +161,7 @@ onMounted(() => {
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
+        <ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
     </div>
 </template>
 <script setup>
@@ -212,7 +212,7 @@ The same actions are available from the editor instance.
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true" :enableMagnification="true"></ejs-pptxeditor>
+        <ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" ref="pptxeditor" :enableToolbar="true" :enableMagnification="true"></ejs-pptxeditor>
     </div>
 </template>
 <script setup>
@@ -247,7 +247,7 @@ onMounted(() => {
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor ref="pptxeditor" :enableToolbar="true" :enableMagnification="true"></ejs-pptxeditor>
+        <ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" ref="pptxeditor" :enableToolbar="true" :enableMagnification="true"></ejs-pptxeditor>
     </div>
 </template>
 <script>
@@ -287,7 +287,7 @@ The `zoomChange` event is raised after the effective zoom percentage changes. `z
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor :enableMagnification="true" :zoomChange="onZoomChange"></ejs-pptxeditor>
+        <ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" :enableMagnification="true" :zoomChange="onZoomChange"></ejs-pptxeditor>
     </div>
 </template>
 <script setup>
@@ -314,7 +314,7 @@ const onZoomChange = (args) => {
 
 <template>
     <div class="control-section">
-        <ejs-pptxeditor :enableMagnification="true" :zoomChange="onZoomChange"></ejs-pptxeditor>
+        <ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" :enableMagnification="true" :zoomChange="onZoomChange"></ejs-pptxeditor>
     </div>
 </template>
 <script>
@@ -354,7 +354,7 @@ Zoom APIs and the status-bar zoom controls are active only when the `Magnificati
     <div class="control-section">
         <button @click="disableZoom">Disable zoom</button>
         <button @click="enableZoom">Enable zoom</button>
-        <ejs-pptxeditor ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
+        <ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
     </div>
 </template>
 <script setup>
@@ -387,7 +387,7 @@ const enableZoom = () => {
     <div class="control-section">
         <button @click="disableZoom">Disable zoom</button>
         <button @click="enableZoom">Enable zoom</button>
-        <ejs-pptxeditor ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
+        <ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
     </div>
 </template>
 <script>

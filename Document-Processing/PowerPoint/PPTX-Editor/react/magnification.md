@@ -5,7 +5,7 @@ description: Zoom a presentation in the React PPTX Editor from the status bar an
 control: Magnification
 platform: document-processing
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Magnification in React PPTX Editor
@@ -53,7 +53,7 @@ function App() {
     }, []);
     return (
         <div className="control-pane">
-            <PptxEditorComponent
+            <PptxEditorComponent documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
                 ref={(scope) => { pptxEditor = scope; }}
                 enableMagnification={true}
                 zoom={100}>
@@ -96,7 +96,7 @@ function App() {
     }, []);
     return (
         <div className="control-pane">
-            <PptxEditorComponent
+            <PptxEditorComponent documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
                 ref={(scope: PptxEditorComponent) => { pptxEditor = scope; }}
                 enableMagnification={true}>
                 <Inject services={[Magnification]} />
@@ -140,7 +140,7 @@ function App() {
     }, []);
     return (
         <div className="control-pane">
-            <PptxEditorComponent
+            <PptxEditorComponent documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
                 ref={(scope: PptxEditorComponent) => { pptxEditor = scope; }}
                 enableToolbar={true}
                 enableMagnification={true}>
@@ -167,7 +167,7 @@ function App() {
     };
     return (
         <div className="control-pane">
-            <PptxEditorComponent enableMagnification={true} zoomChange={onZoomChange}>
+            <PptxEditorComponent documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" enableMagnification={true} zoomChange={onZoomChange}>
                 <Inject services={[Magnification]} />
             </PptxEditorComponent>
         </div>
@@ -188,7 +188,7 @@ import { useRef } from 'react';
 import { PptxEditorComponent, Inject, Magnification, Toolbar } from '@syncfusion/ej2-react-pptxeditor';
 
 function App() {
-    const pptxEditor = useRef<PptxEditorComponent | null>(null);
+    const pptxEditor = useRef<PptxEditorComponent documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" | null>(null);
     const disableZoom = () => {
         if (pptxEditor.current) {
             pptxEditor.current.enableMagnification = false;
@@ -203,7 +203,7 @@ function App() {
         <div className="control-pane">
             <button onClick={disableZoom}>Disable zoom</button>
             <button onClick={enableZoom}>Enable zoom</button>
-            <PptxEditorComponent ref={pptxEditor} enableMagnification={true}>
+            <PptxEditorComponent documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" ref={pptxEditor} enableMagnification={true}>
                 <Inject services={[Magnification, Toolbar]} />
             </PptxEditorComponent>
         </div>

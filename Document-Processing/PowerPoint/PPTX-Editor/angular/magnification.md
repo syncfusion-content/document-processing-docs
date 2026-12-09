@@ -5,7 +5,7 @@ description: Zoom a presentation in the Angular PPTX Editor from the status bar 
 control: Magnification
 platform: document-processing
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Magnification in Angular PPTX Editor
@@ -44,7 +44,7 @@ The following code shows how to enable magnification and zoom from the editor in
 
 {% tabs %}
 {% highlight ts tabtitle="TypeScript" %}
-import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import { MagnificationService, PptxEditorComponent, PptxEditorModule } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -55,12 +55,13 @@ import { MagnificationService, PptxEditorComponent, PptxEditorModule } from '@sy
     standalone: true,
     imports: [PptxEditorModule]
 })
-export class AppComponent implements OnInit {
+export class AppComponent {
     @ViewChild('pptxeditor')
     public pptxEditor: PptxEditorComponent;
 
-    ngOnInit(): void {
+    constructor() {
         setTimeout(() => {
+            this.pptxEditor.documentPath = 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx';
             // Status-bar - and + use the same 10-point step.
             this.pptxEditor.zoomIn();
             this.pptxEditor.zoomOut();
@@ -93,7 +94,7 @@ The following code fits the slide to the window from the editor instance. `fitWi
 
 {% tabs %}
 {% highlight ts tabtitle="TypeScript" %}
-import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import { MagnificationService, PptxEditorComponent, PptxEditorModule } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -104,12 +105,13 @@ import { MagnificationService, PptxEditorComponent, PptxEditorModule } from '@sy
     standalone: true,
     imports: [PptxEditorModule]
 })
-export class AppComponent implements OnInit {
+export class AppComponent {
     @ViewChild('pptxeditor')
     public pptxEditor: PptxEditorComponent;
 
-    ngOnInit(): void {
+    constructor() {
         setTimeout(() => {
+            this.pptxEditor.documentPath = 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx';
             // Fit the whole slide in the view area.
             this.pptxEditor.fitToWindow();
 
@@ -143,7 +145,7 @@ The same actions are available from the editor instance.
 
 {% tabs %}
 {% highlight ts tabtitle="TypeScript" %}
-import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import { MagnificationService, PptxEditorComponent, PptxEditorModule, ToolbarService } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -154,12 +156,13 @@ import { MagnificationService, PptxEditorComponent, PptxEditorModule, ToolbarSer
     standalone: true,
     imports: [PptxEditorModule]
 })
-export class AppComponent implements OnInit {
+export class AppComponent {
     @ViewChild('pptxeditor')
     public pptxEditor: PptxEditorComponent;
 
-    ngOnInit(): void {
+    constructor() {
         setTimeout(() => {
+            this.pptxEditor.documentPath = 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx';
             this.pptxEditor.setZoom(200);
             // Use and set the required zoom option based on your viewing preference.
             // this.pptxEditor.fitToWindow();
@@ -175,7 +178,7 @@ The `zoomChange` event is raised after the effective zoom percentage changes. `z
 
 {% tabs %}
 {% highlight html tabtitle="HTML" %}
-<ejs-pptxeditor #pptxeditor [enableMagnification]="true" (zoomChange)="onZoomChange($event)"></ejs-pptxeditor>
+<ejs-pptxeditor #pptxeditor [enableMagnification]="true" (zoomChange)="onZoomChange($event)" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"></ejs-pptxeditor>
 {% endhighlight %}
 {% endtabs %}
 

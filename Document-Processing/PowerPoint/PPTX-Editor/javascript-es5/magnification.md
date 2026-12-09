@@ -5,7 +5,7 @@ description: Zoom a presentation in the JavaScript PPTX Editor from the status b
 control: Magnification
 platform: document-processing
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Magnification in JavaScript PPTX Editor
@@ -38,7 +38,18 @@ The following code shows how to enable magnification and zoom from the editor in
 
 {% tabs %}
 {% highlight html tabtitle="HTML" %}
-<div id="pptx-editor"></div>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Syncfusion JavaScript PPTX Editor</title>
+    <!-- Add your style references here -->
+</head>
+<body>
+    <!-- Element that renders the PPTX Editor -->
+    <div id='pptxEditor'></div>
+    <script src="index.js" type="text/javascript"></script>
+</body>
+</html>
 {% endhighlight %}
 {% endtabs %}
 
@@ -47,10 +58,11 @@ The following code shows how to enable magnification and zoom from the editor in
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification);
 
 var pptxEditor = new ej.pptxeditor.PptxEditor({
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
     enableMagnification: true,
     zoom: 100
 });
-pptxEditor.appendTo('#pptx-editor');
+pptxEditor.appendTo('#pptxEditor');
 setTimeout(function () {
     // Status-bar - and + use the same 10-point step.
     pptxEditor.zoomIn();
@@ -77,7 +89,7 @@ The following code fits the slide to the window from the editor instance. `fitWi
 
 {% tabs %}
 {% highlight html tabtitle="HTML" %}
-<div id="pptx-editor"></div>
+<div id='pptxEditor'></div>
 {% endhighlight %}
 {% endtabs %}
 
@@ -86,9 +98,10 @@ The following code fits the slide to the window from the editor instance. `fitWi
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification);
 
 var pptxEditor = new ej.pptxeditor.PptxEditor({
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
     enableMagnification: true
 });
-pptxEditor.appendTo('#pptx-editor');
+pptxEditor.appendTo('#pptxEditor');
 setTimeout(function () {
     // Fit the whole slide in the view area.
     pptxEditor.fitToWindow();
@@ -116,7 +129,7 @@ The same actions are available from the editor instance.
 
 {% tabs %}
 {% highlight html tabtitle="HTML" %}
-<div id="pptx-editor"></div>
+<div id='pptxEditor'></div>
 {% endhighlight %}
 {% endtabs %}
 
@@ -125,10 +138,11 @@ The same actions are available from the editor instance.
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.Magnification);
 
 var pptxEditor = new ej.pptxeditor.PptxEditor({
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
     enableToolbar: true,
     enableMagnification: true
 });
-pptxEditor.appendTo('#pptx-editor');
+pptxEditor.appendTo('#pptxEditor');
 setTimeout(function () {
     pptxEditor.setZoom(200);
     // Use and set the required zoom option based on your viewing preference.
@@ -144,7 +158,7 @@ The `zoomChange` event is raised after the effective zoom percentage changes. `z
 
 {% tabs %}
 {% highlight html tabtitle="HTML" %}
-<div id="pptx-editor"></div>
+<div id='pptxEditor'></div>
 {% endhighlight %}
 {% endtabs %}
 
@@ -153,13 +167,14 @@ The `zoomChange` event is raised after the effective zoom percentage changes. `z
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification);
 
 var pptxEditor = new ej.pptxeditor.PptxEditor({
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
     enableMagnification: true,
     zoomChange: function (args) {
         // args.previousZoom, args.newZoom, args.zoomType
         console.log(args.previousZoom + ' -> ' + args.newZoom);
     }
 });
-pptxEditor.appendTo('#pptx-editor');
+pptxEditor.appendTo('#pptxEditor');
 {% endhighlight %}
 {% endtabs %}
 
@@ -171,7 +186,7 @@ Zoom APIs and the status-bar zoom controls are active only when the `Magnificati
 {% highlight html tabtitle="HTML" %}
 <button id="disable-zoom">Disable zoom</button>
 <button id="enable-zoom">Enable zoom</button>
-<div id="pptx-editor"></div>
+<div id='pptxEditor'></div>
 {% endhighlight %}
 {% endtabs %}
 
@@ -180,9 +195,10 @@ Zoom APIs and the status-bar zoom controls are active only when the `Magnificati
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification, ej.pptxeditor.Toolbar);
 
 var pptxEditor = new ej.pptxeditor.PptxEditor({
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
     enableMagnification: true
 });
-pptxEditor.appendTo('#pptx-editor');
+pptxEditor.appendTo('#pptxEditor');
 
 document.getElementById('disable-zoom').onclick = function () {
     pptxEditor.enableMagnification = false;
