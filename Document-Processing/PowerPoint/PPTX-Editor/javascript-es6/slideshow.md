@@ -57,6 +57,7 @@ setTimeout((): void => {
 
 <body>
     <div id="pptx-editor"></div>
+    <script src="index.js" type="text/javascript"></script>
 </body>
 
 </html>
@@ -103,6 +104,7 @@ setTimeout((): void => {
 
 <body>
     <div id="pptx-editor"></div>
+    <script src="index.js" type="text/javascript"></script>
 </body>
 
 </html>
@@ -153,6 +155,7 @@ setTimeout((): void => {
 
 <body>
     <div id="pptx-editor"></div>
+    <script src="index.js" type="text/javascript"></script>
 </body>
 
 </html>
@@ -200,6 +203,7 @@ pptxeditor.appendTo('#pptx-editor');
 
 <body>
     <div id="pptx-editor"></div>
+    <script src="index.js" type="text/javascript"></script>
 </body>
 
 </html>
