@@ -76,6 +76,10 @@ The names of these toolbars and their description are listed in the following se
 <td>The toolbar for editing free text annotations appears at the bottom of the mobile PDF viewer.</td>
 </tr>
 <tr>
+<td>FreeTextCalloutAnnotationEditToolbar</td>
+<td>The toolbar for editing free text callout annotations appears at the bottom of the mobile PDF viewer.</td>
+</tr>
+<tr>
 <td>StickyNoteAnnotationEditToolbar</td>
 <td>The toolbar for editing sticky note annotations appears at the bottom of the mobile PDF viewer.</td>
 </tr>
@@ -110,6 +114,14 @@ The names of these toolbars and their description are listed in the following se
 <tr>
 <td>StickyNoteIconsToolbar</td>
 <td>The toolbar for editing sticky note icons appears at the bottom of the mobile PDF viewer.</td>
+</tr>
+<tr>
+<td>PageOrganizerMobileCommandToolbar</td>
+<td>The toolbar at the top of the Organize Pages view on mobile, which contains the select all, undo, redo, and more options buttons.</td>
+</tr>
+<tr>
+<td>PageOrganizerMobileOperationsToolbar</td>
+<td>The toolbar at the bottom of the Organize Pages view on mobile, which contains the rotate, duplicate, and delete buttons.</td>
 </tr>
 </table>
 
@@ -171,6 +183,10 @@ The names of these toolbars and their description are listed in the following se
 <td>The toolbar for editing free text annotations appears at the bottom of the desktop PDF viewer.</td>
 </tr>
 <tr>
+<td>FreeTextCalloutAnnotationEditToolbar</td>
+<td>The toolbar for editing free text callout annotations appears at the bottom of the desktop PDF viewer.</td>
+</tr>
+<tr>
 <td>StickyNoteAnnotationEditToolbar</td>
 <td>The toolbar for editing sticky note annotations appears at the bottom of the desktop PDF viewer.</td>
 </tr>
@@ -194,6 +210,19 @@ The names of these toolbars and their description are listed in the following se
 <td>StampAnnotationEditToolbar</td>
 <td>The toolbar for editing stamp annotations appears at the bottom of the desktop PDF viewer.</td>
 </tr>
+<tr>
+<td>VerticalToolbar</td>
+<td>The vertical toolbar appears in the desktop PDF viewer and contains the page thumbnail, outline, and Organize Pages buttons.</td>
+</tr>
+<tr>
+<td>PageOrganizerCommandToolbar</td>
+<td>The toolbar at the top of the Organize Pages view on desktop, which contains the select all, undo, redo, rotate, duplicate, delete, import, and extract buttons.</td>
+</tr>
+<tr>
+<td>PageOrganizerFooterToolbar</td>
+<td>The toolbar at the bottom of the Organize Pages view on desktop, which contains the page count, save, and save as buttons.</td>
+</tr>
+<tr>
 </table>
 
 ### Toolbar customization
@@ -252,6 +281,11 @@ The names of these toolbar items, along with their descriptions and availability
 <tr>
 <td>FreeText</td>
 <td>The button that appears in the bottom toolbar allows you to add text annotations directly to the document in the PDF Viewer.</td>
+<td>BottomToolbar</td>
+</tr>
+<tr>
+<td>FreeTextCallout</td>
+<td>The button that appears in the bottom toolbar allows you to add free text callout annotations directly to the document in the PDF Viewer.</td>
 <td>BottomToolbar</td>
 </tr>
 <tr>
@@ -350,14 +384,19 @@ The names of these toolbar items, along with their descriptions and availability
 <td>ShapeAnnotationsToolbar</td>
 </tr>
 <tr>
+<td>FreeTextCallout</td>
+<td>The button that appears in the shape toolbar allows you to add free text callout annotations to the document.</td>
+<td>ShapeAnnotationsToolbar</td>
+</tr>
+<tr>
 <td>SecondaryAnnotationBackIcon</td>
 <td>The button that appears in the annotation edit toolbars allows you to navigate back from the annotation edit toolbar.</td>
-<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar</td>
+<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar</td>
 </tr>
 <tr>
 <td>BackIconSeparator</td>
 <td>The separator that appears in the annotation edit toolbar is positioned after the back button.</td>
-<td> HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar</td>
+<td> HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar</td>
 </tr>
 <tr>
 <td>AnnotationType</td>
@@ -372,62 +411,62 @@ The names of these toolbar items, along with their descriptions and availability
 <tr>
 <td>TextColor</td>
 <td>The button that appears in the free text annotation edit toolbar allows you to change the free text color.</td>
-<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar.</td>
+<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>TextSize</td>
 <td>The button that appears in the free text annotation edit toolbar allows you to change the text size.</td>
-<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar.</td>
+<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>TextPropertySeparator</td>
 <td>The separator that appears in the free text annotation edit toolbar is positioned after the text size button.</td>
-<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar.</td>
+<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Edit</td>
 <td>The button that appears in the sticky note annotation edit toolbar allows you to edit text in the sticky note.</td>
-<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar.</td>
+<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>TextFillColor</td>
 <td>The button that appears in the free text annotation edit toolbar allows you to set the fill color of the text box.</td>
-<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar.</td>
+<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Thickness</td>
 <td>The button that appears in the annotation edit toolbar allows you to set the thickness of the annotations.</td>
-<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar</td>
+<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar</td>
 </tr>
 <tr>
 <td>StokeColor</td>
 <td>The button that appears in the annotation edit toolbar allows you to set the stroke color of the annotations.</td>
-<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar</td>
+<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar</td>
 </tr>
 <tr>
 <td>Notes</td>
 <td>The button that appears in the top toolbar allows you to show the sticky note icons.</td>
-<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar</td>
+<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar</td>
 </tr>
 <tr>
 <td>FillColor</td>
 <td>The button that appears in the annotation edit toolbar allows you to set the fill color of the annotations.</td>
-<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar.</td>
+<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Opacity</td>
 <td>The button that appears in the annotation edit toolbar allows you to set the opacity of the annotations.</td>
-<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar.</td>
+<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>DeleteSeparator</td>
 <td>The separator that appears in the annotation edit toolbar positioned before the delete button.</td>
-<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar.</td>
+<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Delete</td>
 <td>The button that appears in the annotation edit toolbar allows you to delete the selected annotations.</td>
-<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar.</td>
+<td>HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, SquigglyAnnotationEditToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, and StampAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Note</td>
@@ -475,6 +514,16 @@ The names of these toolbar items, along with their descriptions and availability
 <td>MoreOptionToolbar</td>
 </tr>
 <tr>
+<td>Thumbnail</td>
+<td>The button that appears in the more option toolbar allows you to show or hide the page thumbnails.</td>
+<td>MoreOptionToolbar</td>
+</tr>
+<tr>
+<td>OrganizePages</td>
+<td>The button that appears in the more option toolbar opens the Organize Pages view to rearrange, rotate, insert, delete, duplicate, import, and extract pages.</td>
+<td>MoreOptionToolbar</td>
+</tr>
+<tr>
 <td>SearchBackIcon</td>
 <td>The button that appears in the search toolbar allows you to navigate back from the search toolbar. </td>
 <td>SearchToolbar</td>
@@ -513,6 +562,76 @@ The names of these toolbar items, along with their descriptions and availability
 <td>MoreOption</td>
 <td>The button that appears in the search toolbar allows you to search with case sensitivity.</td>
 <td>SearchToolbar</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>The button that appears in the top toolbar allows you to view the comments in the document.</td>
+<td>TopToolbar</td>
+</tr>
+<tr>
+<td>DigitalSignature</td>
+<td>The button that appears in the top toolbar allows you to add or view digital signatures in the document.</td>
+<td>TopToolbar</td>
+</tr>
+<tr>
+<td>InkEraser</td>
+<td>The button that appears in the bottom toolbar allows you to erase ink annotations.</td>
+<td>BottomToolbar</td>
+</tr>
+<tr>
+<td>TextMarkups</td>
+<td>The button that appears in the bottom toolbar allows you to add text markup annotations to the document.</td>
+<td>BottomToolbar</td>
+</tr>
+<tr>
+<td>Redaction</td>
+<td>The button that appears in the bottom toolbar allows you to open the redaction tools.</td>
+<td>BottomToolbar</td>
+</tr>
+<tr>
+<td>ContinuousPage</td>
+<td>The button that appears in the page layout toolbar allows you to display the pages in a continuous layout.</td>
+<td>PageSettingsToolbar</td>
+</tr>
+<tr>
+<td>PageByPage</td>
+<td>The button that appears in the page layout toolbar allows you to display one page at a time.</td>
+<td>PageSettingsToolbar</td>
+</tr>
+<tr>
+<td>FitToWidth</td>
+<td>The button that appears in the zoom toolbar fits the width of the page to the viewer.</td>
+<td>ZoomToolbars</td>
+</tr>
+<tr>
+<td>FitToPage</td>
+<td>The button that appears in the zoom toolbar fits the whole page in the viewer.</td>
+<td>ZoomToolbars</td>
+</tr>
+<tr>
+<td>RedactText</td>
+<td>The button that appears in the redaction toolbar allows you to mark text for redaction.</td>
+<td>RedactionToolbar</td>
+</tr>
+<tr>
+<td>RedactArea</td>
+<td>The button that appears in the redaction toolbar allows you to mark an area for redaction.</td>
+<td>RedactionToolbar</td>
+</tr>
+<tr>
+<td>RedactPages</td>
+<td>The button that appears in the redaction toolbar allows you to mark whole pages for redaction.</td>
+<td>RedactionToolbar</td>
+</tr>
+<tr>
+<td>Properties</td>
+<td>The button that appears in the redaction toolbar allows you to set the redaction properties.</td>
+<td>RedactionToolbar</td>
+</tr>
+<tr>
+<td>Apply</td>
+<td>The button that appears in the redaction toolbar allows you to apply the redactions to the document.</td>
+<td>RedactionToolbar</td>
 </tr>
 </table>
 
@@ -570,9 +689,14 @@ The names of these toolbar items, along with their descriptions and availability
 <td>PrimaryToolbar</td>
 </tr>
 <tr>
+<td>Thumbnail</td>
+<td>The button that appears in the vertical toolbar allows you to show or hide the page thumbnails.</td>
+<td>VerticalToolbar</td>
+</tr>
+<tr>
 <td>Outline</td>
-<td>The button that appears in the primary toolbar allows you to see the outline view of the document.</td>
-<td>PrimaryToolbar</td>
+<td>The button that appears in the vertical toolbar allows you to see the outline view of the document.</td>
+<td>VerticalToolbar</td>
 </tr>
 <tr>
 <td>Search</td>
@@ -587,132 +711,137 @@ The names of these toolbar items, along with their descriptions and availability
 <tr>
 <td>Text markups</td>
 <td>The button that appears in the annotation toolbar allows you to annotate text in the PDF Viewer.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Highlight</td>
 <td>The button that appears in the annotation toolbar allows you to highlight the text in the document.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Underline</td>
 <td>The button that appears in the annotation toolbar allows you to underline the text in the document.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Strikeout</td>
 <td>The button that appears in the annotation toolbar allows you to strike out the text in the document.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Squiggly</td>
 <td>The button that appears in the annotation toolbar allows you to add squiggly lines to the text in the document.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Ink</td>
 <td>The button that appears in the annotation toolbar allows you to draw freehand annotations.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Ink eraser</td>
 <td>The button that appears in the annotation toolbar allows you to erase the ink annotations drawn in the document</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Free text</td>
 <td>The button that appears in the annotation toolbar allows you to add text annotations directly to the document in the PDF Viewer.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Shapes</td>
 <td>The button that appears in the annotation toolbar allows you to add different shapes to the document.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+</tr>
+<tr>
+<td>FreeTextCallout</td>
+<td>The button that appears in the shape drop-down of the annotation toolbar allows you to add free text callout annotations to the document.</td>
+<td>AnnotationsToolbar</td>
 </tr>
 <tr>
 <td>Square</td>
 <td>The button that appears in the annotation toolbar allows you to draw a square in the document.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Circle</td>
 <td>The button that appears in the annotation toolbar allows you to draw a circle in the document.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Line</td>
 <td>The button that appears in the annotation toolbar allows you to draw a line in the document.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Arrow</td>
 <td>The button that appears in the annotation toolbar allows you to draw an arrow in the document.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Polyline</td>
 <td>The button that appears in the annotation toolbar allows you to draw polylines in the document.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Polygon</td>
 <td>The button that appears in the annotation toolbar allows you to draw polygons in the document.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Cloud</td>
 <td>The button that appears in the annotation toolbar allows you to draw a cloud on the document.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Stamps</td>
 <td>The button that appears in the annotation toolbar allows you to add the inbuilt stamps and custom stamps.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Sticky note</td>
 <td>The button that appears in the annotation toolbar allows you to add a sticky note to the document in the PDF Viewer.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Signature</td>
 <td>The button that appears in the annotation toolbar allows you to create and add a signature.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Color picker</td>
 <td>The button that appears in the annotation toolbar allows you to select and apply colors to the annotations.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Thickness</td>
 <td>The button that appears in the annotation toolbar allows you to set the thickness of the annotations.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Delete</td>
 <td>The button that appears in the annotation toolbar allows you to delete the selected annotation.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Sticky note icons</td>
 <td>The button that appears in the annotation toolbar allows you to select the types of sticky notes.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar.</td>
 </tr>
 <tr>
 <td>Font size</td>
 <td>The button that appears in the annotation toolbar allows you to change the size of the text.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar</td>
 </tr>
 <tr>
 <td>ColorPickerSeparator</td>
 <td>The separator that appears in the annotation toolbar is positioned before the color picker button.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar</td>
 </tr>
 <tr>
 <td>Close</td>
 <td>The button that appears in the annotation toolbar allows you to close the annotation toolbar.</td>
-<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar</td>
+<td>AnnotationsToolbar, LineAnnotationEditToolbar, ArrowAnnotationEditToolbar, RectangleAnnotationEditToolbar, CircleAnnotationEditToolbar, PolygonAnnotationEditToolbar, PolylineAnnotationEditToolbar, FreeTextAnnotationEditToolbar, FreeTextCalloutAnnotationEditToolbar, InkAnnotationEditToolbar, EraserEditToolbar, StickyNoteAnnotationEditToolbar, StampAnnotationEditToolbar, HighlightAnnotationEditToolbar, UnderlineAnnotationEditToolbar, StrikeOutAnnotationEditToolbar, and SquigglyAnnotationEditToolbar</td>
 </tr>
 <tr>
 <td>PageCountSeparator</td>
@@ -739,8 +868,207 @@ The names of these toolbar items, along with their descriptions and availability
 <td>The separator that appears in the primary toolbar is positioned before the page layout mode.</td>
 <td>PrimaryToolbar</td>
 </tr>
+<tr>
+<td>OrganizePages</td>
+<td>The button that appears in the vertical toolbar opens the Organize Pages view to rearrange, rotate, insert, delete, duplicate, import, and extract pages.</td>
+<td>VerticalToolbar</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>The button that appears in the primary toolbar allows you to view the comments in the document.</td>
+<td>PrimaryToolbar</td>
+</tr>
+<tr>
+<td>DigitalSignature</td>
+<td>The button that appears in the primary toolbar allows you to add or view digital signatures in the document.</td>
+<td>PrimaryToolbar</td>
+</tr>
+<tr>
+<td>RedactionSeparator</td>
+<td>The separator that appears in the primary toolbar is positioned before the redaction button.</td>
+<td>PrimaryToolbar</td>
+</tr>
+<tr>
+<td>Redaction</td>
+<td>The button that appears in the primary toolbar allows you to open the redaction tools.</td>
+<td>PrimaryToolbar</td>
+</tr>
+<tr>
+<td>Fit to Width</td>
+<td>The item that appears in the zoom mode dropdown of the primary toolbar fits the width of the page to the viewer.</td>
+<td>PrimaryToolbar</td>
+</tr>
+<tr>
+<td>Fit to Page</td>
+<td>The item that appears in the zoom mode dropdown of the primary toolbar fits the whole page in the viewer.</td>
+<td>PrimaryToolbar</td>
+</tr>
+<tr>
+<td>PageSizeSeparator</td>
+<td>The separator that appears in the zoom mode dropdown is positioned after the fit options.</td>
+<td>PrimaryToolbar</td>
+</tr>
+<tr>
+<td>Zoom25</td>
+<td>The item that appears in the zoom mode dropdown of the primary toolbar sets the zoom level to 25%.</td>
+<td>PrimaryToolbar</td>
+</tr>
+<tr>
+<td>Zoom50</td>
+<td>The item that appears in the zoom mode dropdown of the primary toolbar sets the zoom level to 50%.</td>
+<td>PrimaryToolbar</td>
+</tr>
+<tr>
+<td>Zoom100</td>
+<td>The item that appears in the zoom mode dropdown of the primary toolbar sets the zoom level to 100%.</td>
+<td>PrimaryToolbar</td>
+</tr>
+<tr>
+<td>Zoom125</td>
+<td>The item that appears in the zoom mode dropdown of the primary toolbar sets the zoom level to 125%.</td>
+<td>PrimaryToolbar</td>
+</tr>
+<tr>
+<td>Zoom150</td>
+<td>The item that appears in the zoom mode dropdown of the primary toolbar sets the zoom level to 150%.</td>
+<td>PrimaryToolbar</td>
+</tr>
+<tr>
+<td>CreateStamps</td>
+<td>The item that appears in the stamp menu allows you to create a stamp.</td>
+<td>AnnotationsToolbar</td>
+</tr>
+<tr>
+<td>CustomStamps</td>
+<td>The item that appears in the stamp menu allows you to add a custom stamp.</td>
+<td>AnnotationsToolbar</td>
+</tr>
+<tr>
+<td>StandardStamps</td>
+<td>The item that appears in the stamp menu allows you to add a standard stamp.</td>
+<td>AnnotationsToolbar</td>
+</tr>
+<tr>
+<td>RedactText</td>
+<td>The button that appears in the redaction toolbar allows you to mark text for redaction.</td>
+<td>RedactionToolbar</td>
+</tr>
+<tr>
+<td>RedactArea</td>
+<td>The button that appears in the redaction toolbar allows you to mark an area for redaction.</td>
+<td>RedactionToolbar</td>
+</tr>
+<tr>
+<td>RedactPages</td>
+<td>The button that appears in the redaction toolbar allows you to mark whole pages for redaction.</td>
+<td>RedactionToolbar</td>
+</tr>
+<tr>
+<td>Properties</td>
+<td>The button that appears in the redaction toolbar allows you to set the redaction properties.</td>
+<td>RedactionToolbar</td>
+</tr>
+<tr>
+<td>Apply</td>
+<td>The button that appears in the redaction toolbar allows you to apply the redactions to the document.</td>
+<td>RedactionToolbar</td>
+</tr>
 </table>
 
+
+### Organize Pages toolbar item names
+
+The Organize Pages view has its own toolbars. Use the item names in the following table to hide or reorder the buttons in these toolbars. For details, see [Toolbar Customization](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar-customization). For the tasks each button performs, see Organize Pages.
+
+N> The **Undo** and **Redo** items in the Organize Pages toolbars apply to page changes. The **Undo** and **Redo** items in the primary toolbar apply to annotations.
+
+<table>
+<tr>
+<td>Keys</td>
+<td>Description</td>
+<td>Item available in toolbars</td>
+</tr>
+<tr>
+<td>SelectAll</td>
+<td>The check box and label at the start of the command toolbar select or clear all pages in the Organize Pages view.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileCommandToolbar</td>
+</tr>
+<tr>
+<td>SelectionSeparator</td>
+<td>The separator that appears in the command toolbar is positioned after the SelectAll item.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileCommandToolbar</td>
+</tr>
+<tr>
+<td>Undo</td>
+<td>The button that appears in the command toolbar reverts the most recent page change.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileCommandToolbar</td>
+</tr>
+<tr>
+<td>Redo</td>
+<td>The button that appears in the command toolbar reapplies the most recently undone page change.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileCommandToolbar</td>
+</tr>
+<tr>
+<td>RotateLeft</td>
+<td>The button that appears in the command toolbar rotates the selected pages a quarter turn counterclockwise.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileOperationsToolbar</td>
+</tr>
+<tr>
+<td>RotateRight</td>
+<td>The button that appears in the command toolbar rotates the selected pages a quarter turn clockwise. It is positioned after the RotateLeft item.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileOperationsToolbar</td>
+</tr>
+<tr>
+<td>RotationSeparator</td>
+<td>The separator that appears in the toolbar is positioned after the RotateRight item.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileOperationsToolbar</td>
+</tr>
+<tr>
+<td>Duplicate</td>
+<td>The button that appears in the toolbar duplicates the selected pages.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileOperationsToolbar</td>
+</tr>
+<tr>
+<td>DuplicateSeparator</td>
+<td>The separator that appears in the toolbar is positioned after the Duplicate item.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileOperationsToolbar</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>The button that appears in the toolbar deletes the selected pages.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileOperationsToolbar</td>
+</tr>
+<tr>
+<td>Import</td>
+<td>The button that appears in the toolbar imports pages from another PDF file. It is positioned after the Delete item.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileOperationsToolbar</td>
+</tr>
+<tr>
+<td>Extract</td>
+<td>The button that appears in the toolbar extracts the selected pages into a new PDF. It is positioned after the Import item.</td>
+<td>PageOrganizerCommandToolbar, PageOrganizerMobileOperationsToolbar</td>
+</tr>
+<tr>
+<td>PageCount</td>
+<td>The label that appears in the footer shows the total number of pages in the Organize Pages view.</td>
+<td>PageOrganizerFooterToolbar</td>
+</tr>
+<tr>
+<td>Save</td>
+<td>The button that appears in the footer applies the page changes to the open document. On mobile, the same action is available in the more options menu.</td>
+<td>PageOrganizerFooterToolbar</td>
+</tr>
+<tr>
+<td>SaveAs</td>
+<td>The button that appears in the footer generates a new PDF from the page changes. It is positioned after the Save item. On mobile, the same action is available in the more options menu.</td>
+<td>PageOrganizerFooterToolbar</td>
+</tr>
+<tr>
+<td>MoreOptions</td>
+<td>The button that appears at the end of the mobile command toolbar opens the more options menu, which contains the Save and Save As actions.</td>
+<td>PageOrganizerMobileCommandToolbar</td>
+</tr>
+</table>
 
 ## See Also
 - [Toolbar Customization](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar-customization)

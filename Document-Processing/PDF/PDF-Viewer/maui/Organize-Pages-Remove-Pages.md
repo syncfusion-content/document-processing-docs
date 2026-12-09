@@ -1,0 +1,44 @@
+---
+layout: post
+title: Remove Pages in .NET MAUI PDF Viewer | Syncfusion
+description: Learn how to remove pages in the Organize Pages view or in code, and restore them with undo, in the Syncfusion® .NET MAUI PDF Viewer (SfPdfViewer) control.
+platform: document-processing
+control: SfPdfViewer
+documentation: ug
+keywords: .net maui pdf viewer, .net maui view pdf, pdf viewer in .net maui, .net maui open pdf, maui pdf viewer, maui pdf view
+---
+
+# Remove Pages in .NET MAUI PDF Viewer
+
+Remove pages that are no longer needed before you share or save the document, such as blank scans or duplicate pages. You can remove several selected pages at once, or a single page from its own actions. A removal can be reversed with undo.
+
+## Remove pages in the view
+
+1. Select the pages to remove. To remove one page, use that page's own action instead.
+2. Choose **Delete** in the toolbar, or choose **Delete page** in the page's actions.
+3. The pages are removed from the thumbnails. Choose **Undo** to restore them.
+
+A document must keep at least one page. If the removal would delete every page, the operation fails and no pages are removed.
+
+## Remove pages in code
+
+To remove pages in code, call [DeletePagesAsync](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html) with the zero-based indexes of the pages to remove.
+
+{% tabs %}
+{% highlight C# hl_lines="2 3" %}
+// Remove pages 4 and 5.
+int[] pagesToDelete = { 4, 5 };
+await PdfViewer.PageOrganizer.DeletePagesAsync(pagesToDelete);
+{% endhighlight %}
+{% endtabs %}
+
+Indexes that are outside the document are ignored, and a repeated index is removed once.
+
+N> When [CanDelete](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html) is `false`, the delete controls are disabled in the Organize Pages view.
+
+## See Also
+
+- Organize Pages in .NET MAUI PDF Viewer
+- Undo and redo pages
+- Reorder pages
+- Programmatic support for Organize Pages
