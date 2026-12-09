@@ -5,14 +5,14 @@ description: Slide Show in Angular PPTX Editor starts a presentation from the be
 control: SlideShow
 platform: document-processing
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Slide Show in Angular PPTX Editor
 
 The Slide Show tab starts a full-screen presentation of the loaded slides. It includes **From Beginning**, **From Current Slide**, and **Presenter View**. The same options are available in the **Present** dropdown.
 
-Slide Show is available only when the `SlideShow` module is injected and `enableSlideShow` is `true`. By default, `enableSlideShow` is `true`. If the module is not injected, or `enableSlideShow` is `false`, the Slide Show actions do nothing. They also do nothing when no presentation is loaded.
+Slide Show is available only when the `SlideShow` module is injected and `enableSlideShow` is `true`. By default, `enableSlideShow` is `true`. If the module is not injected, or `enableSlideShow` is `false`, the Slide Show actions are unavailable. They also have no effect when no presentation is loaded.
 
 N> Slides are rendered as HTML, CSS, and SVG. Slide transitions and animations are not played.
 
@@ -37,7 +37,7 @@ import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-p
             id="pptx-editor"
             style="display:block"
             [enableSlideShow]="true"
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
         </ejs-pptxeditor>
     `,
     encapsulation: ViewEncapsulation.None,
@@ -85,7 +85,7 @@ import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-p
             id="pptx-editor"
             style="display:block"
             [enableSlideShow]="true"
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
         </ejs-pptxeditor>
     `,
     encapsulation: ViewEncapsulation.None,
@@ -137,7 +137,7 @@ import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-p
             id="pptx-editor"
             style="display:block"
             [enableSlideShow]="true"
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
         </ejs-pptxeditor>
     `,
     encapsulation: ViewEncapsulation.None,
@@ -173,7 +173,7 @@ The **Present** dropdown in the Slide Show toolbar provides the same three optio
 
 ## Enable or Disable Slide Show
 
-The following example demonstrates how to disable the slide show. `enableSlideShow` controls whether Slide Show is available. The default value is `true`, so Slide Show works when the `SlideShow` module is injected. Set `enableSlideShow` to `false` to disable it. Slide Show actions then do nothing.
+The following example demonstrates how to disable the slide show. `enableSlideShow` controls whether Slide Show is available. The default value is `true`, so Slide Show works when the `SlideShow` module is injected. Set `enableSlideShow` to `false` to disable it. Slide Show actions then have no effect.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -190,7 +190,7 @@ import { PptxEditorComponent, SlideShowService, ToolbarService } from '@syncfusi
             id="pptx-editor"
             style="display:block"
             [enableSlideShow]="false"
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
         </ejs-pptxeditor>
     `,
     encapsulation: ViewEncapsulation.None,

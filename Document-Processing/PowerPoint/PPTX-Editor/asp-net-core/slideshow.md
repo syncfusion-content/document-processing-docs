@@ -5,14 +5,14 @@ description: Slide Show in ASP.NET Core PPTX Editor starts a presentation from t
 control: SlideShow
 platform: document-processing
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Slide Show in ASP.NET Core PPTX Editor
 
 The Slide Show tab starts a full-screen presentation of the loaded slides. It includes **From Beginning**, **From Current Slide**, and **Presenter View**. The same options are available in the **Present** dropdown.
 
-Slide Show is available only when the `SlideShow` module is injected and `enableSlideShow` is `true`. By default, `enableSlideShow` is `true`. If the module is not injected, or `enableSlideShow` is `false`, the Slide Show actions do nothing. They also do nothing when no presentation is loaded.
+Slide Show is available only when the `SlideShow` module is injected and `enableSlideShow` is `true`. By default, `enableSlideShow` is `true`. If the module is not injected, or `enableSlideShow` is `false`, the Slide Show actions are unavailable. They also have no effect when no presentation is loaded.
 
 N> Slides are rendered as HTML, CSS, and SVG. Slide transitions and animations are not played.
 
@@ -28,7 +28,7 @@ The following example injects the `SlideShow` module and starts the presentation
 <ejs-pptxeditor id="pptxeditor"
                 height="590px"
                 enableSlideShow="true"
-                documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+                documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
 </ejs-pptxeditor>
 
 <script>
@@ -74,7 +74,7 @@ public IActionResult Index()
 <ejs-pptxeditor id="pptxeditor"
                 height="590px"
                 enableSlideShow="true"
-                documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+                documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
 </ejs-pptxeditor>
 
 <script>
@@ -125,7 +125,7 @@ N> Presenter View is an in-page panel. It does not open a separate window.
 <ejs-pptxeditor id="pptxeditor"
                 height="590px"
                 enableSlideShow="true"
-                documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+                documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
 </ejs-pptxeditor>
 
 <script>
@@ -169,7 +169,7 @@ The **Present** dropdown in the Slide Show toolbar provides the same three optio
 
 ## Enable or Disable Slide Show
 
-The following example demonstrates how to disable the slide show. `enableSlideShow` controls whether Slide Show is available. The default value is `true`, so Slide Show works when the `SlideShow` module is injected. Set `enableSlideShow` to `false` to disable it. Slide Show actions then do nothing.
+The following example demonstrates how to disable the slide show. `enableSlideShow` controls whether Slide Show is available. The default value is `true`, so Slide Show works when the `SlideShow` module is injected. Set `enableSlideShow` to `false` to disable it. Slide Show actions then have no effect.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
@@ -177,7 +177,7 @@ The following example demonstrates how to disable the slide show. `enableSlideSh
 <ejs-pptxeditor id="pptxeditor"
                 height="590px"
                 enableSlideShow="false"
-                documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+                documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
 </ejs-pptxeditor>
 
 {% endhighlight %}
