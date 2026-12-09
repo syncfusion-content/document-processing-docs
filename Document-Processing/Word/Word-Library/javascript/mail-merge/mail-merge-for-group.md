@@ -6,7 +6,7 @@ control: Word Library
 documentation: UG
 ---
 
-# Mail Merge for group in JavaScript Word Library
+# Mail merge for group in JavaScript Word Library
 
 You can perform mail merge for a group of records in a Word document using `MailMergeDataTable` and `executeGroup`.
 
