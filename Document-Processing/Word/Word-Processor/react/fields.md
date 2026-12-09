@@ -77,6 +77,6 @@ documenteditor.editor.setFieldInfo(fieldInfo);
 N> For nested field, entire field gets replaced completely with the specified field information.
 
 ## See Also
-
-[Mail merge using Word library (DocIO)](https://help.syncfusion.com/file-formats/docio/working-with-mail-merge)
-[Mail merge demo](https://github.com/SyncfusionExamples/EJ2-Document-Editor-Web-Services/blob/master/ASP.NET%20Core/src/Controllers/DocumentEditorController.cs#L114)
+- [How to perform mail merge in React DOCX Editor](./how-to/perform-mail-merge-in-document-editor)
+- [Mail merge using Word library (DocIO)](https://help.syncfusion.com/file-formats/docio/working-with-mail-merge)
+- [Mail merge demo](https://github.com/SyncfusionExamples/EJ2-Document-Editor-Web-Services/blob/master/ASP.NET%20Core/src/Controllers/DocumentEditorController.cs#L114)
