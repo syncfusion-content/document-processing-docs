@@ -17,7 +17,7 @@ function App() {
     },
     {
       id: 'text-box-1',
-      type: 'TextBox',
+      type: 'Rect',
       isTextBox: true,
       left: 300,
       top: 50,

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Format Shapes in React Spreadsheet | Syncfusion
-description: Learn how to change the fill, outline and text formatting of shapes and text boxes in the Syncfusion React Spreadsheet component.
+description: Learn how to change the fill, outline and text style of shapes and text boxes in the Syncfusion React Spreadsheet component.
 control: Spreadsheet
 platform: document-processing
 documentation: ug
@@ -9,31 +9,33 @@ documentation: ug
 
 # Format Shapes in React Spreadsheet
 
-Select a shape to open the **Shape Format** tab. The tab provides **Shape Styles**, **Shape Fill** and **Shape Outline** options, and the **Format Shape** pane.
-
-## Fill color
-
-Select a shape and choose a color from **Shape Fill**. The fill applies to the selected shape.
-
-## Outline
-
-Choose a color, width and dash type for the shape border from **Shape Outline**.
-
-## Format Shape pane
-
-The **Format Shape** pane shows the Fill and Line options for the selected shape. Use the **Shape Options** tab for fill and line settings, and the **Text Options** tab for text settings.
+Select a shape to show the **Shape Format** tab. The tab has **Shape Styles**, **Shape Fill**, and **Shape Outline** options.
 
 ![Shape Format tab and Format Shape pane in the Spreadsheet](../images/spreadsheet-shape-format-pane.png)
 
+## Format a shape in the UI
+
+* **Shape Fill**: Choose **No Fill** or **Solid Fill**, then pick a fill color.
+* **Shape Outline**: Choose **No Line** or **Solid Line**, then set the line color, width, and dash type.
+
+The **Format Shape** pane shows these options. It has two tabs: **Shape Options** for fill and line settings, and **Text Options** for text settings.
+
 ## Set the style in code
 
-Shape styles are defined in the `style` property of the shape model. The following properties are supported.
+Set the `style` property of a shape to define its appearance. The following `ShapeStyle` properties are available.
 
-| Property | Description |
-|---|---|
-| `backgroundColor` | Fill color of the shape. |
-| `outline` | Border, for example `2px solid #000000`. |
-| `color` | Text color. |
+| Property | Default | Description |
+|---|---|---|
+| `backgroundColor` | `#ffffff` | Fill color of the shape. Accepts any CSS color value. |
+| `outline` | `''` | Outline in the format `<width>px <style> <color>`, for example `2px dashed #000000`. |
+| `color` | `#000000` | Font color of the shape text. |
+| `fontFamily` | `Calibri` | Font family of the shape text. |
+| `fontSize` | `11pt` | Font size of the shape text. |
+| `fontWeight` | `normal` | Font weight of the shape text. |
+| `fontStyle` | `normal` | Font style of the shape text. |
+| `textDecoration` | `none` | Text decoration. Supported values are `none`, `underline`, `line-through`, and `underline line-through`. |
+
+The following example defines a shape with a fill, an outline, and bold text.
 
 ```ts
 const shape: ShapeModel = {
@@ -43,6 +45,14 @@ const shape: ShapeModel = {
   top: 50,
   width: 200,
   height: 120,
-  style: { backgroundColor: '#176481', outline: '2px solid #000000', color: '#FFFFFF' }
+  text: 'Status',
+  style: {
+    backgroundColor: '#176481',
+    outline: '2px dashed #000000',
+    color: '#FFFFFF',
+    fontWeight: 'bold'
+  }
 };
 ```
+
+Use `richText` to set different formatting for parts of the shape text.

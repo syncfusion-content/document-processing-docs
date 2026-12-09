@@ -18,14 +18,6 @@ function App(): React.ReactElement {
     spreadsheetRef.current?.insertShape([shape]);
   };
 
-  const selectShape = (): void => {
-    spreadsheetRef.current?.selectShape('shape-ellipse-1');
-  };
-
-  const deselectShape = (): void => {
-    spreadsheetRef.current?.deselectShape();
-  };
-
   const deleteShape = (): void => {
     spreadsheetRef.current?.deleteShape('shape-ellipse-1');
   };
@@ -33,8 +25,6 @@ function App(): React.ReactElement {
   return (
     <div>
       <button onClick={insertShape}>Insert Shape</button>
-      <button onClick={selectShape}>Select Shape</button>
-      <button onClick={deselectShape}>Deselect Shape</button>
       <button onClick={deleteShape}>Delete Shape</button>
       <SpreadsheetComponent ref={spreadsheetRef}></SpreadsheetComponent>
     </div>

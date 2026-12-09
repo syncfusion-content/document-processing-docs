@@ -9,12 +9,12 @@ documentation: ug
 
 # Text Boxes in React Spreadsheet
 
-A text box is a shape whose content is edited as text. It is inserted from the **Insert > Shapes > Basic Shapes** gallery, or by setting `isTextBox` to `true` on a shape defined in code.
+A text box is a shape whose content is edited as text. Insert one from the **Insert > Shapes > Basic Shapes** gallery. In code, create a shape and set `isTextBox` to `true`.
 
 ## Insert a text box
 
 1. Open the **Insert** tab and choose **Shapes**.
-2. Select **Text Box** from the **Basic Shapes** group.
+2. Select the text box entry in the **Basic Shapes** group.
 3. Click or drag on the worksheet to place the text box.
 
 ## Edit text in a text box
@@ -23,13 +23,13 @@ A text box is a shape whose content is edited as text. It is inserted from the *
 * **Double-click** any shape to start editing its text.
 * Press **Enter** to insert a line break inside the text box.
 * Press **Escape** to discard your changes and restore the previous text.
-* Click outside the text box (blur) to commit the text.
+* Click outside the text box to commit the text.
 
-While a shape is in text edit mode, keyboard shortcuts for the grid are not applied to the worksheet.
+While a shape is in text edit mode, the grid keyboard shortcuts do not apply.
 
-## Define a text box in code
+## Define a text box in the sheet model
 
-The following example adds a text box to the sheet model. It is rendered when the sheet loads.
+The following example adds a rounded rectangle and a text box to the sheet model. The `shapes` property of each sheet holds the shapes, and they are rendered when the sheet loads.
 
 {% tabs %}
 {% highlight js tabtitle="app.jsx" %}
@@ -44,4 +44,4 @@ The following example adds a text box to the sheet model. It is rendered when th
 
 ## Limitations
 
-* Text boxes are not included in the client-side XLSX export. Use server-side save to keep them.
+* Text boxes are not included in the client-side XLSX export. Use server-side save to keep text boxes.
