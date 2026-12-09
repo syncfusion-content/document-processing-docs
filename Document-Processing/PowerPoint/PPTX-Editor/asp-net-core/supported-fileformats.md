@@ -17,7 +17,7 @@ The ASP.NET Core PPTX Editor supports opening, viewing, editing, printing, and e
 - **POTX** - PowerPoint Template
 - **POTM** - PowerPoint Macro-Enabled Template
 
-You can open files in any of these supported formats and perform presentation editing operations. The editor also allows you to print presentations and export them in any of the supported formats. For example, you can open a .pptx file and export it as .pptx, .pptm, .potx, or .potm based on your requirements.
+You can open files in any of these supported formats and perform presentation editing operations. The editor also allows you to print presentations and export them in any of the supported formats. For example, you can open a `.pptx` file and export it as `.pptx`, `.pptm`, `.potx`, or `.potm` based on your requirements.
 
 | Format | Description |
 |----------|-------------|
@@ -25,3 +25,5 @@ You can open files in any of these supported formats and perform presentation ed
 | PPTM | PowerPoint Macro-Enabled Presentation |
 | POTX | PowerPoint Template |
 | POTM | PowerPoint Macro-Enabled Template |
+
+> **Note:** The ASP.NET Core PPTX Editor supports opening, editing, printing, and exporting presentations in `.pptx`, `.pptm`, `.potx`, and `.potm` formats.
