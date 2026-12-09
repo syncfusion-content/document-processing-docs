@@ -5,7 +5,7 @@ description: Learn how to enable or disable the thumbnail panel and set its size
 platform: document-processing
 control: Thumbnails
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Thumbnails in Angular PPTX Editor
@@ -36,19 +36,10 @@ import { PptxEditorModule, ThumbnailViewService, ToolbarService } from '@syncfus
 export class App { }
 {% endhighlight %}
 {% highlight html tabtitle="app.html" %}
-<ejs-pptxeditor id="pptx-editor" [enableThumbnail]="true" [thumbnailPanelVisible]="true" [enableToolbar]="true"></ejs-pptxeditor>
+<ejs-pptxeditor id="pptx-editor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" [enableThumbnail]="true" [thumbnailPanelVisible]="true" [enableToolbar]="true"></ejs-pptxeditor>
 {% endhighlight %}
 {% highlight css tabtitle="styles.css" %}
-@import '../node_modules/@syncfusion/ej2-base/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-buttons/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-popups/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-splitbuttons/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-inputs/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-lists/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-navigations/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-dropdowns/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-ribbon/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-angular-pptxeditor/styles/material3.css';
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 {% endhighlight %}
 {% endtabs %}
 
@@ -78,18 +69,9 @@ import { PptxEditorModule, ThumbnailViewService } from '@syncfusion/ej2-angular-
 export class App { }
 {% endhighlight %}
 {% highlight html tabtitle="app.html" %}
-<ejs-pptxeditor id="pptx-editor" [enableThumbnail]="true" [thumbnailPanelWidth]="100"></ejs-pptxeditor>
+<ejs-pptxeditor id="pptx-editor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" [enableThumbnail]="true" [thumbnailPanelWidth]="100"></ejs-pptxeditor>
 {% endhighlight %}
 {% highlight css tabtitle="styles.css" %}
-@import '../node_modules/@syncfusion/ej2-base/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-buttons/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-popups/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-splitbuttons/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-inputs/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-lists/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-navigations/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-dropdowns/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-ribbon/styles/material3.css';
-@import '../node_modules/@syncfusion/ej2-angular-pptxeditor/styles/material3.css';
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 {% endhighlight %}
 {% endtabs %}

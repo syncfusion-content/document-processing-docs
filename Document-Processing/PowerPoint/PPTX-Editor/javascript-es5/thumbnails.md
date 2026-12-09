@@ -5,7 +5,7 @@ description: Learn how to enable or disable the thumbnail panel and set its size
 platform: document-processing
 control: Thumbnails
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Thumbnails in JavaScript PPTX Editor
@@ -21,18 +21,30 @@ Inject `ThumbnailView` and set `enableThumbnail` to show the panel. The default 
 The View tab Show group also has a Thumbnails toggle. That item needs the `Toolbar` module and `enableToolbar`.
 
 ```html
-<div id="pptx-editor"></div>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Syncfusion JavaScript PPTX Editor</title>
+    <!-- Add your style references here -->
+</head>
+<body>
+    <!-- Element that renders the PPTX Editor -->
+    <div id='pptxEditor'></div>
+    <script src="index.js" type="text/javascript"></script>
+</body>
+</html>
 ```
 
 ```js
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.ThumbnailView, ej.pptxeditor.Toolbar);
 
 var pptxEditor = new ej.pptxeditor.PptxEditor({
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
     enableThumbnail: true,
     thumbnailPanelVisible: true,
     enableToolbar: true
 });
-pptxEditor.appendTo('#pptx-editor');
+pptxEditor.appendTo('#pptxEditor');
 ```
 
 To turn the feature off, set `enableThumbnail` to `false` and do not inject `ThumbnailView`. Without the module, the thumbnail panel is not available.
@@ -46,15 +58,27 @@ The resize handle on the panel edge changes the same width. Arrow keys on the ha
 The thumbnail list scrolls vertically when the slides do not fit in the panel. The scrollbar is part of the list. It is not a separate module, and there is no property to show or hide it. Widening the panel makes each preview larger. The preview height follows the slide aspect ratio.
 
 ```html
-<div id="pptx-editor"></div>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Syncfusion JavaScript PPTX Editor</title>
+    <!-- Add your style references here -->
+</head>
+<body>
+    <!-- Element that renders the PPTX Editor -->
+    <div id='pptxEditor'></div>
+    <script src="index.js" type="text/javascript"></script>
+</body>
+</html>
 ```
 
 ```js
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.ThumbnailView);
 
 var pptxEditor = new ej.pptxeditor.PptxEditor({
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
     enableThumbnail: true,
     thumbnailPanelWidth: 200
 });
-pptxEditor.appendTo('#pptx-editor');
+pptxEditor.appendTo('#pptxEditor');
 ```

@@ -5,7 +5,7 @@ description: Learn how to enable or disable the thumbnail panel and set its size
 platform: document-processing
 control: Thumbnails
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Thumbnails in React PPTX Editor
@@ -32,6 +32,7 @@ function Default() {
             <div className="control-section">
                 <PptxEditorComponent
                     id="pptx-editor"
+                    documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
                     enableThumbnail={true}
                     thumbnailPanelVisible={true}
                     enableToolbar={true}>
@@ -56,6 +57,7 @@ function Default() {
             <div className="control-section">
                 <PptxEditorComponent
                     id="pptx-editor"
+                    documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
                     enableThumbnail={true}
                     thumbnailPanelVisible={true}
                     enableToolbar={true}>
@@ -114,6 +116,7 @@ function Default() {
             <div className="control-section">
                 <PptxEditorComponent
                     id="pptx-editor"
+                    documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
                     enableThumbnail={true}
                     thumbnailPanelWidth={200}>
                     <Inject services={[ThumbnailView]} />
@@ -137,6 +140,7 @@ function Default() {
             <div className="control-section">
                 <PptxEditorComponent
                     id="pptx-editor"
+                    documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
                     enableThumbnail={true}
                     thumbnailPanelWidth={200}>
                     <Inject services={[ThumbnailView]} />

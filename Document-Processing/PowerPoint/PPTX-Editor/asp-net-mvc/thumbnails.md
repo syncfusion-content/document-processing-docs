@@ -5,7 +5,7 @@ description: Learn how to enable or disable the thumbnail panel and set its size
 platform: document-processing
 control: Thumbnails
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Thumbnails in ASP.NET MVC PPTX Editor
@@ -21,7 +21,7 @@ Inject `ThumbnailView` and set `enableThumbnail` to show the panel. The default 
 The View tab Show group also has a Thumbnails toggle. That item needs the `Toolbar` module and `enableToolbar`.
 
 ```cshtml
-@Html.EJS().PptxEditor("pptxeditor").EnableThumbnail(true).ThumbnailPanelVisible(true).EnableToolbar(true).Render()
+@Html.EJS().PptxEditor("pptxeditor").DocumentPath("https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx").EnableThumbnail(true).ThumbnailPanelVisible(true).EnableToolbar(true).Render()
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.ThumbnailView, ej.pptxeditor.Toolbar);
@@ -39,7 +39,7 @@ The resize handle on the panel edge changes the same width. Arrow keys on the ha
 The thumbnail list scrolls vertically when the slides do not fit in the panel. The scrollbar is part of the list. It is not a separate module, and there is no property to show or hide it. Widening the panel makes each preview larger. The preview height follows the slide aspect ratio.
 
 ```cshtml
-@Html.EJS().PptxEditor("pptxeditor").EnableThumbnail(true).ThumbnailPanelWidth(200).Render()
+@Html.EJS().PptxEditor("pptxeditor").DocumentPath("https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx").EnableThumbnail(true).ThumbnailPanelWidth(200).Render()
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.ThumbnailView);

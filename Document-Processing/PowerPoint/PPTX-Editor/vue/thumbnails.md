@@ -5,7 +5,7 @@ description: Learn how to enable or disable the thumbnail panel and set its size
 platform: document-processing
 control: Thumbnails
 documentation: ug
-domainurl:
+domainurl: ##DomainURL##
 ---
 
 # Thumbnails in Vue PPTX Editor
@@ -25,6 +25,7 @@ The View tab Show group also has a Thumbnails toggle. That item needs the `Toolb
 <template>
   <div class="control-section">
     <ejs-pptxeditor
+      documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
       :enableThumbnail="true"
       :thumbnailPanelVisible="true"
       :enableToolbar="true">
@@ -50,6 +51,7 @@ provide('pptxeditor', [ThumbnailView, Toolbar]);
 <template>
   <div class="control-section">
     <ejs-pptxeditor
+      documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
       :enableThumbnail="true"
       :thumbnailPanelVisible="true"
       :enableToolbar="true">
@@ -94,6 +96,7 @@ The thumbnail list scrolls vertically when the slides do not fit in the panel. T
 <template>
   <div class="control-section">
     <ejs-pptxeditor
+      documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
       :enableThumbnail="true"
       :thumbnailPanelWidth="200">
     </ejs-pptxeditor>
@@ -117,6 +120,7 @@ provide('pptxeditor', [ThumbnailView]);
 <template>
   <div class="control-section">
     <ejs-pptxeditor
+      documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
       :enableThumbnail="true"
       :thumbnailPanelWidth="200">
     </ejs-pptxeditor>
