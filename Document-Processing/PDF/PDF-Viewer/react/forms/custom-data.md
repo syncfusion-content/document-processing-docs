@@ -240,7 +240,7 @@ root.render(<App />);
 - [Form Designer overview](./overview)
 - [Form Designer Toolbar](../toolbar-customization/form-designer-toolbar)
 - [Create form fields](./manage-form-fields/create-form-fields)
-- [Group form fields](../group-form-fields)
+- [Group form fields](./group-form-fields)
 - [Form flags](./form-constrain)
 - [Form validation](./form-validation)
 - [Form fields API](./form-fields-api)
