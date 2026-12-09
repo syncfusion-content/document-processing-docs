@@ -96,4 +96,3 @@ N> The Import Document button is not built in, so it is not disabled by [CanImpo
 - Reorder pages
 - Extract pages
 - Programmatic support for Organize Pages
-</content>

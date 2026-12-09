@@ -93,4 +93,3 @@ async void SaveAsButtonClicked(object sender, EventArgs e)
 - [Save a Document](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/save-a-document)
 - Import pages
 - Extract pages
-</content>

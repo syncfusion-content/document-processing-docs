@@ -79,4 +79,3 @@ N> The Extract Pages button is not built in, so it is not disabled by [CanExtrac
 - Import pages
 - Save organized pages
 - Programmatic support for Organize Pages
-</content>
