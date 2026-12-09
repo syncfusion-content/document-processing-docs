@@ -1,6 +1,6 @@
 ---
 title: Digital signature in .NET Word library | Syncfusion
-description: Learn how to add, sign, validate, inspect, and remove digital signatures and signature lines in Word documents using the Syncfusion .NET Word library (DocIO).
+description: Learn how to add, validate, and remove digital signatures and signature lines in a Word document using the .NET Word library.
 platform: document-processing
 control: DocIO
 documentation: UG
@@ -11,7 +11,7 @@ A digital signature in a Word document is a cryptographic seal that validates th
 
 N> DocIO supports digital signature only in DOCX format documents.
 
-## Add Invisible Digital Signature
+## Add Digital Signature (Invisible Signature)
 
 The following code example illustrates how to add an invisible digital signature to a Word document. The signature is embedded within the document without any visible indicator on the page.
 
@@ -126,7 +126,7 @@ You can download a complete working sample from [GitHub](https://github.com/Sync
 
 A signature line is a placeholder that lets signers add their visible signature to the document. The following code example illustrates how to insert a signature line into a Word document with signer information such as name, title, instructions, and email.
 
-N> A signature line itself is not signed. You must [sign the signature line](#sign-a-signature-line) to apply a visible signature.
+N> A signature line itself is not signed. You must [sign the signature line](#sign-signature-line-visible-signature) to apply a visible signature.
 
 {% tabs %}
 
@@ -233,7 +233,7 @@ document.Close()
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/DocIO-Examples/tree/main/Digital-Signature/Insert-signature-line/.NET).
 
-## Sign a Signature Line
+## Sign Signature Line (Visible Signature)
 
 The following code example illustrates how to sign a signature line by supplying a custom signature image (for example, a scanned signature or handwritten PNG).  It binds the new signature to the signature line by setting `SignatureSettings.SignatureLineId` to the id of the target signature line.
 
@@ -642,7 +642,7 @@ End Using
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/DocIO-Examples/tree/main/Digital-Signature/Sign-multiple-signature-lines/.NET).
 
-## Specify Digital Signature Standard
+## Specify the Digital Signature Standard
 
 The following code example illustrates how to set the XmlDSig level for a digital signature in a Word document.
 Use `XmlDsigLevel.XmlDsig` for a standard XMLDSig signature or `XmlDsigLevel.XAdEsEpes` for an XAdES-EPES signature with an explicit signature policy.
