@@ -10,17 +10,23 @@ keywords: .net maui pdf viewer, .net maui view pdf, pdf viewer in .net maui, .ne
 
 # Rotate Pages in .NET MAUI PDF Viewer
 
-Rotate pages that were scanned sideways or saved in the wrong orientation. In the Organize Pages view, each rotate action turns the selected pages a quarter turn, so you can correct a page with one or more clicks. In code, you can set pages to an exact angle. The rotation is applied to the document when you save.
+Rotate pages that were scanned sideways or saved in the wrong orientation. In the Organize Pages view, each rotate button turns the selected pages a quarter turn, so you can correct a page with one or more clicks. In code, you can set pages to an exact angle. The rotation is applied to the document when you save.
 
 ## Rotate pages in the view
 
-1. Select the pages to rotate.
-2. Choose **Rotate Left** to turn them a quarter turn counterclockwise, or **Rotate Right** to turn them a quarter turn clockwise.
-3. Check the thumbnails. Choose the button again to turn the pages further.
+To rotate one or more pages, follow these steps.
+
+1. Select the pages to rotate. Tap or click their checkboxes, or select **Select All**.
+2. Choose **Rotate Left** to turn the selected pages a quarter turn counterclockwise, or **Rotate Right** to turn them a quarter turn clockwise. Both buttons are in the toolbar.
+3. Check the thumbnails. The rotated pages show their new orientation. Choose the button again to turn the pages further.
+
+![Rotate the selected pages in the Organize Pages view](Images/Organize-Pages/rotate-pages.png)
 
 Each click turns every selected page by 90 degrees from its current rotation. Two clicks turn a page 180 degrees, and four clicks return it to its starting position. Pages that already have different rotations each move by one quarter turn from their own angle.
 
-Each thumbnail also has its own **Rotate left** and **Rotate right** controls, which rotate only that page.
+To rotate a single page, use the **Rotate left** and **Rotate right** controls on its card. On Android and iOS, press and hold the thumbnail to show them.
+
+You can undo a rotation with **Undo** in the toolbar. See Undo and redo pages.
 
 ## Set an exact angle in code
 
@@ -61,9 +67,7 @@ The `PageRotation` enumeration defines the following values.
 </tr>
 </table>
 
-Rotations are part of the page changes, so **Undo** reverses a rotation made in the view.
-
-N> When [CanRotate](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html) is `false`, the rotate buttons are disabled in the Organize Pages view.
+N> When [CanRotate](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html) is `false`, the rotate buttons are disabled in the Organize Pages view, and calling `RotatePagesAsync` throws an `InvalidOperationException`.
 
 ## See Also
 

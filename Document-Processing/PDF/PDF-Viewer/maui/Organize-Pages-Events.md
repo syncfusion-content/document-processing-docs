@@ -22,12 +22,6 @@ void SubscribeToPagesModified()
 {
     PdfViewer.PageOrganizer.PagesModified += OnPagesModified;
 }
-
-private void OnPagesModified(object? sender, PagesModifiedEventArgs e)
-{
-    // Respond to the change, for example by updating a page count label.
-    System.Diagnostics.Debug.WriteLine($"Operation: {e.OperationType}");
-}
 {% endhighlight %}
 {% endtabs %}
 

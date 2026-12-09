@@ -43,6 +43,7 @@ To read the selected pages, call [GetSelectedPageIndexes](https://help.syncfusio
 void ShowSelectedPages()
 {
     int[] selectedPages = PdfViewer.PageOrganizer.GetSelectedPageIndexes();
+    System.Diagnostics.Debug.WriteLine($"Selected pages: {string.Join(", ", selectedPages)}");
 }
 {% endhighlight %}
 {% endtabs %}

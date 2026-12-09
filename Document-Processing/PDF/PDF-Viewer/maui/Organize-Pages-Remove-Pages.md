@@ -14,11 +14,19 @@ Remove pages that are no longer needed before you share or save the document, su
 
 ## Remove pages in the view
 
+To remove pages, follow these steps.
+
 1. Select the pages to remove. To remove one page, use that page's own action instead.
 2. Choose **Delete** in the toolbar, or choose **Delete page** in the page's actions.
-3. The pages are removed from the thumbnails. Choose **Undo** to restore them.
+3. The pages are removed from the thumbnail grid, and the page count in the footer decreases. Choose **Undo** to restore them.
+
+![Remove the selected pages in the Organize Pages view](Images/Organize-Pages/remove-pages.png)
 
 A document must keep at least one page. If the removal would delete every page, the operation fails and no pages are removed.
+
+## Restore removed pages
+
+A removal is part of the page history. Choose **Undo** to restore the removed pages, and **Redo** to remove them again. See Undo and redo pages.
 
 ## Remove pages in code
 
@@ -34,9 +42,7 @@ async void DeletePagesButtonClicked(object sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-Indexes that are outside the document are ignored, and a repeated index is removed once.
-
-N> When [CanDelete](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html) is `false`, the delete controls are disabled in the Organize Pages view.
+N> When [CanDelete](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html) is `false`, the delete controls are disabled in the Organize Pages view, and calling `DeletePagesAsync` throws an `InvalidOperationException`.
 
 ## See Also
 

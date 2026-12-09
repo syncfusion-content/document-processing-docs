@@ -10,15 +10,17 @@ keywords: .net maui pdf viewer, .net maui view pdf, pdf viewer in .net maui, .ne
 
 # Insert Blank Pages in .NET MAUI PDF Viewer
 
-Insert blank pages to leave room for notes, a signature, or new content. A blank page has no content and starts with no rotation. You can insert one before or after any page in the Organize Pages view, or insert several blank pages at once in code.
+Insert blank pages to leave room for notes, a signature, or new content. A blank page has no content and starts with no rotation. You can insert a blank page before or after any page in the Organize Pages view, or insert several blank pages at once in code.
 
 ## Insert a blank page in the view
 
-1. Find the page that the blank page should be next to.
-2. Choose **Insert before** to place the blank page in front of that page, or **Insert after** to place it after that page.
-3. The blank page appears at that position, and the pages after it move along.
+To insert a blank page next to a page, follow these steps.
 
-On Android and iOS, press and hold a page thumbnail. The **Insert before** and **Insert after** controls appear on either side of the page.
+1. Open the Organize Pages view and point to the thumbnail of the page that the blank page should be next to. On desktop, the page actions appear on the card. On Android and iOS, press and hold the thumbnail.
+2. Select **Insert before** to place the blank page in front of that page, or **Insert after** to place it after that page.
+3. The blank page appears at that position, and the pages after it move along. The page count in the footer increases.
+
+![Insert a blank page in the Organize Pages view](Images/Organize-Pages/insert-blank-pages.png)
 
 ## Insert blank pages in code
 
@@ -40,9 +42,9 @@ async void InsertBlankPagesButtonClicked(object sender, EventArgs e)
 
 ## After you insert a blank page
 
-A blank page behaves like any other page. You can reorder it, duplicate it, or remove it before you save. **Undo** reverses the insert.
+A blank page behaves like any other page. You can reorder it, duplicate it, or remove it before you save. Choose **Undo** to reverse the insertion.
 
-N> When [CanInsert](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html) is `false`, the insert controls are disabled in the Organize Pages view.
+N> When [CanInsert](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html) is `false`, the insert controls are disabled in the Organize Pages view, and calling `InsertBlankPagesAsync` throws an `InvalidOperationException`.
 
 ## See Also
 

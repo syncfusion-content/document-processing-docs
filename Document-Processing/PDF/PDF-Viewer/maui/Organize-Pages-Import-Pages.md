@@ -10,21 +10,58 @@ keywords: .net maui pdf viewer, .net maui view pdf, pdf viewer in .net maui, .ne
 
 # Import Pages in .NET MAUI PDF Viewer
 
-Import pages from another PDF to combine several files before you save the result. For example, add the signature pages from a second file to the end of a contract. Imported pages appear as thumbnails in the Organize Pages view, so you can reorder, rotate, or remove them like any other page before you save.
+Import pages from another PDF to combine several files before you save the result. For example, you can add the signature pages from a second file to the end of a contract. Imported pages appear as thumbnails in the Organize Pages view, so you can reorder, rotate, or remove them like any other page before you save.
+
+## Import Document is a custom toolbar button
+
+The **Import Document** button in the Organize Pages toolbar is a custom toolbar item. The built-in Organize Pages toolbar has no import button, so your app adds one, chooses the PDF file, and passes the file to the [InsertPagesAsync](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html) method. You decide the button's label and icon.
+
+Add the button after the viewer is initialized, for example in the `DocumentLoaded` handler, as described in [Customize the Toolbar](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar-customization). On desktop, add the button to the `PageOrganizerCommandToolbar`. On Android and iOS, add it to the `PageOrganizerMobileCommandToolbar`.
+
+{% tabs %}
+{% highlight C# %}
+void AddImportDocumentButton()
+{
+    Button importButton = new Button
+    {
+        Text = "Import Document"
+    };
+    importButton.Clicked += ImportDocumentButtonClicked;
+
+    PdfViewer.Toolbars?.GetByName("PageOrganizerCommandToolbar")?.Items?.Add(
+        new Syncfusion.Maui.PdfViewer.ToolbarItem(importButton, "ImportDocument"));
+}
+
+async void ImportDocumentButtonClicked(object sender, EventArgs e)
+{
+    FileResult? file = await FilePicker.Default.PickAsync(new PickOptions { PickerTitle = "Select a PDF to import" });
+    if (file == null)
+        return;
+
+    using Stream source = await file.OpenReadAsync();
+    await PdfViewer.PageOrganizer.InsertPagesAsync(PdfViewer.PageCount, source);
+}
+{% endhighlight %}
+{% endtabs %}
 
 ## Import pages in the view
 
+To import pages from a PDF file, follow these steps.
+
 1. Open the Organize Pages view.
-2. Choose **Import** in the toolbar, and select the PDF file that contains the pages you want.
-3. The pages from that file are added to the document and appear as thumbnails.
-4. Organize the imported pages as needed, then choose **Save** to apply the changes.
+2. Choose **Import Document** in the toolbar, and select the PDF file that contains the pages you want.
+3. The pages from that file are added to the document and appear as thumbnails in the grid.
+4. Organize the imported pages as needed. Use **Reorder pages** to move them, and **Undo** to reverse the import.
+5. Choose **Save** to apply the changes to the open document. To generate a new PDF instead, use the Save As button described in Save organized pages.
+
+![Import pages from another PDF in the Organize Pages view](Images/Organize-Pages/import-pages.gif)
 
 ## Import pages in code
 
 To import pages in code, call [InsertPagesAsync](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html). The method takes the following arguments:
 
-* `insertIndex`: the zero-based position where the first imported page is inserted.
-* `pdfStream`: a stream that contains the source PDF. You keep ownership of the stream, so dispose it when you are done.
+* `insertIndex`: the zero-based position where the first imported page is inserted. It cannot be greater than the page count, so pass `PdfViewer.PageCount` to add the pages at the end.
+* `pdfStream`: a stream that contains the source PDF.
 * `password`: optional. Pass the password if the source PDF is protected.
 
 {% tabs %}
@@ -49,15 +86,13 @@ async void ImportProtectedPagesButtonClicked(object sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-## When an import fails
+If the source PDF cannot be opened, the import fails with the following message: "Unable to open the source PDF for import. The file may be corrupt or require a password."
 
-If the source PDF cannot be opened, the import fails with the message "Unable to open the source PDF for import. The file may be corrupt or require a password." Check that the file is a valid PDF, and pass its password if it is protected.
-
-N> When [CanImport](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html) is `false`, the import controls are disabled in the Organize Pages view.
+N> The Import Document button is not built in, so it is not disabled by [CanImport](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html). When `CanImport` is `false`, calling `InsertPagesAsync` throws an `InvalidOperationException`. Hide or disable your Import Document button in that case.
 
 ## See Also
 
 - Organize Pages in .NET MAUI PDF Viewer
-- Extract pages
 - Reorder pages
+- Extract pages
 - Programmatic support for Organize Pages

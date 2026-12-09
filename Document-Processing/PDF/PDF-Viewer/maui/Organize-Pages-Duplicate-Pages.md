@@ -10,13 +10,17 @@ keywords: .net maui pdf viewer, .net maui view pdf, pdf viewer in .net maui, .ne
 
 # Duplicate Pages in .NET MAUI PDF Viewer
 
-Duplicate pages to reuse their content elsewhere in the same document, such as a repeated form page or a template. Each copy keeps the content and annotations of its original, so you do not have to rebuild the page.
+Duplicate pages to reuse their content elsewhere in the same document, such as a repeated form page or a template. Each copy has the same content as its original, so you do not have to rebuild the page.
 
 ## Duplicate pages in the view
 
-1. Select the pages to duplicate. To duplicate one page, you can skip the selection and use that page's own action.
+To duplicate pages, follow these steps.
+
+1. Select the pages to duplicate. To duplicate a single page, you can use that page's own action instead.
 2. Choose **Duplicate** in the toolbar, or choose **Duplicate page** in the page's actions.
-3. Each copy appears immediately after its original page.
+3. Each copy appears immediately after its original page, and the page count in the footer increases.
+
+![Duplicate the selected pages in the Organize Pages view](Images/Organize-Pages/duplicate-pages.png)
 
 When several pages are selected, every selected page is copied in page order. For example, if pages 1 and 2 are selected, the result is 1, copy of 1, 2, copy of 2.
 
@@ -34,7 +38,7 @@ async void DuplicatePagesButtonClicked(object sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-N> When [CanDuplicate](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html) is `false`, the duplicate controls are disabled in the Organize Pages view.
+N> When [CanDuplicate](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html) is `false`, the duplicate controls are disabled in the Organize Pages view, and calling `DuplicatePagesAsync` throws an `InvalidOperationException`.
 
 ## See Also
 
