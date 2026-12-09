@@ -85,8 +85,3 @@ richText: [
 ```
 
 When `richText` is set, it is shown instead of the plain `text` value. Use the same text in both properties so that the shape content stays consistent.
-
-## Limitations
-
-* The **Shape Styles** presets are available only in the UI. Set `style` in code to apply the same look.
-* Rotating a shape from the UI is not supported in this release.

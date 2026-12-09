@@ -50,7 +50,7 @@ Each shape is a `ShapeModel` object. The following table lists the properties an
 | `isTextBox` | `boolean` | `false` | Set to `true` to make the shape a text box. See [Text boxes](./text-boxes). |
 | `style` | `ShapeStyleModel` | `{}` | The appearance of the shape. See [Format shapes](./format-shapes). |
 | `richText` | `RichTextModel[]` | `[]` | Text segments with their own style. See [Format shapes](./format-shapes#format-parts-of-the-text-with-rich-text). |
-| `rotation` | `number` | `0` | The rotation angle in degrees. The UI does not offer rotation in this release. |
+| `rotation` | `number` | `0` | The rotation angle in degrees, applied when the shape is rendered. Rotation can be set only in code. |
 
 ## Define shapes in the sheet model
 
@@ -90,8 +90,3 @@ The following example builds a launch dashboard with shapes and cell formatting.
 {% previewsample "/document-processing/code-snippet/spreadsheet/react/shapes-cs1" %}
 
 The example also uses these cell features: `cellFormat` for cell styles, `setBorder` for borders, and formulas such as `=TODAY()+30`. These features are not part of the shape API.
-
-## Limitations
-
-* Rotating a shape from the UI is not supported in this release.
-* Set the `isTextBox` flag for text boxes. Do not set `type` to `TextBox`.

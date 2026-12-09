@@ -67,7 +67,3 @@ To delete a shape in code, call the [deleteShape](https://ej2.syncfusion.com/rea
 * Applying a shape style
 * Changing the fill and outline
 * Editing the shape text and text formatting
-
-## Limitations
-
-* Rotating a shape from the UI is not supported in this release. See [Shapes in React Spreadsheet](./overview).

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Shapes in React Spreadsheet | Syncfusion
-description: Learn how shapes and text boxes work in the Syncfusion React Spreadsheet, which shape types are supported, and how to enable, insert, format, and manage them.
+description: Learn about shapes and text boxes in the Syncfusion React Spreadsheet component, including supported shape types, shape behavior, and the operations available for shapes.
 control: Spreadsheet
 platform: document-processing
 documentation: ug
@@ -9,23 +9,19 @@ documentation: ug
 
 # Shapes in React Spreadsheet
 
-Shapes are drawn objects that sit on top of the worksheet grid. Users add them to a sheet to show callouts, labels, status boxes, and diagrams. A shape has its own position, size, text, and style. It does not hold a cell value, so changing a shape does not change the data in any cell.
+## Understanding Shapes
 
-A text box is a shape whose text can be edited directly on the sheet. In the sheet model, a text box is a shape with `isTextBox` set to `true`.
+The [React Spreadsheet Editor](https://www.syncfusion.com/spreadsheet-editor-sdk/react-spreadsheet-editor) component supports shapes, which are drawn objects placed over the worksheet grid. Use shapes to add callouts, labels, status boxes, and simple diagrams next to your data.
+
+A shape has its own position, size, text, and style. It does not hold a cell value, so changing a shape does not change the data in any cell.
+
+A text box is a shape whose text you can edit directly on the sheet.
 
 ![Shapes and a text box in React Spreadsheet](../images/spreadsheet-shapes-and-text-box.png)
 
-## What you can do
+## Supported Shape Types
 
-* [Insert shapes](./insert-shapes) from the **Insert > Shapes** gallery by clicking or dragging on the worksheet.
-* [Work with text boxes](./text-boxes) to add and edit text on the sheet.
-* [Select, move, resize, and delete shapes](./select-move-and-delete-shapes), and use cut, copy, and paste.
-* [Format shapes](./format-shapes) with fill, outline, and text settings.
-* [Manage shapes in code](./programmatic-shape-operations) with the `insertShape` and `deleteShape` methods, and define shapes in the sheet model.
-
-## Supported shape types
-
-The **Shapes** gallery groups the shapes by category. Set the `type` property of a shape to one of the values below.
+The **Shapes** gallery in the **Insert** tab groups the shapes by category. Set the `type` property of a shape to one of the following values.
 
 | Gallery group | Shape type values |
 |---|---|
@@ -36,46 +32,43 @@ The **Shapes** gallery groups the shapes by category. Set the `type` property of
 | Stars | `Star4`, `Star5`, `Star6`, `Star7`, `Star8`, `Star10`, `Star12`, `Star16`, `Star24`, `Star32` |
 | Flowchart | `FlowChartProcess`, `FlowChartAlternateProcess`, `FlowChartDecision`, `FlowChartInputOutput`, `FlowChartTerminator`, `FlowChartConnector`, `FlowChartOffpageConnector`, `FlowChartDelay` |
 
-A text box uses the type `Rect` with `isTextBox` set to `true`. The Basic Shapes group in the gallery lists the text box, but do not use `TextBox` as a `type` value in code. See [Text boxes](./text-boxes).
+A text box uses the type `Rect` with `isTextBox` set to `true`. See [Text Boxes](./text-boxes).
 
-The Callouts group in the gallery contains two wedge callouts. This guide does not cover them. Use the callout types in the table above, such as `RightArrowCallout`, when you need a callout.
+## Shape Behavior
 
-## Enable or disable shapes
-
-Shapes are enabled by default. Set the [allowShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#allowshape) property to `false` to turn off shape support. When `allowShape` is `false`, the **Shapes** gallery is not available.
+Shapes are enabled by default. The [allowShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#allowshape) property controls shape support. Set it to `false` to hide the **Shapes** gallery.
 
 ```jsx
 <SpreadsheetComponent allowShape={false}></SpreadsheetComponent>
 ```
 
-## Frequently asked questions
+Each sheet stores its shapes in the `shapes` collection. Shapes you insert from the UI and shapes you define in code are both stored there.
 
-**Does a shape change cell values?**
-No. A shape is an object over the grid. Cell values, formulas, and formats stay the same when you add, move, or change a shape.
+Shapes stay in place when cell values change. Select a shape to move it, resize it, or format it without changing the data under it.
 
-**Where are shapes stored?**
-Each sheet has a `shapes` collection. The shapes you add in the UI and the shapes you define in code are both stored there.
+## Overview of Shape Operations
 
-**Can I save shapes to an Excel file?**
-Yes. Server-side save writes shapes and text boxes to the Excel file. Client-side save writes shapes that have a supported type, but it does not write the text box flag. For text boxes, use server-side save. See [Save Excel files](../save-excel-files).
+The React Spreadsheet component provides the following operations for shapes. Each link opens the page that explains the operation.
 
-**Can users rotate a shape?**
-No. The `rotation` property is part of the shape model, but rotating a shape from the UI is not supported in this release.
+- **[Insert Shapes](./insert-shapes)**: Add a shape from the gallery by clicking or dragging on the worksheet.
+- **[Text Boxes](./text-boxes)**: Add a text box and edit its text on the sheet.
+- **[Select, Move, Resize and Delete Shapes](./select-move-and-delete-shapes)**: Select a shape, change its position and size, copy or cut it, and delete it.
+- **[Format Shapes](./format-shapes)**: Change the fill, outline, and text of a shape.
+- **[Programmatic Shape Operations](./programmatic-shape-operations)**: Insert and delete shapes in code, and define shapes in the sheet model.
 
-**Can I use a shape type that is not in the table?**
-Use only the values in the table. Shape types outside the table are not covered by this guide.
+## Limitations of Shapes
 
-## Limitations
+The following limitations apply to shapes:
 
-* Client-side save does not write the `isTextBox` flag. A text box saved this way becomes a plain shape. A text box inserted from the gallery is not written at all.
-* Rotating a shape from the UI is not supported in this release.
-* The gallery's wedge callouts are not covered by this guide.
+* You cannot rotate a shape in the UI. Set the `rotation` property in code to rotate a shape.
+* Client-side save does not write the text box flag. A text box defined in code is saved as a plain shape. A text box inserted from the gallery is not saved. Use server-side save to keep text boxes in the Excel file.
+* Only the shape types listed above are supported. The wedge callouts in the gallery's **Callouts** group are not covered by this guide.
 
 ## See Also
 
+* [Images and Illustrations](../images-and-illustrations/overview)
+* [Charts and Visualizations](../charts-and-visualizations/overview)
 * [Undo and Redo](../undo-redo)
 * [Context menu](../context-menu)
-* [Images and illustrations](../images-and-illustrations/overview)
-* [Charts and visualizations](../charts-and-visualizations/overview)
 * [Open Excel files](../open-excel-files)
 * [Save Excel files](../save-excel-files)
