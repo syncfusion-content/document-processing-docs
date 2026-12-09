@@ -18,6 +18,7 @@ You have the following options in Selection,
 * Cell selection
 * Row selection
 * Column selection
+* Select all
 
 ## Cell selection
 
@@ -28,10 +29,9 @@ Cell selection is used to select a single or multiple cells. It can be performed
 * Click on a cell to select it (or) use the `arrow` keys to navigate to it and select it.
 * To select a range, select a cell, then use the left mouse button to select and drag over to other cells (or) use the `Shift + arrow` keys to select the range.
 * To select non-adjacent cells and cell ranges, hold `Ctrl` and select the cells.
+* To select the current data region, based on the used range of the worksheet or the entire worksheet, use `Ctrl + A`.
 
 You can quickly locate and select specific cells or ranges by entering their names or cell references in the Name box, which is located to the left of the formula bar. You can also select named or unnamed cells or ranges by using the Go To (`Ctrl+G`) command.
-
-Press Ctrl + A to select the current region around the active cell. Press again to select the entire worksheet.
 
 ## Row selection
 
@@ -86,6 +86,28 @@ The following sample shows the column selection in the spreadsheet, here selecti
 {% endtabs %}
   
 {% previewsample "/document-processing/samples/spreadsheet/angular/selection-cs2" %}
+
+## Select all
+
+You can select the current data region, based on the used range of the worksheet or the entire worksheet in either of the following ways:
+
+* Press `Ctrl + A`.
+* Click the **Select All** button at the top-left corner of the worksheet, between the row and column headers.
+* You can also select the entire worksheet programmatically by calling the `selectRange` method with the full sheet range.
+
+{% tabs %}
+{% highlight ts tabtitle="app.ts" %}
+{% include code-snippet/spreadsheet/angular/selection-cs4/src/app.ts %}
+{% endhighlight %}
+
+{% highlight ts tabtitle="main.ts" %}
+{% include code-snippet/spreadsheet/angular/selection-cs4/src/main.ts %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "/document-processing/samples/spreadsheet/angular/selection-cs4" %}
+
+N>  Ctrl + A does not perform a worksheet selection when a cell is in edit mode, when focus is outside the worksheet grid, or when selectionSettings.mode is set to None.
 
 ## Get selected cell values
 
