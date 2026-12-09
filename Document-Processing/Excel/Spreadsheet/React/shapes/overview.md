@@ -13,7 +13,7 @@ The [React Spreadsheet Editor](https://www.syncfusion.com/spreadsheet-editor-sdk
 
 ## Supported shape types
 
-Users pick shapes from the **Insert > Shapes** gallery. The gallery groups shapes into Rectangles, Basic Shapes, Equation Shapes, Stars, Block Arrows, Callouts, Flowchart, and other categories.
+Users pick shapes from the **Insert > Shapes** gallery. The gallery groups shapes into Rectangles, Basic Shapes, Equation Shapes, Stars, Block Arrows, Callouts, Flowchart, and other categories. The gallery's callout entries (`WedgeRectCallout` and `WedgeRoundRectCallout`) are not in the approved `ShapeType` list, so this section does not cover them.
 
 Each shape has a `type` value from the `ShapeType` list, such as `Rect`, `RoundRect`, `Ellipse`, `Diamond`, or `RightArrow`. The list covers basic shapes, arrows, callouts, mathematical shapes, stars, and flowchart shapes.
 

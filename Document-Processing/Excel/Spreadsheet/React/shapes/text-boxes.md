@@ -9,7 +9,7 @@ documentation: ug
 
 # Text Boxes in React Spreadsheet
 
-A text box is a shape whose content is edited as text. Insert one from the **Insert > Shapes > Basic Shapes** gallery. In code, create a shape and set `isTextBox` to `true`.
+A text box is a shape whose content is edited as text. Insert one from the **Insert > Shapes > Basic Shapes** gallery. In code, create a shape with `type: 'Rect'` and set `isTextBox` to `true`. The `ShapeType` list does not include `TextBox`, so do not set `type` to `'TextBox'` in your code.
 
 ## Insert a text box
 
@@ -44,4 +44,4 @@ The following example adds a rounded rectangle and a text box to the sheet model
 
 ## Limitations
 
-* Text boxes are not included in the client-side XLSX export. Use server-side save to keep text boxes.
+* Client-side XLSX export does not write the `isTextBox` flag. A shape defined with `isTextBox` is exported as a plain shape. A text box inserted from the gallery (`type` `TextBox`) is left out of the export. Use server-side save to keep text boxes.

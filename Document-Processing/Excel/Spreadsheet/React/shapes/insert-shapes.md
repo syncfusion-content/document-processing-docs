@@ -9,7 +9,7 @@ documentation: ug
 
 # Insert Shapes in React Spreadsheet
 
-Users add a shape from the ribbon. Open the **Insert** tab, choose **Shapes**, and pick a shape from the gallery. The gallery is grouped into Rectangles, Basic Shapes, Equation Shapes, Stars, Block Arrows, Callouts, Flowchart, and other categories.
+Users add a shape from the ribbon. Open the **Insert** tab, choose **Shapes**, and pick a shape from the gallery. The gallery is grouped into Rectangles, Basic Shapes, Equation Shapes, Stars, Block Arrows, Callouts, Flowchart, and other categories. The gallery's callout entries (`WedgeRectCallout` and `WedgeRoundRectCallout`) are not in the approved `ShapeType` list, so this section does not cover them.
 
 ![Shapes gallery in the Insert tab of the Spreadsheet](../images/spreadsheet-shapes-gallery.png)
 
