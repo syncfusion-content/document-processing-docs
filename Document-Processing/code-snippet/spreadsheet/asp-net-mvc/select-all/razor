@@ -1,0 +1,25 @@
+@Html.EJS().Spreadsheet("spreadsheet").Created("createHandler").SelectionSettings(selectionSettings =>
+{
+   selectionSettings.Mode(SelectionMode.Multiple);
+}).Sheets(sheet =>
+    {
+        sheet.Ranges(ranges =>
+        {
+            ranges.DataSource((IEnumerable<object>)ViewBag.DefaultData).Add();
+
+}).Columns(column =>
+{
+    column.Width(130).Add();
+    column.Width(92).Add();
+    column.Width(96).Add();
+}).Add();
+}).Render()
+
+<script>
+    function createHandler() {
+        //Selects the entire worksheet using the full sheet range
+        var rowCount = this.getActiveSheet().rowCount;
+        var colCount = this.getActiveSheet().colCount;
+        this.selectRange(ej.spreadsheet.getRangeAddress([0, 0, rowCount - 1, colCount - 1]));
+    }
+</script>

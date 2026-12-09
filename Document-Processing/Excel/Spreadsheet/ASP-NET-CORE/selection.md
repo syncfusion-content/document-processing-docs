@@ -27,6 +27,7 @@ The Spreadsheet supports the following types of selection:
 * Cell selection
 * Row selection
 * Column selection
+* Select all
 
 ## Cell selection
 
@@ -37,10 +38,9 @@ You can select cells through the user interface in the following ways:
 * Click a cell or use the arrow keys to navigate to it.
 * To select a range, click a cell and drag across the required cells. Alternatively, hold `Shift` and use the arrow keys.
 * To select non-adjacent cells or ranges, hold `Ctrl` and click the required cells.
+* To select the current data region, based on the used range of the worksheet or the entire worksheet, use `Ctrl + A`.
 
 You can also enter a cell reference or range name in the **Name box**, located to the left of the formula bar. Alternatively, press `Ctrl + G` to open the **Go To** dialog and navigate to a named or unnamed cell range.
-
-Press `Ctrl + A` to select the current region around the active cell. Press it again to select the entire worksheet.
 
 ## Row selection
 
@@ -87,6 +87,27 @@ The following example demonstrates how to select the third column using the `sel
 {% include code-snippet/spreadsheet/asp-net-core/column-selection/selectionController.cs %}
 {% endhighlight %}
 {% endtabs %}
+
+## Select all
+
+You can select the current data region, based on the used range of the worksheet or the entire worksheet in either of the following ways:
+
+* Press `Ctrl + A`.
+* Click the **Select All** button at the top-left corner of the worksheet, between the row and column headers.
+* You can also select the entire worksheet programmatically by calling the `selectRange()` method with the full sheet range.
+
+The following example demonstrates how to select the entire worksheet using the `selectRange` method.
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/spreadsheet/asp-net-core/select-all/tagHelper %}
+{% endhighlight %}
+{% highlight c# tabtitle="SelectionController.cs" %}
+{% include code-snippet/spreadsheet/asp-net-core/select-all/selectionController.cs %}
+{% endhighlight %}
+{% endtabs %}
+
+N>  Ctrl + A does not perform a worksheet selection when a cell is in edit mode, when focus is outside the worksheet grid, or when selectionSettings.mode is set to None.
 
 ## Get selected cell values
 

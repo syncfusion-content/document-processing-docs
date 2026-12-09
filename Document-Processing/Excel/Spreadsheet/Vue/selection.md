@@ -18,6 +18,7 @@ You have the following options in Selection,
 * Cell selection
 * Row selection
 * Column selection
+* Select all
 
 ## Cell selection
 
@@ -28,10 +29,9 @@ Cell selection is used to select a single cell or a range of cells. It can be pe
 * Click on a cell to select it, or use the arrow keys to navigate to and select it.
 * To select a range, select a cell, then drag with the left mouse button over the range, or hold `Shift` and use the arrow keys.
 * To select non-adjacent cells and cell ranges, hold `Ctrl` and select each cell or range.
+* To select the current data region, based on the used range of the worksheet or the entire worksheet, use `Ctrl + A`.
 
 You can quickly locate and select specific cells or ranges by entering their names or cell references in the Name box, located to the left of the formula bar. You can also select named or unnamed cells or ranges using the Go To (`Ctrl+G`) command.
-
-Press Ctrl + A to select the current region around the active cell. Press again to select the entire worksheet.
 
 ## Row selection
 
@@ -84,6 +84,29 @@ The following sample shows column selection in the spreadsheet, selecting the 3r
 {% endtabs %}
         
 {% previewsample "/document-processing/code-snippet/spreadsheet/vue/selection-cs2" %}
+
+## Select all
+
+You can select the current data region, based on the used range of the worksheet or the entire worksheet in either of the following ways:
+
+* Press `Ctrl + A`.
+* Click the **Select All** button at the top-left corner of the worksheet, between the row and column headers.
+* You can also select the entire worksheet programmatically by calling the `selectRange` method with the full sheet range.
+
+The following sample selects the entire worksheet when it loads, using the `selectRange` method with the full sheet range.
+
+{% tabs %}
+{% highlight html tabtitle="Composition API (~/src/App.vue)" %}
+{% include code-snippet/spreadsheet/vue/selection-cs4/app-composition.vue %}
+{% endhighlight %}
+{% highlight html tabtitle="Options API (~/src/App.vue)" %}
+{% include code-snippet/spreadsheet/vue/selection-cs4/app.vue %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "/document-processing/code-snippet/spreadsheet/vue/selection-cs4" %}
+
+N>  Ctrl + A does not perform a worksheet selection when a cell is in edit mode, when focus is outside the worksheet grid, or when selectionSettings.mode is set to None.
 
 ## Get selected cell values
 
