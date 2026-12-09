@@ -15,6 +15,7 @@ To quickly get started with digitally signing a PDF document and validating sign
 The Syncfusion<sup>&reg;</sup> .NET PDF Library signs PDF documents, adds timestamps, keeps signatures verifiable over time, and validates signed documents.
 
 * **Sign** with PFX files, X509Certificate2, the Windows certificate store, or external signers such as HSMs, smart cards, USB tokens, and cloud key vaults. Signatures support RSA, DSA, and ECDSA keys, CMS and CAdES formats, and SHA-256, SHA-384, and SHA-512.
+* **Sign with post-quantum algorithms** (ML-DSA and composite ML-DSA) and validate them. See [Post-Quantum Cryptography (ML-DSA) and Composite ML-DSA Digital Signatures](#post-quantum-cryptography-ml-dsa-and-composite-ml-dsa-digital-signatures).
 * **Timestamp** signatures and documents with RFC 3161 timestamp authorities.
 * **Keep signatures verifiable** with long-term validation (PAdES B-LT) and archive timestamps (PAdES B-LTA).
 * **Validate** document integrity, certificate chains, timestamps, and revocation status, against your own trusted roots or the EU List of Trusted Lists.
@@ -26,7 +27,7 @@ Signing and validation run in managed .NET code on Windows, Linux, macOS, and Do
 * Install the [Syncfusion.Pdf.Net.Core](https://www.nuget.org/packages/Syncfusion.Pdf.Net.Core/) NuGet package for .NET (Core) projects, or [Syncfusion.Pdf.WinForms](https://www.nuget.org/packages/Syncfusion.Pdf.WinForms/) / [Syncfusion.Pdf.Wpf](https://www.nuget.org/packages/Syncfusion.Pdf.Wpf/) for Windows-specific projects. See [NuGet packages required](https://help.syncfusion.com/document-processing/pdf/pdf-library/net/nuget-packages-required) for the full list.
 * To sign, you need a certificate with a private key, either a PFX file or a key held by an external signer.
 * For timestamps, LTV, online revocation checks, and online trusted lists, the application needs network access to the timestamp authority, OCSP responders, CRL distribution points, and trusted-list URLs. For offline environments, see [Load trusted lists offline](#load-trusted-lists-offline), [External OCSP and CRL data](#external-ocsp-and-crl-data-for-pdf-signature-validation), and [Create offline LTV](#create-offline-ltv-using-document-security-store-data).
-* [Register a license key](https://help.syncfusion.com/document-processing/licensing/overview) in your application. See [Adding multiple signatures to a PDF document](#adding-multiple-signatures-to-a-pdf-document).
+* Register a valid Syncfusion<sup>&reg;</sup> license key in your application before you use the library. For details, see [Licensing overview](https://help.syncfusion.com/document-processing/licensing/overview).
 
 ## Supported signature levels (PAdES)
 
@@ -54,6 +55,7 @@ The following table lists the digital signature standards and their support stat
 | OCSP (RFC 6960) / CRL | Online checks, embedded evidence, supplied data | Revocation checking during signing and validation, including offline | Supported |
 | EU trusted lists (ETSI TS 119 612) | EU LOTL and national trusted lists, online or offline | Checking whether a certificate comes from a listed, qualified trust service | Supported |
 | ISO 32000 (PDF 1.7 / 2.0) | Signature fields, certification, DSS, incremental updates | Core PDF signature structures | Supported |
+| ML-DSA (FIPS 204) and composite ML-DSA | ML-DSA-65, composite ML-DSA-44 with Ed25519; signing and validation | Post-quantum signatures that resist attacks from quantum computers | Supported |
 | PDF/A (ISO 19005) | Creation: 1a–4f. Conversion: 1b, 2b, 2u, 3b, 3u, 4, 4e, 4f | Archival document format to sign and preserve | Supported |
 
 ## Recommended order of operations
@@ -4905,7 +4907,7 @@ Next
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Validate-the-digitally-signed-PDF-signature/.NET).
 
-## Understand validation results
+## Understand signature validation results
 
 The [PdfSignatureValidationResult](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureValidationResult.html) class returned by `ValidateSignature` and `ValidateSignatures` exposes the following properties.
 
@@ -5381,7 +5383,7 @@ End If
 
 {% endtabs %}
 
-N> Successful loading does not mean a certificate is trusted. Inspect `PdfTrustedListValidationResult.Status`, `Service`, `Path`, and `Log`. Certificate trust alone proves neither PDF signature validity nor qualified electronic signature status.
+N> Successful loading does not mean a certificate is trusted. Inspect `PdfTrustedListValidationResult.IsTrusted`, `IsQualified`, `TrustedService`, `CertificatePath`, `Errors`, and `Warnings`. Certificate trust alone proves neither PDF signature validity nor qualified electronic signature status.
 
 
 ### Load trusted lists offline
@@ -5559,7 +5561,7 @@ End If
 
 {% endtabs %}
 
-N> List downloads and revocation checks have separate settings. This example disables both online list fetching and online revocation requests; it does not skip revocation checking. Missing revocation information does not prove that a certificate has not been revoked. Inspect path statuses and logs before accepting the result.
+N> This example disables only online list fetching. Trusted-list validation does not check certificate revocation. To check revocation offline, use [Validate using caller-supplied certificates and revocation data](#validate-using-caller-supplied-certificates-and-revocation-data). Inspect `CertificatePath`, `Errors`, and `Warnings` before accepting the result.
 
 
 ### Use trusted lists during PDF signature validation
@@ -6640,6 +6642,586 @@ pdfLoadedDocument.Close(True)
 {% endtabs %}
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Remove_existing_digital_signature_from_PDF/).
+
+## Post-Quantum Cryptography (ML-DSA) and Composite ML-DSA Digital Signatures
+
+Post-quantum cryptography (PQC) protects signed documents against attacks from future quantum computers. The Syncfusion PDF library supports ML-DSA (Module-Lattice-Based Digital Signature Algorithm) for PDF signing. You can sign with a pure ML-DSA key or with a composite key that combines ML-DSA and a classical algorithm.
+
+* **ML-DSA**: a pure post-quantum signature, for example `PdfSignatureAlgorithm.MLDsa65`.
+* **Composite ML-DSA**: one signature that combines an ML-DSA key with a classical key, such as Ed25519, for example `PdfSignatureAlgorithm.MLDsa44Ed25519Sha512`. A composite signature stays secure as long as either algorithm is unbroken.
+
+The examples below use the following files. Replace the file names with your own, and keep private keys outside source control.
+
+| File | Content |
+|---|---|
+| `mldsa65-chain.pem` | ML-DSA-65 certificate chain in PEM format |
+| `mldsa65-key.pem` | ML-DSA-65 private key in PEM format |
+| `composite-key.p8` | Composite private key in PKCS#8 DER format |
+| `composite-leaf.der` | Composite signing certificate in DER format |
+| `composite-ca.der` | Issuing CA certificate in DER format |
+
+N> The examples are provided for C# (cross-platform and Windows-specific) and VB.NET, and use the same .NET PDF Library packages listed in the [Prerequisites](#prerequisites).
+
+### Sign a PDF with an ML-DSA-65 certificate
+
+Load an ML-DSA-65 certificate and private key from PEM files using the `PdfCertificate.FromPem` API. Configure the signature to use the `MLDsa65` algorithm with the `SHAKE256` digest and the CAdES standard, and apply a timestamp to create a quantum-safe digital signature.
+
+The following example signs a PDF document using an ML-DSA-65 certificate and saves the signed PDF.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.IO;
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Load the certificate chain and the private key from PEM files
+string certificatePem = File.ReadAllText(@"mldsa65-chain.pem");
+string privateKeyPem = File.ReadAllText(@"mldsa65-key.pem");
+
+PdfCertificate certificate = PdfCertificate.FromPem(certificatePem, privateKeyPem);
+
+//Create a new PDF document and add a page
+PdfDocument document = new PdfDocument();
+PdfPage page = document.Pages.Add();
+
+//Draw text on the page
+page.Graphics.DrawString("ML-DSA-65 Signed Document",
+    new PdfStandardFont(PdfFontFamily.Helvetica, 12),
+    PdfBrushes.Black,
+    new PointF(20, 20));
+
+//Create the digital signature
+PdfSignature signature = new PdfSignature(document, page, certificate, "MLDsa65Signature");
+
+//Use the ML-DSA-65 algorithm, the SHAKE256 digest and the CAdES standard
+signature.Settings.SignatureAlgorithm = PdfSignatureAlgorithm.MLDsa65;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHAKE256;
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+
+//Add a timestamp and reserve space for the timestamp response
+signature.TimeStampServer = new TimeStampServer(new Uri("http://timestamp.digicert.com"));
+signature.TimeStampReserve = 32768;
+
+//Save the signed document
+document.Save("MLDsa65Signed.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.Drawing;
+using System.IO;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Load the certificate chain and the private key from PEM files
+string certificatePem = File.ReadAllText(@"mldsa65-chain.pem");
+string privateKeyPem = File.ReadAllText(@"mldsa65-key.pem");
+
+PdfCertificate certificate = PdfCertificate.FromPem(certificatePem, privateKeyPem);
+
+//Create a new PDF document and add a page
+PdfDocument document = new PdfDocument();
+PdfPage page = document.Pages.Add();
+
+//Draw text on the page
+page.Graphics.DrawString("ML-DSA-65 Signed Document",
+    new PdfStandardFont(PdfFontFamily.Helvetica, 12),
+    PdfBrushes.Black,
+    new PointF(20, 20));
+
+//Create the digital signature
+PdfSignature signature = new PdfSignature(document, page, certificate, "MLDsa65Signature");
+
+//Use the ML-DSA-65 algorithm, the SHAKE256 digest and the CAdES standard
+signature.Settings.SignatureAlgorithm = PdfSignatureAlgorithm.MLDsa65;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHAKE256;
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+
+//Add a timestamp and reserve space for the timestamp response
+signature.TimeStampServer = new TimeStampServer(new Uri("http://timestamp.digicert.com"));
+signature.TimeStampReserve = 32768;
+
+//Save the signed document
+document.Save("MLDsa65Signed.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.Drawing
+Imports System.IO
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Security
+
+' Load the certificate chain and the private key from PEM files
+Dim certificatePem As String = File.ReadAllText("mldsa65-chain.pem")
+Dim privateKeyPem As String = File.ReadAllText("mldsa65-key.pem")
+
+Dim certificate As PdfCertificate = PdfCertificate.FromPem(certificatePem, privateKeyPem)
+
+' Create a new PDF document and add a page
+Dim document As New PdfDocument()
+Dim page As PdfPage = document.Pages.Add()
+
+' Draw text on the page
+page.Graphics.DrawString("ML-DSA-65 Signed Document",
+    New PdfStandardFont(PdfFontFamily.Helvetica, 12),
+    PdfBrushes.Black,
+    New PointF(20, 20))
+
+' Create the digital signature
+Dim signature As New PdfSignature(document, page, certificate, "MLDsa65Signature")
+
+' Use the ML-DSA-65 algorithm, the SHAKE256 digest and the CAdES standard
+signature.Settings.SignatureAlgorithm = PdfSignatureAlgorithm.MLDsa65
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHAKE256
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES
+
+' Add a timestamp and reserve space for the timestamp response
+signature.TimeStampServer = New TimeStampServer(New Uri("http://timestamp.digicert.com"))
+signature.TimeStampReserve = 32768
+
+' Save the signed document
+document.Save("MLDsa65Signed.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+### Sign a PDF with a composite ML-DSA-44 and Ed25519 certificate
+
+A composite certificate holds two keys: one ML-DSA key and one Ed25519 key. Load the PKCS#8 private key as DER bytes, and pass the certificate chain as a list of DER-encoded certificates. The second argument of `PdfCertificate.FromPkcs8` is the private key password; pass `null` (`Nothing` in VB.NET) when the key is not encrypted.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Load the PKCS#8 private key and the DER-encoded certificate chain
+byte[] privateKeyDer = File.ReadAllBytes(@"composite-key.p8");
+
+List<byte[]> certificates = new List<byte[]>
+{
+    File.ReadAllBytes(@"composite-leaf.der"),
+    File.ReadAllBytes(@"composite-ca.der")
+};
+
+PdfCertificate certificate = PdfCertificate.FromPkcs8(privateKeyDer, null, certificates);
+
+//Create a new PDF document and add a page
+PdfDocument document = new PdfDocument();
+PdfPage page = document.Pages.Add();
+
+//Draw text on the page
+page.Graphics.DrawString("Composite ML-DSA Signed Document",
+    new PdfStandardFont(PdfFontFamily.Helvetica, 12),
+    PdfBrushes.Black,
+    new PointF(20, 20));
+
+//Create the digital signature with the composite algorithm
+PdfSignature signature = new PdfSignature(document, page, certificate, "CompositeSignature");
+signature.Settings.SignatureAlgorithm = PdfSignatureAlgorithm.MLDsa44Ed25519Sha512;
+
+//Save the signed document
+document.Save("CompositeMLDsa.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Load the PKCS#8 private key and the DER-encoded certificate chain
+byte[] privateKeyDer = File.ReadAllBytes(@"composite-key.p8");
+
+List<byte[]> certificates = new List<byte[]>
+{
+    File.ReadAllBytes(@"composite-leaf.der"),
+    File.ReadAllBytes(@"composite-ca.der")
+};
+
+PdfCertificate certificate = PdfCertificate.FromPkcs8(privateKeyDer, null, certificates);
+
+//Create a new PDF document and add a page
+PdfDocument document = new PdfDocument();
+PdfPage page = document.Pages.Add();
+
+//Draw text on the page
+page.Graphics.DrawString("Composite ML-DSA Signed Document",
+    new PdfStandardFont(PdfFontFamily.Helvetica, 12),
+    PdfBrushes.Black,
+    new PointF(20, 20));
+
+//Create the digital signature with the composite algorithm
+PdfSignature signature = new PdfSignature(document, page, certificate, "CompositeSignature");
+signature.Settings.SignatureAlgorithm = PdfSignatureAlgorithm.MLDsa44Ed25519Sha512;
+
+//Save the signed document
+document.Save("CompositeMLDsa.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.Collections.Generic
+Imports System.Drawing
+Imports System.IO
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Security
+
+' Load the PKCS#8 private key and the DER-encoded certificate chain
+Dim privateKeyDer As Byte() = File.ReadAllBytes("composite-key.p8")
+
+Dim certificates As New List(Of Byte()) From {
+    File.ReadAllBytes("composite-leaf.der"),
+    File.ReadAllBytes("composite-ca.der")
+}
+
+Dim certificate As PdfCertificate = PdfCertificate.FromPkcs8(privateKeyDer, Nothing, certificates)
+
+' Create a new PDF document and add a page
+Dim document As New PdfDocument()
+Dim page As PdfPage = document.Pages.Add()
+
+' Draw text on the page
+page.Graphics.DrawString("Composite ML-DSA Signed Document",
+    New PdfStandardFont(PdfFontFamily.Helvetica, 12),
+    PdfBrushes.Black,
+    New PointF(20, 20))
+
+' Create the digital signature with the composite algorithm
+Dim signature As New PdfSignature(document, page, certificate, "CompositeSignature")
+signature.Settings.SignatureAlgorithm = PdfSignatureAlgorithm.MLDsa44Ed25519Sha512
+
+' Save the signed document
+document.Save("CompositeMLDsa.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+### Validate post-quantum PDF signatures
+
+The Syncfusion<sup>&reg;</sup> PDF library validates PDF signatures created with ML-DSA and composite ML-DSA certificates. The validation APIs verify the signature and document integrity, identify the signature algorithm, report the algorithm details of each composite component and of the timestamp signature, and indicate whether the signature is quantum resistant.
+
+### Validate an ML-DSA signed PDF document
+
+Open the signed PDF document and validate a signature field. The validation result provides the signature status, algorithm details, timestamp information, and quantum-resistance metadata.
+
+The example below validates the first signature field in the document. Set `ValidateRevocationStatus` to `false` when the machine cannot reach the revocation servers.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.IO;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+//Open the signed PDF document
+using FileStream documentStream = new FileStream("MLDsa65Signed.pdf", FileMode.Open, FileAccess.Read);
+using PdfLoadedDocument document = new PdfLoadedDocument(documentStream);
+
+//Get the first signature field
+PdfLoadedSignatureField signatureField = (PdfLoadedSignatureField)document.Form.Fields[0];
+
+//Validate the signature without checking revocation status
+PdfSignatureValidationResult result = signatureField.ValidateSignature(
+    new PdfSignatureValidationOptions
+    {
+        ValidateRevocationStatus = false
+    });
+
+Console.WriteLine($"Is Signature Valid: {result.IsSignatureValid}");
+Console.WriteLine($"Is Quantum Resistant: {result.IsQuantumResistant}");
+
+//Print the algorithm details
+PdfSignatureAlgorithmInfo info = result.SignatureAlgorithmInfo;
+
+Console.WriteLine($"Algorithm: {info.Algorithm}");
+Console.WriteLine($"Family: {info.Family}");
+Console.WriteLine($"Name: {info.Name}");
+Console.WriteLine($"OID: {info.Oid}");
+Console.WriteLine($"Digest: {info.DigestAlgorithm}");
+Console.WriteLine($"Digest OID: {info.DigestAlgorithmOid}");
+Console.WriteLine($"NIST Category: {info.NistSecurityCategory}");
+Console.WriteLine($"Is Supported: {info.IsSupported}");
+
+//Print the timestamp algorithm details, when the signature has a timestamp
+if (result.TimeStampInformation?.SignatureAlgorithmInfo != null)
+{
+    PdfSignatureAlgorithmInfo tsaInfo = result.TimeStampInformation.SignatureAlgorithmInfo;
+
+    Console.WriteLine($"TSA Algorithm: {tsaInfo.Name}");
+    Console.WriteLine($"TSA Family: {tsaInfo.Family}");
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.IO;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+//Open the signed PDF document
+using FileStream documentStream = new FileStream("MLDsa65Signed.pdf", FileMode.Open, FileAccess.Read);
+using PdfLoadedDocument document = new PdfLoadedDocument(documentStream);
+
+//Get the first signature field
+PdfLoadedSignatureField signatureField = (PdfLoadedSignatureField)document.Form.Fields[0];
+
+//Validate the signature without checking revocation status
+PdfSignatureValidationResult result = signatureField.ValidateSignature(
+    new PdfSignatureValidationOptions
+    {
+        ValidateRevocationStatus = false
+    });
+
+Console.WriteLine($"Is Signature Valid: {result.IsSignatureValid}");
+Console.WriteLine($"Is Quantum Resistant: {result.IsQuantumResistant}");
+
+//Print the algorithm details
+PdfSignatureAlgorithmInfo info = result.SignatureAlgorithmInfo;
+
+Console.WriteLine($"Algorithm: {info.Algorithm}");
+Console.WriteLine($"Family: {info.Family}");
+Console.WriteLine($"Name: {info.Name}");
+Console.WriteLine($"OID: {info.Oid}");
+Console.WriteLine($"Digest: {info.DigestAlgorithm}");
+Console.WriteLine($"Digest OID: {info.DigestAlgorithmOid}");
+Console.WriteLine($"NIST Category: {info.NistSecurityCategory}");
+Console.WriteLine($"Is Supported: {info.IsSupported}");
+
+//Print the timestamp algorithm details, when the signature has a timestamp
+if (result.TimeStampInformation?.SignatureAlgorithmInfo != null)
+{
+    PdfSignatureAlgorithmInfo tsaInfo = result.TimeStampInformation.SignatureAlgorithmInfo;
+
+    Console.WriteLine($"TSA Algorithm: {tsaInfo.Name}");
+    Console.WriteLine($"TSA Family: {tsaInfo.Family}");
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.IO
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+
+' Open the signed PDF document
+Using documentStream As New FileStream("MLDsa65Signed.pdf", FileMode.Open, FileAccess.Read)
+    Using document As New PdfLoadedDocument(documentStream)
+
+        ' Get the first signature field
+        Dim signatureField As PdfLoadedSignatureField = DirectCast(document.Form.Fields(0), PdfLoadedSignatureField)
+
+        ' Validate the signature without checking revocation status
+        Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature(
+            New PdfSignatureValidationOptions With {.ValidateRevocationStatus = False})
+
+        Console.WriteLine($"Is Signature Valid: {result.IsSignatureValid}")
+        Console.WriteLine($"Is Quantum Resistant: {result.IsQuantumResistant}")
+
+        ' Print the algorithm details
+        Dim info As PdfSignatureAlgorithmInfo = result.SignatureAlgorithmInfo
+
+        Console.WriteLine($"Algorithm: {info.Algorithm}")
+        Console.WriteLine($"Family: {info.Family}")
+        Console.WriteLine($"Name: {info.Name}")
+        Console.WriteLine($"OID: {info.Oid}")
+        Console.WriteLine($"Digest: {info.DigestAlgorithm}")
+        Console.WriteLine($"Digest OID: {info.DigestAlgorithmOid}")
+        Console.WriteLine($"NIST Category: {info.NistSecurityCategory}")
+        Console.WriteLine($"Is Supported: {info.IsSupported}")
+
+        ' Print the timestamp algorithm details, when the signature has a timestamp
+        If result.TimeStampInformation IsNot Nothing AndAlso result.TimeStampInformation.SignatureAlgorithmInfo IsNot Nothing Then
+            Dim tsaInfo As PdfSignatureAlgorithmInfo = result.TimeStampInformation.SignatureAlgorithmInfo
+
+            Console.WriteLine($"TSA Algorithm: {tsaInfo.Name}")
+            Console.WriteLine($"TSA Family: {tsaInfo.Family}")
+        End If
+
+    End Using
+End Using
+
+{% endhighlight %}
+
+{% endtabs %}
+
+### Validate a composite ML-DSA signed PDF document
+
+Validate the signature of a composite ML-DSA signed PDF document to verify its validity and view details about each signature component, such as the ML-DSA and Ed25519 algorithms.
+
+The following example validates a composite ML-DSA signed PDF document and displays information about the signature and its components.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.IO;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+//Open the signed PDF document
+using FileStream documentStream = new FileStream("CompositeMLDsa.pdf", FileMode.Open, FileAccess.Read);
+using PdfLoadedDocument document = new PdfLoadedDocument(documentStream);
+
+//Get the first signature field
+PdfLoadedSignatureField signatureField = (PdfLoadedSignatureField)document.Form.Fields[0];
+
+//Validate the signature without checking revocation status
+PdfSignatureValidationResult result = signatureField.ValidateSignature(
+    new PdfSignatureValidationOptions
+    {
+        ValidateRevocationStatus = false
+    });
+
+Console.WriteLine($"Is Signature Valid: {result.IsSignatureValid}");
+Console.WriteLine($"Is Quantum Resistant: {result.IsQuantumResistant}");
+
+PdfSignatureAlgorithmInfo info = result.SignatureAlgorithmInfo;
+
+Console.WriteLine($"Algorithm: {info.Algorithm}");
+Console.WriteLine($"Family: {info.Family}");
+Console.WriteLine($"Name: {info.Name}");
+Console.WriteLine($"OID: {info.Oid}");
+
+//Print the status of each component of the composite signature
+foreach (PdfSignatureComponentResult component in info.Components)
+{
+    Console.WriteLine($"Component: {component.Name}, " +
+        $"Family: {component.Family}, " +
+        $"PQC: {component.IsQuantumResistant}, " +
+        $"Supported: {component.IsSupported}, " +
+        $"Valid: {component.IsValid}");
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.IO;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+//Open the signed PDF document
+using FileStream documentStream = new FileStream("CompositeMLDsa.pdf", FileMode.Open, FileAccess.Read);
+using PdfLoadedDocument document = new PdfLoadedDocument(documentStream);
+
+//Get the first signature field
+PdfLoadedSignatureField signatureField = (PdfLoadedSignatureField)document.Form.Fields[0];
+
+//Validate the signature without checking revocation status
+PdfSignatureValidationResult result = signatureField.ValidateSignature(
+    new PdfSignatureValidationOptions
+    {
+        ValidateRevocationStatus = false
+    });
+
+Console.WriteLine($"Is Signature Valid: {result.IsSignatureValid}");
+Console.WriteLine($"Is Quantum Resistant: {result.IsQuantumResistant}");
+
+PdfSignatureAlgorithmInfo info = result.SignatureAlgorithmInfo;
+
+Console.WriteLine($"Algorithm: {info.Algorithm}");
+Console.WriteLine($"Family: {info.Family}");
+Console.WriteLine($"Name: {info.Name}");
+Console.WriteLine($"OID: {info.Oid}");
+
+//Print the status of each component of the composite signature
+foreach (PdfSignatureComponentResult component in info.Components)
+{
+    Console.WriteLine($"Component: {component.Name}, " +
+        $"Family: {component.Family}, " +
+        $"PQC: {component.IsQuantumResistant}, " +
+        $"Supported: {component.IsSupported}, " +
+        $"Valid: {component.IsValid}");
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.IO
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+
+' Open the signed PDF document
+Using documentStream As New FileStream("CompositeMLDsa.pdf", FileMode.Open, FileAccess.Read)
+    Using document As New PdfLoadedDocument(documentStream)
+
+        ' Get the first signature field
+        Dim signatureField As PdfLoadedSignatureField = DirectCast(document.Form.Fields(0), PdfLoadedSignatureField)
+
+        ' Validate the signature without checking revocation status
+        Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature(
+            New PdfSignatureValidationOptions With {.ValidateRevocationStatus = False})
+
+        Console.WriteLine($"Is Signature Valid: {result.IsSignatureValid}")
+        Console.WriteLine($"Is Quantum Resistant: {result.IsQuantumResistant}")
+
+        Dim info As PdfSignatureAlgorithmInfo = result.SignatureAlgorithmInfo
+
+        Console.WriteLine($"Algorithm: {info.Algorithm}")
+        Console.WriteLine($"Family: {info.Family}")
+        Console.WriteLine($"Name: {info.Name}")
+        Console.WriteLine($"OID: {info.Oid}")
+
+        ' Print the status of each component of the composite signature
+        For Each component As PdfSignatureComponentResult In info.Components
+            Console.WriteLine($"Component: {component.Name}, " &
+                $"Family: {component.Family}, " &
+                $"PQC: {component.IsQuantumResistant}, " &
+                $"Supported: {component.IsSupported}, " &
+                $"Valid: {component.IsValid}")
+        Next
+
+    End Using
+End Using
+
+{% endhighlight %}
+
+{% endtabs %}
 
 ## Troubleshooting
 

@@ -20,6 +20,7 @@ The following code example demonstrates how to add a blank slide to the Presenta
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation } from '@syncfusion/ej2-pptx';
+
 // Creates a Presentation instance.
 let pptxDoc = Presentation.create();
 // Adds a slide to the PowerPoint presentation.
@@ -60,6 +61,7 @@ The following example demonstrates how to access a slide from the predefined bla
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation, SlideLayoutType } from '@syncfusion/ej2-pptx';
+
 // Create a new instance of PowerPoint Presentation file.
 let pptxDoc = Presentation.create();
 // Add a slide of title layout type.
@@ -84,6 +86,7 @@ The [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/java
 
 {% tabs %}
 {% highlight js tabtitle="TypeScript" %}
+
 import { Presentation } from '@syncfusion/ej2-pptx';
 
 // Create a new PowerPoint presentation.
