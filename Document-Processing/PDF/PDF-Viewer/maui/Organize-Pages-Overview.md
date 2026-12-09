@@ -33,6 +33,8 @@ On desktop, the Organize Pages view has the following parts:
 
 On mobile, the view has a top bar with the selection checkbox, **Undo**, **Redo**, a **More options** menu, and the custom **Extract Pages** and **Import Document** buttons that your app adds, and a bottom bar with the **Rotate left**, **Rotate right**, **Duplicate**, and **Delete** buttons. Tap a thumbnail's checkbox to select the page.
 
+![Organize Pages view on a mobile device](Images/Organize-Pages/mobile-view-pages.png)
+
 ## Select pages
 
 Select the pages that you want to change. Tap or click the checkbox on a thumbnail to select that page, or select **Select All** in the toolbar to select every page. The footer shows how many pages are selected, for example "2 of 62 pages selected".

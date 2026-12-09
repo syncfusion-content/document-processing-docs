@@ -12,9 +12,27 @@ keywords: .net maui pdf viewer, .net maui view pdf, pdf viewer in .net maui, .ne
 
 Extract the pages you need into a new PDF, for example to share a few pages without the rest of the document. Extracting creates a separate file, so the document you are organizing is not changed.
 
+## Extract pages in code
+
+To extract pages in code, call [ExtractPagesAsStreamAsync](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html) with the zero-based indexes of the pages. The method returns a stream that contains the new PDF. Dispose the stream after you have saved it.
+
+{% tabs %}
+{% highlight C# %}
+async void ExtractPagesInCode()
+{
+    int[] pagesToExtract = { 2, 3, 4 };
+    using Stream extracted = await PdfViewer.PageOrganizer.ExtractPagesAsStreamAsync(pagesToExtract);
+    using FileStream file = File.Create(Path.Combine(FileSystem.AppDataDirectory, "Extracted.pdf"));
+    await extracted.CopyToAsync(file);
+}
+{% endhighlight %}
+{% endtabs %}
+
+N> Extracting requires a loaded document. When [CanExtractPages](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html) is `false`, calling `ExtractPagesAsStreamAsync` throws an `InvalidOperationException`.
+
 ## Extract Pages is a custom toolbar button
 
-The **Extract Pages** button in the Organize Pages toolbar is a custom toolbar item. The built-in Organize Pages toolbar has no extract button. Your app adds one, reads the selected pages, and saves the new PDF with the [ExtractPagesAsStreamAsync](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html) method. You decide the button's label and icon, and where the new file is saved.
+The Organize Pages view has no built-in extract button, so pages can be extracted in the view only after your app adds an **Extract Pages** button to its toolbar. The button reads the selected pages, and your handler saves the new PDF. You decide the button's label and icon, and where the new file is saved. Without the button, extract pages in code as described above.
 
 Add the button after the viewer is initialized, for example in the `DocumentLoaded` handler, as described in [Customize the Toolbar](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar-customization). On desktop, add the button to the `PageOrganizerCommandToolbar`. On Android and iOS, add it to the `PageOrganizerMobileCommandToolbar`.
 
@@ -45,21 +63,15 @@ async void ExtractPagesButtonClicked(object sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-## Extract pages in the view
-
-To extract pages, follow these steps.
+To extract pages with the button, follow these steps.
 
 1. Select the pages to extract in the Organize Pages view.
-2. Choose **Extract Pages** in the toolbar. In the sample toolbar shown here, the button is the page-with-arrow icon next to **Redo**.
-3. The selected pages are written to a new PDF by your handler. The document you are organizing stays as it was.
+2. Choose **Extract Pages** in the toolbar. This is the button that your app added. In the sample toolbar shown here, it is the page-with-arrow icon next to **Redo**.
+3. Your handler writes the selected pages to a new PDF. The document you are organizing stays as it was.
 
 ![Extract pages from the Organize Pages view](Images/Organize-Pages/extract-pages.png)
 
-## Extract pages in code
-
-To extract pages in code, call [ExtractPagesAsStreamAsync](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html) with the zero-based indexes of the pages. The method returns a stream that contains the new PDF. Dispose the stream after you have saved it. The handler above passes the indexes returned by [GetSelectedPageIndexes](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html), and you can pass any other list of indexes in the same way.
-
-N> Extracting requires a loaded document. The Extract Pages button is not built in, so it is not disabled by [CanExtractPages](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html). When `CanExtractPages` is `false`, calling `ExtractPagesAsStreamAsync` throws an `InvalidOperationException`. Hide or disable your Extract Pages button in that case.
+N> The Extract Pages button is not built in, so it is not disabled by [CanExtractPages](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html). Hide or disable your Extract Pages button when `CanExtractPages` is `false`.
 
 ## See Also
 
@@ -67,3 +79,4 @@ N> Extracting requires a loaded document. The Extract Pages button is not built 
 - Import pages
 - Save organized pages
 - Programmatic support for Organize Pages
+</content>
