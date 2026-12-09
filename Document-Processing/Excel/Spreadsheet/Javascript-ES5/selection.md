@@ -18,6 +18,7 @@ You have the following options in Selection,
 * Cell selection
 * Row selection
 * Column selection
+* Select all
 
 ## Cell selection
 
@@ -28,6 +29,7 @@ Cell selection is used to select a single or multiple cells. It can be performed
 * Click on a cell to select it (or) use the `arrow` keys to navigate to it and select it.
 * To select a range, select a cell, then use the left mouse button to select and drag over to other cells (or) use the `Shift + arrow` keys to select the range.
 * To select non-adjacent cells and cell ranges, hold `Ctrl` and select the cells.
+* To select the current data region, based on the used range of the worksheet or the entire worksheet, use `Ctrl + A`.
 
 You can quickly locate and select specific cells or ranges by entering their names or cell references in the Name box, which is located to the left of the formula bar. You can also select named or unnamed cells or ranges by using the Go To (`Ctrl+G`) command.
 
@@ -83,6 +85,15 @@ The following sample shows column selection in the spreadsheet. Here, the 3rd co
 
 {% previewsample "/document-processing/code-snippet/spreadsheet/javascript-es5/selection-cs2" %}
 
+## Select all
+
+You can select the current data region, based on the used range of the worksheet or the entire worksheet in either of the following ways:
+
+* Press `Ctrl + A`.
+* Click the **Select All** button at the top-left corner of the worksheet, between the row and column headers.
+
+N>  Ctrl + A does not perform a worksheet selection when a cell is in edit mode, when focus is outside the worksheet grid, or when selectionSettings.mode is set to None.
+
 ## Get selected cell values
 
 You can select single or multiple cells, rows, or columns using mouse and keyboard interactions. You can also programmatically perform selections using the [selectRange](https://ej2.syncfusion.com/javascript/documentation/api/spreadsheet#selectrange) method. This selection behavior is controlled by the [selectionSettings](https://ej2.syncfusion.com/javascript/documentation/api/spreadsheet#selectionsettings) property. Finally, you can retrieve the selected cell values as a collection using the [getData](https://ej2.syncfusion.com/javascript/documentation/api/spreadsheet#getdata) method.
@@ -114,7 +125,3 @@ The following sample shows how to remove selection in the spreadsheet. Here, cha
 {% endtabs %}
 
 {% previewsample "/document-processing/code-snippet/spreadsheet/javascript-es5/selection-cs3" %}
-
-## Limitations
-
-* We have a limitation while performing the Select All(`ctrl + A`). You can do this only by clicking the Select All button at the top left corner.
