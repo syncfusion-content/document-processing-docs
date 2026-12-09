@@ -30,9 +30,11 @@ To insert blank pages in code, call [InsertBlankPagesAsync](https://help.syncfus
 `insertIndex` cannot be greater than the page count.
 
 {% tabs %}
-{% highlight C# hl_lines="2" %}
-// Insert two blank pages before the page at index 5.
-await PdfViewer.PageOrganizer.InsertBlankPagesAsync(insertIndex: 5, count: 2);
+{% highlight C# %}
+async void InsertBlankPagesButtonClicked(object sender, EventArgs e)
+{
+    await PdfViewer.PageOrganizer.InsertBlankPagesAsync(insertIndex: 5, count: 2);
+}
 {% endhighlight %}
 {% endtabs %}
 

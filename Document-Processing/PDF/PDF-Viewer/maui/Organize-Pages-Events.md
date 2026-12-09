@@ -17,8 +17,11 @@ Use the Organize Pages events to keep your app in step with the pages. The [Page
 Subscribe to the event on the [PageOrganizer](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html) instance. The handler receives a [PagesModifiedEventArgs](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PagesModifiedEventArgs.html) object that describes the change.
 
 {% tabs %}
-{% highlight C# hl_lines="1 4" %}
-PdfViewer.PageOrganizer.PagesModified += OnPagesModified;
+{% highlight C# %}
+void SubscribeToPagesModified()
+{
+    PdfViewer.PageOrganizer.PagesModified += OnPagesModified;
+}
 
 private void OnPagesModified(object? sender, PagesModifiedEventArgs e)
 {
@@ -106,17 +109,9 @@ The [PageOrganizerOperationType](https://help.syncfusion.com/cr/document-process
 
 {% tabs %}
 {% highlight C# %}
-private void OnPagesModified(object? sender, PagesModifiedEventArgs e)
+void OnPagesModified(object? sender, PagesModifiedEventArgs e)
 {
-    if (e.OperationType == PageOrganizerOperationType.Delete)
-    {
-        // Pages were removed. Refresh any page list in your app.
-    }
-
-    if (e.IsUndo || e.IsRedo)
-    {
-        // The change came from undo or redo, not from a new edit.
-    }
+    System.Diagnostics.Debug.WriteLine($"Operation: {e.OperationType}");
 }
 {% endhighlight %}
 {% endtabs %}

@@ -52,10 +52,13 @@ Every Organize Pages operation is enabled by default. To disable an operation, s
 </table>
 
 {% tabs %}
-{% highlight C# hl_lines="1 2 3" %}
-PdfViewer.PageOrganizerSettings.CanDelete = false;
-PdfViewer.PageOrganizerSettings.CanRotate = true;
-PdfViewer.PageOrganizerSettings.CanExtractPages = false;
+{% highlight C# %}
+void ConfigureOrganizeOperations()
+{
+    PdfViewer.PageOrganizerSettings.CanDelete = false;
+    PdfViewer.PageOrganizerSettings.CanRotate = true;
+    PdfViewer.PageOrganizerSettings.CanExtractPages = false;
+}
 {% endhighlight %}
 {% endtabs %}
 

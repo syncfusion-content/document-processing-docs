@@ -44,10 +44,13 @@ Subscribe to the event before Save As runs. If no handler is subscribed, the ope
 The following example subscribes to the event and writes the organized PDF to the app data folder.
 
 {% tabs %}
-{% highlight C# hl_lines="1 6" %}
-PdfViewer.PageOrganizer.SaveAsRequested += OnSaveAsRequested;
+{% highlight C# %}
+void SubscribeToSaveAs()
+{
+    PdfViewer.PageOrganizer.SaveAsRequested += OnSaveAsRequested;
+}
 
-private async void OnSaveAsRequested(object? sender, PageOrganizerSaveAsEventArgs e)
+async void OnSaveAsRequested(object? sender, PageOrganizerSaveAsEventArgs e)
 {
     string filePath = Path.Combine(FileSystem.AppDataDirectory, e.SuggestedFileName);
     await File.WriteAllBytesAsync(filePath, e.PdfData.ToArray());
@@ -59,7 +62,10 @@ To generate the organized PDF in code, call [SaveAsAsync](https://help.syncfusio
 
 {% tabs %}
 {% highlight C# %}
-await PdfViewer.PageOrganizer.SaveAsAsync();
+async void SaveAsButtonClicked(object sender, EventArgs e)
+{
+    await PdfViewer.PageOrganizer.SaveAsAsync();
+}
 {% endhighlight %}
 {% endtabs %}
 

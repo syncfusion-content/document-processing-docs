@@ -18,11 +18,15 @@ Set the [IsPageOrganizerVisible](https://help.syncfusion.com/cr/document-process
 
 {% tabs %}
 {% highlight C# %}
-// Open the Organize Pages view.
-PdfViewer.IsPageOrganizerVisible = true;
+void OpenOrganizePages()
+{
+    PdfViewer.IsPageOrganizerVisible = true;
+}
 
-// Close the Organize Pages view.
-PdfViewer.IsPageOrganizerVisible = false;
+void CloseOrganizePages()
+{
+    PdfViewer.IsPageOrganizerVisible = false;
+}
 {% endhighlight %}
 {% endtabs %}
 
@@ -36,7 +40,10 @@ To read the selected pages, call [GetSelectedPageIndexes](https://help.syncfusio
 
 {% tabs %}
 {% highlight C# %}
-int[] selectedPages = PdfViewer.PageOrganizer.GetSelectedPageIndexes();
+void ShowSelectedPages()
+{
+    int[] selectedPages = PdfViewer.PageOrganizer.GetSelectedPageIndexes();
+}
 {% endhighlight %}
 {% endtabs %}
 
@@ -103,9 +110,12 @@ The [PageOrganizerSettings](https://help.syncfusion.com/cr/document-processing/S
 
 {% tabs %}
 {% highlight C# %}
-PdfViewer.PageOrganizerSettings.CanDelete = false;
-PdfViewer.PageOrganizerSettings.CanRotate = true;
-PdfViewer.PageOrganizerSettings.CanExtractPages = false;
+void ConfigureOrganizeOperations()
+{
+    PdfViewer.PageOrganizerSettings.CanDelete = false;
+    PdfViewer.PageOrganizerSettings.CanRotate = true;
+    PdfViewer.PageOrganizerSettings.CanExtractPages = false;
+}
 {% endhighlight %}
 {% endtabs %}
 

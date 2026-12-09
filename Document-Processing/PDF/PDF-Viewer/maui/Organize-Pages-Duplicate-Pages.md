@@ -25,10 +25,12 @@ When several pages are selected, every selected page is copied in page order. Fo
 To duplicate pages in code, call [DuplicatePagesAsync](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html) with the zero-based indexes of the pages to copy.
 
 {% tabs %}
-{% highlight C# hl_lines="2 3" %}
-// Duplicate pages 1 and 2.
-int[] pagesToDuplicate = { 1, 2 };
-await PdfViewer.PageOrganizer.DuplicatePagesAsync(pagesToDuplicate);
+{% highlight C# %}
+async void DuplicatePagesButtonClicked(object sender, EventArgs e)
+{
+    int[] pagesToDuplicate = { 1, 2 };
+    await PdfViewer.PageOrganizer.DuplicatePagesAsync(pagesToDuplicate);
+}
 {% endhighlight %}
 {% endtabs %}
 

@@ -34,10 +34,12 @@ On iOS, press and hold a thumbnail, then drag it to the new position. On Android
 To move pages in code, call [MovePagesAsync](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html). Pass the zero-based indexes of the pages to move, and the zero-based `targetIndex` where they should start. The moved pages keep their relative order.
 
 {% tabs %}
-{% highlight C# hl_lines="2 3" %}
-// Move pages 2, 3, and 4 so that they start at index 10.
-int[] pagesToMove = { 2, 3, 4 };
-await PdfViewer.PageOrganizer.MovePagesAsync(pagesToMove, targetIndex: 10);
+{% highlight C# %}
+async void MovePagesButtonClicked(object sender, EventArgs e)
+{
+    int[] pagesToMove = { 2, 3, 4 };
+    await PdfViewer.PageOrganizer.MovePagesAsync(pagesToMove, targetIndex: 10);
+}
 {% endhighlight %}
 {% endtabs %}
 

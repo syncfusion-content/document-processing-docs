@@ -27,10 +27,12 @@ Each thumbnail also has its own **Rotate left** and **Rotate right** controls, w
 To set pages to a specific angle in code, call [RotatePagesAsync](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html) with a [PageRotation](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageRotation.html) value. Unlike the toolbar buttons, the angle is absolute. For example, `RotateAngle90` sets the pages to 90 degrees, whatever their current rotation.
 
 {% tabs %}
-{% highlight C# hl_lines="2 3" %}
-// Set pages 1, 2, and 3 to 180 degrees.
-int[] pagesToRotate = { 1, 2, 3 };
-await PdfViewer.PageOrganizer.RotatePagesAsync(pagesToRotate, PageRotation.RotateAngle180);
+{% highlight C# %}
+async void RotatePagesButtonClicked(object sender, EventArgs e)
+{
+    int[] pagesToRotate = { 1, 2, 3 };
+    await PdfViewer.PageOrganizer.RotatePagesAsync(pagesToRotate, PageRotation.RotateAngle180);
+}
 {% endhighlight %}
 {% endtabs %}
 

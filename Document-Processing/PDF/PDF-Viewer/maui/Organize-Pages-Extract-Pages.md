@@ -23,12 +23,14 @@ Extract the pages you need into a new PDF, for example to share a few pages with
 To extract pages in code, call [ExtractPagesAsStreamAsync](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html) with the zero-based indexes of the pages. The method returns a readable stream that supports seeking and starts at the beginning. The pages are written in the order of the indexes you pass. You own the returned stream, so dispose it after use.
 
 {% tabs %}
-{% highlight C# hl_lines="2 3" %}
-// Extract pages 2, 3, and 4 into a new PDF and save it to the app data folder.
-int[] pagesToExtract = { 2, 3, 4 };
-await using Stream extracted = await PdfViewer.PageOrganizer.ExtractPagesAsStreamAsync(pagesToExtract);
-using FileStream file = File.Create(Path.Combine(FileSystem.AppDataDirectory, "Extracted.pdf"));
-await extracted.CopyToAsync(file);
+{% highlight C# %}
+async void ExtractPagesButtonClicked(object sender, EventArgs e)
+{
+    int[] pagesToExtract = { 2, 3, 4 };
+    await using Stream extracted = await PdfViewer.PageOrganizer.ExtractPagesAsStreamAsync(pagesToExtract);
+    using FileStream file = File.Create(Path.Combine(FileSystem.AppDataDirectory, "Extracted.pdf"));
+    await extracted.CopyToAsync(file);
+}
 {% endhighlight %}
 {% endtabs %}
 

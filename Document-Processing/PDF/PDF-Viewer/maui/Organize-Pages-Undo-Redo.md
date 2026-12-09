@@ -25,15 +25,21 @@ Choose **Undo** to revert the most recent page change. Choose **Redo** to reappl
 Use [CanUndo](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html#Syncfusion_Maui_PdfViewer_PageOrganizer_CanUndo) and [CanRedo](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html#Syncfusion_Maui_PdfViewer_PageOrganizer_CanRedo) to check whether a change can be undone or redone. Then call `UndoAsync` or `RedoAsync` on the [PageOrganizer](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html) instance.
 
 {% tabs %}
-{% highlight C# hl_lines="3 8" %}
-if (PdfViewer.PageOrganizer.CanUndo)
+{% highlight C# %}
+async void UndoButtonClicked(object sender, EventArgs e)
 {
-    await PdfViewer.PageOrganizer.UndoAsync();
+    if (PdfViewer.PageOrganizer.CanUndo)
+    {
+        await PdfViewer.PageOrganizer.UndoAsync();
+    }
 }
 
-if (PdfViewer.PageOrganizer.CanRedo)
+async void RedoButtonClicked(object sender, EventArgs e)
 {
-    await PdfViewer.PageOrganizer.RedoAsync();
+    if (PdfViewer.PageOrganizer.CanRedo)
+    {
+        await PdfViewer.PageOrganizer.RedoAsync();
+    }
 }
 {% endhighlight %}
 {% endtabs %}

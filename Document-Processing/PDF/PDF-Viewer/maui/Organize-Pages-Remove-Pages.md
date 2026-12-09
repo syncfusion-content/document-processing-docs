@@ -25,10 +25,12 @@ A document must keep at least one page. If the removal would delete every page, 
 To remove pages in code, call [DeletePagesAsync](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html) with the zero-based indexes of the pages to remove.
 
 {% tabs %}
-{% highlight C# hl_lines="2 3" %}
-// Remove pages 4 and 5.
-int[] pagesToDelete = { 4, 5 };
-await PdfViewer.PageOrganizer.DeletePagesAsync(pagesToDelete);
+{% highlight C# %}
+async void DeletePagesButtonClicked(object sender, EventArgs e)
+{
+    int[] pagesToDelete = { 4, 5 };
+    await PdfViewer.PageOrganizer.DeletePagesAsync(pagesToDelete);
+}
 {% endhighlight %}
 {% endtabs %}
 

@@ -28,19 +28,24 @@ To import pages in code, call [InsertPagesAsync](https://help.syncfusion.com/cr/
 * `password`: optional. Pass the password if the source PDF is protected.
 
 {% tabs %}
-{% highlight C# hl_lines="1 3" %}
-using FileStream stream = File.OpenRead("Document.pdf");
-// Insert the pages of Document.pdf at index 3.
-await PdfViewer.PageOrganizer.InsertPagesAsync(insertIndex: 3, pdfStream: stream);
+{% highlight C# %}
+async void ImportPagesButtonClicked(object sender, EventArgs e)
+{
+    using FileStream stream = File.OpenRead("Document.pdf");
+    await PdfViewer.PageOrganizer.InsertPagesAsync(insertIndex: 3, pdfStream: stream);
+}
 {% endhighlight %}
 {% endtabs %}
 
 For a password-protected source PDF, pass the password as the third argument.
 
 {% tabs %}
-{% highlight C# hl_lines="2" %}
-using FileStream stream = File.OpenRead("Protected.pdf");
-await PdfViewer.PageOrganizer.InsertPagesAsync(3, stream, "password");
+{% highlight C# %}
+async void ImportProtectedPagesButtonClicked(object sender, EventArgs e)
+{
+    using FileStream stream = File.OpenRead("Protected.pdf");
+    await PdfViewer.PageOrganizer.InsertPagesAsync(3, stream, "password");
+}
 {% endhighlight %}
 {% endtabs %}
 
