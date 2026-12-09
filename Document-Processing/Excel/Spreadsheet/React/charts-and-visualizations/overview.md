@@ -26,8 +26,6 @@ The following types of charts are available in the Spreadsheet.
 >* Funnel Chart
 >* Waterfall Chart
 
-> **Funnel** charts display a single series as stages of a process and, like Pie charts, do not use axes. **Waterfall** charts show the running total of positive and negative values; blank or non-numeric cells in the value range are plotted as empty points.
-
 ## How Charts Stay Synchronized
 
 When you create a chart from a cell range, the chart becomes linked to that data source. If values in the source range change, the chart automatically updates to reflect the new data. This makes it easy to build dynamic spreadsheets where visuals and data stay in sync.
