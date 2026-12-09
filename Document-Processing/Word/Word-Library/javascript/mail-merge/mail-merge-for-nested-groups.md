@@ -1,12 +1,12 @@
 ---
-title: Mail merge for nested groups in JavaScript Word | Syncfusion
+title: Mail Merge for nested groups in JavaScript Word | Syncfusion
 description: Learn how to perform nested group mail merge in a Word document using the Syncfusion JavaScript Word library.
 platform: document-processing
 control: Word Library
 documentation: UG
 ---
 
-# Mail merge for nested groups in JavaScript Word Library
+# Mail Merge for nested groups in JavaScript Word Library
 
 You can perform mail merge for nested groups (hierarchical data) in a Word document using `MailMergeDataTable` and `executeNestedGroup`.
 

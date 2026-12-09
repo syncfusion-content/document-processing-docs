@@ -1,12 +1,12 @@
 ---
-title: Mail merge events in JavaScript Word | Syncfusion
+title: Mail Merge events in JavaScript Word | Syncfusion
 description: Learn how to customize mail merge behavior using mergeField, mergeImageField, beforeClearField, and beforeClearGroupField events in JavaScript Word.
 platform: document-processing
 control: Word Library
 documentation: UG
 ---
 
-# Mail merge events in JavaScript Word Library
+# Mail Merge events in JavaScript Word Library
 
 The JavaScript Word library provides mail merge events that allow you to customize formatting, insert images, and handle unmerged fields or groups during mail merge execution.
 

@@ -1,12 +1,12 @@
 ---
-title: Mail merge options in JavaScript Word | Syncfusion
+title: Mail Merge options in JavaScript Word | Syncfusion
 description: Learn how to configure mail merge options in JavaScript Word, including field mapping, merge field retrieval, and row insertion.
 platform: document-processing
 control: Word Library
 documentation: UG
 ---
 
-# Mail merge options in JavaScript Word Library
+# Mail Merge options in JavaScript Word Library
 
 The JavaScript Word library provides options to customize mail merge execution, including field mapping, retrieving field and group names, removing empty paragraphs, fields, or groups, restarting numbering, inserting records as new rows, starting groups on a new page, and skipping specific images.
 

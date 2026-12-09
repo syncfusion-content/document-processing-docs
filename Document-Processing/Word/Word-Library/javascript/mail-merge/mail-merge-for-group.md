@@ -1,12 +1,12 @@
 ---
-title: Mail merge for group in JavaScript Word | Syncfusion
+title: Mail Merge for group in JavaScript Word | Syncfusion
 description: Learn how to perform group mail merge in a Word document using the Syncfusion JavaScript Word library.
 platform: document-processing
 control: Word Library
 documentation: UG
 ---
 
-# Mail merge for group in JavaScript Word Library
+# Mail Merge for group in JavaScript Word Library
 
 You can perform mail merge for a group of records in a Word document using `MailMergeDataTable` and `executeGroup`.
 
