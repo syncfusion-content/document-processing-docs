@@ -25,7 +25,7 @@ The available parameter in the [`insertChart()`](https://ej2.syncfusion.com/reac
 
 The available arguments in the `ChartModel` are:
 
-* type: Specifies the type of chart. The supported values are `Column`, `Bar`, `Area`, `Line`, `Pie`, `Doughnut`, `Scatter`, `Waterfall`, and `Funnel`.
+* type: Specifies the type of chart.
 * theme: Specifies the theme of a chart.
 * isSeriesInRows: Specifies to switch the row or a column.
 * range: Specifies the selected range or specified range.
