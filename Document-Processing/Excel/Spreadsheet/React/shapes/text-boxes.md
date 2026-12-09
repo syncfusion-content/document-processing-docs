@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Text Boxes in React Spreadsheet | Syncfusion
-description: Learn how to insert and edit text boxes in the Syncfusion React Spreadsheet component, including line breaks and committing or cancelling edits.
+description: Learn how to insert, edit, and define text boxes in the Syncfusion React Spreadsheet, including line breaks, committing and cancelling edits, and export behavior.
 control: Spreadsheet
 platform: document-processing
 documentation: ug
@@ -9,39 +9,61 @@ documentation: ug
 
 # Text Boxes in React Spreadsheet
 
-A text box is a shape whose content is edited as text. Insert one from the **Insert > Shapes > Basic Shapes** gallery. In code, create a shape with `type: 'Rect'` and set `isTextBox` to `true`. The `ShapeType` list does not include `TextBox`, so do not set `type` to `'TextBox'` in your code.
+A text box is a shape that holds editable text. Users place it over the cells to add notes, labels, or explanations. Like other shapes, a text box does not change cell values.
+
+![Inserting and editing a text box in React Spreadsheet](../images/spreadsheet-insert-text-box.gif)
 
 ## Insert a text box
 
-1. Open the **Insert** tab and choose **Shapes**.
-2. Select the text box entry in the **Basic Shapes** group.
-3. Click or drag on the worksheet to place the text box.
+1. Open the **Insert** tab and select **Shapes**.
+2. Select **Text Box** in the **Basic Shapes** group.
+3. Click or drag on the worksheet to place the text box. See [Insert shapes](./insert-shapes) for how click and drag size the shape.
+
+A new text box has a white fill, a 1-pixel light gray outline (`#BCBCBC`), and black text.
 
 ## Edit text in a text box
 
 * **Click** a text box to start editing its text.
-* **Double-click** any shape to start editing its text.
-* Press **Enter** to insert a line break inside the text box.
-* Press **Escape** to discard your changes and restore the previous text.
-* Click outside the text box to commit the text.
+* **Double-click** any other shape to start editing its text.
+* Press <kbd>Enter</kbd> to start a new line inside the text box.
+* Press <kbd>Ctrl</kbd> + <kbd>A</kbd> to select all the text in the text box.
+* Click outside the text box to save the text.
+* Press <kbd>Escape</kbd> to discard your changes. The text returns to the value it had before you started editing.
 
-While a shape is in text edit mode, the grid keyboard shortcuts do not apply.
+While a text box is in edit mode, the grid keyboard shortcuts do not run. Type in the text box, or click outside it to return to the grid. See [Keyboard shortcuts](../keyboard-shortcuts).
 
-## Define a text box in the sheet model
+Use [Undo and Redo](../undo-redo) to reverse a text edit after you save it.
 
-The following example adds a rounded rectangle and a text box to the sheet model. The `shapes` property of each sheet holds the shapes, and they are rendered when the sheet loads.
+## Define a text box in code
 
-{% tabs %}
-{% highlight js tabtitle="app.jsx" %}
-{% include code-snippet/spreadsheet/react/shapes-cs1/app/app.jsx %}
-{% endhighlight %}
-{% highlight ts tabtitle="app.tsx" %}
-{% include code-snippet/spreadsheet/react/shapes-cs1/app/app.tsx %}
-{% endhighlight %}
-{% endtabs %}
+A text box is a shape with `type` set to `Rect` and `isTextBox` set to `true`. Do not set `type` to `TextBox` in code. The Spreadsheet uses `TextBox` for the gallery entry, but the shape model does not accept it as a documented type value.
 
-{% previewsample "/document-processing/code-snippet/spreadsheet/react/shapes-cs1" %}
+```ts
+const notes: ShapeModel = {
+  id: 'notes-box',
+  type: 'Rect',
+  isTextBox: true,
+  left: 300,
+  top: 50,
+  width: 220,
+  height: 100,
+  text: 'Review the figures before Friday.',
+  style: { backgroundColor: '#FFFFFF', outline: '1px solid #BCBCBC', color: '#000000' }
+};
+```
+
+Add the text box with the [insertShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#insertshape) method, or include it in the `shapes` collection of a sheet. The [Programmatic shape operations](./programmatic-shape-operations) page has a complete example.
+
+## Change a text box
+
+Select the text box and use the **Change Shape** control to choose another shape type. The **Change Shape** gallery does not list **Text Box**, so you cannot change a shape into a text box from the UI. To create a text box, insert one from the gallery or define it in code.
+
+## Save and export text boxes
+
+* **Server-side save** writes text boxes to the Excel file as text boxes. See [Save Excel files](../save-excel-files).
+* **Client-side save** does not write the `isTextBox` flag. A text box defined in code with `isTextBox` is saved as a plain shape.
+* **Client-side save** does not write a text box inserted from the gallery. Use server-side save if you need these text boxes in the file.
 
 ## Limitations
 
-* Client-side XLSX export does not write the `isTextBox` flag. A shape defined with `isTextBox` is exported as a plain shape. A text box inserted from the gallery (`type` `TextBox`) is left out of the export. Use server-side save to keep text boxes.
+* The `TextBox` type value is not documented for code. Use `Rect` with `isTextBox` instead.
