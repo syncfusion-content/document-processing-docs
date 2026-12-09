@@ -5,6 +5,9 @@ var items = [
     text: "Save As xlsx"
   },
   {
+    text: "Save As Xlsb"
+  },
+  {
     text: "Save As xls"
   },
   {
@@ -22,6 +25,8 @@ var drpDownBtn = new ej.splitbuttons.DropDownButton({
   select: function (args) {
     if (args.item.text === 'Save As xlsx')
       spreadsheet.save({ url: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save', fileName: "Sample", saveType: "Xlsx" });
+    if (args.item.text === 'Save As xlsb')
+      spreadsheet.save({ url: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save', fileName: "Sample", saveType: "Xlsb" });
     if (args.item.text === 'Save As xls')
       spreadsheet.save({ url: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save', fileName: "Sample", saveType: "Xls" });
     if (args.item.text === 'Save As csv')

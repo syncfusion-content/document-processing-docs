@@ -32,7 +32,7 @@ export class AppComponent {
     saveUrl: 'https://services.syncfusion.com/angular/production/api/FileUploader/Save',
     removeUrl: 'https://services.syncfusion.com/angular/production/api/FileUploader/Remove'
   };
-  public allowedExtensions: string = '.xlsx, .xls, .csv';
+  public allowedExtensions: string = '.xlsx, .xlsb, .xls, .csv';
 
   onUploadSuccess(args: any) {
     if (args.operation == 'upload')
