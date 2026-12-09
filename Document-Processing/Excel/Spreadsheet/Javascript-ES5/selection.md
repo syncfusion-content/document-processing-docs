@@ -91,18 +91,6 @@ You can select the current data region, based on the used range of the worksheet
 
 * Press `Ctrl + A`.
 * Click the **Select All** button at the top-left corner of the worksheet, between the row and column headers.
-* You can also select the entire worksheet programmatically by calling the `selectRange` method with the full sheet range.
-
-{% tabs %}
-{% highlight js tabtitle="index.js" %}
-{% include code-snippet/spreadsheet/javascript-es5/selection-cs4/index.js %}
-{% endhighlight %}
-{% highlight html tabtitle="index.html" %}
-{% include code-snippet/spreadsheet/javascript-es5/selection-cs4/index.html %}
-{% endhighlight %}
-{% endtabs %}
-
-{% previewsample "/document-processing/code-snippet/spreadsheet/javascript-es5/selection-cs4" %}
 
 N>  Ctrl + A does not perform a worksheet selection when a cell is in edit mode, when focus is outside the worksheet grid, or when selectionSettings.mode is set to None.
 

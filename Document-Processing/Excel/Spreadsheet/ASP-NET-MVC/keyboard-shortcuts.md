@@ -38,7 +38,7 @@ The following keyboard shortcuts are supported in the Spreadsheet:
 | Ctrl + F / Shift + F5 | Opens the **Find** dialog. |
 | Ctrl + H | Opens the **Find and Replace** dialog. |
 | Ctrl + G | Opens the **Go To** dialog to navigate to a cell. |
-| Ctrl + A | Selects the current data region, based on the used range of the worksheet. Press again to select the entire worksheet. |
+| Ctrl + A | If the active cell is within a data region, selects the current data region. if not, selects the entire worksheet. |
 | Ctrl + Shift + L | Applies a filter to the first row of the selected range or used range. |
 | Shift + F10 | Opens the context menu. |
 | Shift + F3 | Opens the **Insert Function** dialog. |

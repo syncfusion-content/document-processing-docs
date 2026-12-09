@@ -94,18 +94,6 @@ You can select the current data region, based on the used range of the worksheet
 
 * Press `Ctrl + A`.
 * Click the **Select All** button at the top-left corner of the worksheet, between the row and column headers.
-* You can also select the entire worksheet programmatically by calling the `selectRange()` method with the full sheet range.
-
-The following example demonstrates how to select the entire worksheet using the `selectRange` method.
-
-{% tabs %}
-{% highlight cshtml tabtitle="CSHTML" %}
-{% include code-snippet/spreadsheet/asp-net-core/select-all/tagHelper %}
-{% endhighlight %}
-{% highlight c# tabtitle="SelectionController.cs" %}
-{% include code-snippet/spreadsheet/asp-net-core/select-all/selectionController.cs %}
-{% endhighlight %}
-{% endtabs %}
 
 N>  Ctrl + A does not perform a worksheet selection when a cell is in edit mode, when focus is outside the worksheet grid, or when selectionSettings.mode is set to None.
 
