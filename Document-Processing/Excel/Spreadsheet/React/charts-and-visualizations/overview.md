@@ -23,6 +23,10 @@ The following types of charts are available in the Spreadsheet.
 >* Line Chart
 >* Pie Chart
 >* Scatter Chart
+>* Funnel Chart
+>* Waterfall Chart
+
+> **Funnel** charts display a single series as stages of a process and, like Pie charts, do not use axes. **Waterfall** charts show the running total of positive and negative values; blank or non-numeric cells in the value range are plotted as empty points.
 
 ## How Charts Stay Synchronized
 

@@ -81,7 +81,7 @@ To switch between chart types after creation:
 1. **Select the chart** by clicking on it
 2. **Go to Chart Design tab** in the ribbon
 3. **Click Chart Type** option
-4. **Select a new type** (Column, Bar, Line, Area, Pie, etc.)
+4. **Select a new type** (Column, Bar, Line, Area, Pie, Scatter, Funnel, Waterfall, etc.)
 
 ## Customization of line chart markers
 
