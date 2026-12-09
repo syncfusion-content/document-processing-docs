@@ -86,7 +86,7 @@ To import pages with the button, follow these steps.
 4. Organize the imported pages as needed. Use **Reorder pages** to move them, and **Undo** to reverse the import.
 5. Choose **Save** to apply the changes to the open document. To generate a new PDF instead, use the Save As button described in Save organized pages.
 
-![Import pages from another PDF in the Organize Pages view](Images/Organize-Pages/import-pages.gif)
+![Import pages from another PDF in the Organize Pages view](Images/Organize-Pages/import-pages.png)
 
 N> The Import Document button is not built in, so it is not disabled by [CanImport](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html). Hide or disable your Import Document button when `CanImport` is `false`.
 
