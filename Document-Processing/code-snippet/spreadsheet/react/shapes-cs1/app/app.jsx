@@ -403,7 +403,7 @@ function Shape() {
                     cells: [
                         { index: 8, value: 'Product & Beta', colSpan: 2 },
                         { index: 10, value: 'Engineering', colSpan: 2 },
-                        { index: 12, formula: '=IF(TODAY()-10<TODAY(),"Complete","In Progress")', colSpan: 2 }
+                        { index: 12, value: 'Complete', colSpan: 2 }
                     ]
                 },
                 {
@@ -412,7 +412,7 @@ function Shape() {
                     cells: [
                         { index: 8, value: 'Pricing & Packaging', colSpan: 2 },
                         { index: 10, value: 'Strategy', colSpan: 2 },
-                        { index: 12, formula: '=IF(TODAY()-5<TODAY(),"Complete","In Progress")', colSpan: 2 }
+                        { index: 12, value: 'Complete', colSpan: 2 }
                     ]
                 },
                 {
@@ -421,7 +421,7 @@ function Shape() {
                     cells: [
                         { index: 8, value: 'PR & Press Kit', colSpan: 2 },
                         { index: 10, value: 'Comms', colSpan: 2 },
-                        { index: 12, formula: '=IF(TODAY()+3>TODAY(),"In Review","Complete")', colSpan: 2 }
+                        { index: 12, value: 'In Review', colSpan: 2 }
                     ]
                 },
                 {
@@ -430,7 +430,7 @@ function Shape() {
                     cells: [
                         { index: 8, value: 'Customer Webinars', colSpan: 2 },
                         { index: 10, value: 'Field Mktg', colSpan: 2 },
-                        { index: 12, formula: '=IF(TODAY()+15>TODAY(),"Scheduled","Complete")', colSpan: 2 }
+                        { index: 12, value: 'Scheduled', colSpan: 2 }
                     ]
                 }
             ]

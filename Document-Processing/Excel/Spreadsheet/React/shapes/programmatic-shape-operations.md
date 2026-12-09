@@ -9,9 +9,9 @@ documentation: ug
 
 # Programmatic Shape Operations in React Spreadsheet
 
-Code can add shapes, remove shapes, and set the initial shapes of a sheet. Use the methods to change shapes after the Spreadsheet loads. Use the sheet model to define the shapes that appear on load.
+Use code to insert and delete shapes after the Spreadsheet loads. Use the sheet model to define the shapes that appear when the sheet loads.
 
-## Methods
+## Inserting and Deleting Shapes
 
 Call these methods on a `SpreadsheetComponent` reference.
 
@@ -20,7 +20,7 @@ Call these methods on a `SpreadsheetComponent` reference.
 | [insertShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#insertshape) | Inserts one or more shapes, given as an array of `ShapeModel` objects, into the active sheet. |
 | [deleteShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#deleteshape) | Deletes the shape with the given `id`. |
 
-The following example inserts an ellipse when a button is clicked, and deletes it when another button is clicked.
+The following example adds status shapes and text boxes beside a project table. It keeps the `id` of each shape, so the buttons can delete the shapes they added. The sample also enables the save and open web services, so you can test saving the workbook with shapes.
 
 {% tabs %}
 {% highlight js tabtitle="app.jsx" %}
@@ -29,30 +29,36 @@ The following example inserts an ellipse when a button is clicked, and deletes i
 {% highlight ts tabtitle="app.tsx" %}
 {% include code-snippet/spreadsheet/react/shapes-cs2/app/app.tsx %}
 {% endhighlight %}
+{% highlight js tabtitle="datasource.jsx" %}
+{% include code-snippet/spreadsheet/react/shapes-cs2/app/datasource.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="datasource.tsx" %}
+{% include code-snippet/spreadsheet/react/shapes-cs2/app/datasource.tsx %}
+{% endhighlight %}
 {% endtabs %}
 
 {% previewsample "/document-processing/code-snippet/spreadsheet/react/shapes-cs2" %}
 
-## Shape model
+## Shape Model
 
 Each shape is a `ShapeModel` object. The following table lists the properties and their default values.
 
 | Property | Type | Default | Description |
 |---|---|---|---|
 | `id` | `string` | Generated | A unique identifier. Pass it to `deleteShape`. If you omit it, the Spreadsheet generates one. |
-| `type` | `ShapeType` | `Rect` | The shape type. See [the supported shape types](./overview#supported-shape-types). |
+| `type` | `ShapeType` | `Rect` | The shape type. See [Supported Shape Types](./overview#supported-shape-types). |
 | `address` | `number[]` | Active selection | The anchor cell as a zero-based `[row, column]` array. For example, `[4, 2]` is cell C5. If you omit it, the shape uses the active selection. |
 | `left` | `number` | `0` | The horizontal position in pixels. |
 | `top` | `number` | `0` | The vertical position in pixels. |
 | `width` | `number` | `0` | The width in pixels. |
 | `height` | `number` | `0` | The height in pixels. |
 | `text` | `string` | `''` | The text of the shape. |
-| `isTextBox` | `boolean` | `false` | Set to `true` to make the shape a text box. See [Text boxes](./text-boxes). |
-| `style` | `ShapeStyleModel` | `{}` | The appearance of the shape. See [Format shapes](./format-shapes). |
-| `richText` | `RichTextModel[]` | `[]` | Text segments with their own style. See [Format shapes](./format-shapes#format-parts-of-the-text-with-rich-text). |
+| `isTextBox` | `boolean` | `false` | Set to `true` to make the shape a text box. See [Text Boxes](./text-boxes). |
+| `style` | `ShapeStyleModel` | `{}` | The appearance of the shape. See [Format Shapes](./format-shapes). |
+| `richText` | `RichTextModel[]` | `[]` | Text segments with their own style. See [Format Shapes](./format-shapes#formatting-part-of-the-text). |
 | `rotation` | `number` | `0` | The rotation angle in degrees, applied when the shape is rendered. Rotation can be set only in code. |
 
-## Define shapes in the sheet model
+## Defining Shapes in the Sheet Model
 
 The `shapes` property of a sheet holds the shapes of that sheet. Set it when you create the sheet, and the shapes appear when the sheet loads. The default value is an empty array.
 
@@ -63,8 +69,7 @@ const sheets: SheetModel[] = [{
     {
       id: 'launch-gate',
       type: 'Diamond',
-      left: 120,
-      top: 80,
+      address: [4, 2],
       width: 160,
       height: 90,
       text: 'Go or No-Go',
@@ -74,9 +79,9 @@ const sheets: SheetModel[] = [{
 }];
 ```
 
-## Complete example: a product launch dashboard
+## Complete Example: Product Launch Dashboard
 
-The following example builds a launch dashboard with shapes and cell formatting. It defines the shapes in the sheet model, uses rich text in the KPI shapes, adds text boxes for labels, and inserts all shapes with the `insertShape` method when the sheet is created.
+The following example builds a launch dashboard. It defines the shapes in the sheet model, uses rich text in the KPI shapes, adds text boxes for labels, and inserts all shapes with `insertShape` when the sheet is created. It also formats cells with `cellFormat`, sets borders with `setBorder`, and uses the `=TODAY()+30` formula.
 
 {% tabs %}
 {% highlight js tabtitle="app.jsx" %}
@@ -89,4 +94,8 @@ The following example builds a launch dashboard with shapes and cell formatting.
 
 {% previewsample "/document-processing/code-snippet/spreadsheet/react/shapes-cs1" %}
 
-The example also uses these cell features: `cellFormat` for cell styles, `setBorder` for borders, and formulas such as `=TODAY()+30`. These features are not part of the shape API.
+## Important Notes
+
+* **Unique ids**: Give each shape you plan to delete a unique `id`. `deleteShape` finds the shape by its `id`.
+* **Text boxes**: Set `isTextBox` to `true` on a `Rect` shape. Do not set `type` to `TextBox`.
+* **Rotation**: Set `rotation` in code only. The UI does not rotate shapes.

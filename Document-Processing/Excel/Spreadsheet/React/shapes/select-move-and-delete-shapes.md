@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Select, Move, Resize and Delete Shapes in React Spreadsheet | Syncfusion
-description: Learn how to select, move, resize, cut, copy, paste, and delete shapes and text boxes in the Syncfusion React Spreadsheet component.
+description: Learn how to select, move, resize, copy, cut, paste, and delete shapes and text boxes in the Syncfusion React Spreadsheet component.
 control: Spreadsheet
 platform: document-processing
 documentation: ug
@@ -9,13 +9,13 @@ documentation: ug
 
 # Select, Move, Resize and Delete Shapes in React Spreadsheet
 
-After a shape is on the worksheet, users can select it, move it, resize it, copy it, and delete it. These actions do not change cell values.
+After a shape is on the worksheet, you can select it, move it, resize it, copy it, and delete it. These actions do not change cell values.
 
-## Select a shape
+## Selecting a Shape
 
 Click a shape to select it. The selected shape shows resize handles around its edges.
 
-## Move a shape
+## Moving a Shape
 
 1. Select the shape.
 2. Press the mouse button on the shape and drag it to a new position.
@@ -23,42 +23,47 @@ Click a shape to select it. The selected shape shows resize handles around its e
 
 ![Moving and resizing a shape in React Spreadsheet](../images/spreadsheet-move-resize-shape.gif)
 
-## Resize a shape
+## Resizing a Shape
 
 1. Select the shape.
-2. Drag one of the resize handles. Drag a handle on the left or right edge to change the width. Drag a handle on the top or bottom edge to change the height.
+2. Drag a resize handle. Drag a handle on the left or right edge to change the width. Drag a handle on the top or bottom edge to change the height.
 
-The shape path is drawn again at the new size. The outline keeps its width.
+The shape is redrawn at its new size, and its outline keeps the same width.
 
-## Open the shape context menu
+## Copying, Cutting, and Pasting a Shape
 
-Right-click a shape to open its context menu. The menu contains these actions:
+Right-click a shape to open its context menu:
 
-| Action | What it does |
-|---|---|
-| **Cut** | Removes the shape from the worksheet and keeps a copy of it for pasting. |
-| **Copy** | Keeps a copy of the shape for pasting. The shape stays on the worksheet. |
-| **Delete Shape** | Deletes the shape. |
-| **Edit Shape Text** | Starts text editing in the shape. See [Text boxes](./text-boxes). |
-| **Shape Format** | Opens the **Format Shape** pane. See [Format shapes](./format-shapes). |
+* **Copy** keeps a copy of the shape for pasting. The shape stays on the worksheet.
+* **Cut** removes the shape from the worksheet and keeps a copy of it for pasting.
 
-## Copy, cut, and paste a shape
+To paste, select a cell and use the paste command. The pasted shape keeps the size, text, and style of the original, and it starts at the top-left corner of the selected cell. A pasted shape gets a new `id`, so the original shape is not replaced.
 
-To copy or move a shape to another place on the sheet:
+## Deleting a Shape
 
-1. Right-click the shape and select **Copy** or **Cut**.
-2. Select a cell where you want the shape.
-3. Paste the shape with the paste command.
+### Delete a shape from the context menu
 
-The pasted shape keeps the size, text, and style of the original. It is placed at the top-left corner of the selected cell. A pasted shape gets a new `id`, so it does not replace the original shape.
+1. Right-click the shape.
+2. Select **Delete Shape**.
 
-## Delete a shape
+### Delete a shape in code
 
-To delete a shape from the UI, right-click it and select **Delete Shape**.
+Call the [deleteShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#deleteshape) method with the shape `id`. Set the `id` when you insert the shape, so you can find it later.
 
-To delete a shape in code, call the [deleteShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#deleteshape) method with the shape `id`. Set the `id` when you insert the shape, so you can find it later. See [Programmatic shape operations](./programmatic-shape-operations).
+```jsx
+spreadsheet.deleteShape('budget-flag');
+```
 
-## Undo a change
+See [Programmatic Shape Operations](./programmatic-shape-operations) for a complete example.
+
+## Other Shape Actions
+
+The context menu also has these actions:
+
+* **Edit Shape Text** starts text editing in the shape. See [Text Boxes](./text-boxes).
+* **Shape Format** opens the **Format Shape** pane. See [Format Shapes](./format-shapes).
+
+## Undo and Redo
 
 [Undo and Redo](../undo-redo) reverse the following shape actions:
 

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Format Shapes in React Spreadsheet | Syncfusion
-description: Learn how to change the fill, outline, text color, and font of shapes and text boxes in the Syncfusion React Spreadsheet, in the UI and in code.
+description: Learn how to change the fill, outline, text color, and font of shapes and text boxes in the Syncfusion React Spreadsheet component, in the UI and in code.
 control: Spreadsheet
 platform: document-processing
 documentation: ug
@@ -9,34 +9,32 @@ documentation: ug
 
 # Format Shapes in React Spreadsheet
 
-Shapes have a fill, an outline, and text. Users can change all three from the **Shape Format** controls, from the **Format Shape** pane, or in code with the `style` property of a shape.
+A shape has a fill, an outline, and text. You can change all three in the UI, or in code with the `style` property of a shape.
 
 ![Shape Format tab and Format Shape pane in the Spreadsheet](../images/spreadsheet-shape-format-pane.png)
 
-## Shape Format controls
+## Formatting a Shape in the Ribbon
 
-Select a shape to use the **Shape Format** controls in the ribbon. They include:
+Select a shape to show the **Shape Format** tab in the ribbon. The tab has these controls:
 
-* **Change Shape**: Changes the shape type. The **Change Shape** gallery does not list **Text Box**.
-* **Shape Styles**: Applies a preset style to the shape.
-* **Shape Fill**: Sets the fill color of the shape.
-* **Shape Outline**: Sets the outline color, width, and dash style of the shape.
-* **Shape Format**: Opens the **Format Shape** pane.
-
-You can also right-click a shape and select **Shape Format** to open the pane.
+* **Change Shape** changes the shape type. The **Change Shape** gallery does not list **Text Box**.
+* **Shape Styles** applies a preset style to the shape.
+* **Shape Fill** sets the fill color of the shape.
+* **Shape Outline** sets the outline color, width, and dash style of the shape.
+* **Shape Format** opens the **Format Shape** pane.
 
 ![Shape Format options in React Spreadsheet](../images/spreadsheet-shape-format-options.png)
 
-## Format Shape pane
+## Formatting a Shape in the Format Shape Pane
 
-The **Format Shape** pane has two tabs:
+Open the pane with **Shape Format**, or right-click the shape and select **Shape Format**. The pane has two tabs:
 
 * **Shape Options** sets the fill and outline of the shape.
 * **Text Options** sets the text color, size, family, style, and weight of the shape text.
 
-## Set the style in code
+## Setting a Style in Code
 
-Set the `style` property of a shape to define its appearance. The `ShapeStyle` object has the following properties and default values.
+Set the `style` property of a shape to define its appearance. The `ShapeStyle` object has these properties.
 
 | Property | Default | Description |
 |---|---|---|
@@ -55,8 +53,7 @@ The following example creates a shape with a fill, a dashed outline, and bold wh
 const status: ShapeModel = {
   id: 'status-shape',
   type: 'RoundRect',
-  left: 50,
-  top: 50,
+  address: [2, 5],
   width: 200,
   height: 120,
   text: 'Approved',
@@ -69,7 +66,7 @@ const status: ShapeModel = {
 };
 ```
 
-## Format parts of the text with rich text
+## Formatting Part of the Text
 
 Use the `richText` property to format parts of the shape text differently. Each `richText` item has a `text` value and a `style` object. The rendering code applies these style properties to each part:
 
@@ -84,4 +81,9 @@ richText: [
 ]
 ```
 
-When `richText` is set, it is shown instead of the plain `text` value. Use the same text in both properties so that the shape content stays consistent.
+When `richText` is set, it is shown instead of the `text` value. Set the same text in both properties so that the shape content stays consistent.
+
+## Important Notes
+
+* **Shape Styles presets** are available only in the ribbon. Set `style` in code to apply the same look.
+* **Rotation** is set in code with the `rotation` property. See [Limitations](./overview#limitations).
