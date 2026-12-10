@@ -14,15 +14,13 @@ Page changes in the Organize Pages view are not final until you save them. **Sav
 
 ## Save changes to the open document
 
-Choose **Save** to apply all page changes to the open document. On desktop, **Save** is in the footer of the Organize Pages view. On Android and iOS, it is in the **More options** menu.
+Choose **Save** to apply all page changes to the open document. Save is built in. On desktop, it is in the footer of the Organize Pages view, next to the count of selected pages. On Android and iOS, it is in the **More options** menu.
 
 To write the saved document to a file, use [Save a Document](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/save-a-document) after the changes are applied.
 
-## Generate a new PDF with Save As
+## Generate a new PDF in code
 
-Save As generates a new PDF that contains all current page changes. The viewer creates the PDF and raises the [SaveAsRequested](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html#Syncfusion_Maui_PdfViewer_PageOrganizer_SaveAsRequested) event. Your handler receives the PDF data and a suggested file name, and decides where the file is saved.
-
-The [PageOrganizerSaveAsEventArgs](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSaveAsEventArgs.html) class provides the following members.
+To generate the organized PDF in code, call [SaveAsAsync](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html). The method generates the PDF and raises the [SaveAsRequested](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html#Syncfusion_Maui_PdfViewer_PageOrganizer_SaveAsRequested) event. Your handler receives the PDF and decides where the file is saved. Subscribe to the event before you call `SaveAsAsync`. The event arguments provide the following members.
 
 <table>
 <tr>
@@ -35,31 +33,56 @@ The [PageOrganizerSaveAsEventArgs](https://help.syncfusion.com/cr/document-proce
 </tr>
 <tr>
 <td>PdfData</td>
-<td>The organized PDF as a <code>ReadOnlyMemory&lt;byte&gt;</code>. The data belongs to the event arguments, so write it during the event.</td>
+<td>The organized PDF as a <code>ReadOnlyMemory&lt;byte&gt;</code>.</td>
 </tr>
 </table>
 
-Subscribe to the event before Save As runs. If no handler is subscribed, the operation fails with an `InvalidOperationException` that says "Handle the SaveAsRequested event to choose where to save the organized PDF."
-
-The following example subscribes to the event and writes the organized PDF to the app data folder.
-
 {% tabs %}
-{% highlight C# hl_lines="1 6" %}
-PdfViewer.PageOrganizer.SaveAsRequested += OnSaveAsRequested;
+{% highlight C# %}
+void SubscribeToSaveAs()
+{
+    PdfViewer.PageOrganizer.SaveAsRequested += OnSaveAsRequested;
+}
 
-private async void OnSaveAsRequested(object? sender, PageOrganizerSaveAsEventArgs e)
+void OnSaveAsRequested(object? sender, PageOrganizerSaveAsEventArgs e)
 {
     string filePath = Path.Combine(FileSystem.AppDataDirectory, e.SuggestedFileName);
-    await File.WriteAllBytesAsync(filePath, e.PdfData.ToArray());
+    File.WriteAllBytes(filePath, e.PdfData.ToArray());
+}
+
+async void GenerateOrganizedPdf()
+{
+    await PdfViewer.PageOrganizer.SaveAsAsync();
 }
 {% endhighlight %}
 {% endtabs %}
 
-To generate the organized PDF in code, call [SaveAsAsync](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html). The method raises `SaveAsRequested` with the generated PDF.
+If no handler is subscribed, `SaveAsAsync` fails with the following message: "Handle the SaveAsRequested event to choose where to save the organized PDF."
+
+## Save As is a custom toolbar button
+
+The Organize Pages view has no built-in Save As button, so the footer shows only the page count and **Save**. To generate a new PDF from the view, your app adds a **Save As** button to the `PageOrganizerFooterToolbar`. The button calls `SaveAsAsync`, and the `SaveAsRequested` handler described above receives the PDF. Without the button, generate the PDF in code as described above.
+
+On Android and iOS, the built-in toolbars have no Save As button either. Add one to the `PageOrganizerMobileCommandToolbar` in the same way if your app needs it there.
 
 {% tabs %}
 {% highlight C# %}
-await PdfViewer.PageOrganizer.SaveAsAsync();
+void AddSaveAsButton()
+{
+    Button saveAsButton = new Button
+    {
+        Text = "Save As"
+    };
+    saveAsButton.Clicked += SaveAsButtonClicked;
+
+    PdfViewer.Toolbars?.GetByName("PageOrganizerFooterToolbar")?.Items?.Add(
+        new Syncfusion.Maui.PdfViewer.ToolbarItem(saveAsButton, "SaveAs"));
+}
+
+async void SaveAsButtonClicked(object sender, EventArgs e)
+{
+    await PdfViewer.PageOrganizer.SaveAsAsync();
+}
 {% endhighlight %}
 {% endtabs %}
 
