@@ -14,30 +14,32 @@ Reordering changes the reading order of a document. Use it to move a page that w
 
 ## Reorder pages in the view
 
+To move a page, follow these steps.
+
 1. Open the Organize Pages view.
 2. Drag a page thumbnail to the position where you want it. A highlight shows where the page will be placed.
 3. Release the thumbnail. The thumbnails update to show the new order.
-4. Choose **Save** to apply the change to the open document.
+4. Choose **Save** in the footer to apply the change to the open document.
 
 ### Move several pages together
 
 Select the pages first, then drag one of them. Every selected page moves together, and the selected pages keep their order relative to each other.
 
-If you drag a page that is not selected, the selection changes to that page alone before the move starts.
-
 ### Reorder on a mobile device
 
-On iOS, press and hold a thumbnail, then drag it to the new position. On Android, drag the thumbnail to the new position.
+On iOS, press and hold a thumbnail, then drag it to the new position. On Android, drag the thumbnail to the new position. Press and hold a thumbnail on Android to open its page actions instead.
 
 ## Move pages in code
 
 To move pages in code, call [MovePagesAsync](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizer.html). Pass the zero-based indexes of the pages to move, and the zero-based `targetIndex` where they should start. The moved pages keep their relative order.
 
 {% tabs %}
-{% highlight C# hl_lines="2 3" %}
-// Move pages 2, 3, and 4 so that they start at index 10.
-int[] pagesToMove = { 2, 3, 4 };
-await PdfViewer.PageOrganizer.MovePagesAsync(pagesToMove, targetIndex: 10);
+{% highlight C# %}
+async void MovePagesButtonClicked(object sender, EventArgs e)
+{
+    int[] pagesToMove = { 2, 3, 4 };
+    await PdfViewer.PageOrganizer.MovePagesAsync(pagesToMove, targetIndex: 10);
+}
 {% endhighlight %}
 {% endtabs %}
 
