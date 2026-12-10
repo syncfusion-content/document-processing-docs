@@ -47,7 +47,10 @@ The following code shows how to enable magnification and zooming operations from
 
 {% tabs %}
 {% highlight html tabtitle="HTML" %}
-<ejs-pptxeditor #pptxeditor [enableMagnification]="true"></ejs-pptxeditor>
+<button type="button" (click)="zoomIn()">Zoom in</button>
+<button type="button" (click)="zoomOut()">Zoom out</button>
+<button type="button" (click)="setZoom()">Set 150%</button>
+<ejs-pptxeditor #pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" [enableMagnification]="true"></ejs-pptxeditor>
 {% endhighlight %}
 {% endtabs %}
 
@@ -68,16 +71,16 @@ export class AppComponent {
     @ViewChild('pptxeditor')
     public pptxEditor: PptxEditorComponent;
 
-    constructor() {
-        setTimeout(() => {
-            this.pptxEditor.documentPath = 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx';
-            // Status-bar - and + use the same 10-point step.
-            this.pptxEditor.zoomIn();
-            this.pptxEditor.zoomOut();
+    public zoomIn(): void {
+        this.pptxEditor.zoomIn();
+    }
 
-            // Set an explicit percentage. The value is clamped to 10-400.
-            this.pptxEditor.setZoom(150);
-        });
+    public zoomOut(): void {
+        this.pptxEditor.zoomOut();
+    }
+
+    public setZoom(): void {
+        this.pptxEditor.setZoom(150);
     }
 }
 {% endhighlight %}
@@ -98,7 +101,8 @@ The following code fits the slide to the window from the editor instance. `fitWi
 
 {% tabs %}
 {% highlight html tabtitle="HTML" %}
-<ejs-pptxeditor #pptxeditor [enableMagnification]="true"></ejs-pptxeditor>
+<button type="button" (click)="fitToWindow()">Fit to window</button>
+<ejs-pptxeditor #pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" [enableMagnification]="true"></ejs-pptxeditor>
 {% endhighlight %}
 {% endtabs %}
 
@@ -119,12 +123,8 @@ export class AppComponent {
     @ViewChild('pptxeditor')
     public pptxEditor: PptxEditorComponent;
 
-    constructor() {
-        setTimeout(() => {
-            this.pptxEditor.documentPath = 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx';
-            // Fit the whole slide in the view area.
-            this.pptxEditor.fitToWindow();
-        });
+    public fitToWindow(): void {
+        this.pptxEditor.fitToWindow();
     }
 }
 {% endhighlight %}

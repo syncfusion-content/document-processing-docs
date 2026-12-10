@@ -50,14 +50,14 @@ The following code shows how to enable magnification and zooming operations from
 
 <template>
   <div class="control-section">
-    <ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
-      ref="pptxeditor"
-      :enableMagnification="true">
-    </ejs-pptxeditor>
+    <button type="button" @click="zoomIn">Zoom in</button>
+    <button type="button" @click="zoomOut">Zoom out</button>
+    <button type="button" @click="setZoom">Set 150%</button>
+    <ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
   </div>
 </template>
 <script setup>
-import { onMounted, ref, provide } from 'vue';
+import { ref, provide } from 'vue';
 import {
   PptxEditorComponent as EjsPptxeditor,
   Magnification
@@ -66,25 +66,22 @@ import {
 const pptxeditor = ref(null);
 provide('PptxEditor', [Magnification]);
 
-onMounted(() => {
-  setTimeout(() => {
-    const pptxEditor = pptxeditor.value.ej2Instances;
-    pptxEditor.zoomIn();
-    pptxEditor.zoomOut();
-    pptxEditor.setZoom(150);
-  });
-});
+const zoomIn = () => pptxeditor.value.ej2Instances.zoomIn();
+const zoomOut = () => pptxeditor.value.ej2Instances.zoomOut();
+const setZoom = () => pptxeditor.value.ej2Instances.setZoom(150);
 </script>
 
 <style>
 @import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 </style>
-
 {% endhighlight %}
 {% highlight js tabtitle="Options API (~/src/App.vue)" %}
 
 <template>
     <div class="control-section">
+        <button type="button" @click="zoomIn">Zoom in</button>
+        <button type="button" @click="zoomOut">Zoom out</button>
+        <button type="button" @click="setZoom">Set 150%</button>
         <ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
     </div>
 </template>
@@ -98,16 +95,16 @@ export default {
     provide: {
         pptxeditor: [Magnification]
     },
-    mounted() {
-        setTimeout(() => {
-            let pptxEditor = this.$refs.pptxeditor.ej2Instances;
-            // Status-bar - and + use the same 10-point step.
-            pptxEditor.zoomIn();
-            pptxEditor.zoomOut();
-
-            // Set an explicit percentage. The value is clamped to 10-400.
-            pptxEditor.setZoom(150);
-        });
+    methods: {
+        zoomIn() {
+            this.$refs.pptxeditor.ej2Instances.zoomIn();
+        },
+        zoomOut() {
+            this.$refs.pptxeditor.ej2Instances.zoomOut();
+        },
+        setZoom() {
+            this.$refs.pptxeditor.ej2Instances.setZoom(150);
+        }
     }
 };
 </script>
@@ -115,7 +112,6 @@ export default {
 <style>
 @import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 </style>
-
 {% endhighlight %}
 {% endtabs %}
 
@@ -137,11 +133,12 @@ The following code fits the slide to the window from the editor instance. `fitWi
 
 <template>
     <div class="control-section">
+        <button type="button" @click="fitToWindow">Fit to window</button>
         <ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
     </div>
 </template>
 <script setup>
-import { onMounted, provide, ref } from 'vue';
+import { ref, provide } from 'vue';
 import {
     PptxEditorComponent as EjsPptxeditor,
     Magnification
@@ -150,50 +147,42 @@ import {
 const pptxeditor = ref(null);
 provide('pptxeditor', [Magnification]);
 
-onMounted(() => {
-    setTimeout(() => {
-        const pptxEditor = pptxeditor.value.ej2Instances;
-        // Fit the whole slide in the view area.
-        pptxEditor.fitToWindow();
-    });
-});
+const fitToWindow = () => pptxeditor.value.ej2Instances.fitToWindow();
 </script>
 
 <style>
 @import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 </style>
-
 {% endhighlight %}
 {% highlight js tabtitle="Options API (~/src/App.vue)" %}
 
 <template>
     <div class="control-section">
+        <button type="button" @click="fitToWindow">Fit to window</button>
         <ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" ref="pptxeditor" :enableMagnification="true"></ejs-pptxeditor>
     </div>
 </template>
-<script setup>
-import { onMounted, ref, provide } from 'vue';
-import {
-    PptxEditorComponent as EjsPptxeditor,
-    Magnification
-} from '@syncfusion/ej2-vue-pptxeditor';
+<script>
+import { PptxEditorComponent, Magnification } from '@syncfusion/ej2-vue-pptxeditor';
 
-const pptxeditor = ref(null);
-provide('pptxeditor', [Magnification]);
-
-onMounted(() => {
-    setTimeout(() => {
-        const pptxEditor = pptxeditor.value.ej2Instances;
-        // Fit the whole slide in the view area.
-        pptxEditor.fitToWindow();
-    });
-});
+export default {
+    components: {
+        'ejs-pptxeditor': PptxEditorComponent
+    },
+    provide: {
+        pptxeditor: [Magnification]
+    },
+    methods: {
+        fitToWindow() {
+            this.$refs.pptxeditor.ej2Instances.fitToWindow();
+        }
+    }
+};
 </script>
 
 <style>
 @import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 </style>
-
 {% endhighlight %}
 {% endtabs %}
 

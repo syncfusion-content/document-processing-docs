@@ -55,6 +55,9 @@ The following code shows how to enable magnification and zooming operations from
 </head>
 <body>
     <!-- Element that renders the PPTX Editor -->
+    <button type="button" id="zoomInButton">Zoom in</button>
+    <button type="button" id="zoomOutButton">Zoom out</button>
+    <button type="button" id="setZoomButton">Set 150%</button>
     <div id='pptxEditor'></div>
     <script src="index.js" type="text/javascript"></script>
 </body>
@@ -74,15 +77,16 @@ let pptxEditor = new PptxEditor({
     zoom: 100
 });
 pptxEditor.appendTo('#pptxEditor');
-setTimeout(() => {
-    // Status-bar - and + use the same 10-point step.
-    pptxEditor.zoomIn();
-    pptxEditor.zoomOut();
 
-    // Set an explicit percentage. The value is clamped to 10-400.
+document.getElementById('zoomInButton').addEventListener('click', () => {
+    pptxEditor.zoomIn();
+});
+document.getElementById('zoomOutButton').addEventListener('click', () => {
+    pptxEditor.zoomOut();
+});
+document.getElementById('setZoomButton').addEventListener('click', () => {
     pptxEditor.setZoom(150);
 });
-
 {% endhighlight %}
 {% endtabs %}
 
@@ -101,6 +105,7 @@ The following code fits the slide to the window from the editor instance. `fitWi
 
 {% tabs %}
 {% highlight html tabtitle="HTML" %}
+<button type="button" id="fitToWindowButton">Fit to window</button>
 <div id='pptxEditor'></div>
 {% endhighlight %}
 {% endtabs %}
@@ -116,11 +121,10 @@ let pptxEditor = new PptxEditor({
     enableMagnification: true
 });
 pptxEditor.appendTo('#pptxEditor');
-setTimeout(() => {
-    // Fit the whole slide in the view area.
+
+document.getElementById('fitToWindowButton').addEventListener('click', () => {
     pptxEditor.fitToWindow();
 });
-
 {% endhighlight %}
 {% endtabs %}
 

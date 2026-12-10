@@ -39,19 +39,16 @@ The following code shows how to enable magnification and zooming operations from
 
 {% tabs %}
 {% highlight cshtml tabtitle="Razor" %}
+<button type="button" onclick="getPptxEditor().zoomIn()">Zoom in</button>
+<button type="button" onclick="getPptxEditor().zoomOut()">Zoom out</button>
+<button type="button" onclick="getPptxEditor().setZoom(150)">Set 150%</button>
 <ejs-pptxeditor id="pptxeditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" enableMagnification="true"></ejs-pptxeditor>
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification);
 
-    document.addEventListener('DOMContentLoaded', function () {
-        var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
-        // Status-bar - and + use the same 10-point step.
-        pptxEditor.zoomIn();
-        pptxEditor.zoomOut();
-
-        // Set an explicit percentage. The value is clamped to 10-400.
-        pptxEditor.setZoom(350);
-    });
+    function getPptxEditor() {
+        return document.getElementById('pptxeditor').ej2_instances[0];
+    }
 </script>
 {% endhighlight %}
 {% endtabs %}
@@ -71,15 +68,14 @@ The following code fits the slide to the window from the editor instance. `fitWi
 
 {% tabs %}
 {% highlight cshtml tabtitle="Razor" %}
+<button type="button" onclick="getPptxEditor().fitToWindow()">Fit to window</button>
 <ejs-pptxeditor id="pptxeditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" enableMagnification="true"></ejs-pptxeditor>
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification);
 
-    document.addEventListener('DOMContentLoaded', function () {
-        var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
-        // Fit the whole slide in the view area.
-        pptxEditor.fitToWindow();
-    });
+    function getPptxEditor() {
+        return document.getElementById('pptxeditor').ej2_instances[0];
+    }
 </script>
 {% endhighlight %}
 {% endtabs %}

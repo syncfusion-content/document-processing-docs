@@ -49,19 +49,12 @@ import * as React from 'react';
 import { PptxEditorComponent, Inject, Magnification } from '@syncfusion/ej2-react-pptxeditor';
 
 function App() {
-    let pptxEditor: PptxEditorComponent;
-    React.useEffect(() => {
-        setTimeout(() => {
-            // Status-bar - and + use the same 10-point step.
-            pptxEditor.zoomIn();
-            pptxEditor.zoomOut();
-
-            // Set an explicit percentage. The value is clamped to 10-400.
-            pptxEditor.setZoom(150);
-        });
-    }, []);
+    let pptxEditor;
     return (
         <div className="control-pane">
+            <button type="button" onClick={() => pptxEditor.zoomIn()}>Zoom in</button>
+            <button type="button" onClick={() => pptxEditor.zoomOut()}>Zoom out</button>
+            <button type="button" onClick={() => pptxEditor.setZoom(150)}>Set 150%</button>
             <PptxEditorComponent documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
                 ref={(scope) => { pptxEditor = scope; }}
                 enableMagnification={true}
@@ -94,17 +87,12 @@ import * as React from 'react';
 import { PptxEditorComponent, Inject, Magnification } from '@syncfusion/ej2-react-pptxeditor';
 
 function App() {
-    let pptxEditor: PptxEditorComponent;
-    React.useEffect(() => {
-        setTimeout(() => {
-            // Fit the whole slide in the view area.
-            pptxEditor.fitToWindow();
-        });
-    }, []);
+    let pptxEditor;
     return (
         <div className="control-pane">
+            <button type="button" onClick={() => pptxEditor.fitToWindow()}>Fit to window</button>
             <PptxEditorComponent documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
-                ref={(scope: PptxEditorComponent) => { pptxEditor = scope; }}
+                ref={(scope) => { pptxEditor = scope; }}
                 enableMagnification={true}>
                 <Inject services={[Magnification]} />
             </PptxEditorComponent>
