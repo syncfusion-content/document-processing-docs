@@ -105,7 +105,7 @@ WordDocument document = new WordDocument();
 document.EnsureMinimal();
 document.LastParagraph.AppendText("This document contains a glossary document.");
 //Creates the glossary document for the Word document.
-document.CreateGlossaryDocument();
+document.GlossaryDocument = new GlossaryDocument(document);
 //Saves the Word document to MemoryStream.
 MemoryStream stream = new MemoryStream();
 document.Save(stream, FormatType.Docx);
@@ -122,7 +122,7 @@ WordDocument document = new WordDocument();
 document.EnsureMinimal();
 document.LastParagraph.AppendText("This document contains a glossary document.");
 //Creates the glossary document for the Word document.
-document.CreateGlossaryDocument();
+document.GlossaryDocument = new GlossaryDocument(document);
 //Saves the Word document to file system.
 document.Save("Result.docx", FormatType.Docx);
 //Closes the document.
@@ -148,7 +148,8 @@ The following code example illustrates how to create a building block, set its n
 WordDocument document = new WordDocument();
 document.EnsureMinimal();
 //Creates the glossary document.
-GlossaryDocument glossary = document.CreateGlossaryDocument();
+document.GlossaryDocument = new GlossaryDocument(document);
+GlossaryDocument glossary = document.GlossaryDocument;
 //Creates a new building block.
 BuildingBlock buildingBlock = new BuildingBlock(glossary);
 //Sets the name of the building block.
@@ -171,7 +172,8 @@ document.Close();
 WordDocument document = new WordDocument();
 document.EnsureMinimal();
 //Creates the glossary document.
-GlossaryDocument glossary = document.CreateGlossaryDocument();
+document.GlossaryDocument = new GlossaryDocument(document);
+GlossaryDocument glossary = document.GlossaryDocument;
 //Creates a new building block.
 BuildingBlock buildingBlock = new BuildingBlock(glossary);
 //Sets the name of the building block.
@@ -204,12 +206,13 @@ The following code example illustrates how to add multiple paragraphs with forma
 //Creates a new Word document.
 WordDocument document = new WordDocument();
 document.EnsureMinimal();
-GlossaryDocument glossary = document.CreateGlossaryDocument();
+document.GlossaryDocument = new GlossaryDocument(document);
+GlossaryDocument glossary = document.GlossaryDocument;
 BuildingBlock buildingBlock = new BuildingBlock(glossary);
 buildingBlock.Name = "CompanyAddress";
 buildingBlock.Gallery = BuildingBlockGallery.General;
 //Adds a section to the building block.
-IWSection section = buildingBlock.Sections.Add();
+WSection section = new WSection(document);
 //Adds a formatted paragraph.
 IWParagraph paragraph = section.AddParagraph();
 IWTextRange textRange = paragraph.AppendText("Adventure Works Cycles");
@@ -218,6 +221,8 @@ textRange.CharacterFormat.FontSize = 14;
 //Adds more paragraphs.
 section.AddParagraph().AppendText("123 Main Street");
 section.AddParagraph().AppendText("Seattle, WA 98101");
+//Adds the section to the building block.
+buildingBlock.Sections.Add(section);
 //Adds the building block to the glossary document.
 glossary.BuildingBlocks.Add(buildingBlock);
 //Saves the Word document to MemoryStream.
@@ -233,12 +238,13 @@ document.Close();
 //Creates a new Word document.
 WordDocument document = new WordDocument();
 document.EnsureMinimal();
-GlossaryDocument glossary = document.CreateGlossaryDocument();
+document.GlossaryDocument = new GlossaryDocument(document);
+GlossaryDocument glossary = document.GlossaryDocument;
 BuildingBlock buildingBlock = new BuildingBlock(glossary);
 buildingBlock.Name = "CompanyAddress";
 buildingBlock.Gallery = BuildingBlockGallery.General;
 //Adds a section to the building block.
-IWSection section = buildingBlock.Sections.Add();
+WSection section = new WSection(document);
 //Adds a formatted paragraph.
 IWParagraph paragraph = section.AddParagraph();
 IWTextRange textRange = paragraph.AppendText("Adventure Works Cycles");
@@ -247,6 +253,8 @@ textRange.CharacterFormat.FontSize = 14;
 //Adds more paragraphs.
 section.AddParagraph().AppendText("123 Main Street");
 section.AddParagraph().AppendText("Seattle, WA 98101");
+//Adds the section to the building block.
+buildingBlock.Sections.Add(section);
 //Adds the building block to the glossary document.
 glossary.BuildingBlocks.Add(buildingBlock);
 //Saves the Word document to file system.
@@ -259,6 +267,59 @@ document.Close();
 {% endtabs %}
 
 The building block now contains three paragraphs. The first paragraph is bold with a font size of 14. The formatting is stored with the building block and is applied again when the building block is inserted.
+
+Building blocks can also hold other body items, such as hyperlinks, tables, text boxes, pictures, and content controls. The following code example illustrates how to add them to a building block.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+WordDocument document = new WordDocument();
+document.EnsureMinimal();
+document.GlossaryDocument = new GlossaryDocument(document);
+BuildingBlock block = new BuildingBlock(document.GlossaryDocument);
+block.Name = "RichContent";
+block.Gallery = BuildingBlockGallery.AutoText;
+WSection blockSection = new WSection(document);
+//Paragraph with formatting and a hyperlink.
+WParagraph paragraph = blockSection.AddParagraph() as WParagraph;
+paragraph.AppendText("Paragraph Content");
+WTextRange boldText = paragraph.AppendText(" Bold Text") as WTextRange;
+boldText.CharacterFormat.Bold = true;
+paragraph.AppendHyperlink("Syncfusion", "https://www.syncfusion.com", HyperlinkType.WebLink);
+//Table.
+WTable table = blockSection.AddTable() as WTable;
+table.ResetCells(2, 2);
+table[0, 0].AddParagraph().AppendText("Cell 1");
+table[0, 1].AddParagraph().AppendText("Cell 2");
+table[1, 0].AddParagraph().AppendText("Cell 3");
+table[1, 1].AddParagraph().AppendText("Cell 4");
+//Text box.
+WParagraph shapePara = blockSection.AddParagraph() as WParagraph;
+WTextBox textBox = shapePara.AppendTextBox(120, 50) as WTextBox;
+textBox.TextBoxBody.AddParagraph().AppendText("Textbox Content");
+//Picture.
+WParagraph imagePara = blockSection.AddParagraph() as WParagraph;
+FileStream imageStream = new FileStream("Image.png", FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+WPicture picture = imagePara.AppendPicture(imageStream) as WPicture;
+picture.Width = 100;
+picture.Height = 100;
+//Inline content control.
+WParagraph ccPara = blockSection.AddParagraph() as WParagraph;
+InlineContentControl contentControl = ccPara.AppendInlineContentControl(ContentControlType.RichText) as InlineContentControl;
+contentControl.ParagraphItems.Add(new WTextRange(document) { Text = "Inline Content Control" });
+block.Sections.Add(blockSection);
+document.GlossaryDocument.BuildingBlocks.Add(block);
+//Saves the Word document to MemoryStream.
+MemoryStream stream = new MemoryStream();
+document.Save(stream, FormatType.Docx);
+//Closes the document.
+document.Close();
+imageStream.Dispose();
+
+{% endhighlight %}
+
+{% endtabs %}
 
 ## Create a building block with multiple sections
 
@@ -273,17 +334,20 @@ The following code example illustrates how to create a building block with two s
 //Creates a new Word document.
 WordDocument document = new WordDocument();
 document.EnsureMinimal();
-GlossaryDocument glossary = document.CreateGlossaryDocument();
+document.GlossaryDocument = new GlossaryDocument(document);
+GlossaryDocument glossary = document.GlossaryDocument;
 BuildingBlock buildingBlock = new BuildingBlock(glossary);
 buildingBlock.Name = "ReportLayout";
 buildingBlock.Gallery = BuildingBlockGallery.CoverPage;
 //Adds the first section with the title.
-IWSection coverSection = buildingBlock.Sections.Add();
+WSection coverSection = new WSection(document);
 coverSection.AddParagraph().AppendText("Annual Report");
+buildingBlock.Sections.Add(coverSection);
 //Adds the second section in landscape orientation.
-IWSection contentSection = buildingBlock.Sections.Add();
+WSection contentSection = new WSection(document);
 contentSection.PageSetup.Orientation = PageOrientation.Landscape;
 contentSection.AddParagraph().AppendText("Summary");
+buildingBlock.Sections.Add(contentSection);
 //Adds the building block to the glossary document.
 glossary.BuildingBlocks.Add(buildingBlock);
 //Saves the Word document to MemoryStream.
@@ -299,17 +363,20 @@ document.Close();
 //Creates a new Word document.
 WordDocument document = new WordDocument();
 document.EnsureMinimal();
-GlossaryDocument glossary = document.CreateGlossaryDocument();
+document.GlossaryDocument = new GlossaryDocument(document);
+GlossaryDocument glossary = document.GlossaryDocument;
 BuildingBlock buildingBlock = new BuildingBlock(glossary);
 buildingBlock.Name = "ReportLayout";
 buildingBlock.Gallery = BuildingBlockGallery.CoverPage;
 //Adds the first section with the title.
-IWSection coverSection = buildingBlock.Sections.Add();
+WSection coverSection = new WSection(document);
 coverSection.AddParagraph().AppendText("Annual Report");
+buildingBlock.Sections.Add(coverSection);
 //Adds the second section in landscape orientation.
-IWSection contentSection = buildingBlock.Sections.Add();
+WSection contentSection = new WSection(document);
 contentSection.PageSetup.Orientation = PageOrientation.Landscape;
 contentSection.AddParagraph().AppendText("Summary");
+buildingBlock.Sections.Add(contentSection);
 //Adds the building block to the glossary document.
 glossary.BuildingBlocks.Add(buildingBlock);
 //Saves the Word document to file system.
@@ -596,14 +663,16 @@ The following code example illustrates how to create an AutoText entry.
 //Creates a new Word document.
 WordDocument document = new WordDocument();
 document.EnsureMinimal();
-GlossaryDocument glossary = document.CreateGlossaryDocument();
+document.GlossaryDocument = new GlossaryDocument(document);
+GlossaryDocument glossary = document.GlossaryDocument;
 //Creates a building block in the AutoText gallery.
 BuildingBlock autoText = new BuildingBlock(glossary);
 autoText.Name = "Confidential";
 autoText.Gallery = BuildingBlockGallery.AutoText;
-IWSection section = autoText.Sections.Add();
+WSection section = new WSection(document);
 IWTextRange text = section.AddParagraph().AppendText("This document is confidential.");
 text.CharacterFormat.Italic = true;
+autoText.Sections.Add(section);
 glossary.BuildingBlocks.Add(autoText);
 //Saves the Word document to MemoryStream.
 MemoryStream stream = new MemoryStream();
@@ -618,14 +687,16 @@ document.Close();
 //Creates a new Word document.
 WordDocument document = new WordDocument();
 document.EnsureMinimal();
-GlossaryDocument glossary = document.CreateGlossaryDocument();
+document.GlossaryDocument = new GlossaryDocument(document);
+GlossaryDocument glossary = document.GlossaryDocument;
 //Creates a building block in the AutoText gallery.
 BuildingBlock autoText = new BuildingBlock(glossary);
 autoText.Name = "Confidential";
 autoText.Gallery = BuildingBlockGallery.AutoText;
-IWSection section = autoText.Sections.Add();
+WSection section = new WSection(document);
 IWTextRange text = section.AddParagraph().AppendText("This document is confidential.");
 text.CharacterFormat.Italic = true;
+autoText.Sections.Add(section);
 glossary.BuildingBlocks.Add(autoText);
 //Saves the Word document to file system.
 document.Save("Result.docx", FormatType.Docx);
@@ -660,15 +731,17 @@ using (WordDocument document = new WordDocument())
     IWSection section = document.AddSection();
     section.AddParagraph().AppendText("Quarterly Summary");
     //Creates the glossary document.
-    GlossaryDocument glossary = document.CreateGlossaryDocument();
+    document.GlossaryDocument = new GlossaryDocument(document);
+    GlossaryDocument glossary = document.GlossaryDocument;
     //Creates an AutoText building block.
     BuildingBlock autoText = new BuildingBlock(glossary);
     autoText.Name = "Confidential";
     autoText.Gallery = BuildingBlockGallery.AutoText;
     //Adds content to the building block.
-    IWSection blockSection = autoText.Sections.Add();
+    WSection blockSection = new WSection(document);
     IWTextRange text = blockSection.AddParagraph().AppendText("This document is confidential.");
     text.CharacterFormat.Italic = true;
+    autoText.Sections.Add(blockSection);
     //Registers the building block in the glossary document.
     glossary.BuildingBlocks.Add(autoText);
     //Inserts the building block content into the document.
@@ -692,15 +765,17 @@ using (WordDocument document = new WordDocument())
     IWSection section = document.AddSection();
     section.AddParagraph().AppendText("Quarterly Summary");
     //Creates the glossary document.
-    GlossaryDocument glossary = document.CreateGlossaryDocument();
+    document.GlossaryDocument = new GlossaryDocument(document);
+    GlossaryDocument glossary = document.GlossaryDocument;
     //Creates an AutoText building block.
     BuildingBlock autoText = new BuildingBlock(glossary);
     autoText.Name = "Confidential";
     autoText.Gallery = BuildingBlockGallery.AutoText;
     //Adds content to the building block.
-    IWSection blockSection = autoText.Sections.Add();
+    WSection blockSection = new WSection(document);
     IWTextRange text = blockSection.AddParagraph().AppendText("This document is confidential.");
     text.CharacterFormat.Italic = true;
+    autoText.Sections.Add(blockSection);
     //Registers the building block in the glossary document.
     glossary.BuildingBlocks.Add(autoText);
     //Inserts the building block content into the document.
