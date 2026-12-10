@@ -135,6 +135,96 @@ The following example shows how to export document as text document (.txt).
 
 > The Web API hosted link `https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/` utilized in the DOCX Editor's serviceUrl property is intended solely for demonstration and evaluation purposes. For production deployment, please host your own web service with your required server configurations. You can refer to and reuse the [GitHub Web Service example](https://github.com/SyncfusionExamples/EJ2-DocumentEditor-WebServices) or [Docker image](https://hub.docker.com/r/syncfusion/word-processor-server) for hosting your own web service and use it for the serviceUrl property.
 
+## PDF export
+
+The following example shows how to export the document as a PDF document (.pdf).
+
+N> The DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all Word documents to match the pagination of the Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
+
+```js
+// Base URL where the required font files are available.
+var FONTS_BASE_URL = './Fonts/';
+
+// Register the required fonts for PDF export.
+var FONT_FILES = [
+  'calibri.ttf',
+  'calibrib.ttf',
+  'calibrii.ttf',
+  'calibril.ttf',
+  'calibrili.ttf',
+  'calibriz.ttf'
+];
+
+function fontToBase64(fontPath) {
+  return fetch(fontPath).then(function (response) {
+    if (!response.ok) {
+      console.warn('Font fetch failed:', fontPath, response.status);
+      return null;
+    }
+    return response.blob().then(function (blob) {
+      return new Promise(function (resolve, reject) {
+        var reader = new FileReader();
+        reader.onloadend = function () {
+          var result = reader.result;
+          if (!result || result.indexOf(',') < 0) {
+            resolve(null);
+            return;
+          }
+          resolve(result.split(',')[1]);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    });
+  }).catch(function (e) {
+    console.warn('Font load error:', fontPath, e);
+    return null;
+  });
+}
+
+function loadFonts() {
+  var concurrency = 8;
+  var base64Fonts = [];
+  var index = 0;
+  function worker() {
+    if (index >= FONT_FILES.length) {
+      return Promise.resolve();
+    }
+    var fileName = FONT_FILES[index++];
+    return fontToBase64(FONTS_BASE_URL + fileName).then(function (base64) {
+      if (base64) {
+        base64Fonts.push(base64);
+      }
+      return worker();
+    });
+  }
+  var workers = [];
+  for (var i = 0; i < concurrency; i++) {
+    workers.push(worker());
+  }
+  return Promise.all(workers).then(function () {
+    ej.fileutils.FontManager.registerFonts(base64Fonts);
+    console.log(
+      'Registered fonts (' + ej.fileutils.FontManager.registeredFontNames().length + '):',
+      ej.fileutils.FontManager.registeredFontNames()
+    );
+  });
+}
+
+// Initialize DocumentEditorContainer component.
+var container = new ej.documenteditor.DocumentEditorContainer({ enableToolbar: true, height: '590px' });
+ej.documenteditor.DocumentEditorContainer.Inject(ej.documenteditor.Toolbar);
+container.serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
+container.appendTo('#DocumentEditor');
+
+loadFonts();
+
+document.getElementById('export').addEventListener('click', function () {
+  // Exports the document as a PDF file.
+  container.documentEditor.exportAsPdf('Sample');
+});
+```
+
 ## Export as blob
 
 DOCX Editor also supports API to store the document into a blob. Refer to the following sample to export document into blob in client-side.

@@ -14,57 +14,93 @@ In this article, we are going to see how to export the document as PDF. You can 
 
 ## Export the Document as PDF on the Client Side
 
-Use the [`pdf export component`](https://www.npmjs.com/package/@syncfusion/ej2-pdf-export) at the application level to export the document as PDF using the [`exportAsImage`](https://ej2.syncfusion.com/javascript/documentation/api/document-editor#exportasimage) API. Here, all pages will be converted to images and inserted as PDF pages (works like print as PDF).
-
-N> 1. The DOCX Editor exports PDFs by converting pages into images on the client side, which may slightly increase file size compared to text-based PDFs.
-N> 2. Text search is not supported in the exported PDF, as the content is stored as images.
-N> 3. You can install the PDF export packages from this [`link`](https://www.npmjs.com/package/@syncfusion/ej2-pdf-export).
- 
+Use the [`Font Manager component`](https://www.npmjs.com/package/@syncfusion/ej2-file-utils) at the application level to export the document as PDF using the `exportAsPdf` API.
 
 The following example code illustrates how to export the document as PDF on the client side.
 
 ```js
-// Initialize DocumentEditorContainer component.
-        var container = new ej.documenteditor.DocumentEditorContainer({ enableToolbar: true, height: '590px' });
-        ej.documenteditor.DocumentEditorContainer.Inject(ej.documenteditor.Toolbar);
-        container.serviceUrl = 'http://localhost:62870/api/documenteditor/';
-        //DocumentEditorContainer control rendering starts
-        container.appendTo('#DocumentEditor');
+// Base URL where the required font files are available.
+var FONTS_BASE_URL = './Fonts/';
 
-        document.getElementById('export').addEventListener('click', function () {
-            let pdfdocument = new ej.pdfexport.PdfDocument();
-            let count = container.documentEditor.pageCount;
-            container.documentEditor.documentEditorSettings.printDevicePixelRatio = 2;
-            let loadedPage = 0;
-            for (let i = 1; i <= count; i++) {
-                setTimeout(() => {
-                    let format = 'image/jpeg';
-                    // Getting pages as image
-                    let image = container.documentEditor.exportAsImage(i, format);
-                    image.onload = function () {
-                        let imageHeight = parseInt(image.style.height.toString().replace('px', ''));
-                        let imageWidth = parseInt(image.style.width.toString().replace('px', ''));
-                        let section = pdfdocument.sections.add();
-                        let settings = new ej.pdfexport.PdfPageSettings(0);
-                        if (imageWidth > imageHeight) {
-                            settings.orientation = PdfPageOrientation.Landscape;
-                        }
-                        settings.size = new ej.pdfexport.SizeF(imageWidth, imageHeight);
-                        section.setPageSettings(settings);
-                        let page = section.pages.add();
-                        let graphics = page.graphics;
-                        let imageStr = image.src.replace('data:image/jpeg;base64,', '');
-                        let pdfImage = new ej.pdfexport.PdfBitmap(imageStr);
-                        graphics.drawImage(pdfImage, 0, 0, imageWidth, imageHeight);
-                        loadedPage++;
-                        if (loadedPage == count) {
-                            // Exporting the document as pdf
-                            pdfdocument.save((container.documentEditor.documentName === ''? 'sample': container.documentEditor.documentName) + '.pdf');
-                        }
-                    };
-                }, 500);
-            }
-        })
+// Register the required fonts for PDF export.
+var FONT_FILES = [
+  'calibri.ttf',
+  'calibrib.ttf',
+  'calibrii.ttf',
+  'calibril.ttf',
+  'calibrili.ttf',
+  'calibriz.ttf'
+];
+
+function fontToBase64(fontPath) {
+  return fetch(fontPath).then(function (response) {
+    if (!response.ok) {
+      console.warn('Font fetch failed:', fontPath, response.status);
+      return null;
+    }
+    return response.blob().then(function (blob) {
+      return new Promise(function (resolve, reject) {
+        var reader = new FileReader();
+        reader.onloadend = function () {
+          var result = reader.result;
+          if (!result || result.indexOf(',') < 0) {
+            resolve(null);
+            return;
+          }
+          resolve(result.split(',')[1]);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    });
+  }).catch(function (e) {
+    console.warn('Font load error:', fontPath, e);
+    return null;
+  });
+}
+
+function loadFonts() {
+  var concurrency = 8;
+  var base64Fonts = [];
+  var index = 0;
+  function worker() {
+    if (index >= FONT_FILES.length) {
+      return Promise.resolve();
+    }
+    var fileName = FONT_FILES[index++];
+    return fontToBase64(FONTS_BASE_URL + fileName).then(function (base64) {
+      if (base64) {
+        base64Fonts.push(base64);
+      }
+      return worker();
+    });
+  }
+  var workers = [];
+  for (var i = 0; i < concurrency; i++) {
+    workers.push(worker());
+  }
+  return Promise.all(workers).then(function () {
+    ej.fileutils.FontManager.registerFonts(base64Fonts);
+    console.log(
+      'Registered fonts (' + ej.fileutils.FontManager.registeredFontNames().length + '):',
+      ej.fileutils.FontManager.registeredFontNames()
+    );
+  });
+}
+
+// Initialize DocumentEditorContainer component.
+var container = new ej.documenteditor.DocumentEditorContainer({ enableToolbar: true, height: '590px' });
+ej.documenteditor.DocumentEditorContainer.Inject(ej.documenteditor.Toolbar);
+container.serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
+//DocumentEditorContainer control rendering starts
+container.appendTo('#DocumentEditor');
+
+loadFonts();
+
+document.getElementById('export').addEventListener('click', function () {
+    // Exports the document as a PDF file.
+    container.documentEditor.exportAsPdf('Sample');
+});
 ```
 
 ## Export Document as PDF on the Server Side Using Syncfusion<sup style="font-size:70%">&reg;</sup> DocIO
