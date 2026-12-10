@@ -18,6 +18,7 @@ You have the following options in Selection,
 * Cell selection
 * Row selection
 * Column selection
+* Select all
 
 ## Cell selection
 
@@ -28,6 +29,7 @@ Cell selection is used to select a single cell or a range of cells. It can be pe
 * Click on a cell to select it, or use the arrow keys to navigate to and select it.
 * To select a range, select a cell, then drag with the left mouse button over the range, or hold `Shift` and use the arrow keys.
 * To select non-adjacent cells and cell ranges, hold `Ctrl` and select each cell or range.
+* To select the current data region, based on the used range of the worksheet or the entire worksheet, use `Ctrl + A`.
 
 You can quickly locate and select specific cells or ranges by entering their names or cell references in the Name box, located to the left of the formula bar. You can also select named or unnamed cells or ranges using the Go To (`Ctrl+G`) command.
 
@@ -83,6 +85,15 @@ The following sample shows column selection in the spreadsheet, selecting the 3r
         
 {% previewsample "/document-processing/code-snippet/spreadsheet/vue/selection-cs2" %}
 
+## Select all
+
+You can select the current data region, based on the used range of the worksheet or the entire worksheet in either of the following ways:
+
+* Press `Ctrl + A`.
+* Click the **Select All** button at the top-left corner of the worksheet, between the row and column headers.
+
+N>  Ctrl + A does not perform a worksheet selection when a cell is in edit mode, when focus is outside the worksheet grid, or when selectionSettings.mode is set to None.
+
 ## Get selected cell values
 
 You can select single or multiple cells, rows, or columns using mouse and keyboard interactions. You can also perform selections programmatically using the [selectRange](https://ej2.syncfusion.com/vue/documentation/api/spreadsheet#selectrange) method. This selection behavior is controlled by the [selectionSettings](https://ej2.syncfusion.com/vue/documentation/api/spreadsheet#selectionsettings) property. Finally, you can retrieve the selected cell values as a collection using the [getData](https://ej2.syncfusion.com/vue/documentation/api/spreadsheet#getdata) method.
@@ -114,10 +125,6 @@ The following sample shows how to disable the selection in the spreadsheet. Sett
 {% endtabs %}
         
 {% previewsample "/document-processing/code-snippet/spreadsheet/vue/selection-cs3" %}
-
-## Limitations
-
-* The `Ctrl+A` shortcut does not select all cells. To select all cells, click the Select All button at the top-left corner of the sheet.
 
 ## Note
 
