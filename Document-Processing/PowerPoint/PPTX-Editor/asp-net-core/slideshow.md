@@ -18,7 +18,7 @@ The Slide Show tab allows you to present the loaded presentation in full-screen 
 
 These options are also available from the Present dropdown.
 
-Slide Show functionality is available only when the `SlideShow` module is injected and `enableSlideShow` is set to true. The default value of `enableSlideShow` is `true`. If the module is not injected or enableSlideShow is set to false, Slide Show commands are unavailable. These commands also have no effect when no presentation is loaded.
+Slide Show functionality is available only when the `SlideShow` module is injected and [enableSlideShow](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PptxEditor.PptxEditor.html#Syncfusion_EJ2_PptxEditor_PptxEditor_EnableSlideShow) is set to `true`. The default value of [enableSlideShow](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PptxEditor.PptxEditor.html#Syncfusion_EJ2_PptxEditor_PptxEditor_EnableSlideShow) is `true`. If the module is not injected or [enableSlideShow](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PptxEditor.PptxEditor.html#Syncfusion_EJ2_PptxEditor_PptxEditor_EnableSlideShow) is set to `false`, Slide Show commands are unavailable. These commands also have no effect when no presentation is loaded.
 
 N> Slides are rendered using HTML, CSS, and SVG. PowerPoint slide transitions and animations are currently not supported during Slide Show playback.
 
@@ -170,7 +170,7 @@ The **Present** dropdown in the Slide Show toolbar provides the same three optio
 
 ## Enable or Disable Slide Show
 
-The following example demonstrates how to disable the slide show. `enableSlideShow` controls whether Slide Show is available. The default value is `true`, so Slide Show works when the `SlideShow` module is injected. Set `enableSlideShow` to `false` to disable it. Slide Show actions then have no effect.
+The following example demonstrates how to disable the slide show. [enableSlideShow](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PptxEditor.PptxEditor.html#Syncfusion_EJ2_PptxEditor_PptxEditor_EnableSlideShow) controls whether Slide Show is available. The default value is `true`, so Slide Show works when the `SlideShow` module is injected. Set [enableSlideShow](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PptxEditor.PptxEditor.html#Syncfusion_EJ2_PptxEditor_PptxEditor_EnableSlideShow) to `false` to disable it. Slide Show actions then have no effect.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
