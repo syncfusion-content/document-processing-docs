@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Organize Pages Events in React PDF Viewer | Syncfusion
+title: Events in React PDF Viewer | Syncfusion
 description: Subscribe to Organize Pages events in the React PDF Viewer to react to rotate, rearrange, insert, delete, and copy actions on pages.
 platform: document-processing
 control: PDF Viewer

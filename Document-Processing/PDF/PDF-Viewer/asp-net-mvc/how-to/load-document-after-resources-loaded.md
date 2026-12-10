@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Load a PDF After Resources Are Ready in ASP.NET MVC | Syncfusion
+title: How to Load a Document After Resources Are Ready | Syncfusion
 description: Load a PDF only after PDFium resources are ready in the standalone ASP.NET MVC PDF Viewer by using the resourcesLoaded event handler.
 platform: document-processing
 control: PDF Viewer 

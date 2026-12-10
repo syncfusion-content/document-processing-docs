@@ -304,7 +304,7 @@ Certificate details include:
 * Subject Name
 * Issuer Name
 * Serial Number
-* Thumbprint
+* ThumbPrint
 * Signature Algorithm
 * Digest Algorithm
 * Valid From

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Load PDF After Resources Are Ready in React PDF Viewer | Syncfusion
+title: How to Load a Document After Resources Are Ready | Syncfusion
 description: Load a PDF only after PDFium resources are ready in the standalone React PDF Viewer by using the resourcesLoaded event handler.
 platform: document-processing
 control: PDF Viewer

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Load PDF After Resources Are Ready in JavaScript(ES6) | Syncfusion
+title: How to Load a Document After Resources Are Ready | Syncfusion
 description: Load a PDF only after PDFium resources are ready in the standalone JavaScript (ES6) PDF Viewer by using the resourcesLoaded event handler.
 platform: document-processing
 control: PDF Viewer

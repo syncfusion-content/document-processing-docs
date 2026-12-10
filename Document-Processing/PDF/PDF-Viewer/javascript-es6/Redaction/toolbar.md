@@ -1,13 +1,13 @@
 ---
 layout: post
-title: Redaction Toolbar in JavaScript (ES6) PDF Viewer | Syncfusion
-description: Customize the Redaction toolbar in the JavaScript (ES6) PDF Viewer to show, hide, or replace the default actions that appear in the panel.
+title: Toolbar in JavaScript (ES6) PDF Viewer | Syncfusion
+description: Customize the Organize Pages toolbar in the JavaScript (ES6) PDF Viewer to show, hide, or replace the default actions that appear in the panel.
 platform: document-processing
 control: PDF Viewer
 documentation: ug
 ---
 
-# Customize the Redaction Toolbar in JavaScript (ES6) PDF Viewer
+# Customize the Organize Pages Toolbar in JavaScript (ES6) PDF Viewer
 
 The redaction toolbar in the Syncfusion JavaScript (ES6) PDF Viewer can be customized by rearranging items, hiding default items, or adding custom items. Custom items can be inserted at specific index positions within the existing toolbar.
 
