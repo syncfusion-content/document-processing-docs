@@ -91,7 +91,7 @@ The following table lists the `beforeSave` event arguments.
 | ----- | ----- | ----- |
 | url | string |  Specifies the save URL.  |
 | fileName | string | Specifies the file name. |
-| saveType | SaveType | Specifies the save type (`Xlsx`, `Xls`, `Csv`, or `Pdf`). |
+| saveType | SaveType | Specifies the save type (`Xlsx`, `Xlsb`, `Xls`, `Csv`, or `Pdf`). |
 | customParams | object | Passes custom parameters from the client to the server during the save operation. |
 | isFullPost | boolean | When set to `true`, sends form data from the client to the server (full postback). When set to `false`, uses fetch to send data from the client to the server and return the result from the server to the client. |
 | needBlobData | boolean | When set to `true`, the spreadsheet data is returned as a blob in the `saveComplete` event. |
@@ -111,7 +111,7 @@ Use the [save](https://ej2.syncfusion.com/javascript/documentation/api/spreadshe
 | options | [SaveOptions](https://ej2.syncfusion.com/javascript/documentation/api/spreadsheet/saveoptions) | Specifies the service URL, file name, and output format. |
 | jsonConfig (optional) | [SerializationOptions](https://ej2.syncfusion.com/javascript/documentation/api/spreadsheet/serializationOptions) | Specifies workbook features to exclude during serialization. |
 
-The following code example shows how to save the spreadsheet file as an `xlsx`, `xls`, `csv`, or `pdf` in the button click event.
+The following code example shows how to save the spreadsheet file as an `xlsx`, `Xlsb`, `xls`, `csv`, or `pdf` in the button click event.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -127,6 +127,7 @@ The following code example shows how to save the spreadsheet file as an `xlsx`, 
 ## Supported Excel file formats for Save
 
 * Microsoft Excel Workbook (.xlsx)
+* Microsoft Excel Binary Workbook (.xlsb)
 * Microsoft Excel 97–2003 Workbook (.xls)
 * Comma-Separated Values (.csv)
 * Portable Document Format (.pdf)

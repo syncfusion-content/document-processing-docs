@@ -25,22 +25,17 @@ import { Presentation, SlideLayoutType } from '@syncfusion/ej2-pptx';
 let pptxDoc = Presentation.create();
 // Add slide to the presentation.
 let slide = pptxDoc.slides.add({ layout: SlideLayoutType.Blank });
-// Add a table to the slide (2 rows × 2 columns). Bounds are in points.
-const table = slide.shapes.addTable({
-  rows: 3,
-  columns: 4,
-  bounds: { x: 0, y: 0, width: 400, height: 200 },
-  title: 'Metrics'
+// Add a table to the slide. Bounds are in points.
+let table = slide.shapes.addTable({
+    rows: 2,
+    columns: 2,
+    bounds: { x: 100, y: 120, width: 300, height: 200 }
 });
 // Iterate row-wise cells and add text to each.
-for (let rowIndex = 0; rowIndex < table.rowCount; rowIndex++) {
-    for (let colIndex = 0; colIndex < table.columnCount; colIndex++) {
-        let cell = table.getCell(rowIndex, colIndex);
-        let textBody = cell.textBody;
-        if (textBody) {
-            let paragraph = textBody.addParagraph();
-            paragraph.addTextPart(`(${rowIndex} , ${colIndex})`);
-        }
+for (let rowIndex = 0; rowIndex < table.rows.count; rowIndex++) {
+    let row = table.rows[rowIndex];
+    for (let colIndex = 0; colIndex < row.cells.length; colIndex++) {
+        row.cells[colIndex].textBody.addParagraph('(' + rowIndex + ' , ' + colIndex + ')');
     }
 }
 // Saves the Presentation to the file system.
@@ -52,22 +47,17 @@ await pptxDoc.save('Output.pptx');
 var pptxDoc = ej.pptx.Presentation.create();
 // Add slide to the presentation.
 var slide = pptxDoc.slides.add({ layout: ej.pptx.SlideLayoutType.Blank });
-// Add a table to the slide (2 rows × 2 columns). Bounds are in points.
+// Add a table to the slide. Bounds are in points.
 var table = slide.shapes.addTable({
-  rows: 3,
-  columns: 4,
-  bounds: { x: 0, y: 0, width: 400, height: 200 },
-  title: 'Metrics'
+    rows: 2,
+    columns: 2,
+    bounds: { x: 100, y: 120, width: 300, height: 200 }
 });
 // Iterate row-wise cells and add text to each.
-for (var rowIndex = 0; rowIndex < table.rowCount; rowIndex++) {
-    for (var colIndex = 0; colIndex < table.columnCount; colIndex++) {
-        var cell = table.getCell(rowIndex, colIndex);
-        var textBody = cell.textBody;
-        if (textBody) {
-            var paragraph = textBody.addParagraph();
-            paragraph.addTextPart('(' + (rowIndex) + ' , ' + (colIndex) + ')');
-        }
+for (var rowIndex = 0; rowIndex < table.rows.count; rowIndex++) {
+    var row = table.rows[rowIndex];
+    for (var colIndex = 0; colIndex < row.cells.length; colIndex++) {
+        row.cells[colIndex].textBody.addParagraph('(' + rowIndex + ' , ' + colIndex + ')');
     }
 }
 // Saves the Presentation to the file system.
@@ -88,22 +78,17 @@ import { Presentation, SlideLayoutType } from '@syncfusion/ej2-pptx';
 let pptxDoc = Presentation.create();
 // Add slide to the presentation.
 let slide = pptxDoc.slides.add({ layout: SlideLayoutType.Blank });
-// Add a table to the slide (2 rows × 2 columns). Bounds are in points.
-const table = slide.shapes.addTable({
-  rows: 3,
-  columns: 4,
-  bounds: { x: 0, y: 0, width: 400, height: 200 },
-  title: 'Metrics'
+// Add a table to the slide. Bounds are in points.
+let table = slide.shapes.addTable({
+    rows: 2,
+    columns: 2,
+    bounds: { x: 100, y: 120, width: 300, height: 200 }
 });
 // Iterate column-wise cells and add text to each.
-for (let colIndex = 0; colIndex < table.columnCount; colIndex++) {
-    for (let rowIndex = 0; rowIndex < table.rowCount; rowIndex++) {
-        let cell = table.getCell(rowIndex, colIndex);
-        let textBody = cell.textBody;
-        if (textBody) {
-            let paragraph = textBody.addParagraph();
-            paragraph.addTextPart(`(${rowIndex} , ${colIndex})`);
-        }
+for (let colIndex = 0; colIndex < table.columns.count; colIndex++) {
+    let column = table.columns[colIndex];
+    for (let rowIndex = 0; rowIndex < column.cells.length; rowIndex++) {
+        column.cells[rowIndex].textBody.addParagraph('(' + rowIndex + ' , ' + colIndex + ')');
     }
 }
 // Saves the Presentation to the file system.
@@ -115,22 +100,17 @@ await pptxDoc.save('Output.pptx');
 var pptxDoc = ej.pptx.Presentation.create();
 // Add slide to the presentation.
 var slide = pptxDoc.slides.add({ layout: ej.pptx.SlideLayoutType.Blank });
-// Add a table to the slide (2 rows × 2 columns). Bounds are in points.
+// Add a table to the slide. Bounds are in points.
 var table = slide.shapes.addTable({
-  rows: 3,
-  columns: 4,
-  bounds: { x: 0, y: 0, width: 400, height: 200 },
-  title: 'Metrics'
+    rows: 2,
+    columns: 2,
+    bounds: { x: 100, y: 120, width: 300, height: 200 }
 });
 // Iterate column-wise cells and add text to each.
-for (var colIndex = 0; colIndex < table.columnCount; colIndex++) {
-    for (var rowIndex = 0; rowIndex < table.rowCount; rowIndex++) {
-        var cell = table.getCell(rowIndex, colIndex);
-        var textBody = cell.textBody;
-        if (textBody) {
-            var paragraph = textBody.addParagraph();
-            paragraph.addTextPart('(' + (rowIndex) + ' , ' + (colIndex) + ')');
-        }
+for (var colIndex = 0; colIndex < table.columns.count; colIndex++) {
+    var column = table.columns[colIndex];
+    for (var rowIndex = 0; rowIndex < column.cells.length; rowIndex++) {
+        column.cells[rowIndex].textBody.addParagraph('(' + rowIndex + ' , ' + colIndex + ')');
     }
 }
 // Saves the Presentation to the file system.
@@ -147,50 +127,32 @@ You can append new rows at the end of an existing PowerPoint table. Refer to the
 
 import { Presentation, Table } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file that contains a table.
+// data is a Uint8Array or Base64 string of an existing .pptx file that contains a table.
 // Loads or opens a PowerPoint presentation.
 let pptxDoc = await Presentation.open(data);
-// Get the first shape on the first slide and bind it as a table.
-let slide = pptxDoc.slides[0];
-let table = slide.shapes[0] as Table;
-if (table) {
-    // Add or append a new row at the end of the table.
-    let newRowIndex = table.rowCount;
-    table.addRow();
-    // Iterate the new row's cells and add text to each.
-    for (let colIndex = 0; colIndex < table.columnCount; colIndex++) {
-        let cell = table.getCell(newRowIndex, colIndex);
-        let textBody = cell.textBody;
-        if (textBody) {
-            let paragraph = textBody.addParagraph();
-            paragraph.addTextPart(String(newRowIndex));
-        }
-    }
+// Get a table in the slide.
+let table = pptxDoc.slides[0].shapes[0] as Table;
+// Add or append a new row at the end of the table.
+let row = table.rows.add();
+// Iterate the cells of the new row and add text to each.
+for (let colIndex = 0; colIndex < row.cells.length; colIndex++) {
+    row.cells[colIndex].textBody.addParagraph(table.rows.indexOf(row).toString());
 }
 // Saves the Presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file that contains a table.
+// data is a Uint8Array or Base64 string of an existing .pptx file that contains a table.
 // Loads or opens a PowerPoint presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
-// Get the first shape on the first slide and bind it as a table.
-var slide = pptxDoc.slides[0];
-var table = slide.shapes[0];
-if (table) {
-    // Add or append a new row at the end of the table.
-    var newRowIndex = table.rowCount;
-    table.addRow();
-    // Iterate the new row's cells and add text to each.
-    for (var colIndex = 0; colIndex < table.columnCount; colIndex++) {
-        var cell = table.getCell(newRowIndex, colIndex);
-        var textBody = cell.textBody;
-        if (textBody) {
-            var paragraph = textBody.addParagraph();
-            paragraph.addTextPart(String(newRowIndex));
-        }
-    }
+// Get a table in the slide.
+var table = pptxDoc.slides[0].shapes[0];
+// Add or append a new row at the end of the table.
+var row = table.rows.add();
+// Iterate the cells of the new row and add text to each.
+for (var colIndex = 0; colIndex < row.cells.length; colIndex++) {
+    row.cells[colIndex].textBody.addParagraph(table.rows.indexOf(row).toString());
 }
 // Saves the Presentation to the file system.
 await pptxDoc.save('Output.pptx');
@@ -202,35 +164,29 @@ await pptxDoc.save('Output.pptx');
 You can insert a row at the specified index position of a table. Refer to the following code example.
 
 {% tabs %}
-{% highlight js tabtitle="index.js" %}
+{% highlight js tabtitle="TypeScript" %}
 
 import { Presentation, Table } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file that contains a table.
+// data is a Uint8Array or Base64 string of an existing .pptx file that contains a table.
 // Loads or opens a PowerPoint presentation.
 let pptxDoc = await Presentation.open(data);
-// Get the table in the slide.
-let slide = pptxDoc.slides[0];
-let table = slide.shapes[0] as Table;
-if (table) {
-    // Insert an empty row at index 1 (existing rows shift down).
-    table.insertRowAt(1);
-}
+// Get a table in the slide.
+let table = pptxDoc.slides[0].shapes[0] as Table;
+// Insert a row at the specified index. Here, the existing first row at index 0 is copied and inserted at row index 1.
+table.rows.insert(1, table.rows[0]);
 // Saves the Presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file that contains a table.
+// data is a Uint8Array or Base64 string of an existing .pptx file that contains a table.
 // Loads or opens a PowerPoint presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
-// Get the table in the slide.
-var slide = pptxDoc.slides[0];
-var table = slide.shapes[0];
-if (table) {
-    // Insert an empty row at index 1 (existing rows shift down).
-    table.insertRowAt(1);
-}
+// Get a table in the slide.
+var table = pptxDoc.slides[0].shapes[0];
+// Insert a row at the specified index. Here, the existing first row at index 0 is copied and inserted at row index 1.
+table.rows.insert(1, table.rows[0]);
 // Saves the Presentation to the file system.
 await pptxDoc.save('Output.pptx');
 {% endhighlight %}
@@ -241,35 +197,29 @@ await pptxDoc.save('Output.pptx');
 You can insert a column at the specified index position of a table. Refer to the following code example.
 
 {% tabs %}
-{% highlight js tabtitle="index.js" %}
+{% highlight js tabtitle="TypeScript" %}
 
 import { Presentation, Table } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file that contains a table.
+// data is a Uint8Array or Base64 string of an existing .pptx file that contains a table.
 // Loads or opens a PowerPoint presentation.
 let pptxDoc = await Presentation.open(data);
-// Get the table in the slide.
-let slide = pptxDoc.slides[0];
-let table = slide.shapes[0] as Table;
-if (table) {
-    // Insert an empty column at index 1.
-    table.insertColumnAt(1);
-}
+// Get a table in the slide.
+let table = pptxDoc.slides[0].shapes[0] as Table;
+// Insert a column at the specified index. Here, the existing first column at index 0 is copied and inserted at column index 1.
+table.columns.insert(1, table.columns[0]);
 // Saves the Presentation to the file system.
 await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file that contains a table.
+// data is a Uint8Array or Base64 string of an existing .pptx file that contains a table.
 // Loads or opens a PowerPoint presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
-// Get the table in the slide.
-var slide = pptxDoc.slides[0];
-var table = slide.shapes[0];
-if (table) {
-    // Insert an empty column at index 1.
-    table.insertColumnAt(1);
-}
+// Get a table in the slide.
+var table = pptxDoc.slides[0].shapes[0];
+// Insert a column at the specified index. Here, the existing first column at index 0 is copied and inserted at column index 1.
+table.columns.insert(1, table.columns[0]);
 // Saves the Presentation to the file system.
 await pptxDoc.save('Output.pptx');
 {% endhighlight %}
@@ -284,7 +234,7 @@ You can remove a table from a slide by passing its instance to `slide.shapes.rem
 
 import { Presentation, Table } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file that contains a table.
+// data is a Uint8Array or Base64 string of an existing .pptx file that contains a table.
 // Loads or opens a PowerPoint presentation.
 let pptxDoc = await Presentation.open(data);
 // Gets the slide from the presentation.
@@ -298,7 +248,7 @@ await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
-// data is a Uint8Array or ArrayBuffer of an existing .pptx file that contains a table.
+// data is a Uint8Array or Base64 string of an existing .pptx file that contains a table.
 // Loads or opens a PowerPoint presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Gets the slide from the presentation.
