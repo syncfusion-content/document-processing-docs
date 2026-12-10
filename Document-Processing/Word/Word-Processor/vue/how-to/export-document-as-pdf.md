@@ -14,11 +14,7 @@ In this article, we are going to see how to export the document to PDF format. Y
 
 ## Export the document as PDF on the client side
 
-Use [`PDF export component`](https://www.npmjs.com/package/@syncfusion/ej2-pdf-export) in application level to export the document as PDF using [`exportAsImage`](https://ej2.syncfusion.com/vue/documentation/api/document-editor#exportasimage) API. Here, all pages will be converted to image and inserted as PDF pages (works like print as PDF).
-
-N> 1. The DOCX Editor exports PDFs by converting pages into images on the client side, which may slightly increase file size compared to text-based PDFs.
-N> 2. Text search is not supported in the exported PDF, as the content is stored as images.
-N> 3. You can install the PDF export packages from this [`link`](https://www.npmjs.com/package/@syncfusion/ej2-pdf-export).
+Use the [`Font Manager component`](https://www.npmjs.com/package/@syncfusion/ej2-file-utils) at the application level to export the document as PDF using the `exportAsPdf` API.
 
 The following example code illustrates how to export the document as PDF on the client side.
 
@@ -27,70 +23,95 @@ The following example code illustrates how to export the document as PDF on the 
 
 <template>
   <div id="app">
-    <button id='export' v-on:click="onClick">Export</button>
+    <button id='export' v-on:click="onClick">PDF Export</button>
     <ejs-documenteditorcontainer ref='container' :serviceUrl='serviceUrl' height="590px" id='container'
       :enableToolbar='true'></ejs-documenteditorcontainer>
   </div>
 </template>
 <script setup>
-import {
-  PdfBitmap,
-  PdfDocument,
-  PdfPageOrientation,
-  PdfPageSettings,
-  PdfSection,
-  SizeF
-} from '@syncfusion/ej2-pdf-export';
 import { DocumentEditorContainerComponent as EjsDocumenteditorcontainer, Toolbar } from '@syncfusion/ej2-vue-documenteditor';
-import { provide, ref } from 'vue';
+import { FontManager } from '@syncfusion/ej2-file-utils';
+import { onMounted, provide, ref } from 'vue';
 
 const container = ref(null);
 const serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
 
+// Base URL where the required font files are available.
+const FONTS_BASE_URL = '/Fonts/';
+
+// Register the required fonts for PDF export.
+const FONT_FILES = [
+  'calibri.ttf',
+  'calibrib.ttf',
+  'calibrii.ttf',
+  'calibril.ttf',
+  'calibrili.ttf',
+  'calibriz.ttf'
+];
+
+async function fontToBase64(fontPath) {
+  try {
+    const response = await fetch(fontPath);
+    if (!response.ok) {
+      console.warn('Font fetch failed:', fontPath, response.status);
+      return null;
+    }
+    const blob = await response.blob();
+    return await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const result = reader.result;
+        if (!result || result.indexOf(',') < 0) {
+          resolve(null);
+          return;
+        }
+        resolve(result.split(',')[1]);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  } catch (e) {
+    console.warn('Font load error:', fontPath, e);
+    return null;
+  }
+}
+
+async function loadFonts() {
+  const concurrency = 8;
+  const base64Fonts = [];
+  let index = 0;
+  async function worker() {
+    while (index < FONT_FILES.length) {
+      const current = index++;
+      const fileName = FONT_FILES[current];
+      const base64 = await fontToBase64(FONTS_BASE_URL + fileName);
+      if (base64) {
+        base64Fonts.push(base64);
+      }
+    }
+  }
+  const workers = [];
+  for (let i = 0; i < concurrency; i++) {
+    workers.push(worker());
+  }
+  await Promise.all(workers);
+  FontManager.registerFonts(base64Fonts);
+  console.log(
+    'Registered fonts (' + FontManager.registeredFontNames().length + '):',
+    FontManager.registeredFontNames()
+  );
+}
+
 //Inject require modules.
-provide('DocumentEditorContainer', [Toolbar])
+provide('DocumentEditorContainer', [Toolbar]);
+
+onMounted(() => {
+  loadFonts();
+});
 
 const onClick = function () {
-  let pdfdocument = new PdfDocument();
-  let count = container.value.ej2Instances.documentEditor.pageCount;
-  container.value.ej2Instances.documentEditor.documentEditorSettings.printDevicePixelRatio = 2;
-  let loadedPage = 0;
-  for (let i = 1; i <= count; i++) {
-    setTimeout(() => {
-      let format = 'image/jpeg';
-      // Getting pages as image
-      let image = container.value.ej2Instances.documentEditor.exportAsImage(i, format);
-      image.onload = function () {
-        let imageHeight = parseInt(
-          image.style.height.toString().replace('px', '')
-        );
-        let imageWidth = parseInt(
-          image.style.width.toString().replace('px', '')
-        );
-        let section = pdfdocument.sections.add();
-        let settings = new PdfPageSettings(0);
-        if (imageWidth > imageHeight) {
-          settings.orientation = PdfPageOrientation.Landscape;
-        }
-        settings.size = new SizeF(imageWidth, imageHeight);
-        (section).setPageSettings(settings);
-        let page = section.pages.add();
-        let graphics = page.graphics;
-        let imageStr = image.src.replace('data:image/jpeg;base64,', '');
-        let pdfImage = new PdfBitmap(imageStr);
-        graphics.drawImage(pdfImage, 0, 0, imageWidth, imageHeight);
-        loadedPage++;
-        if (loadedPage == count) {
-          // Exporting the document as pdf
-          pdfdocument.save(
-            (container.value.ej2Instances.documentEditor.documentName === ''
-              ? 'sample'
-              : container.value.ej2Instances.documentEditor.documentName) + '.pdf'
-          );
-        }
-      };
-    }, 500);
-  }
+  // Exports the document as a PDF file.
+  container.value.ej2Instances.documentEditor.exportAsPdf('Sample');
 }
 </script>
 
@@ -99,21 +120,80 @@ const onClick = function () {
 
 <template>
   <div id="app">
-    <button id='export' v-on:click="onClick">Export</button>
+    <button id='export' v-on:click="onClick">PDF Export</button>
     <ejs-documenteditorcontainer ref='container' :serviceUrl='serviceUrl' height="590px" id='container'
       :enableToolbar='true'></ejs-documenteditorcontainer>
   </div>
 </template>
 <script>
-import {
-  PdfBitmap,
-  PdfDocument,
-  PdfPageOrientation,
-  PdfPageSettings,
-  PdfSection,
-  SizeF
-} from '@syncfusion/ej2-pdf-export';
 import { DocumentEditorContainerComponent, Toolbar } from '@syncfusion/ej2-vue-documenteditor';
+import { FontManager } from '@syncfusion/ej2-file-utils';
+
+// Base URL where the required font files are available.
+const FONTS_BASE_URL = '/Fonts/';
+
+// Register the required fonts for PDF export.
+const FONT_FILES = [
+  'calibri.ttf',
+  'calibrib.ttf',
+  'calibrii.ttf',
+  'calibril.ttf',
+  'calibrili.ttf',
+  'calibriz.ttf'
+];
+
+async function fontToBase64(fontPath) {
+  try {
+    const response = await fetch(fontPath);
+    if (!response.ok) {
+      console.warn('Font fetch failed:', fontPath, response.status);
+      return null;
+    }
+    const blob = await response.blob();
+    return await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const result = reader.result;
+        if (!result || result.indexOf(',') < 0) {
+          resolve(null);
+          return;
+        }
+        resolve(result.split(',')[1]);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  } catch (e) {
+    console.warn('Font load error:', fontPath, e);
+    return null;
+  }
+}
+
+async function loadFonts() {
+  const concurrency = 8;
+  const base64Fonts = [];
+  let index = 0;
+  async function worker() {
+    while (index < FONT_FILES.length) {
+      const current = index++;
+      const fileName = FONT_FILES[current];
+      const base64 = await fontToBase64(FONTS_BASE_URL + fileName);
+      if (base64) {
+        base64Fonts.push(base64);
+      }
+    }
+  }
+  const workers = [];
+  for (let i = 0; i < concurrency; i++) {
+    workers.push(worker());
+  }
+  await Promise.all(workers);
+  FontManager.registerFonts(base64Fonts);
+  console.log(
+    'Registered fonts (' + FontManager.registeredFontNames().length + '):',
+    FontManager.registeredFontNames()
+  );
+}
 
 export default {
   components: {
@@ -128,48 +208,13 @@ export default {
     //Inject require modules.
     DocumentEditorContainer: [Toolbar]
   },
+  mounted() {
+    loadFonts();
+  },
   methods: {
     onClick: function () {
-      let pdfdocument = new PdfDocument();
-      let count = this.$refs.container.ej2Instances.documentEditor.pageCount;
-      this.$refs.container.ej2Instances.documentEditor.documentEditorSettings.printDevicePixelRatio = 2;
-      let loadedPage = 0;
-      for (let i = 1; i <= count; i++) {
-        setTimeout(() => {
-          let format = 'image/jpeg';
-          // Getting pages as image
-          let image = this.$refs.container.ej2Instances.documentEditor.exportAsImage(i, format);
-          image.onload = function () {
-            let imageHeight = parseInt(
-              image.style.height.toString().replace('px', '')
-            );
-            let imageWidth = parseInt(
-              image.style.width.toString().replace('px', '')
-            );
-            let section = pdfdocument.sections.add();
-            let settings = new PdfPageSettings(0);
-            if (imageWidth > imageHeight) {
-              settings.orientation = PdfPageOrientation.Landscape;
-            }
-            settings.size = new SizeF(imageWidth, imageHeight);
-            (section).setPageSettings(settings);
-            let page = section.pages.add();
-            let graphics = page.graphics;
-            let imageStr = image.src.replace('data:image/jpeg;base64,', '');
-            let pdfImage = new PdfBitmap(imageStr);
-            graphics.drawImage(pdfImage, 0, 0, imageWidth, imageHeight);
-            loadedPage++;
-            if (loadedPage == count) {
-              // Exporting the document as pdf
-              pdfdocument.save(
-                (this.$refs.container.ej2Instances.documentEditor.documentName === ''
-                  ? 'sample'
-                  : this.$refs.container.ej2Instances.documentEditor.documentName) + '.pdf'
-              );
-            }
-          };
-        }, 500);
-      }
+      // Exports the document as a PDF file.
+      this.$refs.container.ej2Instances.documentEditor.exportAsPdf('Sample');
     }
   }
 };
