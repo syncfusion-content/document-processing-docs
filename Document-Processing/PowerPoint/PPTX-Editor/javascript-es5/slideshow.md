@@ -10,11 +10,17 @@ domainurl: ##DomainURL##
 
 # Slide Show in JavaScript PPTX Editor
 
-The Slide Show tab starts a full-screen presentation of the loaded slides. It includes **From Beginning**, **From Current Slide**, and **Presenter View**. The same options are available in the **Present** dropdown.
+The Slide Show tab allows you to present the loaded presentation in full-screen mode. It includes the following options:
 
-Slide Show is available only when the `SlideShow` module is injected and `enableSlideShow` is `true`. By default, `enableSlideShow` is `true`. If the module is not injected, or `enableSlideShow` is `false`, the Slide Show actions are unavailable. They also have no effect when no presentation is loaded.
+**From Beginning** - Starts the slide show from the first slide.
+**From Current Slide** - Starts the slide show from the currently selected slide.
+**Presenter View** - Opens Presenter View with speaker notes and presentation controls.
 
-N> Slides are rendered as HTML, CSS, and SVG. Slide transitions and animations are not played.
+These options are also available from the Present dropdown.
+
+Slide Show functionality is available only when the `SlideShow` module is injected and `enableSlideShow` is set to true. The default value of `enableSlideShow` is `true`. If the module is not injected or enableSlideShow is set to false, Slide Show commands are unavailable. These commands also have no effect when no presentation is loaded.
+
+N> Slides are rendered using HTML, CSS, and SVG. PowerPoint slide transitions and animations are currently not supported during Slide Show playback.
 
 ## From Beginning
 
@@ -104,11 +110,18 @@ setTimeout(function () {
 
 ## Presenter View
 
-**Presenter View** opens the presenter panel for the running presentation. If a presentation is not already running, the editor starts one from the current slide and then opens Presenter View.
+**Presenter View** opens the presenter panel for the currently running presentation. If a slide show is not already running, the PPTX Editor automatically starts the presentation from the current slide and then opens Presenter View.
 
-Presenter View shows the current slide, the next slide, speaker notes when they are available, a timer, and the slide counter. It also provides previous, next, and jump actions. Closing Presenter View keeps the presentation running.
+Presenter View provides the following information and controls:
 
-N> Presenter View is an in-page panel. It does not open a separate window.
+* Current slide preview
+* Next slide preview
+* Speaker notes (when available)
+* Presentation timer
+* Slide counter
+* Previous slide navigation
+* Next slide navigation
+* Jump-to-slide navigation
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
