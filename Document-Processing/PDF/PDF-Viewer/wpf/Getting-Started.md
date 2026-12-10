@@ -80,7 +80,7 @@ This component contains various UI controls (ColorPickerPalette and Numeric UpDo
 
 
 
-Below are the additional DLLs required for applying themes and skinning to the WPF PDF Viewer control:
+Below are the additional assemblies required for applying themes and skinning to the WPF PDF Viewer control:
 
 <table> <tr> <th>Assembly</th> <th>Description</th> </tr> <tr> <td>Syncfusion.Themes.Windows11Light.WPF.dll</td> <td>Contains the Windows 11 Light theme style for Syncfusion WPF controls.</td> </tr> <tr> <td>Syncfusion.SfSkinManager.WPF.dll</td> <td>Contains the SfSkinManager which helps to apply different themes to Syncfusion WPF controls.</td> </tr> </table>
 
