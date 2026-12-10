@@ -18,100 +18,103 @@ To quickly get started with exporting to PDF in the [Angular DOCX Editor](https:
 
 ## Export the document as PDF on the client side
 
-Use [`PDF export component`](https://www.npmjs.com/package/@syncfusion/ej2-pdf-export) in application level to export the document as PDF using [`exportAsImage`](https://ej2.syncfusion.com/angular/documentation/api/document-editor#exportasimage) API. Here, all pages will be converted to image and inserted as PDF pages (works like print as PDF).
-
-N> 1. The DOCX Editor exports PDFs by converting pages into images on the client side, which may slightly increase file size compared to text-based PDFs.
-N> 2. Text search is not supported in the exported PDF, as the content is stored as images.
-N> 3. You can install the PDF export packages from this [`link`](https://www.npmjs.com/package/@syncfusion/ej2-pdf-export).
+Use the [`Font Manager component`](https://www.npmjs.com/package/@syncfusion/ej2-file-utils) at the application level to export the document as PDF using the `exportAsPdf` API.
 
 The following example code illustrates how to export the document as PDF on the client side.
 
 ```typescript
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import {
-  ToolbarService,
-  DocumentEditorContainerComponent,
-  ImageFormat,
+    DocumentEditorComponent, EditorService, SelectionService, SfdtExportService, WordExportService
 } from '@syncfusion/ej2-angular-documenteditor';
-import {
-  PdfBitmap,
-  PdfDocument,
-  PdfPageOrientation,
-  PdfPageSettings,
-  PdfSection,
-  SizeF,
-} from '@syncfusion/ej2-pdf-export';
-import { DocumentEditorContainerModule } from '@syncfusion/ej2-angular-documenteditor';
+import { FontManager } from '@syncfusion/ej2-file-utils';
+
+// Base URL where the required font files are available.
+const FONTS_BASE_URL: string = 'assets/Fonts/';
+
+// Register the required fonts for PDF export.
+const FONT_FILES: string[] = [
+  'calibri.ttf',
+  'calibrib.ttf',
+  'calibrii.ttf',
+  'calibril.ttf',
+  'calibrili.ttf',
+  'calibriz.ttf'
+];
+
+async function fontToBase64(fontPath: string): Promise<string | null> {
+    try {
+        const response: Response = await fetch(fontPath);
+        if (!response.ok) {
+            console.warn('Font fetch failed:', fontPath, response.status);
+            return null;
+        }
+        const blob: Blob = await response.blob();
+        return await new Promise((resolve: (value: string | null) => void, reject: (reason?: any) => void) => {
+            const reader: FileReader = new FileReader();
+            reader.onloadend = () => {
+                const result: string = reader.result as string;
+                if (!result || result.indexOf(',') < 0) {
+                    resolve(null);
+                    return;
+                }
+                resolve(result.split(',')[1]);
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+        });
+    } catch (e) {
+        console.warn('Font load error:', fontPath, e);
+        return null;
+    }
+}
+
+export async function loadFonts(): Promise<void> {
+    const concurrency: number = 8;
+    const base64Fonts: string[] = [];
+    let index: number = 0;
+    async function worker(): Promise<void> {
+        while (index < FONT_FILES.length) {
+            const current: number = index++;
+            const fileName: string = FONT_FILES[current as number];
+            const base64: string | null = await fontToBase64(FONTS_BASE_URL + fileName);
+            if (base64) {
+                base64Fonts.push(base64);
+            }
+        }
+    }
+    const workers: Promise<void>[] = [];
+    for (let i: number = 0; i < concurrency; i++) {
+        workers.push(worker());
+    }
+    await Promise.all(workers);
+    FontManager.registerFonts(base64Fonts);
+    console.log(
+        'Registered fonts (' + FontManager.registeredFontNames().length + '):',
+        FontManager.registeredFontNames()
+    );
+}
 
 @Component({
-  selector: 'app-container',
-  standalone: true,
-  imports: [DocumentEditorContainerModule],
-  providers: [ToolbarService],
-  template: `<button id='export'(click)="onClick()">Export</button>
-    <ejs-documenteditorcontainer #documenteditor_default 
-      serviceUrl="https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/" 
-      height="600px" 
-      style="display:block" 
-    [enableToolbar]=true >
-    </ejs-documenteditorcontainer>
-  `,
+    selector: 'app-container',
+    template: `<div><button ejs-button (click)="exportPdf()">PDF Export</button>
+    <ejs-documenteditor #document_editor id="container" serviceUrl="https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/" height="590px" style="display:block" [enableEditor]=true> </ejs-documenteditor></div>`,
+    encapsulation: ViewEncapsulation.None,
+    providers: [EditorService, SelectionService, SfdtExportService, WordExportService]
 })
+
 export class AppComponent implements OnInit {
-  @ViewChild('documenteditor_default')
-  public container?: DocumentEditorContainerComponent;
-  ngOnInit(): void {}
-  onClick(): void {
-    let pdfdocument: PdfDocument = new PdfDocument();
-    let count: number = (this.container as DocumentEditorContainerComponent)
-      .documentEditor.pageCount;
-    let documentName: string = (
-      this.container as DocumentEditorContainerComponent
-    ).documentEditor.documentName;
-    (
-      this.container as DocumentEditorContainerComponent
-    ).documentEditor.documentEditorSettings.printDevicePixelRatio = 2;
-    let loadedPage = 0;
-    for (let i = 1; i <= count; i++) {
-      setTimeout(() => {
-        let format: ImageFormat = 'image/jpeg' as ImageFormat;
-        // Getting pages as image
-        let image = this.container?.documentEditor.exportAsImage(i, format);
-        (image as HTMLImageElement).onload = function () {
-          let imageHeight = parseInt(
-            (image as HTMLImageElement).style.height
-              .toString()
-              .replace('px', '')
-          );
-          let imageWidth = parseInt(
-            (image as HTMLImageElement).style.width.toString().replace('px', '')
-          );
-          let section: PdfSection = pdfdocument.sections.add() as PdfSection;
-          let settings: PdfPageSettings = new PdfPageSettings(0);
-          if (imageWidth > imageHeight) {
-            settings.orientation = PdfPageOrientation.Landscape;
-          }
-          settings.size = new SizeF(imageWidth, imageHeight);
-          (section as PdfSection).setPageSettings(settings);
-          let page = section.pages.add();
-          let graphics = page.graphics;
-          let imageStr = (image as HTMLImageElement).src.replace(
-            'data:image/jpeg;base64,',
-            ''
-          );
-          let pdfImage = new PdfBitmap(imageStr);
-          graphics.drawImage(pdfImage, 0, 0, imageWidth, imageHeight);
-          loadedPage++;
-          if (loadedPage == count) {
-            // Exporting the document as pdf
-            pdfdocument.save(
-              (documentName === '' ? 'sample' : documentName) + '.pdf'
-            );
-          }
-        };
-      }, 500);
+    @ViewChild('document_editor')
+    public documentEditor: DocumentEditorComponent;
+
+    public ngOnInit(): void {
+        loadFonts();
     }
-  }
+
+    public exportPdf(): void {
+        // Exports the document as a PDF file.
+        this.documentEditor.exportAsPdf('Sample');
+    }
 }
 ```
 

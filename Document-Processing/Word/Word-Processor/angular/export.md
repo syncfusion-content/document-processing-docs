@@ -87,6 +87,109 @@ The following example shows how to export the document as a text document (.txt)
   
 {% previewsample "/document-processing/samples/document-editor/angular/export-cs3" %}
 
+## PDF export
+
+The following example shows how to export the document as a PDF document (.pdf).
+
+N> The Angular DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all Word documents to match the pagination of the Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
+
+```typescript
+import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
+import {
+    DocumentEditorComponent, EditorService, SelectionService, SfdtExportService, WordExportService
+} from '@syncfusion/ej2-angular-documenteditor';
+import { FontManager } from '@syncfusion/ej2-file-utils';
+
+// Base URL where the required font files are available.
+const FONTS_BASE_URL: string = 'assets/Fonts/';
+
+// Register the required fonts for PDF export.
+const FONT_FILES: string[] = [
+  'calibri.ttf',
+  'calibrib.ttf',
+  'calibrii.ttf',
+  'calibril.ttf',
+  'calibrili.ttf',
+  'calibriz.ttf'
+];
+
+async function fontToBase64(fontPath: string): Promise<string | null> {
+    try {
+        const response: Response = await fetch(fontPath);
+        if (!response.ok) {
+            console.warn('Font fetch failed:', fontPath, response.status);
+            return null;
+        }
+        const blob: Blob = await response.blob();
+        return await new Promise((resolve: (value: string | null) => void, reject: (reason?: any) => void) => {
+            const reader: FileReader = new FileReader();
+            reader.onloadend = () => {
+                const result: string = reader.result as string;
+                if (!result || result.indexOf(',') < 0) {
+                    resolve(null);
+                    return;
+                }
+                resolve(result.split(',')[1]);
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+        });
+    } catch (e) {
+        console.warn('Font load error:', fontPath, e);
+        return null;
+    }
+}
+
+export async function loadFonts(): Promise<void> {
+    const concurrency: number = 8;
+    const base64Fonts: string[] = [];
+    let index: number = 0;
+    async function worker(): Promise<void> {
+        while (index < FONT_FILES.length) {
+            const current: number = index++;
+            const fileName: string = FONT_FILES[current as number];
+            const base64: string | null = await fontToBase64(FONTS_BASE_URL + fileName);
+            if (base64) {
+                base64Fonts.push(base64);
+            }
+        }
+    }
+    const workers: Promise<void>[] = [];
+    for (let i: number = 0; i < concurrency; i++) {
+        workers.push(worker());
+    }
+    await Promise.all(workers);
+    FontManager.registerFonts(base64Fonts);
+    console.log(
+        'Registered fonts (' + FontManager.registeredFontNames().length + '):',
+        FontManager.registeredFontNames()
+    );
+}
+
+@Component({
+    selector: 'app-container',
+    //specifies the template string for the Document Editor component
+    template: `<div><button ejs-button (click)="exportPdf()">PDF Export</button>
+    <ejs-documenteditor #document_editor id="container" height="330px" style="display:block" [isReadOnly]=false [enableEditor]=true> </ejs-documenteditor></div>`,
+    encapsulation: ViewEncapsulation.None,
+    providers: [EditorService, SelectionService, SfdtExportService, WordExportService]
+})
+
+export class AppComponent implements OnInit {
+    @ViewChild('document_editor')
+    public documentEditor: DocumentEditorComponent;
+
+    public ngOnInit(): void {
+        loadFonts();
+    }
+
+    public exportPdf(): void {
+        // Exports the document as a PDF file.
+        this.documentEditor.exportAsPdf('Sample');
+    }
+}
+```
+
 ## Export as blob
 
 DOCX Editor also supports an API to store the document into a blob. Refer to the following sample to export the document into a blob on the client side.
