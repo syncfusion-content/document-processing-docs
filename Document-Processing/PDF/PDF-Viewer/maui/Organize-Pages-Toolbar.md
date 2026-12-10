@@ -10,7 +10,55 @@ keywords: .net maui pdf viewer, .net maui view pdf, pdf viewer in .net maui, .ne
 
 # Organize Pages Toolbar in .NET MAUI PDF Viewer
 
-The Organize Pages view has its own toolbars, separate from the main viewer toolbar. You can turn an operation on or off for the whole view with the [PageOrganizerSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html) class. To hide or reorder individual buttons, use the toolbar APIs described in Toolbar Customization.
+The Organize Pages view has its own toolbar, separate from the main viewer toolbar. It holds the buttons for the page operations, and the footer holds the page count and the save buttons. You can turn an operation on or off for the whole view with the [PageOrganizerSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.PageOrganizerSettings.html) class. To hide or reorder individual buttons, use the toolbar APIs described in Toolbar Customization.
+
+## Toolbar buttons
+
+The following table lists the buttons in the Organize Pages view on desktop, where each one appears, and what it does.
+
+<table>
+<tr>
+<th>Button</th>
+<th>Location</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td>Select All</td>
+<td>Toolbar</td>
+<td>Selects every page, or clears the selection.</td>
+</tr>
+<tr>
+<td>Undo and Redo</td>
+<td>Toolbar</td>
+<td>Reverts or reapplies the last page change. See Undo and redo pages.</td>
+</tr>
+<tr>
+<tr>
+<td>Rotate Left and Rotate Right</td>
+<td>Toolbar</td>
+<td>Turn the selected pages a quarter turn. See Rotate pages.</td>
+</tr>
+<tr>
+<td>Duplicate</td>
+<td>Toolbar</td>
+<td>Copies the selected pages. See Duplicate pages.</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>Toolbar</td>
+<td>Removes the selected pages. See Remove pages.</td>
+</tr>
+<tr>
+
+<tr>
+<td>Selected page count</td>
+<td>Footer</td>
+<td>Shows how many pages are selected, or the total page count when none is selected.</td>
+</tr>
+<tr>
+</table>
+
+On each thumbnail, the page actions include **Insert before**, **Insert after**, **Rotate left**, **Rotate right**, **Duplicate page**, and **Delete page**. On Android and iOS, the same actions appear when you press and hold a thumbnail. See Mobile view.
 
 ## Enable or disable operations
 
@@ -52,52 +100,21 @@ Every Organize Pages operation is enabled by default. To disable an operation, s
 </table>
 
 {% tabs %}
-{% highlight C# hl_lines="1 2 3" %}
-PdfViewer.PageOrganizerSettings.CanDelete = false;
-PdfViewer.PageOrganizerSettings.CanRotate = true;
-PdfViewer.PageOrganizerSettings.CanExtractPages = false;
+{% highlight C# %}
+void ConfigureOrganizeOperations()
+{
+    PdfViewer.PageOrganizerSettings.CanDelete = false;
+    PdfViewer.PageOrganizerSettings.CanRotate = true;
+    PdfViewer.PageOrganizerSettings.CanExtractPages = false;
+}
 {% endhighlight %}
 {% endtabs %}
 
-N> A disabled operation keeps its button in the toolbar, but the button cannot be used. To remove the button from the toolbar, hide it instead, as described in Toolbar Customization.
-
-## Organize Pages toolbars
-
-The Organize Pages view uses different toolbars on desktop and mobile. Each toolbar has a name that you use with `GetByName`.
-
-<table>
-<tr>
-<th>Toolbar</th>
-<th>Platform</th>
-<th>Items</th>
-</tr>
-<tr>
-<td>PageOrganizerCommandToolbar</td>
-<td>Desktop</td>
-<td>Select All, Undo, Redo, Rotate Left, Rotate Right, Duplicate, and Delete.</td>
-</tr>
-<tr>
-<td>PageOrganizerFooterToolbar</td>
-<td>Desktop</td>
-<td>Page count and Save.</td>
-</tr>
-<tr>
-<td>PageOrganizerMobileCommandToolbar</td>
-<td>Android and iOS</td>
-<td>Select All, Undo, Redo, and More options.</td>
-</tr>
-<tr>
-<td>PageOrganizerMobileOperationsToolbar</td>
-<td>Android and iOS</td>
-<td>Rotate Left, Rotate Right, Duplicate, and Delete for the selected pages.</td>
-</tr>
-</table>
-
-For the item names you can hide or reorder, see [Toolbar item names](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar#organize-pages-toolbar-item-names). For the code that hides an item, see [Toolbar Customization](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar-customization).
+N> A disabled operation keeps its button in the toolbar, but the button is unavailable.
 
 ## See Also
 
 - Organize Pages in .NET MAUI PDF Viewer
 - Programmatic support for Organize Pages
-- Organize Pages in mobile view
+- Mobile view
 - [Toolbar Customization](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar-customization)
