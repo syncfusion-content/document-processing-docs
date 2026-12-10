@@ -55,6 +55,10 @@ export class AppComponent {
         this.spreadsheetObj!.insertChart([{type: 'Column', theme: 'Bootstrap5Dark', range: 'A3:B6', id: 'column-chart' }]);
         //Render Line chart with Marker
         this.spreadsheetObj!.insertChart([{type: 'Line', range: 'A3:B6', markerSettings: {visible: true, shape: 'Circle', isFilled: false, size: 10, border: {width: 2, color: '#3cb371'}}, id: 'line-chart'}]);
+        //Render Waterfall chart
+        this.spreadsheetObj!.insertChart([{type: 'Waterfall', range: 'A3:B6', id: 'waterfall-chart'}]);
+        //Render Funnel chart
+        this.spreadsheetObj!.insertChart([{type: 'Funnel', range: 'A3:B6', id: 'funnel-chart'}]);
     }
 }
 
