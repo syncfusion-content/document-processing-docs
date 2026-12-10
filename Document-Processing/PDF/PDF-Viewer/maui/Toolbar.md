@@ -220,7 +220,7 @@ The names of these toolbars and their description are listed in the following se
 </tr>
 <tr>
 <td>PageOrganizerFooterToolbar</td>
-<td>The toolbar at the bottom of the Organize Pages view on desktop, which contains the page count, save, and save as buttons.</td>
+<td>The toolbar at the bottom of the Organize Pages view on desktop, which contains the page count and save buttons. A Save As button is not built in; an app adds it as a custom toolbar item.</td>
 </tr>
 <tr>
 </table>
@@ -1065,7 +1065,7 @@ N> The **Undo** and **Redo** items in the Organize Pages toolbars apply to page 
 </tr>
 <tr>
 <td>MoreOptions</td>
-<td>The button that appears at the end of the mobile command toolbar opens the more options menu, which contains the Save and Save As actions.</td>
+<td>The button that appears at the end of the mobile command toolbar opens the more options menu, which contains the Save action.</td>
 <td>PageOrganizerMobileCommandToolbar</td>
 </tr>
 </table>

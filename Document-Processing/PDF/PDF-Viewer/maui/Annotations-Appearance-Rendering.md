@@ -33,11 +33,14 @@ Appearance rendering is off by default. The [RenderAnnotationAppearance](https:/
 Set the [RenderAnnotationAppearance](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.AnnotationSettings.html#Syncfusion_Maui_PdfViewer_AnnotationSettings_RenderAnnotationAppearance) property of the [AnnotationSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.AnnotationSettings.html) to `true`. Set the property before you load the document, because the viewer reads it when the document loads.
 
 {% tabs %}
-{% highlight C# hl_lines="2 3" %}
-// Draw existing annotations from their appearance streams.
-PdfViewer.AnnotationSettings.RenderAnnotationAppearance = true;
+{% highlight C# hl_lines="4" %}
+void LoadWithAppearanceRendering(Stream pdfDocumentStream)
+{
+    // Set the RenderAnnotationAppearance value true before the document loads.
+    PdfViewer.AnnotationSettings.RenderAnnotationAppearance = true;
 
-PdfViewer.LoadDocument(pdfDocumentStream);
+    PdfViewer.LoadDocument(pdfDocumentStream);
+}
 {% endhighlight %}
 {% endtabs %}
 
