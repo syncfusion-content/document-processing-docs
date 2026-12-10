@@ -37,7 +37,7 @@ You can align text in cells using the following options:
 
 | Alignment Type | Options | Description |
 |----------------|---------|-------------|
-| [`textAlign`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/textalign) | Left, Center, Right | Aligns text horizontally from left to right within the cell. |
+| [`textAlign`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/textalign) | Left, Center, Right, Justify | Aligns text horizontally from left to right within the cell. The Justify option distributes wrapped text evenly between the left and right boundaries of the cell for improved readability. |
 | [`verticalAlign`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/verticalalign) | Top, Middle, Bottom | Aligns text from top to bottom within the cell. |
 
 ## Indents

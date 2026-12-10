@@ -35,6 +35,7 @@ function App() {
             spreadsheet.cellFormat({ color: '#62c9e8' }, 'E6');
             spreadsheet.cellFormat({ color: '#62c9e8' }, 'E10');
             spreadsheet.cellFormat({ color: '#ff5b5b' }, 'E7');
+            
         }
     }, []);
 
