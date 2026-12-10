@@ -35,9 +35,9 @@ PptxEditorComponent.Inject(SlideShow);
 function App() {
     let editor: PptxEditorComponent;
     useEffect(() => {
-        setTimeout(() => {
+        window.addEventListener('load', () => {
             editor.startSlideShowFromBeginning();
-        }, 1000);
+        });
     }, []);
     return (
         <PptxEditorComponent
@@ -71,9 +71,9 @@ PptxEditorComponent.Inject(SlideShow);
 function App() {
     let editor: PptxEditorComponent;
     useEffect(() => {
-        setTimeout(() => {
+        window.addEventListener('load', () => {
             editor.startSlideShowFromCurrent();
-        }, 1000);
+        });
     }, []);
     return (
             <PptxEditorComponent
@@ -111,9 +111,9 @@ PptxEditorComponent.Inject(SlideShow);
 function App() {
     let editor: PptxEditorComponent;
     useEffect(() => {
-        setTimeout(() => {
+        window.addEventListener('load', () => {
             editor.startPresenterView();
-        }, 1000);
+        });
     }, []);
     return (
             <PptxEditorComponent

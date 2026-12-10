@@ -39,16 +39,12 @@ The following example injects the `SlideShow` module and starts the presentation
 
     window.onload = function () {
 
-        setTimeout(function () {
+        var pptxeditor =
+            document.getElementById('pptxeditor').ej2_instances[0];
 
-            var pptxeditor =
-                document.getElementById('pptxeditor').ej2_instances[0];
+        console.log(pptxeditor);
 
-            console.log(pptxeditor);
-
-            pptxeditor.startSlideShowFromBeginning();
-
-        }, 1000);
+        pptxeditor.startSlideShowFromBeginning();
 
     };
 
@@ -85,16 +81,12 @@ public IActionResult Index()
 
     window.onload = function () {
 
-        setTimeout(function () {
+        var pptxeditor =
+            document.getElementById('pptxeditor').ej2_instances[0];
 
-            var pptxeditor =
-                document.getElementById('pptxeditor').ej2_instances[0];
+        console.log(pptxeditor);
 
-            console.log(pptxeditor);
-
-            pptxeditor.startSlideShowFromCurrent();
-
-        }, 1000);
+        pptxeditor.startSlideShowFromCurrent();
 
     };
 
@@ -136,16 +128,12 @@ N> Presenter View is an in-page panel. It does not open a separate window.
 
     window.onload = function () {
 
-        setTimeout(function () {
+        var pptxeditor =
+            document.getElementById('pptxeditor').ej2_instances[0];
 
-            var pptxeditor =
-                document.getElementById('pptxeditor').ej2_instances[0];
+        console.log(pptxeditor);
 
-            console.log(pptxeditor);
-
-            pptxeditor.startPresenterView();
-
-        }, 1000);
+        pptxeditor.startPresenterView();
 
     };
 

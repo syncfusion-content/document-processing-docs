@@ -38,7 +38,7 @@ The following example injects the `SlideShow` module and starts the presentation
 </template>
 
 <script setup>
-import { onMounted, provide, ref } from "vue";
+import { provide, ref } from "vue";
 import {
     PptxEditorComponent as EjsPptxeditor,
     SlideShow
@@ -52,10 +52,8 @@ const documentPath =
 // Inject SlideShow module
 provide("pptxeditor", [SlideShow]);
 
-onMounted(() => {
-    setTimeout(() => {
-        pptxeditor.value.startSlideShowFromBeginning();
-    }, 1000);
+window.addEventListener('load', () => {
+    pptxeditor.value.startSlideShowFromBeginning();
 });
 </script>
 
@@ -99,9 +97,9 @@ export default {
     },
 
     mounted() {
-        setTimeout(() => {
+        window.addEventListener('load', () => {
             this.$refs.pptxeditor.startSlideShowFromBeginning();
-        }, 1000);
+        });
     }
 }
 </script>
@@ -133,7 +131,7 @@ export default {
 </template>
 
 <script setup>
-import { onMounted, provide, ref } from "vue";
+import { provide, ref } from "vue";
 import {
     PptxEditorComponent as EjsPptxeditor,
     SlideShow
@@ -147,10 +145,8 @@ const documentPath =
 // Inject SlideShow module
 provide("pptxeditor", [SlideShow]);
 
-onMounted(() => {
-    setTimeout(() => {
-        pptxeditor.value.startSlideShowFromCurrent();
-    }, 1000);
+window.addEventListener('load', () => {
+    pptxeditor.value.startSlideShowFromCurrent();
 });
 </script>
 
@@ -194,9 +190,9 @@ export default {
     },
 
     mounted() {
-        setTimeout(() => {
+        window.addEventListener('load', () => {
             this.$refs.pptxeditor.startSlideShowFromCurrent();
-        }, 1000);
+        });
     }
 }
 </script>
@@ -232,7 +228,7 @@ N> Presenter View is an in-page panel. It does not open a separate window.
 </template>
 
 <script setup>
-import { onMounted, provide, ref } from "vue";
+import { provide, ref } from "vue";
 import {
     PptxEditorComponent as EjsPptxeditor,
     SlideShow
@@ -246,10 +242,8 @@ const documentPath =
 // Inject SlideShow module
 provide("pptxeditor", [SlideShow]);
 
-onMounted(() => {
-    setTimeout(() => {
-        pptxeditor.value.startPresenterView();
-    }, 1000);
+window.addEventListener('load', () => {
+    pptxeditor.value.startPresenterView();
 });
 </script>
 
@@ -293,9 +287,9 @@ export default {
     },
 
     mounted() {
-        setTimeout(() => {
+        window.addEventListener('load', () => {
             this.$refs.pptxeditor.startPresenterView();
-        }, 1000);
+        });
     }
 }
 </script>

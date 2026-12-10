@@ -35,9 +35,9 @@ let pptxeditor: PptxEditor = new PptxEditor({
 });
 pptxeditor.appendTo('#pptx-editor');
 
-setTimeout((): void => {
+window.addEventListener('load', (): void => {
     pptxeditor.startSlideShowFromBeginning();
-}, 1000);
+});
 
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
@@ -82,9 +82,9 @@ let pptxeditor: PptxEditor = new PptxEditor({
 });
 pptxeditor.appendTo('#pptx-editor');
 
-setTimeout((): void => {
+window.addEventListener('load', (): void => {
     pptxeditor.startSlideShowFromCurrent();
-}, 1000);
+});
 
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
@@ -133,9 +133,9 @@ let pptxeditor: PptxEditor = new PptxEditor({
 });
 pptxeditor.appendTo('#pptx-editor');
 
-setTimeout((): void => {
+window.addEventListener('load', (): void => {
     pptxeditor.startPresenterView();
-}, 1000);
+});
 
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}

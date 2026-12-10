@@ -25,7 +25,7 @@ The following example injects the `SlideShow` module and starts the presentation
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
 
-import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
+import { Component, ViewEncapsulation, ViewChild, OnInit } from '@angular/core';
 import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -44,14 +44,14 @@ import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-p
     imports: [PptxEditorComponent],
     providers: [SlideShowService]
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
     @ViewChild('pptx_editor')
     public pptxEditor?: PptxEditorComponent;
 
-    constructor() {
-        setTimeout(() => {
+    ngOnInit(): void {
+        window.addEventListener('load', () => {
             this.pptxEditor?.startSlideShowFromBeginning();
-        }, 1000);
+        });
     }
 }
 
@@ -73,7 +73,7 @@ bootstrapApplication(AppComponent).catch((err) => console.error(err));
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
 
-import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
+import { Component, ViewEncapsulation, ViewChild, OnInit } from '@angular/core';
 import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -92,14 +92,14 @@ import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-p
     imports: [PptxEditorComponent],
     providers: [SlideShowService]
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
     @ViewChild('pptx_editor')
     public pptxEditor?: PptxEditorComponent;
 
-    constructor() {
-        setTimeout(() => {
+    ngOnInit(): void {
+        window.addEventListener('load', () => {
             this.pptxEditor?.startSlideShowFromCurrent();
-        }, 1000);
+        });
     }
 }
 
@@ -125,7 +125,7 @@ N> Presenter View is an in-page panel. It does not open a separate window.
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
 
-import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
+import { Component, ViewEncapsulation, ViewChild, OnInit } from '@angular/core';
 import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -144,14 +144,14 @@ import { PptxEditorComponent, SlideShowService } from '@syncfusion/ej2-angular-p
     imports: [PptxEditorComponent],
     providers: [SlideShowService]
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
     @ViewChild('pptx_editor')
     public pptxEditor?: PptxEditorComponent;
 
-    constructor() {
-        setTimeout(() => {
+    ngOnInit(): void {
+        window.addEventListener('load', () => {
             this.pptxEditor?.startPresenterView();
-        }, 1000);
+        });
     }
 }
 

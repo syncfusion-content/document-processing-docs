@@ -33,9 +33,9 @@ var pptxeditor = new ej.pptxeditor.PptxEditor({
 });
 pptxeditor.appendTo('#pptx-editor');
 
-setTimeout(function () {
+window.addEventListener('load', function () {
     pptxeditor.startSlideShowFromBeginning();
-}, 1000);
+});
 
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
@@ -75,9 +75,9 @@ var pptxeditor = new ej.pptxeditor.PptxEditor({
 });
 pptxeditor.appendTo('#pptx-editor');
 
-setTimeout(function () {
+window.addEventListener('load', function () {
     pptxeditor.startSlideShowFromCurrent();
-}, 1000);
+});
 
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
@@ -121,9 +121,9 @@ var pptxeditor = new ej.pptxeditor.PptxEditor({
 });
 pptxeditor.appendTo('#pptx-editor');
 
-setTimeout(function () {
+window.addEventListener('load', function () {
     pptxeditor.startPresenterView();
-}, 1000);
+});
 
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
