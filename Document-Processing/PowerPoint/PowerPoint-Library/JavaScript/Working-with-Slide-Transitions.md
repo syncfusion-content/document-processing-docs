@@ -44,7 +44,7 @@ slide.slideTransition.transitionEffect = TransitionEffect.Checkerboard;
 // Sets the transition effect option.
 slide.slideTransition.transitionEffectOption = TransitionEffectOption.Across;
 // Saves the Presentation to the file system.
-await pptxDoc.save('Sample.pptx');
+await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
@@ -60,7 +60,7 @@ slide.slideTransition.transitionEffect = ej.pptx.TransitionEffect.Checkerboard;
 // Sets the transition effect option.
 slide.slideTransition.transitionEffectOption = ej.pptx.TransitionEffectOption.Across;
 // Saves the Presentation to the file system.
-await pptxDoc.save('Sample.pptx');
+await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% endtabs %}
@@ -86,7 +86,7 @@ slide.slideTransition.transitionEffect = TransitionEffect.Cover;
 // Sets the transition effect option.
 slide.slideTransition.transitionEffectOption = TransitionEffectOption.Right;
 // Saves the Presentation to the file system.
-await pptxDoc.save('Transition.pptx');
+await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
@@ -101,7 +101,7 @@ slide.slideTransition.transitionEffect = ej.pptx.TransitionEffect.Cover;
 // Sets the transition effect option.
 slide.slideTransition.transitionEffectOption = ej.pptx.TransitionEffectOption.Right;
 // Saves the Presentation to the file system.
-await pptxDoc.save('Transition.pptx');
+await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% endtabs %}
@@ -126,7 +126,7 @@ slide.slideTransition.transitionEffect = TransitionEffect.Checkerboard;
 // Sets the duration of the transition effect in seconds.
 slide.slideTransition.duration = 40;
 // Saves the Presentation to the file system.
-await pptxDoc.save('Transition.pptx');
+await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
@@ -142,7 +142,7 @@ slide.slideTransition.transitionEffect = ej.pptx.TransitionEffect.Checkerboard;
 // Sets the duration of the transition effect in seconds.
 slide.slideTransition.duration = 40;
 // Saves the Presentation to the file system.
-await pptxDoc.save('Transition.pptx');
+await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% endtabs %}
@@ -171,7 +171,7 @@ slide.slideTransition.triggerOnTimeDelay = true;
 // Assigns the advance time delay in seconds.
 slide.slideTransition.timeDelay = 5;
 // Saves the Presentation to the file system.
-await pptxDoc.save('Sample.pptx');
+await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
@@ -189,7 +189,7 @@ slide.slideTransition.triggerOnTimeDelay = true;
 // Assigns the advance time delay in seconds.
 slide.slideTransition.timeDelay = 5;
 // Saves the Presentation to the file system.
-await pptxDoc.save('Sample.pptx');
+await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% endtabs %}
@@ -216,7 +216,7 @@ slide.slideTransition.transitionEffect = TransitionEffect.Checkerboard;
 // Sets the advance on click to true. This enables the next transition after a click.
 slide.slideTransition.triggerOnClick = true;
 // Saves the Presentation to the file system.
-await pptxDoc.save('Sample.pptx');
+await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
@@ -232,7 +232,7 @@ slide.slideTransition.transitionEffect = ej.pptx.TransitionEffect.Checkerboard;
 // Sets the advance on click to true. This enables the next transition after a click.
 slide.slideTransition.triggerOnClick = true;
 // Saves the Presentation to the file system.
-await pptxDoc.save('Sample.pptx');
+await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% endtabs %}
@@ -257,7 +257,7 @@ slide.slideTransition.transitionEffect = TransitionEffect.Checkerboard;
 // Sets the transition speed.
 slide.slideTransition.speed = TransitionSpeed.Medium;
 // Saves the Presentation to the file system.
-await pptxDoc.save('Sample.pptx');
+await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
@@ -273,7 +273,7 @@ slide.slideTransition.transitionEffect = ej.pptx.TransitionEffect.Checkerboard;
 // Sets the transition speed.
 slide.slideTransition.speed = ej.pptx.TransitionSpeed.Medium;
 // Saves the Presentation to the file system.
-await pptxDoc.save('Sample.pptx');
+await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% endtabs %}

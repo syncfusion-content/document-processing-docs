@@ -22,6 +22,55 @@ Document properties are exposed through two property views on a `Presentation` i
 
 N> Refer to the appropriate tabs in the code snippet section: **TypeScript** for TypeScript applications and **JavaScript** for JavaScript applications.
 
+## Cloning a PowerPoint presentation
+
+The library has no dedicated method to clone a presentation. To clone one, save the opened presentation to a byte array and open that array as a new presentation. The cloned presentation is independent of the source, so changes to it do not affect the source. The following code example demonstrates how to clone a presentation and add a text box to the first slide of the clone.
+
+{% tabs %}
+{% highlight js tabtitle="TypeScript" %}
+
+import { Presentation } from '@syncfusion/ej2-pptx';
+
+// data is a Uint8Array or Base64 string of an existing .pptx file.
+// Opens a PowerPoint Presentation.
+let pptxDoc = await Presentation.open(data);
+// Clones the Presentation by saving it to bytes and opening the bytes.
+let clonedPresentation = await Presentation.open(await pptxDoc.save());
+// Gets the first slide from the cloned Presentation.
+let firstSlide = clonedPresentation.slides[0];
+// Adds a text box in the slide by specifying its position and size. Bounds are in points.
+let textShape = firstSlide.shapes.addTextBox({
+    bounds: { x: 100, y: 75, width: 756, height: 200 }
+});
+// Adds a paragraph in the body of the text shape.
+let paragraph = textShape.textBody.addParagraph();
+// Adds a text part in the paragraph.
+let textPart = paragraph.addTextPart('Essential Presentation');
+// Saves the cloned PowerPoint Presentation.
+await clonedPresentation.save('Output.pptx');
+
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+// data is a Uint8Array or Base64 string of an existing .pptx file.
+// Opens a PowerPoint Presentation.
+var pptxDoc = await ej.pptx.Presentation.open(data);
+// Clones the Presentation by saving it to bytes and opening the bytes.
+var clonedPresentation = await ej.pptx.Presentation.open(await pptxDoc.save());
+// Gets the first slide from the cloned Presentation.
+var firstSlide = clonedPresentation.slides[0];
+// Adds a text box in the slide by specifying its position and size. Bounds are in points.
+var textShape = firstSlide.shapes.addTextBox({
+    bounds: { x: 100, y: 75, width: 756, height: 200 }
+});
+// Adds a paragraph in the body of the text shape.
+var paragraph = textShape.textBody.addParagraph();
+// Adds a text part in the paragraph.
+var textPart = paragraph.addTextPart('Essential Presentation');
+// Saves the cloned PowerPoint Presentation.
+await clonedPresentation.save('Output.pptx');
+{% endhighlight %}
+{% endtabs %}
+
 ## Working with PowerPoint presentation properties
 
 A property view is lazy: the library parses the underlying property part only when a property is first read or written. Changes made through the property views are written back to the presentation when the presentation is saved, and any unknown or unsupported property elements in the parts are preserved unchanged.
