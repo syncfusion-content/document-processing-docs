@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Layout Types in .NET MAUI Document Editor | Syncfusion®
-description: Learn about the layout types supported in Syncfusion® .NET MAUI Document Editor control and how to switch between Print Layout and Web Layout.
+description: Learn about the Print Layout and Web Layout types in Syncfusion® .NET MAUI Document Editor control and how to switch between them.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
@@ -9,19 +9,23 @@ documentation: ug
 
 # Layout Types in .NET MAUI Document Editor
 
-The [`.NET MAUI Document Editor`](https://www.syncfusion.com/maui-controls) supports two layouts for displaying a document: **Print Layout** and **Web Layout**. Use the `LayoutType` property to choose the layout.
+The [`.NET MAUI Document Editor`](https://www.syncfusion.com/maui-controls/maui-document-editor) displays documents in two layouts, Print Layout and Web Layout, so users can view a document as printed pages or as one continuous page.
 
-| Layout type | Layout name | Description |
-|---|---|---|
-| `Pages` | Print Layout | Displays the document as pages. This is the default value. |
-| `Continuous` | Web Layout | Displays the document as one continuous page. |
+## Change the layout type
 
-## Print Layout
+Use the [`LayoutType`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_LayoutType) property to choose how the document is displayed in the Document Editor. By default, the `LayoutType` property is set to `Pages`.
 
-Print Layout displays the document as pages, so it appears the way it will when printed. This is the default layout. Set the `LayoutType` property to `Pages` to apply it.
+The `LayoutType` property supports the following values:
+
+ * [`Pages`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.LayoutType.html#Syncfusion_Maui_DocumentEditor_LayoutType_Pages) – Displays the document as separate pages, the way it appears when printed (Print Layout).
+ * [`Continuous`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.LayoutType.html#Syncfusion_Maui_DocumentEditor_LayoutType_Continuous) – Displays the document as one continuous page without page breaks (Web Layout).
+
+### Print Layout
+
+Set the `LayoutType` property to `Pages` to display the document as pages. This is the default layout.
 
 {% tabs %}
-{% highlight XAML hl_lines="3" %}
+{% highlight XAML hl_lines="2" %}
 
 <editor:SfDocumentEditor x:Name="documentEditor"
                          LayoutType="Pages" />
@@ -40,12 +44,12 @@ this.Content = documentEditor;
 {% endhighlight %}
 {% endtabs %}
 
-## Web Layout
+### Web Layout
 
-Web Layout displays the document as one continuous page. Set the `LayoutType` property to `Continuous` to apply it.
+Set the `LayoutType` property to `Continuous` to display the document as one continuous page.
 
 {% tabs %}
-{% highlight XAML hl_lines="3" %}
+{% highlight XAML hl_lines="2" %}
 
 <editor:SfDocumentEditor x:Name="documentEditor"
                          LayoutType="Continuous" />
@@ -64,3 +68,6 @@ this.Content = documentEditor;
 {% endhighlight %}
 {% endtabs %}
 
+## Switch the layout at runtime
+
+Users can switch between Print Layout and Web Layout from the **View** tab of the ribbon. On Windows and Mac Catalyst, they can also use the layout buttons in the status bar.
