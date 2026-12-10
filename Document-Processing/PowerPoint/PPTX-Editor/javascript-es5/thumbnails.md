@@ -20,7 +20,8 @@ The [thumbnailPanelVisible](https://ej2.syncfusion.com/documentation/api/pptxedi
 
 You can also toggle the thumbnail pane using the Thumbnails option in the View tab. This option is available when ToolbarService is injected and [enableToolbar](https://ej2.syncfusion.com/documentation/api/pptxeditor/index-default#enabletoolbar) is set to `true`.
 
-```html
+{% tabs %}
+{% highlight html tabtitle="index.html" %}
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -33,9 +34,8 @@ You can also toggle the thumbnail pane using the Thumbnails option in the View t
     <script src="index.js" type="text/javascript"></script>
 </body>
 </html>
-```
-
-```js
+{% endhighlight %}
+{% highlight js tabtitle="index.js" %}
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.ThumbnailView, ej.pptxeditor.Toolbar);
 
 var pptxEditor = new ej.pptxeditor.PptxEditor({
@@ -45,7 +45,8 @@ var pptxEditor = new ej.pptxeditor.PptxEditor({
     enableToolbar: true
 });
 pptxEditor.appendTo('#pptxEditor');
-```
+{% endhighlight %}
+{% endtabs %}
 
 ## Size and scrollbar
 
@@ -55,7 +56,8 @@ Users can also resize the thumbnail pane using the resize handle on the pane edg
 
 The thumbnail pane displays a vertically scrollable list of slide previews when the slides exceed the available space. The scrollbar is built into the thumbnail list and cannot be enabled or disabled separately. Increasing the pane width enlarges the slide previews, while the preview height automatically maintains the slide's aspect ratio.
 
-```html
+{% tabs %}
+{% highlight html tabtitle="index.html" %}
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -68,9 +70,8 @@ The thumbnail pane displays a vertically scrollable list of slide previews when 
     <script src="index.js" type="text/javascript"></script>
 </body>
 </html>
-```
-
-```js
+{% endhighlight %}
+{% highlight js tabtitle="index.js" %}
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.ThumbnailView);
 
 var pptxEditor = new ej.pptxeditor.PptxEditor({
@@ -79,4 +80,5 @@ var pptxEditor = new ej.pptxeditor.PptxEditor({
     thumbnailPanelWidth: 200
 });
 pptxEditor.appendTo('#pptxEditor');
-```
+{% endhighlight %}
+{% endtabs %}

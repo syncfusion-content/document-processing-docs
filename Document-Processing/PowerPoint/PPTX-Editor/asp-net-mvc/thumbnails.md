@@ -20,13 +20,15 @@ The [ThumbnailPanelVisible](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfus
 
 You can also toggle the thumbnail pane using the Thumbnails option in the View tab. This option is available when ToolbarService is injected and [EnableToolbar](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.PptxEditor.PptxEditor.html#Syncfusion_EJ2_PptxEditor_PptxEditor_EnableToolbar) is set to `true`.
 
-```cshtml
+{% tabs %}
+{% highlight cshtml tabtitle="index.cshtml" %}
 @Html.EJS().PptxEditor("pptxeditor").DocumentPath("https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx").EnableThumbnail(true).ThumbnailPanelVisible(true).EnableToolbar(true).Render()
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.ThumbnailView, ej.pptxeditor.Toolbar);
 </script>
-```
+{% endhighlight %}
+{% endtabs %}
 
 ## Size and scrollbar
 
@@ -36,10 +38,12 @@ Users can also resize the thumbnail pane using the resize handle on the pane edg
 
 The thumbnail pane displays a vertically scrollable list of slide previews when the slides exceed the available space. The scrollbar is built into the thumbnail list and cannot be enabled or disabled separately. Increasing the pane width enlarges the slide previews, while the preview height automatically maintains the slide's aspect ratio.
 
-```cshtml
+{% tabs %}
+{% highlight cshtml tabtitle="index.cshtml" %}
 @Html.EJS().PptxEditor("pptxeditor").DocumentPath("https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx").EnableThumbnail(true).ThumbnailPanelWidth(200).Render()
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.ThumbnailView);
 </script>
-```
+{% endhighlight %}
+{% endtabs %}
