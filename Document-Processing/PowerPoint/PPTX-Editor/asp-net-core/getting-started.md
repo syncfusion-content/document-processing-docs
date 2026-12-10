@@ -152,9 +152,11 @@ Add the ASP.NET Core PptxEditor control in the **~/Pages/Index.cshtml** file.
                 documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
 </ejs-pptxeditor>
 
-<script>
-    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.ThumbnailView, ej.pptxeditor.Magnification, ej.pptxeditor.Navigation, ej.pptxeditor.Print, ej.pptxeditor.SlideShow);
-</script>
+@section Scripts {
+    <script>
+        ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.ThumbnailView, ej.pptxeditor.Magnification, ej.pptxeditor.Navigation, ej.pptxeditor.Print, ej.pptxeditor.SlideShow);
+    </script>
+}
 
 {% endhighlight %}
 {% endtabs %}
