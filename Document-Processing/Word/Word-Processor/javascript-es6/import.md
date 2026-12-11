@@ -150,9 +150,6 @@ To know about server-side action, please refer to this [page](./web-services-ove
 DOCX documents can be opened on the client side, so the conversion runs in the browser without a web service call. Enable this behavior using the `useClientSideWordImport` property in the Document Editor settings.
 
 ```ts
-import { DocumentEditorContainer, Toolbar } from '@syncfusion/ej2-documenteditor';
-
-DocumentEditorContainer.Inject(Toolbar);
 let container: DocumentEditorContainer = new DocumentEditorContainer({
     height: '590px',
     documentEditorSettings: { useClientSideWordImport: true }

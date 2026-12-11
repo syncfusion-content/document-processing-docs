@@ -156,19 +156,13 @@ To know about server-side action, please refer to this [page](./web-services-ove
 DOCX documents can be opened on the client side, so the conversion runs in the browser without a web service call. Enable this behavior using the `useClientSideWordImport` property in the Document Editor settings.
 
 ```ts
-import { Component } from '@angular/core';
-
-@Component({
-    selector: 'app-root',
-    templateUrl: './app.component.html'
-})
 export class AppComponent {
     public settings: any = { useClientSideWordImport: true };
 }
 ```
 
 ```html
-<ejs-documenteditorcontainer [documentEditorSettings]="settings" style="height: 590px"></ejs-documenteditorcontainer>
+<ejs-documenteditorcontainer [enableToolbar]="true" [documentEditorSettings]="settings" height="590px"></ejs-documenteditorcontainer>
 ```
 
 ## Opening a document in asynchronous mode
