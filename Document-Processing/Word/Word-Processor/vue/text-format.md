@@ -452,7 +452,9 @@ export default {
 
 ## Capitalize first letter of sentences
 
-The DOCX Editor can capitalize the first letter of each sentence as you type. You can enable this behavior using the `autoCorrectOptions` property in the Document Editor settings.
+Automatic sentence capitalization capitalizes the first word of each sentence as you type. The first word of a sentence is capitalized after you type it and press Space or a delimiter.
+
+Enable this behavior with the `autoCorrectOptions.capitalizeFirstLetterOfSentences` property in the document editor settings.
 
 ```html
 <ejs-documenteditorcontainer ref="documenteditor" :documentEditorSettings="settings" :enableToolbar="true" height="590px"></ejs-documenteditorcontainer>
