@@ -1,85 +1,33 @@
 ---
 title: Building blocks in .NET Word library | Syncfusion
-description: Learn how to create, access, insert, and remove building blocks, glossary documents, and AutoText entries in a Word document using the .NET Word library without Microsoft Word or interop dependencies.
+description: Learn how to create, access, modify, and remove building blocks and insert AutoText entries in a Word document using the .NET Word library without Microsoft Word or interop dependencies.
 platform: document-processing
 control: DocIO
 documentation: UG
 ---
 # Building blocks in .NET Word library
 
-A building block is a piece of reusable content, such as a formatted paragraph, a cover page, a header, a table, or a signature, that is stored once and inserted into documents whenever it is needed. Word organizes building blocks into galleries, such as Cover Pages, Headers, Footers, Equations, and AutoText, so they are easy to find and reuse. You can create, read, insert, and remove building blocks in Word documents using the [.NET Word Library](https://www.syncfusion.com/document-sdk/net-word-library) (DocIO).
+A building block is a piece of reusable content, such as a formatted paragraph, a cover page, a header, a table, or a signature, that is stored once and inserted into documents whenever it is needed. Word organizes building blocks into galleries, such as Cover Pages, Headers, Footers, Equations, and AutoText, so they are easy to find and reuse. You can create, access, modify, and remove building blocks in Word documents using the [.NET Word Library](https://www.syncfusion.com/document-sdk/net-word-library) (DocIO).
 
 N> DocIO supports building blocks only in DOCX format documents.
 
-## Introduction
-
-### Why use building blocks?
-
-Building blocks keep standard content in one place, so every document that uses it stays consistent. Typical scenarios include:
-
-* Standard legal text, disclaimers, and company addresses that appear in many letters and contracts.
-* Cover pages and headers and footers shared across report templates.
-* Signature blocks and boilerplate paragraphs that users insert often.
-
-### Glossary document and AutoText
-
-Microsoft Word stores building blocks in a separate part of the DOCX package called the **glossary document**. The glossary document holds the reusable content and is kept apart from the main document content, so the building blocks never appear in the document body until you insert them.
-
-**AutoText** is one of the building block galleries. An AutoText entry is a building block that is placed in the AutoText gallery, so Word users can insert it by typing its name or by picking it from the gallery.
-
+Microsoft Word stores building blocks in a separate part of the DOCX package called the **glossary document**. The glossary document is kept apart from the main document content, so a building block does not appear in the document body until you insert it. In DocIO, the glossary document is the `GlossaryDocument` property of `WordDocument`, and each building block is a `BuildingBlock` in its `BuildingBlocks` collection.
 
 N> Refer to the appropriate tabs in the code snippets section: ***C# [Cross-platform]*** for ASP.NET Core, Blazor, Xamarin, UWP, .NET MAUI, and WinUI; ***C# [Windows-specific]*** for WinForms and WPF.
 
-## Create a glossary document
+## Create Building Blocks
 
-A glossary document is the container for all building blocks of a Word document. When you create a new document, you can create its glossary document and then add building blocks to it.
+To create a building block, create the glossary document, create a `BuildingBlock`, set its properties, add its content in a section, and then add it to the `BuildingBlocks` collection of the glossary document.
 
-The following code example illustrates how to create a glossary document in a Word document.
+A building block is identified by three properties:
 
-{% tabs %}
+* `Name` - The name of the building block.
+* `Gallery` - The gallery that the building block belongs to, such as `BuildingBlockGallery.AutoText` or `BuildingBlockGallery.CoverPage`.
+* `Category` - The category that groups building blocks inside a gallery.
 
-{% highlight c# tabtitle="C# [Cross-platform]" %}
+You can also set the `Description` of a building block, and set the `Behavior` property to control how Word inserts it: at the cursor (`Content`), in its own paragraph (`Paragraph`), or on its own page (`Page`).
 
-//Creates a new Word document.
-WordDocument document = new WordDocument();
-//Adds a section with a paragraph to the document.
-document.EnsureMinimal();
-document.LastParagraph.AppendText("This document contains a glossary document.");
-//Creates the glossary document for the Word document.
-document.GlossaryDocument = new GlossaryDocument(document);
-//Saves the Word document to MemoryStream.
-MemoryStream stream = new MemoryStream();
-document.Save(stream, FormatType.Docx);
-//Closes the document.
-document.Close();
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-//Creates a new Word document.
-WordDocument document = new WordDocument();
-//Adds a section with a paragraph to the document.
-document.EnsureMinimal();
-document.LastParagraph.AppendText("This document contains a glossary document.");
-//Creates the glossary document for the Word document.
-document.GlossaryDocument = new GlossaryDocument(document);
-//Saves the Word document to file system.
-document.Save("Result.docx", FormatType.Docx);
-//Closes the document.
-document.Close();
-
-{% endhighlight %}
-
-{% endtabs %}
-
-The saved DOCX file contains a glossary document with no building blocks. The main document content is not changed.
-
-## Create a building block
-
-A building block has a name and belongs to a gallery. You set both before adding the building block to the glossary document.
-
-The following code example illustrates how to create a building block, set its name and gallery, and add it to the glossary document.
+The following code example illustrates how to create a building block with formatted paragraphs.
 
 {% tabs %}
 
@@ -88,75 +36,22 @@ The following code example illustrates how to create a building block, set its n
 //Creates a new Word document.
 WordDocument document = new WordDocument();
 document.EnsureMinimal();
-//Creates the glossary document.
+//Creates the glossary document that stores the building blocks.
 document.GlossaryDocument = new GlossaryDocument(document);
 GlossaryDocument glossary = document.GlossaryDocument;
 //Creates a new building block.
 BuildingBlock buildingBlock = new BuildingBlock(glossary);
-//Sets the name of the building block.
-buildingBlock.Name = "CompanyAddress";
-//Assigns the building block to the General gallery.
-buildingBlock.Gallery = BuildingBlockGallery.AutoText;
-//Adds the building block to the glossary document.
-glossary.BuildingBlocks.Add(buildingBlock);
-//Saves the Word document to MemoryStream.
-MemoryStream stream = new MemoryStream();
-document.Save(stream, FormatType.Docx);
-//Closes the document.
-document.Close();
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-//Creates a new Word document.
-WordDocument document = new WordDocument();
-document.EnsureMinimal();
-//Creates the glossary document.
-document.GlossaryDocument = new GlossaryDocument(document);
-GlossaryDocument glossary = document.GlossaryDocument;
-//Creates a new building block.
-BuildingBlock buildingBlock = new BuildingBlock(glossary);
-//Sets the name of the building block.
-buildingBlock.Name = "CompanyAddress";
-//Assigns the building block to the General gallery.
-buildingBlock.Gallery = BuildingBlockGallery.AutoText;
-//Adds the building block to the glossary document.
-glossary.BuildingBlocks.Add(buildingBlock);
-//Saves the Word document to file system.
-document.Save("Result.docx", FormatType.Docx);
-//Closes the document.
-document.Close();
-
-{% endhighlight %}
-
-{% endtabs %}
-
-T> Use a unique, meaningful name for every building block. The name is what you use later to find the building block.
-
-## Add content to a building block
-
-The content of a building block is stored in its sections, in the same way as the content of a Word document. You can add paragraphs, formatted text, and other body items to it.
-
-The following code example illustrates how to add multiple paragraphs with formatted text to a building block.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-
-//Creates a new Word document.
-WordDocument document = new WordDocument();
-document.EnsureMinimal();
-document.GlossaryDocument = new GlossaryDocument(document);
-GlossaryDocument glossary = document.GlossaryDocument;
-BuildingBlock buildingBlock = new BuildingBlock(glossary);
+//Sets the name, gallery, and category of the building block.
 buildingBlock.Name = "CompanyAddress";
 buildingBlock.Gallery = BuildingBlockGallery.AutoText;
-//Adds a section to the building block.
+buildingBlock.Category = "General";
+//Sets the description and the insert behavior.
+buildingBlock.Description = "Address of the company.";
+buildingBlock.Behavior = BuildingBlockBehavior.Paragraph;
+//Creates a section that holds the content of the building block.
 WSection section = new WSection(document);
 //Adds a formatted paragraph.
-IWParagraph paragraph = section.AddParagraph();
-IWTextRange textRange = paragraph.AppendText("Adventure Works Cycles");
+IWTextRange textRange = section.AddParagraph().AppendText("Adventure Works Cycles");
 textRange.CharacterFormat.Bold = true;
 textRange.CharacterFormat.FontSize = 14;
 //Adds more paragraphs.
@@ -179,16 +74,22 @@ document.Close();
 //Creates a new Word document.
 WordDocument document = new WordDocument();
 document.EnsureMinimal();
+//Creates the glossary document that stores the building blocks.
 document.GlossaryDocument = new GlossaryDocument(document);
 GlossaryDocument glossary = document.GlossaryDocument;
+//Creates a new building block.
 BuildingBlock buildingBlock = new BuildingBlock(glossary);
+//Sets the name, gallery, and category of the building block.
 buildingBlock.Name = "CompanyAddress";
 buildingBlock.Gallery = BuildingBlockGallery.AutoText;
-//Adds a section to the building block.
+buildingBlock.Category = "General";
+//Sets the description and the insert behavior.
+buildingBlock.Description = "Address of the company.";
+buildingBlock.Behavior = BuildingBlockBehavior.Paragraph;
+//Creates a section that holds the content of the building block.
 WSection section = new WSection(document);
 //Adds a formatted paragraph.
-IWParagraph paragraph = section.AddParagraph();
-IWTextRange textRange = paragraph.AppendText("Adventure Works Cycles");
+IWTextRange textRange = section.AddParagraph().AppendText("Adventure Works Cycles");
 textRange.CharacterFormat.Bold = true;
 textRange.CharacterFormat.FontSize = 14;
 //Adds more paragraphs.
@@ -207,12 +108,163 @@ document.Close();
 
 {% endtabs %}
 
+The saved document has a "CompanyAddress" building block in its glossary document. The main document body stays empty, because the building block is not inserted yet. When the file is opened in Microsoft Word, the building block appears in the AutoText gallery under the "General" category.
 
-## Create a building block with multiple sections
+T> Give every building block a unique name within its gallery and category. You use these three values later to find the building block.
 
-A building block can contain more than one section. This is useful for reusable layouts, such as a cover page followed by a table of contents page, where each section has its own page setup.
+## Access and modify Existing Building Blocks
 
-The following code example illustrates how to create a building block with two sections.
+When you open a Word document, its building blocks are loaded into the `GlossaryDocument` property. The property is `null` when the document has no glossary document, so check it before you use it.
+
+You can access and modify building blocks in the following ways:
+
+* Iterate through the `BuildingBlocks` collection, or use its indexer to get a building block by index.
+* Use the `FirstBuildingBlock` and `LastBuildingBlock` properties.
+* Use the `GetBuildingBlock` method to get the first building block that matches a gallery, category, and name.
+* Use the `GetText` method to read the plain text of a building block.
+* Modify the properties and content of a building block through its `Sections` collection.
+
+The following code example illustrates how to access and modify a building block in an existing Word document.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+//Opens an existing Word document.
+FileStream fileStream = new FileStream("Template.docx", FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+WordDocument document = new WordDocument(fileStream, FormatType.Docx);
+GlossaryDocument glossary = document.GlossaryDocument;
+
+if (glossary != null)
+{
+ //Gets the building block that matches the gallery, category, and name.
+ BuildingBlock buildingBlock = glossary.GetBuildingBlock(
+  BuildingBlockGallery.AutoText, "General", "CompanyAddress");
+
+ if (buildingBlock != null)
+ {
+  //Changes the description of the building block.
+  buildingBlock.Description = "Head office address.";
+
+  //Adds a paragraph to the content of the building block.
+  buildingBlock.FirstSection.AddParagraph()
+   .AppendText("Phone: (206) 555-0100");
+ }
+}
+
+//Saves the Word document to MemoryStream.
+MemoryStream stream = new MemoryStream();
+document.Save(stream, FormatType.Docx);
+
+//Closes the document.
+document.Close();
+fileStream.Dispose();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+//Opens an existing Word document.
+WordDocument document = new WordDocument("Template.docx");
+GlossaryDocument glossary = document.GlossaryDocument;
+
+if (glossary != null)
+{
+ //Gets the building block that matches the gallery, category, and name.
+ BuildingBlock buildingBlock = glossary.GetBuildingBlock(
+  BuildingBlockGallery.AutoText, "General", "CompanyAddress");
+
+ if (buildingBlock != null)
+ {
+  //Changes the description of the building block.
+  buildingBlock.Description = "Head office address.";
+
+  //Adds a paragraph to the content of the building block.
+  buildingBlock.FirstSection.AddParagraph()
+   .AppendText("Phone: (206) 555-0100");
+ }
+}
+
+//Saves the Word document to file system.
+document.Save("Result.docx", FormatType.Docx);
+
+//Closes the document.
+document.Close();
+
+{% endhighlight %}
+
+{% endtabs %}
+
+The "CompanyAddress" building block now has the new description and ends with the phone number paragraph. Content that was inserted from the building block before this change is not updated.
+
+## Remove Building Blocks
+
+You can remove building blocks from the `BuildingBlocks` collection of the glossary document in the following ways:
+
+* `Remove` - Removes the specified building block.
+* `RemoveAt` - Removes the building block at the specified index.
+* `Clear` - Removes all the building blocks.
+
+Removing a building block deletes it only from the glossary document. Content that was already inserted from the building block stays in the document body.
+
+The following code example illustrates how to remove a building block from a Word document.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+//Opens an existing Word document.
+FileStream fileStream = new FileStream("Template.docx", FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+WordDocument document = new WordDocument(fileStream, FormatType.Docx);
+GlossaryDocument glossary = document.GlossaryDocument;
+if (glossary != null)
+{
+    //Gets the building block to remove.
+    BuildingBlock buildingBlock = glossary.GetBuildingBlock(BuildingBlockGallery.AutoText, "General", "CompanyAddress");
+    //Removes the building block from the glossary document.
+    if (buildingBlock != null)
+        glossary.BuildingBlocks.Remove(buildingBlock);
+}
+//Saves the Word document to MemoryStream.
+MemoryStream stream = new MemoryStream();
+document.Save(stream, FormatType.Docx);
+//Closes the document.
+document.Close();
+fileStream.Dispose();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+//Opens an existing Word document.
+WordDocument document = new WordDocument("Template.docx");
+GlossaryDocument glossary = document.GlossaryDocument;
+if (glossary != null)
+{
+    //Gets the building block to remove.
+    BuildingBlock buildingBlock = glossary.GetBuildingBlock(BuildingBlockGallery.AutoText, "General", "CompanyAddress");
+    //Removes the building block from the glossary document.
+    if (buildingBlock != null)
+        glossary.BuildingBlocks.Remove(buildingBlock);
+}
+//Saves the Word document to file system.
+document.Save("Result.docx", FormatType.Docx);
+//Closes the document.
+document.Close();
+
+{% endhighlight %}
+
+{% endtabs %}
+
+To remove every building block at once, call `glossary.BuildingBlocks.Clear()`.
+
+## Create and Insert AutoText
+
+An AutoText entry is a building block in the AutoText gallery that can be reused throughout a document for commonly used content.
+
+To insert an AutoText entry into the document body, add an AUTOTEXT field with the `AppendField` method and `FieldType.FieldAutoText`. The method returns a `WAutoTextField`. Set its `EntryName` property to the name of the AutoText entry. When you update the fields, DocIO fills the field result with the content of the entry from the glossary document. The field keeps the entry name, so you can update it again after the entry changes.
+
+The following code example illustrates how to create an AutoText entry and insert it into the document through an AUTOTEXT field.
 
 {% tabs %}
 
@@ -220,23 +272,29 @@ The following code example illustrates how to create a building block with two s
 
 //Creates a new Word document.
 WordDocument document = new WordDocument();
-document.EnsureMinimal();
+IWSection section = document.AddSection();
+section.AddParagraph().AppendText("Quarterly Summary");
+//Creates the glossary document.
 document.GlossaryDocument = new GlossaryDocument(document);
 GlossaryDocument glossary = document.GlossaryDocument;
-BuildingBlock buildingBlock = new BuildingBlock(glossary);
-buildingBlock.Name = "ReportLayout";
-buildingBlock.Gallery = BuildingBlockGallery.CoverPage;
-//Adds the first section with the title.
-WSection coverSection = new WSection(document);
-coverSection.AddParagraph().AppendText("Annual Report");
-buildingBlock.Sections.Add(coverSection);
-//Adds the second section in landscape orientation.
-WSection contentSection = new WSection(document);
-contentSection.PageSetup.Orientation = PageOrientation.Landscape;
-contentSection.AddParagraph().AppendText("Summary");
-buildingBlock.Sections.Add(contentSection);
-//Adds the building block to the glossary document.
-glossary.BuildingBlocks.Add(buildingBlock);
+//Creates a building block in the AutoText gallery.
+BuildingBlock autoText = new BuildingBlock(glossary);
+autoText.Name = "Confidential";
+autoText.Gallery = BuildingBlockGallery.AutoText;
+autoText.Category = "General";
+//Adds the content of the AutoText entry.
+WSection blockSection = new WSection(document);
+IWTextRange text = blockSection.AddParagraph().AppendText("This document is confidential.");
+text.CharacterFormat.Italic = true;
+autoText.Sections.Add(blockSection);
+glossary.BuildingBlocks.Add(autoText);
+//Inserts the AutoText entry through an AUTOTEXT field.
+IWParagraph paragraph = section.AddParagraph();
+WAutoTextField field = paragraph.AppendField("AutoText", FieldType.FieldAutoText) as WAutoTextField;
+//Sets the name of the AutoText entry that the field inserts.
+field.EntryName = "Confidential";
+//Updates the fields to fill the field result with the AutoText content.
+document.UpdateDocumentFields();
 //Saves the Word document to MemoryStream.
 MemoryStream stream = new MemoryStream();
 document.Save(stream, FormatType.Docx);
@@ -249,23 +307,29 @@ document.Close();
 
 //Creates a new Word document.
 WordDocument document = new WordDocument();
-document.EnsureMinimal();
+IWSection section = document.AddSection();
+section.AddParagraph().AppendText("Quarterly Summary");
+//Creates the glossary document.
 document.GlossaryDocument = new GlossaryDocument(document);
 GlossaryDocument glossary = document.GlossaryDocument;
-BuildingBlock buildingBlock = new BuildingBlock(glossary);
-buildingBlock.Name = "ReportLayout";
-buildingBlock.Gallery = BuildingBlockGallery.CoverPage;
-//Adds the first section with the title.
-WSection coverSection = new WSection(document);
-coverSection.AddParagraph().AppendText("Annual Report");
-buildingBlock.Sections.Add(coverSection);
-//Adds the second section in landscape orientation.
-WSection contentSection = new WSection(document);
-contentSection.PageSetup.Orientation = PageOrientation.Landscape;
-contentSection.AddParagraph().AppendText("Summary");
-buildingBlock.Sections.Add(contentSection);
-//Adds the building block to the glossary document.
-glossary.BuildingBlocks.Add(buildingBlock);
+//Creates a building block in the AutoText gallery.
+BuildingBlock autoText = new BuildingBlock(glossary);
+autoText.Name = "Confidential";
+autoText.Gallery = BuildingBlockGallery.AutoText;
+autoText.Category = "General";
+//Adds the content of the AutoText entry.
+WSection blockSection = new WSection(document);
+IWTextRange text = blockSection.AddParagraph().AppendText("This document is confidential.");
+text.CharacterFormat.Italic = true;
+autoText.Sections.Add(blockSection);
+glossary.BuildingBlocks.Add(autoText);
+//Inserts the AutoText entry through an AUTOTEXT field.
+IWParagraph paragraph = section.AddParagraph();
+WAutoTextField field = paragraph.AppendField("AutoText", FieldType.FieldAutoText) as WAutoTextField;
+//Sets the name of the AutoText entry that the field inserts.
+field.EntryName = "Confidential";
+//Updates the fields to fill the field result with the AutoText content.
+document.UpdateDocumentFields();
 //Saves the Word document to file system.
 document.Save("Result.docx", FormatType.Docx);
 //Closes the document.
@@ -275,199 +339,9 @@ document.Close();
 
 {% endtabs %}
 
-## Access existing building blocks
+The output document shows "Quarterly Summary" followed by "This document is confidential." in italics. When the file is opened in Microsoft Word, the "Confidential" entry also appears in the AutoText gallery.
 
-You can open a Word document that already has building blocks, such as a template created in Microsoft Word, and read them from its glossary document.
-
-The following code example illustrates how to enumerate the building blocks and read their names and galleries.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-
-//Loads an existing Word document.
-using (FileStream fileStream = new FileStream("Template.docx", FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-{
-    using (WordDocument document = new WordDocument(fileStream, FormatType.Automatic))
-    {
-        //Gets the glossary document. It is null when the document has no building blocks.
-        GlossaryDocument glossary = document.GlossaryDocument;
-        if (glossary != null)
-        {
-            //Iterates through the building blocks.
-            foreach (BuildingBlock buildingBlock in glossary.BuildingBlocks)
-            {
-                string name = buildingBlock.Name;
-                BuildingBlockGallery gallery = buildingBlock.Gallery;
-                Console.WriteLine(name + " - " + gallery);
-            }
-        }
-    }
-}
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-//Loads an existing Word document.
-using (WordDocument document = new WordDocument("Template.docx"))
-{
-    //Gets the glossary document. It is null when the document has no building blocks.
-    GlossaryDocument glossary = document.GlossaryDocument;
-    if (glossary != null)
-    {
-        //Iterates through the building blocks.
-        foreach (BuildingBlock buildingBlock in glossary.BuildingBlocks)
-        {
-            string name = buildingBlock.Name;
-            BuildingBlockGallery gallery = buildingBlock.Gallery;
-            Console.WriteLine(name + " - " + gallery);
-        }
-    }
-}
-
-{% endhighlight %}
-
-{% endtabs %}
-
-## Work with AutoText entries
-
-An AutoText entry is a building block in the AutoText gallery. Word users can insert it from the **Quick Parts** > **AutoText** menu, so it suits text that is typed often, such as a closing line or a confidentiality notice.
-
-The following code example illustrates how to create an AutoText entry.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-
-//Creates a new Word document.
-WordDocument document = new WordDocument();
-document.EnsureMinimal();
-document.GlossaryDocument = new GlossaryDocument(document);
-GlossaryDocument glossary = document.GlossaryDocument;
-//Creates a building block in the AutoText gallery.
-BuildingBlock autoText = new BuildingBlock(glossary);
-autoText.Name = "Confidential";
-autoText.Gallery = BuildingBlockGallery.AutoText;
-WSection section = new WSection(document);
-IWTextRange text = section.AddParagraph().AppendText("This document is confidential.");
-text.CharacterFormat.Italic = true;
-autoText.Sections.Add(section);
-glossary.BuildingBlocks.Add(autoText);
-//Saves the Word document to MemoryStream.
-MemoryStream stream = new MemoryStream();
-document.Save(stream, FormatType.Docx);
-//Closes the document.
-document.Close();
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-//Creates a new Word document.
-WordDocument document = new WordDocument();
-document.EnsureMinimal();
-document.GlossaryDocument = new GlossaryDocument(document);
-GlossaryDocument glossary = document.GlossaryDocument;
-//Creates a building block in the AutoText gallery.
-BuildingBlock autoText = new BuildingBlock(glossary);
-autoText.Name = "Confidential";
-autoText.Gallery = BuildingBlockGallery.AutoText;
-WSection section = new WSection(document);
-IWTextRange text = section.AddParagraph().AppendText("This document is confidential.");
-text.CharacterFormat.Italic = true;
-autoText.Sections.Add(section);
-glossary.BuildingBlocks.Add(autoText);
-//Saves the Word document to file system.
-document.Save("Result.docx", FormatType.Docx);
-//Closes the document.
-document.Close();
-
-{% endhighlight %}
-
-{% endtabs %}
-
-When the file is opened in Microsoft Word, the entry appears in the AutoText gallery under the name "Confidential".
-
-
-## Complete working example
-
-The following example creates a document and a glossary document, adds an AutoText building block with content, registers it, inserts it into the document, and saves the document.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-
-//Creates a new Word document.
-using (WordDocument document = new WordDocument())
-{
-    IWSection section = document.AddSection();
-    section.AddParagraph().AppendText("Quarterly Summary");
-    //Creates the glossary document.
-    document.GlossaryDocument = new GlossaryDocument(document);
-    GlossaryDocument glossary = document.GlossaryDocument;
-    //Creates an AutoText building block.
-    BuildingBlock autoText = new BuildingBlock(glossary);
-    autoText.Name = "Confidential";
-    autoText.Gallery = BuildingBlockGallery.AutoText;
-    //Adds content to the building block.
-    WSection blockSection = new WSection(document);
-    IWTextRange text = blockSection.AddParagraph().AppendText("This document is confidential.");
-    text.CharacterFormat.Italic = true;
-    autoText.Sections.Add(blockSection);
-    //Registers the building block in the glossary document.
-    glossary.BuildingBlocks.Add(autoText);
-    //Inserts the building block content into the document.
-    foreach (WSection source in autoText.Sections)
-    {
-        foreach (IEntity entity in source.Body.ChildEntities)
-            section.Body.ChildEntities.Add(entity.Clone());
-    }
-    //Saves the Word document to MemoryStream.
-    MemoryStream stream = new MemoryStream();
-    document.Save(stream, FormatType.Docx);
-}
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-//Creates a new Word document.
-using (WordDocument document = new WordDocument())
-{
-    IWSection section = document.AddSection();
-    section.AddParagraph().AppendText("Quarterly Summary");
-    //Creates the glossary document.
-    document.GlossaryDocument = new GlossaryDocument(document);
-    GlossaryDocument glossary = document.GlossaryDocument;
-    //Creates an AutoText building block.
-    BuildingBlock autoText = new BuildingBlock(glossary);
-    autoText.Name = "Confidential";
-    autoText.Gallery = BuildingBlockGallery.AutoText;
-    //Adds content to the building block.
-    WSection blockSection = new WSection(document);
-    IWTextRange text = blockSection.AddParagraph().AppendText("This document is confidential.");
-    text.CharacterFormat.Italic = true;
-    autoText.Sections.Add(blockSection);
-    //Registers the building block in the glossary document.
-    glossary.BuildingBlocks.Add(autoText);
-    //Inserts the building block content into the document.
-    foreach (WSection source in autoText.Sections)
-    {
-        foreach (IEntity entity in source.Body.ChildEntities)
-            section.Body.ChildEntities.Add(entity.Clone());
-    }
-    //Saves the Word document to file system.
-    document.Save("Result.docx", FormatType.Docx);
-}
-
-{% endhighlight %}
-
-{% endtabs %}
-
-## See also
+## See Also
 
 * [Working with Fields](./Working-with-Fields)
-* [Working with Bookmarks](./Working-with-Bookmarks)
 * [Working with Sections](./Working-with-Sections)
-* [Working with Content Controls](./Working-With-Content-Controls)
