@@ -161,9 +161,6 @@ To know about server-side action, please refer to this [page](./web-services-ove
 DOCX documents can be opened on the client side, so the conversion runs in the browser without a web service call. Enable this behavior using the `useClientSideWordImport` property in the Document Editor settings.
 
 ```tsx
-import * as React from 'react';
-import { DocumentEditorContainerComponent } from '@syncfusion/ej2-react-documenteditor';
-
 const settings = { useClientSideWordImport: true };
 
 function App() {
