@@ -16,7 +16,7 @@ The thumbnail pane displays a scrollable list of slide previews on the left side
 
 Provide `ThumbnailViewService` and set [enableThumbnail](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enablethumbnail) to `true` to display the thumbnail pane. The default value is true. Set [enableThumbnail](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enablethumbnail) to `false` to hide the pane. Changing this property at runtime shows or hides the pane without reloading the presentation.
 
-The [thumbnailPanelVisible](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#thumbnailpanelvisible) property controls whether the thumbnail pane is expanded or collapsed while the feature remains enabled. The default value is true. On viewports narrower than 768 px, the pane is initially collapsed unless the user has previously changed its visibility state.
+The [thumbnailPanelVisible](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#thumbnailpanelvisible) property controls whether the thumbnail pane is expanded or collapsed while the feature remains enabled. The default value is true. On view ports narrower than 768 px, the pane is initially collapsed unless the user has previously changed its visibility state.
 
 You can also toggle the thumbnail pane using the Thumbnails option in the View tab. This option is available when ToolbarService is injected and [enableToolbar](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enabletoolbar) is set to `true`.
 
