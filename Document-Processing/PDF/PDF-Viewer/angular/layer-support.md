@@ -152,12 +152,9 @@ export class PDFViewerComponent {
 
 ## Edit layer properties
 
-Right-click a layer row in the panel to open the layer context menu, then choose **Properties**. The property panel lets you change the layer's name, visibility, lock state, and print state.
+Right-click a layer row in the panel to open the layer context menu, then choose **Property**. The property panel lets you change the layer's name, visibility, lock state, and print state.
 
-* Select **Apply** to save your changes. The changes are written to the PDF and the layer row refreshes.
-* Select **Cancel** to keep the existing values.
-* Fields that the document does not allow you to change are disabled, and the panel explains why. The stored value is not changed.
-* Press **Escape** or click outside the menu to close it without making changes.
+![Edit layer properties in Angular PDF Viewer](images/layer-property-panel.png)
 
 You can also change a layer from code. Set the properties on the `Layer` object, then call `edit(layer)`. The method applies the new values and refreshes the viewer.
 
@@ -273,6 +270,8 @@ Layer names must not be empty or contain only spaces. The viewer rejects such na
 ## Assign annotations to a layer
 
 Set the `layer` property on an annotation's settings before you create the annotation. The saved annotation belongs to that layer, so hiding the layer also hides the annotation.
+
+![Assign annotations to a layer](images/assign-annotations-to-layer.png)
 
 ```ts
 import { Component, ViewChild } from '@angular/core';
@@ -533,3 +532,5 @@ When you load a different document or destroy the viewer, the layers from the pr
 | Name | Type | Description |
 |---|---|---|
 | `LayerViewTool` | `ToolbarItem` | Identifies the layer view toolbar item that opens the layer panel. |
+
+N> [View Sample in GitHub](https://github.com/SyncfusionExamples/angular-pdf-viewer-examples/tree/master/PDF%20Layers).
