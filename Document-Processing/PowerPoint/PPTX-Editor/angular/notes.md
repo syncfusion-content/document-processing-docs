@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Notes in Angular PPTX Editor | Syncfusion
-description: Learn how to show, hide, and read speaker notes in the Angular PPTX Editor.
+description: Learn how to show, hide, and read speaker notes in the Angular PPTX Editor using built-in APIs for note pane management.
 platform: document-processing
 control: Notes
 documentation: ##DomainURL##

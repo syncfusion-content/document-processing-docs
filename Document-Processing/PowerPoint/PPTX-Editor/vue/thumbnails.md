@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Thumbnails in Vue PPTX Editor | Syncfusion
-description: Learn how to enable or disable the thumbnail panel and set its size in the Vue PPTX Editor.
+description: Learn how to enable or disable the thumbnail pane, customize its size, and manage slide navigation in the Vue PPTX Editor.
 platform: document-processing
 control: Thumbnails
 documentation: ug

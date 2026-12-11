@@ -1,10 +1,10 @@
 ---
 layout: post
 title: Notes in ASP.NET MVC PPTX Editor | Syncfusion
-description: Learn how to show, hide, and read speaker notes in the ASP.NET MVC PPTX Editor.
+description: Learn how to show, hide, and read speaker notes in the ASP.NET MVC PPTX Editor using built-in APIs for note pane management.
 platform: document-processing
 control: Notes
-documentation: ##DomainURL##
+documentation: ug
 ---
 
 # Notes in ASP.NET MVC PPTX Editor

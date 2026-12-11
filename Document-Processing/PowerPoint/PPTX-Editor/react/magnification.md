@@ -152,7 +152,7 @@ import { useRef } from 'react';
 import { PptxEditorComponent, Inject, Magnification, Toolbar } from '@syncfusion/ej2-react-pptxeditor';
 
 function App() {
-    const pptxEditor = useRef<PptxEditorComponent documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" | null>(null);
+    const pptxEditor = useRef<PptxEditorComponent | null>(null);
     const disableZoom = () => {
         if (pptxEditor.current) {
             pptxEditor.current.enableMagnification = false;

@@ -38,7 +38,7 @@ These status bar options call the editor zoom APIs. You can use the same APIs fr
 The following code shows how to enable magnification and zooming operations from the editor instance.
 
 {% tabs %}
-{% highlight cshtml tabtitle="Razor" %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
 <button type="button" onclick="getPptxEditor().zoomIn()">Zoom in</button>
 <button type="button" onclick="getPptxEditor().zoomOut()">Zoom out</button>
 <button type="button" onclick="getPptxEditor().setZoom(150)">Set 150%</button>
@@ -67,7 +67,7 @@ The following code shows how to enable magnification and zooming operations from
 The following code fits the slide to the window from the editor instance.
 
 {% tabs %}
-{% highlight cshtml tabtitle="Razor" %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
 <button type="button" onclick="getPptxEditor().fitToWindow()">Fit to window</button>
 <ejs-pptxeditor id="pptxeditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" enableMagnification="true"></ejs-pptxeditor>
 <script>
@@ -97,7 +97,7 @@ The **View** tab **Zoom** group provides:
 The [zoomChange](https://ej2.syncfusion.com/documentation/api/pptxeditor/index-default#zoomchange) event is raised after the effective zoom percentage changes. [zoomType]() is `percentage` for [setZoom](https://ej2.syncfusion.com/documentation/api/pptxeditor/index-default#setzoom), [zoomIn](https://ej2.syncfusion.com/documentation/api/pptxeditor/index-default#zoomin), [zoomOut](https://ej2.syncfusion.com/documentation/api/pptxeditor/index-default#zoomout), and [zoomTo100](https://ej2.syncfusion.com/documentation/api/pptxeditor/index-default#zoomto100), and `fit` for a fit layout.
 
 {% tabs %}
-{% highlight cshtml tabtitle="Razor" %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
 <ejs-pptxeditor id="pptxeditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" enableMagnification="true" zoomChange="onZoomChange"></ejs-pptxeditor>
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Magnification);
@@ -115,7 +115,7 @@ The [zoomChange](https://ej2.syncfusion.com/documentation/api/pptxeditor/index-d
 Zoom APIs and the status-bar zoom controls are active only when the `Magnification` module is provided and [enableMagnification](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PptxEditor.PptxEditor.html#Syncfusion_EJ2_PptxEditor_PptxEditor_EnableMagnification) is `true`. Set [enableMagnification](https://ej2.syncfusion.com/documentation/api/pptxeditor/index-default#enablemagnification) to `false` to make disable zooming. The status-bar fit button, zoom step buttons, and zoom slider stay visible but are disabled.
 
 {% tabs %}
-{% highlight cshtml tabtitle="Razor" %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
 <button id="disable-zoom">Disable zoom</button>
 <button id="enable-zoom">Enable zoom</button>
 <ejs-pptxeditor id="pptxeditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" enableMagnification="true"></ejs-pptxeditor>

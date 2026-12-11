@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Thumbnails in TypeScript PPTX Editor | Syncfusion
-description: Learn how to enable or disable the thumbnail panel and set its size in the TypeScript PPTX Editor.
+description: Learn how to enable or disable the thumbnail pane, customize its size, and manage slide navigation in the TypeScript PPTX Editor.
 platform: document-processing
 control: Thumbnails
 documentation: ug

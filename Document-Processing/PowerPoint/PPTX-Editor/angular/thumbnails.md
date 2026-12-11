@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Thumbnails in Angular PPTX Editor | Syncfusion
-description: Learn how to enable or disable the thumbnail panel and set its size in the Angular PPTX Editor.
+description: Learn how to enable or disable the thumbnail pane, customize its size, and manage slide navigation in the Angular PPTX Editor.
 platform: document-processing
 control: Thumbnails
 documentation: ug
@@ -67,7 +67,7 @@ import { PptxEditorModule, ThumbnailViewService } from '@syncfusion/ej2-angular-
 export class App { }
 {% endhighlight %}
 {% highlight html tabtitle="app.html" %}
-<ejs-pptxeditor id="pptx-editor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" [enableThumbnail]="true" [thumbnailPanelWidth]="100"></ejs-pptxeditor>
+<ejs-pptxeditor id="pptx-editor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" [enableThumbnail]="true" [thumbnailPanelWidth]="200"></ejs-pptxeditor>
 {% endhighlight %}
 {% highlight css tabtitle="styles.css" %}
 @import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";

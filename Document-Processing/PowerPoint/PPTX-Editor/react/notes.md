@@ -1,10 +1,10 @@
 ---
 layout: post
 title: Notes in React PPTX Editor | Syncfusion
-description: Learn how to show, hide, and read speaker notes in the React PPTX Editor.
+description: Learn how to show, hide, and read speaker notes in the React PPTX Editor using built-in APIs for note pane management.
 platform: document-processing
 control: Notes
-documentation: ##DomainURL##
+documentation: ug
 ---
 
 # Notes in React PPTX Editor

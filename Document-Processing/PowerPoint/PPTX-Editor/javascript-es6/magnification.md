@@ -50,7 +50,7 @@ The following code shows how to enable magnification and zooming operations from
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-    <title>Syncfusion JavaScript PPTX Editor</title>
+    <title>Syncfusion TypeScript PPTX Editor</title>
     <!-- Add your style references here -->
 </head>
 <body>
@@ -59,14 +59,13 @@ The following code shows how to enable magnification and zooming operations from
     <button type="button" id="zoomOutButton">Zoom out</button>
     <button type="button" id="setZoomButton">Set 150%</button>
     <div id='pptxEditor'></div>
-    <script src="index.js" type="text/javascript"></script>
 </body>
 </html>
 {% endhighlight %}
 {% endtabs %}
 
 {% tabs %}
-{% highlight js tabtitle="JavaScript" %}
+{% highlight js tabtitle="TypeScript" %}
 import { PptxEditor, Magnification } from '@syncfusion/ej2-pptxeditor';
 
 PptxEditor.Inject(Magnification);
@@ -111,7 +110,7 @@ The following code fits the slide to the window from the editor instance.
 {% endtabs %}
 
 {% tabs %}
-{% highlight js tabtitle="JavaScript" %}
+{% highlight js tabtitle="TypeScript" %}
 import { PptxEditor, Magnification } from '@syncfusion/ej2-pptxeditor';
 
 PptxEditor.Inject(Magnification);
@@ -151,7 +150,7 @@ The [zoomChange](https://ej2.syncfusion.com/documentation/api/pptxeditor/index-d
 {% endtabs %}
 
 {% tabs %}
-{% highlight js tabtitle="JavaScript" %}
+{% highlight js tabtitle="TypeScript" %}
 import { PptxEditor, Magnification } from '@syncfusion/ej2-pptxeditor';
 
 PptxEditor.Inject(Magnification);
@@ -181,7 +180,7 @@ Zoom APIs and the status-bar zoom controls are active only when the `Magnificati
 {% endtabs %}
 
 {% tabs %}
-{% highlight js tabtitle="JavaScript" %}
+{% highlight js tabtitle="TypeScript" %}
 import { PptxEditor, Magnification, Toolbar } from '@syncfusion/ej2-pptxeditor';
 
 PptxEditor.Inject(Magnification, Toolbar);
