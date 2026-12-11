@@ -18,10 +18,14 @@ Use the [`Font Manager component`](https://www.npmjs.com/package/@syncfusion/ej2
 
 The following example code illustrates how to export the document as PDF on the client side.
 
-```cshtml
+{% highlight cshtml tabtitle="CSHTML" %}
+{% raw %}
+<div style="margin-bottom:10px">
+    <button class="e-btn" onclick="exportPdf()">
+        PDF Export
+    </button>
+</div>
 <div class="control-section">
-    <ejs-button id="element" content="PDF Export" onclick="exportPdf()"></ejs-button>
-
     <ejs-documenteditorcontainer id="container" serviceUrl="/api/DocumentEditor/" enableToolbar=true created="onCreated" height="590px"></ejs-documenteditorcontainer>
 </div>
 <script>
@@ -93,11 +97,12 @@ The following example code illustrates how to export the document as PDF on the 
             );
         });
     }
-
+    
     var container;
     function onCreated() {
         var documenteditorElement = document.getElementById("container");
         container = documenteditorElement.ej2_instances[0];
+        container.toolbarMode = 'Ribbon';
         loadFonts();
     }
 
@@ -106,8 +111,8 @@ The following example code illustrates how to export the document as PDF on the 
         container.documentEditor.exportAsPdf('Sample');
     }
 </script>
-```
-
+{% endraw %}
+{% endhighlight %}
 
 
 ## Export document as PDF on the server-side using DocIO
