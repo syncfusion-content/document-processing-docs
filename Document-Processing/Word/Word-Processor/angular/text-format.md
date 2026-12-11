@@ -399,6 +399,21 @@ export class AppComponent {
   }
 }
 ```
+## Capitalize first letter of sentences
+
+Automatic sentence capitalization capitalizes the first word of each sentence as you type. The first word of a sentence is capitalized after you type it and press Space or a delimiter. The first letter of a sentence is also capitalized when you type sentence-ending punctuation, press Enter, or use other supported delimiters. You can enable this behavior using the `autoCorrectOptions` property in the Document Editor settings.
+
+```ts
+// specifies the template string for the DocumentEditorContainer component
+template: `<ejs-documenteditorcontainer [documentEditorSettings]="settings" [enableToolbar]=true height="590px"></ejs-documenteditorcontainer>`
+
+public settings: DocumentEditorSettingsModel = {
+    autoCorrectOptions: {
+        capitalizeFirstLetterOfSentences: true
+    }
+};
+```
+
 ## Online demo
 
 Explore how to apply text formatting in Word documents using the Angular DOCX Editor in this live demo [here](https://document.syncfusion.com/demos/docx-editor/angular/#/tailwind3/document-editor/character-formatting).

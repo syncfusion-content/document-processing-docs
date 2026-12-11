@@ -219,6 +219,20 @@ Refer to the following example.
 
 {% previewsample "/document-processing/code-snippet/document-editor/javascript-es6/text-format-cs1" %}
 
+## Capitalize first letter of sentences
+
+Automatic sentence capitalization capitalizes the first word of each sentence as you type. The first word of a sentence is capitalized after you type it and press Space or a delimiter. The first letter of a sentence is also capitalized when you type sentence-ending punctuation, press Enter, or use other supported delimiters. You can enable this behavior using the `autoCorrectOptions` property in the Document Editor settings.
+
+```ts
+let documenteditor: DocumentEditor = new DocumentEditor({
+    documentEditorSettings: {
+        autoCorrectOptions: {
+            capitalizeFirstLetterOfSentences: true
+        }
+    }
+});
+```
+
 ## Online demo
 
 Explore how to apply text formatting in Word documents using the JavaScript DOCX Editor in this live [JavaScript Text Format demo](https://document.syncfusion.com/demos/docx-editor/javascript/#/material3/document-editor/character-formatting.html).
