@@ -30,13 +30,37 @@ Cut a portion of document to system clipboard using built-in context menu of DOC
 
 ## Paste
 
-Due to browser limitations, you can paste contents from system clipboard as plain text in DOCX Editor only using the ‘CTRL + V’ keyboard shortcut.
+Content can be pasted into the DOCX Editor in the following ways:
 
-## Local paste
+* **Ctrl + V:** Press the keyboard shortcut.
+* **Context menu:** Right-click in the DOCX Editor and select **Paste**.
+* **Ribbon:** In the Document Editor Container, select **Paste** on the **Home** tab, next to the clipboard icon. Use the dropdown to choose **Keep Source Formatting**, **Match Destination Formatting**, or **Text Only**.
+* **API:** Call `paste()` without arguments to insert the system clipboard content at the cursor. Refer to the following sample code.
+
+```javascript
+ this.$refs.documenteditor.ej2Instances.editor.paste();
+```
+
+![Paste option in the ribbon toolbar](images/ribbon-paste-option.png)
+
+### Paste options in context menu
+
+The DOCX Editor provides a Paste option in the context menu. Right-click in the DOCX Editor and select **Paste** to insert content from the clipboard at the cursor.
+
+N> Firefox and Safari do not support pasting from the context menu. If Paste does not insert content in these browsers, use the keyboard shortcuts instead:
+
+* Cut: Ctrl + X
+* Copy: Ctrl + C
+* Paste: Ctrl + V
+
+### Local paste (copy/paste within control)
 
 DOCX Editor exposes an API to enable local paste within the control. On enabling this, the following is performed:
 * Selected contents will be stored to an internal clipboard in addition to system clipboard.
 * Clipboard paste will be overridden, and internally stored data that has formatted text will be pasted.
+
+#### Enable Local Paste
+
 Refer to the following sample code.
 
 ```html
@@ -50,12 +74,10 @@ When local paste is enabled for a DOCX Editor instance, you can paste contents p
  this.$refs.documenteditor.ej2Instances.editor.pasteLocal();
 ```
 
-### EnableLocalPaste behavior
-
-|**EnableLocalPaste** |**Paste behavior details**|
+|Enable Local Paste |Paste behavior details|
 |--------------------------|----------------------|
-|True |Allows to paste content that is copied from the same DOCX Editor component alone and prevents pasting content from system clipboard. Hence the content copied from outside DOCX Editor component can’t be pasted.<br>Browser limitation of pasting from system clipboard using API and context menu options, will be resolved. So, you can copy and paste content within the DOCX Editor component using API and context menu options too.|
-|False|Allows to paste content from system clipboard. Hence the content copied from both the DOCX Editor component and outside can be pasted.<br>Browser limitation of pasting from system clipboard using API and context menu options, will remain as a limitation.|
+|True |Allows to paste content that is copied from the same DOCX Editor component alone and prevents pasting content from system clipboard. Hence the content copied from outside DOCX Editor component can’t be pasted.<br>You can copy and paste content within the DOCX Editor component using the API and context menu options.|
+|False|Allows to paste content from system clipboard. Hence the content copied from both the DOCX Editor component and outside can be pasted.<br>Firefox and Safari do not support pasting from the system clipboard using the API and context menu options. In these browsers, use the keyboard shortcut Ctrl + V instead.|
 
 Note:
 * Keyboard shortcut for pasting will work properly in both cases.
