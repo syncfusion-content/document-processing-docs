@@ -45,7 +45,7 @@ The supported file formats depend on the selected processing method:
 | [Client-side processing](./open-excel-file/pure-client-side) | Microsoft Excel Workbook (`.xlsx`) |
 | [Server-side processing](./open-excel-file/server-side-processing) | Microsoft Excel Workbook (`.xlsx`), Excel 97-2003 Workbook (`.xls`), Comma-Separated Values (`.csv`), Excel Macro-Enabled Workbook (`.xlsm`), and Excel Binary Workbook (`.xlsb`) |
 
-> **Note:** The legacy Excel 97-2003 (`.xls`) format is not supported in client-side processing. Client-side import supports `.xlsx` only. To open a `.xls` file, configure [`openUrl`](https://ej2.syncfusion.com/documentation/api/spreadsheet#openurl) and use server-side processing.
+> **Note:** The legacy Excel 97-2003 (`.xls`) and Excel Binary (`.xlsb`) formats are not supported in client-side processing. Client-side import supports `.xlsx` only. To open a `.xls` file, configure [`openUrl`](https://ej2.syncfusion.com/documentation/api/spreadsheet#openurl) and use server-side processing.
 
 ## See also
 

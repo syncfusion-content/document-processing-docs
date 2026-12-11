@@ -89,11 +89,11 @@ Please find the code to fetch the blob data and load it into the Spreadsheet con
         
 {% previewsample "/document-processing/code-snippet/spreadsheet/javascript-es6/client-side-blob-cs1" %}
 
-> **Note:** The legacy Excel 97-2003 (`.xls`) format is not supported in client-side processing. To open a `.xls` file, configure [`openUrl`](https://ej2.syncfusion.com/documentation/api/spreadsheet#openurl) and use server-side processing.
+> **Note:** The legacy Excel 97-2003 (`.xls`) and Excel Binary (`.xlsb`) formats are not supported in client-side processing. To open a `.xls` file, configure [`openUrl`](https://ej2.syncfusion.com/documentation/api/spreadsheet#openurl) and use server-side processing.
 
 ## Considerations
 
-1. **Format Limitation**: Client-side processing supports XLSX (`.xlsx`) only. The legacy `.xls` and `.csv` formats must be opened through server-side processing.
+1. **Format Limitation**: Client-side processing supports XLSX (`.xlsx`) only. The legacy `.xls` and `.xlsb` formats must be opened through server-side processing.
 2. **Local Processing**: `openUrl` must not be configured for client-side import.
 
 ## See also
