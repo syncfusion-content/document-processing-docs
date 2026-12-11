@@ -16,7 +16,11 @@ Layer support works in **standalone** mode, where the viewer renders pages in th
 
 ## Enable layer support
 
-Set `enableLayerView` to `true` and inject the `LayerViewService` module. When the layer module is injected and a layered PDF is loaded, a layer icon appears in the left navigation pane next to the bookmark and thumbnail icons.
+Layer support is enabled by default. The `enableLayerView` property defaults to `true`. Inject the `LayerViewService` module so that the layer panel and its APIs are available. When a layered PDF is loaded, a layer icon appears in the left navigation pane next to the bookmark and thumbnail icons.
+
+To turn layer support off, set `[enableLayerView]="false"`.
+
+The samples on this page load `layered-document.pdf` from the root of the application's web server, using `window.location.origin`. Place the PDF in the static assets folder that the server serves at the site root. In Angular 17 and later, this is the `public` folder of the project.
 
 {% tabs %}
 {% highlight ts tabtitle="Standalone" %}
@@ -67,8 +71,8 @@ import {
 })
 export class AppComponent {
   @ViewChild('pdfviewer') public viewer: PdfViewerComponent;
-  public document: string = 'https://cdn.syncfusion.com/content/pdf/layered-document.pdf';
-  public resource: string = 'https://cdn.syncfusion.com/ej2/31.2.2/dist/ej2-pdfviewer-lib';
+  public document: string = window.location.origin + '/layered-document.pdf';
+  public resource: string = 'https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib';
 }
 {% endhighlight %}
 {% endtabs %}
@@ -90,10 +94,25 @@ Read the document's layers through the `layerCollection` property of the `layerV
 
 ```ts
 import { Component, ViewChild } from '@angular/core';
-import { PdfViewerComponent, Layer, LayerNode } from '@syncfusion/ej2-angular-pdfviewer';
-
+import {
+  PdfViewerComponent,
+  PdfViewerModule,
+  LayerViewService,
+  LinkAnnotationService,
+  BookmarkViewService,
+  MagnificationService,
+  ThumbnailViewService,
+  ToolbarService,
+  NavigationService,
+  TextSearchService,
+  TextSelectionService,
+  PrintService,
+  AnnotationService, Layer, LayerNode
+} from '@syncfusion/ej2-angular-pdfviewer';
 @Component({
   selector: 'app-root',
+  standalone: true,
+  imports: [PdfViewerModule],
   template: `
     <ejs-pdfviewer #pdfviewer id="pdfViewer"
       [documentPath]="document"
@@ -102,15 +121,26 @@ import { PdfViewerComponent, Layer, LayerNode } from '@syncfusion/ej2-angular-pd
       style="height:640px;display:block">
     </ejs-pdfviewer>
     <button ejs-button (click)="listLayers()">List layers</button>
-  `
+  `,
+  providers: [
+    LayerViewService,
+    LinkAnnotationService,
+    BookmarkViewService,
+    MagnificationService,
+    ThumbnailViewService,
+    ToolbarService,
+    NavigationService,
+    TextSearchService,
+    TextSelectionService,
+    PrintService,
+    AnnotationService]
 })
-export class AppComponent {
-  @ViewChild('pdfviewer') public viewer: PdfViewerComponent;
-  public document: string = 'https://cdn.syncfusion.com/content/pdf/layered-document.pdf';
-  public resource: string = 'https://cdn.syncfusion.com/ej2/31.2.2/dist/ej2-pdfviewer-lib';
-
+export class PDFViewerComponent {
+  @ViewChild('pdfviewer') public viewer?: PdfViewerComponent;
+  public document: string = window.location.origin + '/layered-document.pdf';
+  public resource: string = 'https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib';
   listLayers(): void {
-    const nodes: LayerNode[] = this.viewer.layerViewModule.layerCollection;
+    const nodes: LayerNode[] = this.viewer?.layerViewModule.layerCollection as LayerNode[];
     nodes.forEach((node: LayerNode) => {
       // A LayerGroup has no isVisible or isLocked property.
       const layer = node as Layer;
@@ -160,10 +190,37 @@ Pass `removeGraphicalContent` as `true` to remove the content drawn on the layer
 
 ```ts
 import { Component, ViewChild } from '@angular/core';
-import { PdfViewerComponent, Layer, LayerGroup } from '@syncfusion/ej2-angular-pdfviewer';
-
+import {
+  PdfViewerComponent,
+  PdfViewerModule,
+  LayerViewService,
+  LinkAnnotationService,
+  BookmarkViewService,
+  MagnificationService,
+  ThumbnailViewService,
+  ToolbarService,
+  NavigationService,
+  TextSearchService,
+  TextSelectionService,
+  PrintService,
+  AnnotationService, Layer, LayerGroup
+} from '@syncfusion/ej2-angular-pdfviewer';
 @Component({
   selector: 'app-root',
+  standalone: true,
+  imports: [PdfViewerModule],
+  providers: [
+    LayerViewService,
+    LinkAnnotationService,
+    BookmarkViewService,
+    MagnificationService,
+    ThumbnailViewService,
+    ToolbarService,
+    NavigationService,
+    TextSearchService,
+    TextSelectionService,
+    PrintService,
+    AnnotationService],
   template: `
     <ejs-pdfviewer #pdfviewer id="pdfViewer"
       [documentPath]="document"
@@ -178,40 +235,35 @@ import { PdfViewerComponent, Layer, LayerGroup } from '@syncfusion/ej2-angular-p
     <button ejs-button (click)="clearLayers()">Clear layers</button>
   `
 })
-export class AppComponent {
-  @ViewChild('pdfviewer') public viewer: PdfViewerComponent;
-  public document: string = 'https://cdn.syncfusion.com/content/pdf/layered-document.pdf';
-  public resource: string = 'https://cdn.syncfusion.com/ej2/31.2.2/dist/ej2-pdfviewer-lib';
-
+export class PDFViewerComponent {
+  @ViewChild('pdfviewer') public viewer?: PdfViewerComponent;
+  public document: string = window.location.origin + '/layered-document.pdf';
+  public resource: string = 'https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib';
   addNotesLayer(): void {
-    const parent = this.viewer.layerViewModule.layerCollection[0] as Layer | LayerGroup;
+    const parent = this.viewer?.layerViewModule.layerCollection[0] as Layer | LayerGroup;
     if (parent) {
-      this.viewer.layerViewModule.addLayer(parent, 'Notes', true);
+      this.viewer?.layerViewModule.addLayer(parent, 'Notes', true);
     }
   }
-
   addNotesGroup(): void {
-    const parent = this.viewer.layerViewModule.layerCollection[0] as Layer | LayerGroup;
+    const parent = this.viewer?.layerViewModule.layerCollection[0] as Layer | LayerGroup;
     if (parent) {
-      this.viewer.layerViewModule.addGroup(parent, 'Notes group');
+      this.viewer?.layerViewModule.addGroup(parent, 'Notes group');
     }
   }
-
   removeFirstLayer(): void {
-    this.viewer.layerViewModule.removeAt(0, false);
+    this.viewer?.layerViewModule.removeAt(0, false);
   }
-
   moveLastLayerToTop(): void {
-    const layers = this.viewer.layerViewModule.layerCollection;
-    if (layers.length === 0) {
+    const layers: any = this.viewer?.layerViewModule.layerCollection;
+    if (layers?.length === 0) {
       return;
     }
     const last = layers[layers.length - 1] as Layer;
-    this.viewer.layerViewModule.move(last, 0);
+    this.viewer?.layerViewModule.move(last, 0);
   }
-
   clearLayers(): void {
-    this.viewer.layerViewModule.clear();
+    this.viewer?.layerViewModule.clear();
   }
 }
 ```
@@ -226,10 +278,37 @@ Set the `layer` property on an annotation's settings before you create the annot
 
 ```ts
 import { Component, ViewChild } from '@angular/core';
-import { PdfViewerComponent, Layer } from '@syncfusion/ej2-angular-pdfviewer';
-
+import {
+  PdfViewerComponent,
+  PdfViewerModule,
+  LayerViewService,
+  LinkAnnotationService,
+  BookmarkViewService,
+  MagnificationService,
+  ThumbnailViewService,
+  ToolbarService,
+  NavigationService,
+  TextSearchService,
+  TextSelectionService,
+  PrintService,
+  AnnotationService, Layer, FreeTextSettings
+} from '@syncfusion/ej2-angular-pdfviewer';
 @Component({
   selector: 'app-root',
+  standalone: true,
+  imports: [PdfViewerModule],
+  providers: [
+    LayerViewService,
+    LinkAnnotationService,
+    BookmarkViewService,
+    MagnificationService,
+    ThumbnailViewService,
+    ToolbarService,
+    NavigationService,
+    TextSearchService,
+    TextSelectionService,
+    PrintService,
+    AnnotationService],
   template: `
     <ejs-pdfviewer #pdfviewer id="pdfViewer"
       [documentPath]="document"
@@ -240,24 +319,28 @@ import { PdfViewerComponent, Layer } from '@syncfusion/ej2-angular-pdfviewer';
     <button ejs-button (click)="addNoteOnFirstLayer()">Add FreeText on layer</button>
   `
 })
-export class AppComponent {
-  @ViewChild('pdfviewer') public viewer: PdfViewerComponent;
-  public document: string = 'https://cdn.syncfusion.com/content/pdf/layered-document.pdf';
-  public resource: string = 'https://cdn.syncfusion.com/ej2/31.2.2/dist/ej2-pdfviewer-lib';
+export class PDFViewerComponent {
+  @ViewChild('pdfviewer') public viewer?: PdfViewerComponent;
+  public document: string = window.location.origin + '/layered-document.pdf';
+  public resource: string = 'https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib';
 
   addNoteOnFirstLayer(): void {
+    if (!this.viewer) {
+      return;
+    }
     const layer = this.viewer.layerViewModule.layerCollection[0] as Layer;
     if (!layer) {
       return;
     }
-    this.viewer.freeTextSettings.layer = layer;
     this.viewer.annotation.addAnnotation('FreeText', {
       offset: { x: 100, y: 100 },
       width: 200,
       height: 60,
       pageNumber: 0,
-      content: 'Layer based FreeText annotation'
-    });
+      defaultText: 'Layer based FreeText annotation',
+      //assign annotations to a layer
+      layer: layer
+    } as FreeTextSettings);
   }
 }
 ```
@@ -305,10 +388,38 @@ The following example logs each event and stops locked layers from changing visi
 
 ```ts
 import { Component, ViewChild } from '@angular/core';
-import { PdfViewerComponent } from '@syncfusion/ej2-angular-pdfviewer';
-
+import {
+  PdfViewerComponent,
+  PdfViewerModule,
+  LayerViewService,
+  LinkAnnotationService,
+  BookmarkViewService,
+  MagnificationService,
+  ThumbnailViewService,
+  ToolbarService,
+  NavigationService,
+  TextSearchService,
+  TextSelectionService,
+  PrintService,
+  AnnotationService
+} from '@syncfusion/ej2-angular-pdfviewer';
 @Component({
   selector: 'app-root',
+  standalone: true,
+  imports: [PdfViewerModule],
+  providers: [
+    LayerViewService,
+    LinkAnnotationService,
+    BookmarkViewService,
+    MagnificationService,
+    ThumbnailViewService,
+    ToolbarService,
+    NavigationService,
+    TextSearchService,
+    TextSelectionService,
+    PrintService,
+    AnnotationService],
+
   template: `
     <ejs-pdfviewer #pdfviewer id="pdfViewer"
       [documentPath]="document"
@@ -324,34 +435,29 @@ import { PdfViewerComponent } from '@syncfusion/ej2-angular-pdfviewer';
     </ejs-pdfviewer>
   `
 })
-export class AppComponent {
-  @ViewChild('pdfviewer') public viewer: PdfViewerComponent;
-  public document: string = 'https://cdn.syncfusion.com/content/pdf/layered-document.pdf';
-  public resource: string = 'https://cdn.syncfusion.com/ej2/31.2.2/dist/ej2-pdfviewer-lib';
+export class PDFViewerComponent {
+  @ViewChild('pdfviewer') public viewer?: PdfViewerComponent;
+  public document: string = window.location.origin + '/layered-document.pdf';
+  public resource: string = 'https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib';
 
   onLayerAdded(args: any): void {
-    console.log('Layer added:', args.layer, args.parent);
+    console.log('Layer added:', args.layer);
   }
-
   onLayerRemoved(args: any): void {
     console.log('Layer removed:', args.layer, args.removeGraphicalContent);
   }
-
   onLayerMoved(args: any): void {
     console.log('Layer moved:', args.layer, args.targetIndex, args.targetParent);
   }
-
   onLayerVisibilityChanging(args: any): void {
     // Keep locked layers visible.
     if (args.layer && args.layer.isLocked) {
       args.cancel = true;
     }
   }
-
   onLayerVisibilityChanged(args: any): void {
     console.log('Layer visibility changed:', args.layer, args.isVisible);
   }
-
   onLayerPropertyChanged(args: any): void {
     console.log('Layer properties updated:', args.layer);
   }
@@ -388,7 +494,7 @@ When you load a different document or destroy the viewer, the layers from the pr
 
 | Member | Type | Default | Description |
 |---|---|---|---|
-| `enableLayerView` | `boolean` | `false` | Turns the layer view feature on or off. |
+| `enableLayerView` | `boolean` | `true` | Turns the layer view feature on or off. Set it to `false` to disable layer support. |
 | `layerViewModule` | `LayerView` | | Gives access to the layer operations and the layer collection. |
 | `layerAdded`, `layerRemoved`, `layerMoved`, `layerVisibilityChanging`, `layerVisibilityChanged`, `layerPropertyChanged` | Event | | Events described in [Layer events](#layer-events). |
 
