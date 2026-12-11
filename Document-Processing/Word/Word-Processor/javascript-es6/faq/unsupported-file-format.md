@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Supported File Formats in TypeScript DOCX Editor | Syncfusion
+title: Unsupported Warning Message in TypeScript DOCX Editor | Syncfusion
 description: Learn about the supported file formats in TypeScript DOCX Editor for importing, and exporting documents.
 platform: document-processing
 control: Unsupported File
@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Supported File Formats in TypeScript DOCX Editor
+# Unsupported warning message when opening a document in TypeScript DOCX Editor
 
 If you receive an "The file format you have selected isn't supported. Please choose valid format." message when opening a document in the [TypeScript DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/javascript-docx-editor) (Document Editor), it typically indicates that the document format is not supported by the current version of the DOCX Editor. Here are some common reasons for this warning:
 
