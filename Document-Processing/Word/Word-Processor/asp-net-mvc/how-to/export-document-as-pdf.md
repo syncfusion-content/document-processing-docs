@@ -18,11 +18,14 @@ Use the [`Font Manager component`](https://www.npmjs.com/package/@syncfusion/ej2
 
 The following example code illustrates how to export the document as PDF on the client side.
 
-```cshtml
+{% highlight cshtml tabtitle="CSHTML" %}
+{% raw %}
+
 @Html.EJS().Button("element").Content("PDF Export").Click("exportPdf").Render()
-@Html.EJS().DocumentEditorContainer("container").Created("onCreated").EnableToolbar(true).Render()
+@Html.EJS().DocumentEditorContainer("container").ToolbarMode(Syncfusion.EJ2.DocumentEditor.ToolbarMode.Ribbon).Created("onCreated").Height("590px").Render()
 
 <script>
+ej.documenteditor.DocumentEditorContainer.Inject(ej.documenteditor.Toolbar, ej.documenteditor.Ribbon);
     // Base URL where the required font files are available.
     var FONTS_BASE_URL = '/Fonts/';
 
@@ -104,7 +107,8 @@ The following example code illustrates how to export the document as PDF on the 
         container.documentEditor.exportAsPdf('Sample');
     }
 </script>
-```
+{% endraw %}
+{% endhighlight %}
 
 
 
