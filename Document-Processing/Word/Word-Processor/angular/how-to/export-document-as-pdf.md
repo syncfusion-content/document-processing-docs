@@ -24,8 +24,9 @@ The following example code illustrates how to export the document as PDF on the 
 
 ```typescript
 import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
-import {
-    DocumentEditorComponent, EditorService, SelectionService, SfdtExportService, WordExportService
+import { 
+    DocumentEditorContainerComponent, DocumentEditorContainerModule, 
+    ToolbarService, RibbonService 
 } from '@syncfusion/ej2-angular-documenteditor';
 import { FontManager } from '@syncfusion/ej2-file-utils';
 
@@ -96,16 +97,20 @@ export async function loadFonts(): Promise<void> {
 }
 
 @Component({
-    selector: 'app-container',
+    selector: 'app-root',
+    //specifies the template string for the Document Editor component
     template: `<div><button ejs-button (click)="exportPdf()">PDF Export</button>
-    <ejs-documenteditor #document_editor id="container" serviceUrl="https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/" height="590px" style="display:block" [enableEditor]=true> </ejs-documenteditor></div>`,
+    <ejs-documenteditorcontainer #document_editor id="container" height="590px" 
+    style="display:block" [enableToolbar]=true [toolbarMode]="'Ribbon'"></ejs-documenteditorcontainer></div>`,
     encapsulation: ViewEncapsulation.None,
-    providers: [EditorService, SelectionService, SfdtExportService, WordExportService]
+    providers: [ToolbarService, RibbonService],
+    standalone: true,
+    imports: [DocumentEditorContainerModule]
 })
 
 export class AppComponent implements OnInit {
     @ViewChild('document_editor')
-    public documentEditor: DocumentEditorComponent;
+    public container?: DocumentEditorContainerComponent;
 
     public ngOnInit(): void {
         loadFonts();
@@ -113,7 +118,7 @@ export class AppComponent implements OnInit {
 
     public exportPdf(): void {
         // Exports the document as a PDF file.
-        this.documentEditor.exportAsPdf('Sample');
+        this.container?.documentEditor.exportAsPdf('Sample');
     }
 }
 ```
