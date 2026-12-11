@@ -27,7 +27,7 @@ For open processing, when a file is fetched, it is sent to the ej2-xlsx library.
 
 ## Configure client-side import
 
-Do not configure `openUrl` for client-side processing: no workbook data is sent to a file-processing service. Only XLSX files are supported.
+Do not configure `openUrl` for client-side processing: no workbook data is sent to a file-processing service. XLSX, CSV, and PDF are supported on the client side: `.xlsx` for import and export, and `.csv` and `.pdf` for export.
 
 ```ts
 import { Spreadsheet } from '@syncfusion/ej2-spreadsheet';
@@ -93,7 +93,7 @@ Please find the code to fetch the blob data and load it into the Spreadsheet con
 
 ## Considerations
 
-1. **Format Limitation**: Client-side processing supports XLSX (`.xlsx`) only. The legacy `.xls` and `.xlsb` formats must be opened through server-side processing.
+1. **Format Limitation**: Client-side processing supports XLSX, CSV, and PDF: `.xlsx` for import and export, and `.csv` and `.pdf` for export. The legacy `.xls` and `.xlsb` formats must be opened through server-side processing.
 2. **Local Processing**: `openUrl` must not be configured for client-side import.
 
 ## See also

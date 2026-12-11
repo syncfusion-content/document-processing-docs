@@ -103,7 +103,7 @@ Please find the code to fetch the blob data and load it into the Spreadsheet com
 
 ## Considerations
 
-1. **Format Limitation**: Client-side import supports XLSX (`.xlsx`) only. The legacy `.xls` and `.xlsb` formats must be opened through server-side processing
+1. **Format Limitation**: Client-side import supports XLSX, CSV, and PDF: `.xlsx` for import and export, and `.csv` and `.pdf` for export. The legacy `.xls` and `.xlsb` formats must be opened through server-side processing
 2. **No openUrl Required**: `openUrl` must not be configured for client-side import
 
 ## See also
