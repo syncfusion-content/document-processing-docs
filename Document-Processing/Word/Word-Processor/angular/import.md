@@ -158,7 +158,6 @@ DOCX documents can be opened on the client side, so the conversion runs in the b
 ```typescript
 @Component({
   selector: 'app-root',
-  // specifies the template string for the DocumentEditorContainer component
   template: `<ejs-documenteditorcontainer height="590px" style="display:block" [documentEditorSettings]="settings" [enableToolbar]=true> </ejs-documenteditorcontainer>`
 })
 export class AppComponent {
