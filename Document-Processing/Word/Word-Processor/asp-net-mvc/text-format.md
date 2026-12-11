@@ -183,6 +183,17 @@ documenteditor.selection.characterFormat.bidi = true;
 {% endhighlight %}
 {% endtabs %}
 
+## Capitalize first letter of sentences
+
+The DOCX Editor can capitalize the first letter of each sentence as you type. You can enable this behavior using the `autoCorrectOptions` property in the Document Editor settings.
+
+```razor
+@Html.EJS().DocumentEditorContainer("container").EnableToolbar(true).DocumentEditorSettings("settings").Render()
+<script>
+    var settings = { autoCorrectOptions: { capitalizeFirstLetterOfSentences: true } };
+</script>
+```
+
 ## Online demo
 
 Explore how to apply text formatting in Word documents using the ASP.NET MVC DOCX Editor in this [live demo](https://document.syncfusion.com/demos/docx-editor/asp-net-mvc/documenteditor/characterformatting#/tailwind3).
