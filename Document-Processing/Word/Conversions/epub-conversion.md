@@ -1,23 +1,25 @@
 ---
-title: Convert Word document to EPUB in .NET Word | Syncfusion
-description: Learn how to convert Word document to EPUB using the .NET Word library without Microsoft Word or interop dependencies
+title: EPUB Conversion in .NET Word | Syncfusion
+description: Learn how to convert Word document to EPUB and EPUB to Word document using the .NET Word library without Microsoft Word or interop dependencies
 platform: document-processing
 control: DocIO
 documentation: UG
 ---
 
-# Convert Word document to EPUB in .NET Word
+# EPUB Conversion in .NET Word
 
-Convert a Word document to the EPUB v2.0 file format with a few lines of code by using Essential<sup>&reg;</sup> DocIO.
+Convert a Word document to the EPUB v2.0 file format and an EPUB file back to a Word document with a few lines of code by using Essential<sup>&reg;</sup> DocIO.
 
 ## Assemblies and NuGet packages required
 
-Refer to the following links for the assemblies and NuGet packages required based on your platform to convert a Word document to an EPUB file using the [.NET Word Library](https://www.syncfusion.com/document-sdk/net-word-library) (DocIO).
+Refer to the following links for the assemblies and NuGet packages required based on your platform to convert a Word document to an EPUB file and an EPUB file to a Word document using the [.NET Word Library](https://www.syncfusion.com/document-sdk/net-word-library) (DocIO).
 
 * [Word to EPUB conversion assemblies](https://help.syncfusion.com/document-processing/word/word-library/net/assemblies-required)
 * [Word to EPUB conversion NuGet packages](https://help.syncfusion.com/document-processing/word/word-library/net/nuget-packages-required)
 
 > Word to EPUB conversion is supported only in Windows Forms, UWP, WPF, ASP.NET Web, and ASP.NET MVC.
+
+## Convert Word Document to EPUB
 
 The following code illustrates how to convert the Word document to an EPUB file.
 
@@ -122,6 +124,51 @@ The following elements are supported in Word to EPUB conversion.
 * Styles
 * Table of Contents
 * Document Properties
+
+## Convert EPUB to Word Document
+
+The following code example shows how to convert an EPUB file into a Word document.
+
+N> Refer to the appropriate tabs in the code snippets section: ***C# [Cross-platform]*** for ASP.NET Core, Blazor, Xamarin, UWP, .NET MAUI, and WinUI; ***C# [Windows-specific]*** for WinForms and WPF; ***VB.NET [Windows-specific]*** for VB.NET applications.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+FileStream fileStreamPath = new FileStream("Input.epub", FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+//Opens an existing EPUB document from file system through constructor of WordDocument class
+using (WordDocument document = new WordDocument(fileStreamPath, FormatType.EPub))
+{
+    //Saves the Word document to MemoryStream
+    MemoryStream stream = new MemoryStream();
+    document.Save(stream, FormatType.Docx);
+    //Closes the Word document
+    document.Close();
+}
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+//Loads an existing EPUB document
+WordDocument document = new WordDocument("Input.epub", FormatType.EPub);
+//Saves the document as DOCX file
+document.Save("EPubToWord.docx", FormatType.Docx);
+//Closes the document
+document.Close();
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+'Loads an existing EPUB document
+Dim document As New WordDocument("Input.epub", FormatType.EPub)
+'Saves the document as DOCX file
+document.Save("EPubToWord.docx", FormatType.Docx)
+'Closes the document
+document.Close()
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from GitHub.
+
+N> EPUB to Word conversion is supported only in Windows Forms, UWP, WPF, ASP.NET Web, and MVC platforms.
 
 ## Frequently Asked Questions
 

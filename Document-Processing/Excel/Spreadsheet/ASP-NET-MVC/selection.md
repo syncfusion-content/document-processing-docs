@@ -29,6 +29,7 @@ The Spreadsheet supports the following types of selection:
 * Cell selection
 * Row selection
 * Column selection
+* Select all
 
 ## Cell selection
 
@@ -39,6 +40,7 @@ You can select cells through the user interface in the following ways:
 * Click a cell or use the arrow keys to navigate to it.
 * To select a range, click a cell and drag across the required cells. Alternatively, hold `Shift` and use the arrow keys.
 * To select non-adjacent cells or ranges, hold `Ctrl` and click the required cells.
+* To select the current data region, based on the used range of the worksheet or the entire worksheet, use `Ctrl + A`.
 
 You can also enter a cell reference or range name in the **Name box**, located to the left of the formula bar. Alternatively, press `Ctrl + G` to open the **Go To** dialog and navigate to a named or unnamed cell range.
 
@@ -88,6 +90,15 @@ The following sample shows the column selection in the spreadsheet, here selecti
 {% endhighlight %}
 {% endtabs %}
 
+## Select all
+
+You can select the current data region, based on the used range of the worksheet or the entire worksheet in either of the following ways:
+
+* Press `Ctrl + A`.
+* Click the **Select All** button at the top-left corner of the worksheet, between the row and column headers.
+
+N>  Ctrl + A does not perform a worksheet selection when a cell is in edit mode, when focus is outside the worksheet grid, or when selectionSettings.mode is set to None.
+
 ## Get selected cell values
 
 You can select single or multiple cells, rows, or columns using mouse and keyboard interactions. You can also programmatically perform selections using the [selectRange](https://ej2.syncfusion.com/documentation/api/spreadsheet/index-default#selectrange) method. This selection behavior is controlled by the [selectionSettings](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.Spreadsheet.Spreadsheet.html#Syncfusion_EJ2_Spreadsheet_Spreadsheet_SelectionSettings) property. Finally, you can retrieve the selected cell values as a collection using the [getData](https://ej2.syncfusion.com/documentation/api/spreadsheet/index-default#getdata) method.
@@ -119,7 +130,3 @@ The following example demonstrates how to disable UI selection in the Spreadshee
 {% endtabs %}
 
 
-
-## Limitations
-
-* Selecting all cells using `Ctrl + A` is not supported. Use the **Select All** button in the top-left corner of the worksheet instead.

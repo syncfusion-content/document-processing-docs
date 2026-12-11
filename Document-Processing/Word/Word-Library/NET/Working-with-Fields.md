@@ -256,6 +256,9 @@ Field updating engine calculates the resultant value based on the field code inf
 * Cross-Reference
 * SEQ
 * CreateDate
+* Ref 
+* StyleRef
+* AutoText
 
 The following are the known limitations:
 
