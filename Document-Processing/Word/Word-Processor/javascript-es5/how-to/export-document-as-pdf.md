@@ -89,17 +89,16 @@ function loadFonts() {
 }
 
 // Initialize DocumentEditorContainer component.
-var container = new ej.documenteditor.DocumentEditorContainer({ enableToolbar: true, height: '590px' });
-ej.documenteditor.DocumentEditorContainer.Inject(ej.documenteditor.Toolbar);
+var container = new ej.documenteditor.DocumentEditorContainer({ enableToolbar: true, toolbarMode: 'Ribbon', height: '590px' });
+ej.documenteditor.DocumentEditorContainer.Inject(ej.documenteditor.Toolbar, ej.documenteditor.Ribbon);
 container.serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
-//DocumentEditorContainer control rendering starts
 container.appendTo('#DocumentEditor');
 
 loadFonts();
 
 document.getElementById('export').addEventListener('click', function () {
-    // Exports the document as a PDF file.
-    container.documentEditor.exportAsPdf('Sample');
+  // Exports the document as a PDF file.
+  container.documentEditor.exportAsPdf('Sample');
 });
 ```
 
