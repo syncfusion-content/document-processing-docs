@@ -217,11 +217,7 @@ Refer to the following example.
 
 ## Capitalize first letter of sentences
 
-Automatic sentence capitalization capitalizes the first word of each sentence as you type. The first word of a sentence is capitalized after you type it and press Space or a delimiter.
-
-The first letter of a sentence is also capitalized when you type sentence-ending punctuation, press Enter, or use other supported delimiters.
-
-You can enable this behavior using the `autoCorrectOptions` property in the Document Editor settings.
+Automatic sentence capitalization capitalizes the first word of each sentence as you type. The first word of a sentence is capitalized after you type it and press Space or a delimiter. The first letter of a sentence is also capitalized when you type sentence-ending punctuation, press Enter, or use other supported delimiters. You can enable this behavior using the `autoCorrectOptions` property in the Document Editor settings.
 
 ```js
 var documenteditor = new ej.documenteditor.DocumentEditor({
