@@ -25,6 +25,16 @@ function App(): React.ReactElement {
       range: 'A1:B6',
       top: 120, left: 1000, height: 300, width: 500
     }]);
+    spreadsheet.insertChart([{
+      type: 'Waterfall',
+      range: 'A1:B6',
+      top: 440, left: 20, height: 300, width: 500
+    }]);
+    spreadsheet.insertChart([{
+      type: 'Funnel',
+      range: 'A1:B6',
+      top: 440, left: 500, height: 300, width: 500
+    }]);
   };
 
   return (

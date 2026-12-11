@@ -21,7 +21,7 @@ Angular PPTX Editor enables you to view and print PowerPoint presentations in we
 
 You can use [Angular CLI](https://github.com/angular/angular-cli) to set up your Angular application. To install Angular CLI, use the following command:
 
-```bash
+```
 npm install -g @angular/cli
 ```
 
@@ -29,13 +29,13 @@ npm install -g @angular/cli
 
 **Step 1:** Start a new Angular application using the Angular CLI command below:
 
-```bash
+```
 ng new pptx-editor-app
 ```
 
 **Step 2:** This command will prompt you to configure settings like enabling Angular routing and choosing a stylesheet format.
 
-```text
+```
 ? Which stylesheet system would you like to use?
 ❯ CSS             [ https://developer.mozilla.org/docs/Web/CSS                     ]
   Tailwind CSS    [ https://tailwindcss.com                                        ]
@@ -48,13 +48,13 @@ In this guide, CSS is selected as the stylesheet format.
 
 **Step 3:** During project setup, when prompted for the server-side rendering (SSR) option, choose the appropriate configuration.
 
-```text
+```
 ? Do you want to enable Server-Side Rendering (SSR) and Static Site Generation (SSG/Prerendering)? (y/N) N
 ```
 
 **Step 4:** Select the required AI tool or 'none' if you do not need any AI tool.
 
-```text
+```
 ? Which AI tools do you want to configure with Angular best practices? https://angular.dev/ai/develop-with-ai
 ❯ None
   Agents.md      [ https://agents.md/                                               ]
@@ -67,7 +67,7 @@ In this guide, CSS is selected as the stylesheet format.
 
 **Step 5:** Navigate to the created project folder.
 
-```bash
+```
 cd pptx-editor-app
 ```
 
@@ -77,7 +77,7 @@ The PPTX Editor package is available in the public npm registry and can be insta
 
 To install the PPTX Editor component, use the following command:
 
-```bash
+```
 npm install @syncfusion/ej2-angular-pptxeditor --save
 ```
 
@@ -94,7 +94,7 @@ Themes for PPTX Editor can be applied using CSS or SASS files from the [npm them
 
 This guide uses the `Tailwind 3` theme as an example, sourced from the theme package. In this package, each component includes an `index.css` file that automatically loads all the required dependency styles. To install the [Tailwind 3](https://www.npmjs.com/package/@syncfusion/ej2-tailwind3-theme) theme package, use the following command:
 
-```bash
+```
 npm install @syncfusion/ej2-tailwind3-theme
 ```
 
@@ -124,7 +124,7 @@ import {
 @Component({
     selector: 'app-root',
     template: `<div class="content-wrapper">
-        <ejs-pptxeditor id="container" theme="tailwind3" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+        <ejs-pptxeditor id="container" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
         </ejs-pptxeditor>
     </div>`,
     encapsulation: ViewEncapsulation.None,
@@ -143,7 +143,7 @@ export class App { }
 
 Run the application using the following command:
 
-```bash
+```
 ng serve --open
 ```
 

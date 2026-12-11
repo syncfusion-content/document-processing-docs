@@ -21,7 +21,7 @@ This article provides a step-by-step guide for setting up a [Vite](https://vitej
 
 Use [Vite](https://vitejs.dev/) to quickly scaffold a Vue 3 project. Run one of the following commands to create a new project:
 
-```bash
+```
 npm create vite@latest
 ```
 
@@ -29,13 +29,13 @@ After running the command, follow the interactive prompts shown below to configu
 
 **Step 1:** Define the project name: Specify the project name directly. This guide uses `pptx-editor-app`.
 
-```bash
+```
 ? Project name: » pptx-editor-app
 ```
 
 **Step 2:** Select `Vue` as the framework to target Vue 3.
 
-```bash
+```
 ? Select a framework: » - Use arrow-keys. Return to submit.
   Vanilla
 > Vue
@@ -48,7 +48,7 @@ After running the command, follow the interactive prompts shown below to configu
 
 **Step 3:** Choose `JavaScript` as the variant to build the Vite project with JavaScript and Vue.
 
-```bash
+```
 ? Select a variant: » - Use arrow-keys. Return to submit.
 > JavaScript
   TypeScript
@@ -58,7 +58,7 @@ After running the command, follow the interactive prompts shown below to configu
 
 **Step 4:** After the scaffold completes, install the project dependencies:
 
-```bash
+```
 cd pptx-editor-app
 npm install
 ```
@@ -69,7 +69,7 @@ The PPTX Editor package is available in the public npm registry and can be insta
 
 To install the PPTX Editor component, use the following command:
 
-```bash
+```
 npm install @syncfusion/ej2-vue-pptxeditor --save
 ```
 
@@ -86,7 +86,7 @@ Themes for PPTX Editor can be applied using CSS or SASS files from the [npm them
 
 This guide uses the `Tailwind 3` theme as an example, sourced from the theme package. In this package, each component includes an `index.css` file that automatically loads all the required dependency styles. To install the [Tailwind 3](https://www.npmjs.com/package/@syncfusion/ej2-tailwind3-theme) theme package, use the following command:
 
-```bash
+```
 npm install @syncfusion/ej2-tailwind3-theme
 ```
 
@@ -112,7 +112,7 @@ Import and register the PPTX Editor component in the `<script>` section of `src/
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
 <template>
   <div id="app">
-    <ejs-pptxeditor id="container" theme="tailwind3" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+    <ejs-pptxeditor id="container" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
     </ejs-pptxeditor>
   </div>
 </template>
@@ -141,7 +141,7 @@ provide('pptxeditor', [Toolbar, ThumbnailView, Magnification, Navigation, Print,
 
 <template>
   <div id="app">
-    <ejs-pptxeditor id="container" theme="tailwind3" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+    <ejs-pptxeditor id="container" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
     </ejs-pptxeditor>
   </div>
 </template>
@@ -179,7 +179,7 @@ export default {
 
 Run the application using the following command:
 
-```bash
+```
 npm run dev
 ```
 

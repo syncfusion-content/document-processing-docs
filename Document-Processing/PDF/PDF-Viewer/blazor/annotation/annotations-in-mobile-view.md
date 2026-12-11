@@ -159,11 +159,11 @@ To close the comments panel, tap the **Close** icon within the panel.
 
 ## See also
 
-* [Annotation Toolbar in Mobile Mode](../toolbar-customization/mobile-toolbar)
-* [Customize Annotations](../customize-annotation)
-* [Annotation Events](../events)
-* [Import and Export Annotations](../import-export-annotation)
-* [Annotation Permission](../annotation-permission)
-* [Create and Modify Annotations](../create-modify-annotation)
-* [Comments](../comments)
-* [Annotation Undo/Redo](../annotations-undo-redo)
+* [Annotation Toolbar in Mobile Mode](../toolbar/overview)
+* [Customize Annotations](./customize-annotation)
+* [Annotation Events](./events)
+* [Import and Export Annotations](./import-export-annotation)
+* [Annotation Permission](./annotation-permission)
+* [Create and Modify Annotations](./create-modify-annotation)
+* [Comments](./comments)
+* [Annotation Undo/Redo](./annotations-undo-redo)

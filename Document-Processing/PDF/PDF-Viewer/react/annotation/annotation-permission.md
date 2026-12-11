@@ -131,13 +131,14 @@ Behavior notes
 
 ## See also
 
-- [Annotation Overview](/overview)
+- [Annotation Overview](./overview)
 - [Annotation Types](annotation-types/area-annotation)
 - [Annotation Toolbar](../toolbar-customization/annotation-toolbar)
 - [Create and Modify Annotation](create-modify-annotation)
 - [Customize Annotation](customize-annotation)
 - [Resize and Move Annotations](resize-move-annotations)
 - [Remove Annotation](delete-annotation)
+- [Read Only mode for Annotations, Forms, and Comments](../how-to/read-only-settings)
 - [Handwritten Signature](signature-annotation)
 - [Export and Import Annotation](export-import/export-annotation)
 - [Annotation in Mobile View](annotations-in-mobile-view)
