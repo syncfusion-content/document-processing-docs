@@ -40,8 +40,10 @@ The supported file formats depend on the selected processing method:
 
 | Processing method | Supported formats |
 | --- | --- |
-| [Client-side processing](./save-excel-file/pure-client-side) | Microsoft Excel Workbook (`.xlsx`) |
+| [Client-side processing](./save-excel-file/pure-client-side) | Microsoft Excel Workbook (`.xlsx`), Comma-Separated Values (`.csv`), Portable Document Format (`.pdf`) |
 | [Server-side processing](./save-excel-file/server-side-processing) | Microsoft Excel Workbook (`.xlsx`), Microsoft Excel Binary Workbook (`.xlsb`), Excel 97-2003 Workbook (`.xls`), Comma-Separated Values (`.csv`), Excel Macro-Enabled Workbook (`.xlsm`), Portable Document Format (`.pdf`) |
+
+> **Note:** The legacy Excel 97-2003 (`.xls`) and Excel Binary (`.xlsb`) formats are not supported in client-side processing. To save a workbook as `.xls`, configure [`saveUrl`](https://ej2.syncfusion.com/documentation/api/spreadsheet#saveurl) and use server-side processing.
 
 ## Cloud storage integrations
 
