@@ -597,3 +597,375 @@ seventhText.characterFormat.subSuperScript = ej.docx.SubSuperScript.SubScript;
 document.save('Sample.docx');
 {% endhighlight %}
 {% endtabs %}
+
+## Working with symbols
+
+A symbol is a character that comes from a specific font, such as Wingdings. The following code example shows how to append a symbol to a paragraph with the font name and the character code.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { WordDocument } from '@syncfusion/ej2-docx';
+
+// Create a new Word document
+let document = WordDocument.create();
+
+// Get the first section and add a paragraph
+let section = document.sections[0];
+let paragraph = section.body.appendParagraph();
+
+// Append text
+paragraph.appendText('Example of adding symbols to the paragraph: ');
+
+// Append a symbol from the Wingdings font
+paragraph.appendSymbol('Wingdings', 'F0FC');
+
+// Save the document
+document.save('Symbol.docx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+// Create a new Word document
+let document = ej.docx.WordDocument.create();
+
+// Get the first section and add a paragraph
+let section = document.sections[0];
+let paragraph = section.body.appendParagraph();
+
+// Append text
+paragraph.appendText('Example of adding symbols to the paragraph: ');
+
+// Append a symbol from the Wingdings font
+paragraph.appendSymbol('Wingdings', 'F0FC');
+
+// Save the document
+document.save('Symbol.docx');
+{% endhighlight %}
+{% endtabs %}
+
+The following code example shows how to modify the character code and font of an existing symbol.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { WordDocument, Symbol } from '@syncfusion/ej2-docx';
+
+// Open an existing Word document
+let document = WordDocument.open(data);
+
+// Get the paragraphs of the first section
+let paragraphs = document.sections[0].body.paragraphs;
+
+// Iterate through the paragraphs and their items
+for (let paragraph of paragraphs) {
+    for (let item of paragraph.items) {
+        if (item instanceof Symbol) {
+            // Find the symbol with the character code '0064'
+            if (item.char === '0064') {
+                // Update the character code and the font
+                item.char = '40';
+                item.font = 'Wingdings';
+            }
+        }
+    }
+}
+
+// Save the document
+document.save('ModifiedSymbols.docx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+// Open an existing Word document
+let document = ej.docx.WordDocument.open(data);
+
+// Get the paragraphs of the first section
+let paragraphs = document.sections[0].body.paragraphs;
+
+// Iterate through the paragraphs and their items
+for (let paragraph of paragraphs) {
+    for (let item of paragraph.items) {
+        if (item instanceof ej.docx.Symbol) {
+            // Find the symbol with the character code '0064'
+            if (item.char === '0064') {
+                // Update the character code and the font
+                item.char = '40';
+                item.font = 'Wingdings';
+            }
+        }
+    }
+}
+
+// Save the document
+document.save('ModifiedSymbols.docx');
+{% endhighlight %}
+{% endtabs %}
+
+## Appending breaks
+
+You can add a line break, a page break, or a column break to a paragraph with the `appendBreak` method. A column break needs a section that has columns.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { WordDocument, BreakType } from '@syncfusion/ej2-docx';
+
+// Create a new Word document
+let document = WordDocument.create();
+let section = document.sections[0];
+
+// Add a line break
+let paragraph = section.body.appendParagraph();
+paragraph.appendText('Before line break');
+paragraph.appendBreak(BreakType.LineBreak);
+paragraph.appendText('After line break');
+
+// Add a page break
+let pageBreakParagraph = section.body.appendParagraph();
+pageBreakParagraph.appendText('Before page break');
+pageBreakParagraph.appendBreak(BreakType.PageBreak);
+pageBreakParagraph.appendText('After page break');
+
+// Add a second section with two columns
+let secondSection = document.addSection();
+secondSection.addColumn(100, 2);
+secondSection.addColumn(100, 2);
+
+// Add a column break
+let columnBreakParagraph = secondSection.body.appendParagraph();
+columnBreakParagraph.appendText('Before column break');
+columnBreakParagraph.appendBreak(BreakType.ColumnBreak);
+columnBreakParagraph.appendText('After column break');
+
+// Save the document
+document.save('BreakTypes.docx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+// Create a new Word document
+let document = ej.docx.WordDocument.create();
+let section = document.sections[0];
+
+// Add a line break
+let paragraph = section.body.appendParagraph();
+paragraph.appendText('Before line break');
+paragraph.appendBreak(ej.docx.BreakType.LineBreak);
+paragraph.appendText('After line break');
+
+// Add a page break
+let pageBreakParagraph = section.body.appendParagraph();
+pageBreakParagraph.appendText('Before page break');
+pageBreakParagraph.appendBreak(ej.docx.BreakType.PageBreak);
+pageBreakParagraph.appendText('After page break');
+
+// Add a second section with two columns
+let secondSection = document.addSection();
+secondSection.addColumn(100, 2);
+secondSection.addColumn(100, 2);
+
+// Add a column break
+let columnBreakParagraph = secondSection.body.appendParagraph();
+columnBreakParagraph.appendText('Before column break');
+columnBreakParagraph.appendBreak(ej.docx.BreakType.ColumnBreak);
+columnBreakParagraph.appendText('After column break');
+
+// Save the document
+document.save('BreakTypes.docx');
+{% endhighlight %}
+{% endtabs %}
+
+### Text wrapping break
+
+A text wrapping break moves the text that follows it below a floating object, such as a picture or a text box. The following code example shows how to insert a text wrapping break at a specific position in a paragraph.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { WordDocument, Paragraph, Break, BreakType } from '@syncfusion/ej2-docx';
+
+// Open an existing Word document
+let document = WordDocument.open(data);
+
+// Get the last section
+let section = document.sections[document.sections.count - 1];
+
+// Get the paragraph at index 2
+let paragraph = section.body.items[2] as Paragraph;
+
+// Create a text wrapping break
+let textWrappingBreak = new Break(BreakType.TextWrappingBreak);
+
+// Insert the break at the specific position
+paragraph.items.insert(1, textWrappingBreak);
+
+// Save the document
+document.save('TextWrappingBreak.docx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+// Open an existing Word document
+let document = ej.docx.WordDocument.open(data);
+
+// Get the last section
+let section = document.sections[document.sections.count - 1];
+
+// Get the paragraph at index 2
+let paragraph = section.body.items[2];
+
+// Create a text wrapping break
+let textWrappingBreak = new ej.docx.Break(ej.docx.BreakType.TextWrappingBreak);
+
+// Insert the break at the specific position
+paragraph.items.insert(1, textWrappingBreak);
+
+// Save the document
+document.save('TextWrappingBreak.docx');
+{% endhighlight %}
+{% endtabs %}
+
+## Working with text box
+
+A text box is a container that holds paragraphs, pictures, and other body items. The following code example shows how to add a text box that contains text and a picture.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { WordDocument } from '@syncfusion/ej2-docx';
+
+// Create a new Word document
+let document = WordDocument.create();
+
+// Get the first section and add a paragraph
+let section = document.sections[0];
+let paragraph = section.body.appendParagraph();
+
+// Append a text box
+let textBox = paragraph.appendTextBox(150, 75);
+
+// Add text to the text box
+let textBoxParagraph = textBox.body.appendParagraph();
+textBoxParagraph.appendText('Text inside text box');
+
+// Add a picture to the text box
+textBoxParagraph = textBox.body.appendParagraph();
+let response = await fetch('Image.png');
+let imageBytes = new Uint8Array(await response.arrayBuffer());
+let picture = textBoxParagraph.appendImage(imageBytes);
+
+// Set the picture size
+picture.height = 75;
+picture.width = 50;
+
+// Save the document
+document.save('TextBoxWithImage.docx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+// Create a new Word document
+let document = ej.docx.WordDocument.create();
+
+// Get the first section and add a paragraph
+let section = document.sections[0];
+let paragraph = section.body.appendParagraph();
+
+// Append a text box
+let textBox = paragraph.appendTextBox(150, 75);
+
+// Add text to the text box
+let textBoxParagraph = textBox.body.appendParagraph();
+textBoxParagraph.appendText('Text inside text box');
+
+// Add a picture to the text box
+textBoxParagraph = textBox.body.appendParagraph();
+let response = await fetch('Image.png');
+let imageBytes = new Uint8Array(await response.arrayBuffer());
+let picture = textBoxParagraph.appendImage(imageBytes);
+
+// Set the picture size
+picture.height = 75;
+picture.width = 50;
+
+// Save the document
+document.save('TextBoxWithImage.docx');
+{% endhighlight %}
+{% endtabs %}
+
+### Format and rotate a text box
+
+The following code example shows how to set the fill color, line width, text direction, position, margins, rotation, and flip of a text box.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import {
+    WordDocument, TextDirection, TextWrappingStyle, HorizontalOrigin, VerticalOrigin
+} from '@syncfusion/ej2-docx';
+
+// Create a new Word document
+let document = WordDocument.create();
+
+// Get the first section and add a paragraph
+let section = document.sections[0];
+let paragraph = section.body.appendParagraph();
+
+// Append a text box
+let textBox = paragraph.appendTextBox(150, 75);
+
+// Add content to the text box
+let textBoxParagraph = textBox.body.appendParagraph();
+textBoxParagraph.appendText('Text inside text box');
+
+// Set the fill color and line width
+textBox.textBoxFormat.fillColor = '#90EE90';
+textBox.textBoxFormat.lineWidth = 2;
+
+// Set the text direction and the wrapping style
+textBox.textBoxFormat.textDirection = TextDirection.Vertical270;
+textBox.textBoxFormat.textWrappingStyle = TextWrappingStyle.InFrontOfText;
+
+// Set the position and the origins
+textBox.horizontalPosition = 200;
+textBox.verticalPosition = 200;
+textBox.horizontalOrigin = HorizontalOrigin.Page;
+textBox.verticalOrigin = VerticalOrigin.Margin;
+
+// Set the internal margins
+textBox.textBoxFormat.internalMargin.top = 5;
+textBox.textBoxFormat.internalMargin.bottom = 5;
+
+// Set the rotation and flip the text box horizontally
+textBox.textBoxFormat.rotation = 90;
+textBox.textBoxFormat.flipHorizontal = true;
+
+// Save the document
+document.save('TextBoxFormatting.docx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+// Create a new Word document
+let document = ej.docx.WordDocument.create();
+
+// Get the first section and add a paragraph
+let section = document.sections[0];
+let paragraph = section.body.appendParagraph();
+
+// Append a text box
+let textBox = paragraph.appendTextBox(150, 75);
+
+// Add content to the text box
+let textBoxParagraph = textBox.body.appendParagraph();
+textBoxParagraph.appendText('Text inside text box');
+
+// Set the fill color and line width
+textBox.textBoxFormat.fillColor = '#90EE90';
+textBox.textBoxFormat.lineWidth = 2;
+
+// Set the text direction and the wrapping style
+textBox.textBoxFormat.textDirection = ej.docx.TextDirection.Vertical270;
+textBox.textBoxFormat.textWrappingStyle = ej.docx.TextWrappingStyle.InFrontOfText;
+
+// Set the position and the origins
+textBox.horizontalPosition = 200;
+textBox.verticalPosition = 200;
+textBox.horizontalOrigin = ej.docx.HorizontalOrigin.Page;
+textBox.verticalOrigin = ej.docx.VerticalOrigin.Margin;
+
+// Set the internal margins
+textBox.textBoxFormat.internalMargin.top = 5;
+textBox.textBoxFormat.internalMargin.bottom = 5;
+
+// Set the rotation and flip the text box horizontally
+textBox.textBoxFormat.rotation = 90;
+textBox.textBoxFormat.flipHorizontal = true;
+
+// Save the document
+document.save('TextBoxFormatting.docx');
+{% endhighlight %}
+{% endtabs %}
