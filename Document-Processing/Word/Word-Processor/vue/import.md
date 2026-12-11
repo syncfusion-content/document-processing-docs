@@ -224,6 +224,26 @@ Here's how to handle the server-side action for converting a Word document into 
 
 To know about server-side action, please refer to this [page](./web-services-overview).
 
+## Opening DOCX and HTML in client side
+
+DOCX documents can be opened on the client side, so the conversion runs in the browser without a web service call. Enable this behavior using the `useClientSideWordImport` property in the Document Editor settings.
+
+```vue
+<template>
+  <ejs-documenteditorcontainer :documentEditorSettings="settings" height="590px"></ejs-documenteditorcontainer>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      settings: { useClientSideWordImport: true }
+    };
+  }
+};
+</script>
+```
+
 ## Opening a document in asynchronous mode
 
 [Vue DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/vue-docx-editor) (Document Editor) supports asynchronous document loading through the [`openAsyncSettings`](https://ej2.syncfusion.com/vue/documentation/api/document-editor/openasyncsettingsmodel) API, which provides options to enable asynchronous loading and configure both the initial and incremental page-loading behavior.
