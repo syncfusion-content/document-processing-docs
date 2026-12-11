@@ -18,7 +18,7 @@ The Angular PPTX Editor provides the following key features:
 
 * **Document elements and formatting** – Create, edit, and view PowerPoint presentations with support for the following elements and formatting options:
     * **Text Boxes and Placeholders** – Add, edit, resize, move, and format text boxes and placeholders.
-    * **Basic Auto Shapes** – Add, edit, resize, move, and format basic auto shapes, including rectangles, ellipses, triangles, and lines.
+    * **Basic Auto Shapes** – Add, edit, resize, move, and format basic AutoShapes, including rectangles, ellipses, triangles, and lines.
     * **Images** – Add, replace, resize, move, and delete images.
     * **Chart** – Supports charts rendered in the slides.
     * **Tables** – Add, edit, resize, and format tables, including row and column operations.
