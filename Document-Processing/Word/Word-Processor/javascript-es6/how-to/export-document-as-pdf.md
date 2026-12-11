@@ -19,11 +19,11 @@ Use the [`Font Manager component`](https://www.npmjs.com/package/@syncfusion/ej2
 The following example code illustrates how to export the document as PDF on the client side.
 
 ```ts
-import { DocumentEditorContainer, Toolbar } from '@syncfusion/ej2-documenteditor';
+import { DocumentEditorContainer, Toolbar, Ribbon } from '@syncfusion/ej2-documenteditor';
 import { FontManager } from '@syncfusion/ej2-file-utils';
 
 // Base URL where the required font files are available.
-const FONTS_BASE_URL: string = './public/Fonts/';
+const FONTS_BASE_URL: string = 'Fonts/';
 
 // Register the required fonts for PDF export.
 const FONT_FILES: string[] = [
@@ -88,15 +88,14 @@ async function loadFonts(): Promise<void> {
     );
 }
 
-DocumentEditorContainer.Inject(Toolbar);
+DocumentEditorContainer.Inject(Toolbar, Ribbon);
 
 let container: DocumentEditorContainer = new DocumentEditorContainer({
     enableToolbar: true,
     height: '590px',
+    toolbarMode: 'Ribbon',
+    serviceUrl: 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/'
 });
-container.serviceUrl =
-    'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
-
 container.appendTo('#container');
 
 loadFonts();
