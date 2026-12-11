@@ -41,7 +41,7 @@ Content can be pasted into the DOCX Editor in the following ways:
  this.$refs.documenteditor.ej2Instances.editor.paste();
 ```
 
-[Screenshot placeholder: Paste button in the ribbon toolbar]
+![Paste option in the ribbon toolbar](images/ribbon-paste-option.png)
 
 ### Paste options in context menu
 
