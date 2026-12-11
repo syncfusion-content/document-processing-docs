@@ -12,15 +12,13 @@ domainurl: ##DomainURL##
 
 Layers (also called optional content groups, or OCGs) let a PDF hold content that can be shown or hidden independently, such as drafting marks, watermarks, or language variants of the same drawing. The **Angular PDF Viewer** reads the layers defined in a PDF, lists them in the left navigation pane, and lets users change their visibility, properties, and print behavior.
 
-Layer support works in **standalone** mode, where the viewer renders pages in the browser using the `resourceUrl` setting. It is not available in server-backed mode (`serviceUrl`).
+![Layer Support in Angular PDF Viewer](images/pdf-layer-support.gif)
 
 ## Enable layer support
 
 Layer support is enabled by default. The `enableLayerView` property defaults to `true`. Inject the `LayerViewService` module so that the layer panel and its APIs are available. When a layered PDF is loaded, a layer icon appears in the left navigation pane next to the bookmark and thumbnail icons.
 
 To turn layer support off, set `[enableLayerView]="false"`.
-
-The samples on this page load `layered-document.pdf` from the root of the application's web server, using `window.location.origin`. Place the PDF in the static assets folder that the server serves at the site root. In Angular 17 and later, this is the `public` folder of the project.
 
 {% tabs %}
 {% highlight ts tabtitle="Standalone" %}
@@ -84,7 +82,7 @@ export class AppComponent {
 Click the layer icon in the left navigation pane to open the layer panel. The panel lists every layer in the document in the order defined by the PDF. Each layer has a checkbox that reflects its visibility.
 
 * Select or clear a checkbox to show or hide that layer. The page re-renders in real time without reloading the document.
-* Use **Space** or **Enter** on a focused row to toggle the checkbox from the keyboard.
+* Use **Space** on a focused row to toggle the checkbox from the keyboard.
 * Annotations assigned to a layer follow that layer's visibility.
 * Nested layers are indented under their parent layer.
 
