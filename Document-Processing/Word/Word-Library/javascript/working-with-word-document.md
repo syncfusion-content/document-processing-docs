@@ -633,3 +633,32 @@ document.save('Result.docx');
 {% endhighlight %}
 
 {% endtabs %}
+
+## Update alternate chunks
+
+The following code example shows how to update the alternate chunks of a Word document with the `updateAlternateChunks` method.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { WordDocument } from '@syncfusion/ej2-docx';
+
+// Open an existing Word document
+let document = WordDocument.open(data);
+
+// Update the alternate chunks
+document.updateAlternateChunks();
+
+// Save the Word document
+document.save('Result.docx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+// Open an existing Word document
+let document = ej.docx.WordDocument.open(data);
+
+// Update the alternate chunks
+document.updateAlternateChunks();
+
+// Save the Word document
+document.save('Result.docx');
+{% endhighlight %}
+{% endtabs %}
