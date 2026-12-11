@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Supported File Formats in JavaScript DOCX Editor | Syncfusion
+title: Unsupported Warning Message in JavaScript DOCX Editor | Syncfusion
 description: Learn about the supported file formats in JavaScript DOCX Editor for importing, and exporting documents.
 platform: document-processing
 control: Unsupported file 
@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Supported File Formats in JavaScript DOCX Editor
+# Unsupported warning when opening a document in JavaScript Editor
 
 If you receive a "The file format you have selected isn't supported. Please choose a valid format." message when opening a document in the [JavaScript DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/javascript-docx-editor) (Document Editor), it typically indicates that the document format is not supported by the current version of the DOCX Editor. Here are some common reasons for this warning:
 
