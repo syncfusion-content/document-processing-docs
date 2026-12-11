@@ -15,7 +15,7 @@ N> Call the list methods after the `EditorReady` event is raised. List methods a
 
 ## Apply a bulleted list
 
-Use the `ApplyBulletAsync` method to apply a bulleted list to the selected paragraphs. The method accepts the bullet character and the font of the bullet. By default, the bullet is the `"\uF0B7"` character of the `"Symbol"` font.
+Use the `ApplyBulletAsync` method to apply a bulleted list to the selected paragraphs. The method accepts the bullet character and the font of the bullet. By default, the bullet value is Bullet.
 
 {% tabs %}
 {% highlight XAML %}
