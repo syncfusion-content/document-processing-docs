@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Clipboard Actions in .NET MAUI Document Editor | Syncfusion®
-description: Learn about cutting, copying, and pasting content, and controlling local paste, in the Syncfusion® .NET MAUI Document Editor control.
+description: Learn how to cut, copy, and paste content, and control local paste behavior in the Syncfusion® .NET MAUI Document Editor control.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
