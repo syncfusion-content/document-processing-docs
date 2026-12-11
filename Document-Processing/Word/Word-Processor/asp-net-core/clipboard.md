@@ -30,7 +30,7 @@ container.documentEditor.editor.cut();
 
 ## Paste
 
-You can paste content copied from outside the DOCX Editor in the following ways:
+Content can be pasted into the DOCX Editor in the following ways:
 
 * **Ctrl + V:** Press the keyboard shortcut.
 * **Context menu:** Right-click in the DOCX Editor and select **Paste**.
