@@ -351,7 +351,7 @@ Automatic sentence capitalization capitalizes the first word of each sentence as
 
 The first letter of a sentence is also capitalized when you type sentence-ending punctuation, press Enter, or use other supported delimiters.
 
-Enable this behavior with the `autoCorrectOptions.capitalizeFirstLetterOfSentences` property in the document editor settings.
+You can enable this behavior using the `autoCorrectOptions` property in the Document Editor settings.
 
 ```jsx
 const settings = {
