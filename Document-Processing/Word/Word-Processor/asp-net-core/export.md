@@ -130,10 +130,14 @@ The following example shows how to export the document as a PDF document (.pdf).
 
 N> The ASP.NET Core DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all Word documents to match the pagination of the Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
 
-```cshtml
+{% highlight cshtml tabtitle="CSHTML" %}
+{% raw %}
+<div style="margin-bottom:10px">
+    <button class="e-btn" onclick="exportPdf()">
+        PDF Export
+    </button>
+</div>
 <div class="control-section">
-    <ejs-button id="element" content="PDF Export" onclick="exportPdf()"></ejs-button>
-
     <ejs-documenteditorcontainer id="container" serviceUrl="/api/DocumentEditor/" enableToolbar=true created="onCreated" height="590px"></ejs-documenteditorcontainer>
 </div>
 <script>
@@ -205,11 +209,12 @@ N> The ASP.NET Core DOCX Editor component's document pagination (page-by-page di
             );
         });
     }
-
+    
     var container;
     function onCreated() {
         var documenteditorElement = document.getElementById("container");
         container = documenteditorElement.ej2_instances[0];
+        container.toolbarMode = 'Ribbon';
         loadFonts();
     }
 
@@ -218,7 +223,8 @@ N> The ASP.NET Core DOCX Editor component's document pagination (page-by-page di
         container.documentEditor.exportAsPdf('Sample');
     }
 </script>
-```
+{% endraw %}
+{% endhighlight %}
 
 ## Export as blob
 
