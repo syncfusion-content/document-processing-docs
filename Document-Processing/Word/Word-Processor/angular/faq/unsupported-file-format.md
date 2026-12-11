@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Supported File Formats in Angular DOCX Editor | Syncfusion
+title: Unsupported Warning Message in Angular DOCX Editor | Syncfusion
 description: Learn about the supported file formats in Angular DOCX Editor for importing, and exporting documents.
 control: Unsupported file
 platform: document-processing
