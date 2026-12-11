@@ -1,14 +1,40 @@
 ---
 
 title: Comments in .NET PowerPoint Presentation | Syncfusion
-description: Add, edit, view, and manage comments in PowerPoint presentations using the Syncfusion® .NET PowerPoint Presentation library.
+description: Add, edit, view, and manage classic and modern comments in PowerPoint presentations using the Syncfusion® .NET PowerPoint Presentation library.
 platform: document-processing
 control: Presentation
 documentation: UG
-keywords: comments
+keywords: comments, modern comments, reply, resolve, text selection
 ---
 # Comments in .NET PowerPoint Presentation
-A comment is a text note attached to a location on a slide. Each comment contains an unformatted text string, information about its author and the time it was added. In a PowerPoint slide, the comments and the reply comments are sequentially maintained in a single collection. The top most comment will have the index position 0 and the other comments and replies in that slide will have the incremental index positions.
+A comment is a text note attached to a slide or a slide item such as a shape, table, picture, chart, etc., , or to a selected portion of text within a slide item. Each comment contains an unformatted text string, information about its author and the time it was added. In a PowerPoint slide, the comments and the reply comments are sequentially maintained in a single collection. The top most comment will have the index position 0 and the other comments and replies in that slide will have the incremental index positions.
+
+There are two types of comments:
+
+* **Classic comments** are only attached to a position on the slide.
+* **Modern comments** are the comments used in current versions of PowerPoint. A modern comment can be attached to a position on the slide, to a slide item such as a shape, table, picture, chart, etc., or to a selected part of the text in a Slide item. Modern comments status can also be marked, for example Resolved or Closed.
+
+From **Essential Studio® 2026 Volume 4 release (v36.1.28)**, our Syncfusion .NET PowerPoint Library supports **Modern Comments**. Starting with this release, comments added using the `Add` method are created as **modern comments by default**. In earlier versions, comments added through the same method were always created as classic comments.
+
+## Default comment type
+
+**From Essential Studio® 2026 Volume 4 release (v36.1.28)**, Comments added with `Add` are **modern comments** by default. In earlier versions, they were always classic comments.
+
+The type of comment that `Add` creates depends on the presentation:
+
+| Presentation | Comment created by `Add` |
+|---|---|
+| New presentation created with `Presentation.Create()` | Modern |
+| Opened presentation that has no comments | Modern |
+| Opened presentation that already has modern comments | Modern |
+| Opened presentation that already has classic comments | Classic |
+
+* The check covers the whole presentation. If any slide has classic comments, new comments on every slide of that presentation are classic. This includes slides that have no comments yet.
+* A reply is always the same type as its parent comment.
+* To get modern comments in a presentation that has classic comments, remove the classic comments from every slide first. Then add the new comments. You can use `slide.Comments.Clear()` on each slide.
+
+Features that only work with modern comments are adding a comment to a slide item, attaching a comment to selected text, and `ModernCommentStatus`. Using them on classic comments throws `InvalidOperationException`.
 
 ## Adding a comment
 The `Add` method appends a new comment to the slide at the specified location. The signature used below is:
@@ -16,14 +42,20 @@ The `Add` method appends a new comment to the slide at the specified location. T
 {% tabs %}
 
 {% highlight c# tabtitle="C#" %}
-slide.Comments.Add(int left, int top, string authorName, string authorInitials, string text, DateTime dateTime)
+IComment Add(double left, double top, string authorName, string authorInitials, string text, DateTime dateTime)
 {% endhighlight %}
 
 {% endtabs %}
 
-where `left` and `top` specify the X and Y position of the comment on the slide (in points).
+| Parameter | Description |
+|---|---|
+| `left`, `top` | X and Y position of the comment on the slide (in points). |
+| `authorName` | Author display name. In a modern comment, a null or empty value becomes "Unknown Author". |
+| `authorInitials` | Author initials. In a modern comment, a null or empty value becomes "UA". |
+| `text` | Comment text. In a modern comment, a null value is stored as an empty string. |
+| `dateTime` | Date and time of the comment. |
 
-The following code example demonstrates how to add a comment in a slide.
+The method returns the added `IComment`. The following code example demonstrates how to add a comment in a slide.
 
 {% tabs %}
 
@@ -70,8 +102,163 @@ pptxDoc.Close()
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PowerPoint-Examples/tree/master/Comments/Add-comments-in-PowerPoint).
 
+## Adding a comment to a slide item
+A modern comment can be attached to a slide item on the slide. Use the `Add` overload that takes an `ISlideItem`:
+
+{% tabs %}
+
+{% highlight c# tabtitle="C#" %}
+IComment Add(double left, double top, string authorName, string authorInitials, string text, DateTime dateTime, ISlideItem slideItem)
+{% endhighlight %}
+
+{% endtabs %}
+
+The slide item can be a shape, table, picture, chart, SmartArt, connector, OLE object, or group shape. A shape inside a group shape is also accepted. The `SlideItem` property of the returned comment gives back the slide item.
+
+The following code example demonstrates how to add a comment to a Slide Item.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+//Create a PowerPoint Presentation
+IPresentation pptxDoc = Presentation.Create();
+//Add a slide to the Presentation
+ISlide slide = pptxDoc.Slides.Add(SlideLayoutType.Blank);
+//Add a text box to the slide
+IShape shape = slide.Shapes.AddTextBox(100, 100, 300, 50);
+shape.TextBody.AddParagraph("Review this heading");
+//Add a comment to the shape
+IComment comment = slide.Comments.Add(100, 100, "Author1", "A1", "Please reword this heading.", DateTime.Now, shape);
+//Get the slide item that the comment is attached to
+ISlideItem item = comment.SlideItem;
+//Save the PowerPoint Presentation
+pptxDoc.Save("ShapeComment.pptx");
+//Close the Presentation
+pptxDoc.Close();
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+//Create a PowerPoint Presentation
+IPresentation pptxDoc = Presentation.Create();
+//Add a slide to the Presentation
+ISlide slide = pptxDoc.Slides.Add(SlideLayoutType.Blank);
+//Add a text box to the slide
+IShape shape = slide.Shapes.AddTextBox(100, 100, 300, 50);
+shape.TextBody.AddParagraph("Review this heading");
+//Add a comment to the shape
+IComment comment = slide.Comments.Add(100, 100, "Author1", "A1", "Please reword this heading.", DateTime.Now, shape);
+//Get the slide item that the comment is attached to
+ISlideItem item = comment.SlideItem;
+//Save the Presentation
+pptxDoc.Save("ShapeComment.pptx");
+//Close the Presentation
+pptxDoc.Close();
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+'Create a PowerPoint Presentation
+Dim pptxDoc As IPresentation = Presentation.Create()
+'Add a slide to the Presentation
+Dim slide As ISlide = pptxDoc.Slides.Add(SlideLayoutType.Blank)
+'Add a text box to the slide
+Dim shape As IShape = slide.Shapes.AddTextBox(100, 100, 300, 50)
+shape.TextBody.AddParagraph("Review this heading")
+'Add a comment to the shape
+Dim comment As IComment = slide.Comments.Add(100, 100, "Author1", "A1", "Please reword this heading.", DateTime.Now, shape)
+'Get the slide item that the comment is attached to
+Dim item As ISlideItem = comment.SlideItem
+'Save the Presentation
+pptxDoc.Save("ShapeComment.pptx")
+'Close the Presentation
+pptxDoc.Close()
+{% endhighlight %}
+
+{% endtabs %}
+
+## Adding a comment to selected text
+A modern comment on a shape can refer to a part of the text in the shape. Set the `TextSelectionStart` and `TextSelectionLength` properties of the comment.
+
+* `TextSelectionStart` is the 0-based start of the selection. The default is `-1`, which means no selection.
+* `TextSelectionLength` is the length of the selection. The default is `0`. A paragraph break counts as one character.
+* The selected text is not copied into the comment. The comment only points to it.
+* Setting the length to `0`, or the start to `-1`, removes the selection. The comment stays attached to the Slide Item.
+* A reply returns the selection of its parent comment.
+
+The following code example demonstrates how to attach a comment to a text in a Slide Item.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+//Create a PowerPoint Presentation
+IPresentation pptxDoc = Presentation.Create();
+//Add a slide to the Presentation
+ISlide slide = pptxDoc.Slides.Add(SlideLayoutType.Blank);
+//Add a text box to the slide
+IShape shape = slide.Shapes.AddTextBox(100, 100, 300, 50);
+shape.TextBody.AddParagraph("Hello Syncfusion customers");
+//Add a comment to the shape
+IComment comment = slide.Comments.Add(100, 100, "Author1", "A1", "Check this word.", DateTime.Now, shape);
+//Select the characters "Syncfusion" (start 6, length 10)
+comment.TextSelectionStart = 6;
+comment.TextSelectionLength = 10;
+//Save the PowerPoint Presentation
+pptxDoc.Save("TextSelectionComment.pptx");
+//Close the Presentation
+pptxDoc.Close();
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+//Create a PowerPoint Presentation
+IPresentation pptxDoc = Presentation.Create();
+//Add a slide to the Presentation
+ISlide slide = pptxDoc.Slides.Add(SlideLayoutType.Blank);
+//Add a text box to the slide
+IShape shape = slide.Shapes.AddTextBox(100, 100, 300, 50);
+shape.TextBody.AddParagraph("Hello Syncfusion customers");
+//Add a comment to the shape
+IComment comment = slide.Comments.Add(100, 100, "Author1", "A1", "Check this word.", DateTime.Now, shape);
+//Select the characters "Syncfusion" (start 6, length 10)
+comment.TextSelectionStart = 6;
+comment.TextSelectionLength = 10;
+//Save the Presentation
+pptxDoc.Save("TextSelectionComment.pptx");
+//Close the Presentation
+pptxDoc.Close();
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+'Create a PowerPoint Presentation
+Dim pptxDoc As IPresentation = Presentation.Create()
+'Add a slide to the Presentation
+Dim slide As ISlide = pptxDoc.Slides.Add(SlideLayoutType.Blank)
+'Add a text box to the slide
+Dim shape As IShape = slide.Shapes.AddTextBox(100, 100, 300, 50)
+shape.TextBody.AddParagraph("Hello Syncfusion customers")
+'Add a comment to the shape
+Dim comment As IComment = slide.Comments.Add(100, 100, "Author1", "A1", "Check this word.", DateTime.Now, shape)
+'Select the characters "Syncfusion" (start 6, length 10)
+comment.TextSelectionStart = 6
+comment.TextSelectionLength = 10
+'Save the Presentation
+pptxDoc.Save("TextSelectionComment.pptx")
+'Close the Presentation
+pptxDoc.Close()
+{% endhighlight %}
+
+{% endtabs %}
+
 ## Replying to a comment
-The reply `Add` overload creates a child comment linked to the parent `IComment` provided as the last argument. Use it to add threaded replies to an existing comment.
+The reply `Add` overload creates a child comment linked to the parent `IComment` provided as the last argument. Use it to add threaded replies to an existing comment. The signature is:
+
+{% tabs %}
+
+{% highlight c# tabtitle="C#" %}
+IComment Add(string authorName, string authorInitials, string text, DateTime dateTime, IComment parentComment)
+{% endhighlight %}
+
+{% endtabs %}
+
+The reply uses the position of its parent comment and the same comment type as its parent. You can reply only to a top-level comment, not to another reply.
 
 The following code example demonstrates how to reply to an existing comment in a slide.
 
@@ -126,8 +313,152 @@ pptxDoc.Close()
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PowerPoint-Examples/tree/master/Comments/Add-reply-comment-in-PowerPoint).
 
+## Reading comments
+
+### Reading the comments of a slide
+`IComments` can be read by index and with `foreach`. The `Count` property gives the number of comments and replies together.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+//Open a PowerPoint Presentation
+IPresentation pptxDoc = Presentation.Open("Sample.pptx");
+//Get the first slide from the Presentation
+ISlide slide = pptxDoc.Slides[0];
+//Get the number of comments and replies
+int total = slide.Comments.Count;
+foreach (IComment comment in slide.Comments)
+{
+    Console.WriteLine(comment.AuthorName + " (" + comment.Initials + ") at " + comment.DateTime + ": " + comment.Text);
+    Console.WriteLine("Position: " + comment.Left + ", " + comment.Top);
+}
+//Close the Presentation
+pptxDoc.Close();
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+//Open a PowerPoint Presentation
+IPresentation pptxDoc = Presentation.Open("Sample.pptx");
+//Get the first slide from the Presentation
+ISlide slide = pptxDoc.Slides[0];
+//Get the number of comments and replies
+int total = slide.Comments.Count;
+foreach (IComment comment in slide.Comments)
+{
+    Console.WriteLine(comment.AuthorName + " (" + comment.Initials + ") at " + comment.DateTime + ": " + comment.Text);
+    Console.WriteLine("Position: " + comment.Left + ", " + comment.Top);
+}
+//Close the Presentation
+pptxDoc.Close();
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+'Open a PowerPoint Presentation
+Dim pptxDoc As IPresentation = Presentation.Open("Sample.pptx")
+'Get the first slide from the Presentation
+Dim slide As ISlide = pptxDoc.Slides(0)
+'Get the number of comments and replies
+Dim total As Integer = slide.Comments.Count
+For Each comment As IComment In slide.Comments
+    Console.WriteLine(comment.AuthorName & " (" & comment.Initials & ") at " & comment.DateTime & ": " & comment.Text)
+    Console.WriteLine("Position: " & comment.Left & ", " & comment.Top)
+Next
+'Close the Presentation
+pptxDoc.Close()
+{% endhighlight %}
+
+{% endtabs %}
+
+### Reading replies and parent comments
+The following members describe the reply thread of a comment:
+
+| Member | Description |
+|---|---|
+| `HasChild` | Returns `true` when the comment has replies. |
+| `GetChild()` | Returns the replies of a comment as `List<IComment>`. |
+| `Parent` | Returns the parent comment of a reply. Returns `null` for a top-level comment. |
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+//Open a PowerPoint Presentation
+IPresentation pptxDoc = Presentation.Open("Sample.pptx");
+//Get the first comment from the slide
+IComment comment = pptxDoc.Slides[0].Comments[0];
+if (comment.HasChild)
+{
+    //Get the replies of the comment
+    foreach (IComment reply in comment.GetChild())
+        Console.WriteLine(reply.AuthorName + " replied to " + reply.Parent.AuthorName + ": " + reply.Text);
+}
+//Close the Presentation
+pptxDoc.Close();
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+//Open a PowerPoint Presentation
+IPresentation pptxDoc = Presentation.Open("Sample.pptx");
+//Get the first comment from the slide
+IComment comment = pptxDoc.Slides[0].Comments[0];
+if (comment.HasChild)
+{
+    //Get the replies of the comment
+    foreach (IComment reply in comment.GetChild())
+        Console.WriteLine(reply.AuthorName + " replied to " + reply.Parent.AuthorName + ": " + reply.Text);
+}
+//Close the Presentation
+pptxDoc.Close();
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+'Open a PowerPoint Presentation
+Dim pptxDoc As IPresentation = Presentation.Open("Sample.pptx")
+'Get the first comment from the slide
+Dim comment As IComment = pptxDoc.Slides(0).Comments(0)
+If comment.HasChild Then
+    'Get the replies of the comment
+    For Each reply As IComment In comment.GetChild()
+        Console.WriteLine(reply.AuthorName & " replied to " & reply.Parent.AuthorName & ": " & reply.Text)
+    Next
+End If
+'Close the Presentation
+pptxDoc.Close()
+{% endhighlight %}
+
+{% endtabs %}
+
+### Finding a comment
+The `IndexOf` method returns the zero-based index of a comment in the collection. It returns `-1` when the comment is not found.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C#" %}
+int index = slide.Comments.IndexOf(comment);
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+Dim index As Integer = slide.Comments.IndexOf(comment)
+{% endhighlight %}
+
+{% endtabs %}
+
+### Reading the slide item of a comment
+The `SlideItem` property returns the slide item that a modern comment is attached to. It returns `null` when the comment is attached to the slide, or when the item is no longer on the slide. A reply returns the slide item of its parent comment.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C#" %}
+ISlideItem item = slide.Comments[0].SlideItem;
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+Dim item As ISlideItem = slide.Comments(0).SlideItem
+{% endhighlight %}
+
+{% endtabs %}
+
 ## Modifying the comment
-In addition to `Text` and `AuthorName`, an `IComment` also exposes editable properties such as `Initials` and `DateTime` for advanced scenarios.
+The `Text`, `AuthorName`, `Initials`, `DateTime`, `Left`, and `Top` properties of an `IComment` can be read and changed.
 
 ### Modifying the comment text
 The following code example demonstrates how to modify the text of a comment.
@@ -237,9 +568,65 @@ pptxDoc.Close()
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PowerPoint-Examples/tree/master/Comments/Modify-comment-author).
 
+## Resolving a comment
+The `ModernCommentStatus` property sets the review state of a modern comment. It uses the `ModernCommentStatus` enumeration:
+
+| Value | Description |
+|---|---|
+| `Active` | The comment is open. This is the default. |
+| `Resolved` | The comment is marked as resolved in PowerPoint. |
+| `Closed` | Removes the comment and all of its replies from the slide. |
+
+A comment and its replies share one status. When you read or set the status on a reply, it applies to the parent comment. Setting `ModernCommentStatus` on a classic comment throws `InvalidOperationException`.
+
+The following code example demonstrates how to resolve a comment thread.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+//Open a PowerPoint Presentation that has modern comments
+IPresentation pptxDoc = Presentation.Open("ModernSample.pptx");
+//Get the first slide from the Presentation
+ISlide slide = pptxDoc.Slides[0];
+//Mark the first comment as resolved
+slide.Comments[0].ModernCommentStatus = ModernCommentStatus.Resolved;
+//Save the Presentation
+pptxDoc.Save("ResolveComment.pptx");
+//Close the Presentation
+pptxDoc.Close();
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+//Open a PowerPoint Presentation that has modern comments
+IPresentation pptxDoc = Presentation.Open("ModernSample.pptx");
+//Get the first slide from the Presentation
+ISlide slide = pptxDoc.Slides[0];
+//Mark the first comment as resolved
+slide.Comments[0].ModernCommentStatus = ModernCommentStatus.Resolved;
+//Save the Presentation
+pptxDoc.Save("ResolveComment.pptx");
+//Close the Presentation
+pptxDoc.Close();
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+'Open a PowerPoint Presentation that has modern comments
+Dim pptxDoc As IPresentation = Presentation.Open("ModernSample.pptx")
+'Get the first slide from the Presentation
+Dim slide As ISlide = pptxDoc.Slides(0)
+'Mark the first comment as resolved
+slide.Comments(0).ModernCommentStatus = ModernCommentStatus.Resolved
+'Save the Presentation
+pptxDoc.Save("ResolveComment.pptx")
+'Close the Presentation
+pptxDoc.Close()
+{% endhighlight %}
+
+{% endtabs %}
+
 ## Deleting the comment
 
-Deleting a comment will remove all its replies from the PowerPoint slide. You can also delete a specific reply from a comment thread. You can delete a comment by specifying its reference (`Remove(IComment)`) or by specifying its index (`RemoveAt(int)`).
+Deleting a comment will remove all its replies from the PowerPoint slide. You can also delete a specific reply from a comment thread. You can delete a comment by specifying its reference (`Remove(IComment)`) or by specifying its index (`RemoveAt(int)`). To delete every comment of a slide, use `Clear()`.
 
 ### Deleting by reference
 The following code example demonstrates how to delete a comment from a slide by passing its `IComment` reference to `Remove`.
@@ -343,7 +730,51 @@ pptxDoc.Close()
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PowerPoint-Examples/tree/master/Comments/Delete-comment-by-position).
 
-N> [Modern comments](https://support.microsoft.com/en-us/office/modern-comments-in-powerpoint-c0aa37bb-82cb-414c-872d-178946ff60ec) are not supported in .NET PowerPoint library.
+### Deleting all comments
+The following code example demonstrates how to remove all comments and replies from a slide using `Clear()`.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+//Open a PowerPoint Presentation
+IPresentation pptxDoc = Presentation.Open("Sample.pptx");
+//Get the first slide from the Presentation
+ISlide slide = pptxDoc.Slides[0];
+//Remove all comments and replies from the slide
+slide.Comments.Clear();
+//Save the Presentation
+pptxDoc.Save("ClearComments.pptx");
+//Close the Presentation
+pptxDoc.Close();
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+//Open a PowerPoint Presentation
+IPresentation pptxDoc = Presentation.Open("Sample.pptx");
+//Get the first slide from the Presentation
+ISlide slide = pptxDoc.Slides[0];
+//Remove all comments and replies from the slide
+slide.Comments.Clear();
+//Save the Presentation
+pptxDoc.Save("ClearComments.pptx");
+//Close the Presentation
+pptxDoc.Close();
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+'Open a PowerPoint Presentation
+Dim pptxDoc As IPresentation = Presentation.Open("Sample.pptx")
+'Get the first slide from the Presentation
+Dim slide As ISlide = pptxDoc.Slides(0)
+'Remove all comments and replies from the slide
+slide.Comments.Clear()
+'Save the Presentation
+pptxDoc.Save("ClearComments.pptx")
+'Close the Presentation
+pptxDoc.Close()
+{% endhighlight %}
+
+{% endtabs %}
 
 ## Online Demo
 
