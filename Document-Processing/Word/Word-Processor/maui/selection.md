@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Selection in .NET MAUI Document Editor | Syncfusion®
-description: Learn about selecting, reading, and deleting content, and querying the selection state, in the Syncfusion® .NET MAUI Document Editor control.
+description: Learn how to select, read, and delete content, and retrieve selection details in the Syncfusion® .NET MAUI Document Editor control.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
