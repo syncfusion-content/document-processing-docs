@@ -215,6 +215,20 @@ Refer to the following example.
 
 {% previewsample "/document-processing/code-snippet/document-editor/javascript-es5/text-format-cs1" %}
 
+## Capitalize first letter of sentences
+
+The DOCX Editor can capitalize the first letter of each sentence as you type. You can enable this behavior using the `autoCorrectOptions` property in the Document Editor settings.
+
+```js
+var documenteditor = new ej.documenteditor.DocumentEditor({
+    documentEditorSettings: {
+        autoCorrectOptions: {
+            capitalizeFirstLetterOfSentences: true
+        }
+    }
+});
+```
+
 ## Online Demo
 
 Explore how to apply text formatting in Word documents using the JavaScript (ES5) DOCX Editor in this live demo [here](https://document.syncfusion.com/demos/docx-editor/javascript-es5/#/material3/document-editor/character-formatting.html).

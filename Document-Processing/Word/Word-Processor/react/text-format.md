@@ -345,6 +345,15 @@ ReactDOM.render(<App />, document.getElementById('sample'));
 
 ```
 
+## Capitalize first letter of sentences
+
+The DOCX Editor can capitalize the first letter of each sentence as you type. You can enable this behavior using the `autoCorrectOptions` property in the Document Editor settings.
+
+```jsx
+<DocumentEditorContainerComponent id="container" height="590px" enableToolbar={true}
+    documentEditorSettings={{ autoCorrectOptions: { capitalizeFirstLetterOfSentences: true } }} />
+```
+
 ## Online Demo
 
 Explore how to apply text formatting in Word documents using the React DOCX Editor in this live demo [here](https://document.syncfusion.com/demos/docx-editor/react/#/tailwind3/document-editor/character-formatting).

@@ -399,6 +399,22 @@ export class AppComponent {
   }
 }
 ```
+## Capitalize first letter of sentences
+
+The DOCX Editor can capitalize the first letter of each sentence as you type. You can enable this behavior using the `autoCorrectOptions` property in the Document Editor settings.
+
+```ts
+public settings = {
+    autoCorrectOptions: {
+        capitalizeFirstLetterOfSentences: true
+    }
+};
+```
+
+```html
+<ejs-documenteditorcontainer [documentEditorSettings]="settings" [enableToolbar]="true" height="590px"></ejs-documenteditorcontainer>
+```
+
 ## Online demo
 
 Explore how to apply text formatting in Word documents using the Angular DOCX Editor in this live demo [here](https://document.syncfusion.com/demos/docx-editor/angular/#/tailwind3/document-editor/character-formatting).
