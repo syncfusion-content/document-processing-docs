@@ -289,7 +289,7 @@ The following code example shows how to group a shape, a picture, and a text box
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
 import {
-    WordDocument, Section, Paragraph, GroupShape, Shape, Picture, TextBox, AutoShapeType,
+    WordDocument, Paragraph, GroupShape, Shape, Picture, TextBox, AutoShapeType,
     TextWrappingStyle, HorizontalOrigin, VerticalOrigin
 } from '@syncfusion/ej2-docx';
 
@@ -297,8 +297,8 @@ import {
 let document = WordDocument.create();
 
 // Get the first section and add a paragraph
-let section: Section = document.sections[0];
-let paragraph: Paragraph = section.body.appendParagraph();
+let section = document.sections[0];
+let paragraph = section.body.appendParagraph();
 
 // Create a group shape and add it to the paragraph
 let groupShape = new GroupShape(document);
@@ -331,7 +331,7 @@ image.verticalOrigin = VerticalOrigin.Page;
 groupShape.add(image);
 
 // Create a text box
-let textBox: TextBox = new TextBox(document);
+let textBox = new TextBox(document);
 textBox.width = 150;
 textBox.height = 75;
 textBox.textBoxFormat.textWrappingStyle = TextWrappingStyle.BehindText;
@@ -406,8 +406,7 @@ The following code example shows how to group a shape, a text box, and a chart.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
-import {
-    WordDocument, Section, Paragraph, GroupShape, Shape, TextBox, Chart, ChartType, AutoShapeType,
+import { WordDocument, Paragraph, GroupShape, Shape, TextBox, Chart, ChartType, AutoShapeType,
     TextWrappingStyle, HorizontalOrigin, VerticalOrigin
 } from '@syncfusion/ej2-docx';
 
@@ -415,8 +414,8 @@ import {
 let document = WordDocument.create();
 
 // Get the first section and add a paragraph
-let section: Section = document.sections[0];
-let paragraph: Paragraph = section.body.appendParagraph();
+let section = document.sections[0];
+let paragraph = section.body.appendParagraph();
 
 // Create a rounded rectangle shape
 let shape = new Shape(document);
@@ -603,8 +602,8 @@ import {
 let document = WordDocument.create();
 
 // Get the first section and add a paragraph
-let section: Section = document.sections[0];
-let paragraph: Paragraph = section.body.appendParagraph();
+let section = document.sections[0];
+let paragraph = section.body.appendParagraph();
 
 // Create the parent group shape and add it to the paragraph
 let groupShape = new GroupShape(document);

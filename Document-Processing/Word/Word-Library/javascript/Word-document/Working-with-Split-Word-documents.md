@@ -1,6 +1,6 @@
 ---
 title: Split Word documents in JavaScript Word | Syncfusion
-description: Learn how to split a Word document by section, heading, or bookmark, and how to update alternate chunks, using the Syncfusion JavaScript Word library.
+description: Learn how to split a Word document by section, heading, or bookmark, using the Syncfusion JavaScript Word library.
 platform: document-processing
 control: Word Library
 documentation: UG
