@@ -43,14 +43,10 @@ The supported file formats depend on the selected processing method:
 | Processing method | Supported formats |
 | --- | --- |
 | [Client-side processing](./open-excel-file/pure-client-side) | Microsoft Excel Workbook (`.xlsx`) |
-| [Server-side processing](./open-excel-file/server-side-processing) | Microsoft Excel Workbook (`.xlsx`), Excel 97-2003 Workbook (`.xls`), Comma-Separated Values (`.csv`), Excel Macro-Enabled Workbook (`.xlsm`), and Excel Binary Workbook (`.xlsb`) |
+| [Server-side processing](./open-excel-file/server-side-processing) | Microsoft Excel Workbook (`.xlsx`), Microsoft Excel Binary Workbook (`.xlsb`), Excel 97-2003 Workbook (`.xls`), Comma-Separated Values (`.csv`), Excel Macro-Enabled Workbook (`.xlsm`), and Excel Binary Workbook (`.xlsb`) |
 
 ## See also
 
 * [Client-Side Import](./open-excel-file/pure-client-side)
 * [Server-Side Import](./open-excel-file/server-side-processing)
-* [From AWS S3](./open-excel-file/from-aws-s3-bucket)
-* [From Azure Blob Storage](./open-excel-file/from-azure-blob-storage)
-* [From Google Cloud Storage](./open-excel-file/from-google-cloud-storage)
-* [From Google Drive](./open-excel-file/from-google-drive)
 * [Excel Library JavaScript Overview](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/overview)

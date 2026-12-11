@@ -1,6 +1,6 @@
 ---
 title: Digital Signature in .NET PDF Library | Syncfusion
-description: Learn how to create a digital signature in a PDF document programmatically using the Syncfusion .NET PDF Library.
+description: Learn how to sign PDFs with PAdES signatures, validate signatures using EU trusted lists (LOTL), and create offline LTV using the Syncfusion .NET PDF Library.
 platform: document-processing
 control: PDF
 documentation: UG
@@ -10,9 +10,67 @@ documentation: UG
 To quickly get started with digitally signing a PDF document and validating signatures using the .NET PDF Library, check this video:
 {% youtube "https://www.youtube.com/watch?v=NNIFh1Ckdzw&t=672s" %}
 
+## Overview
+
+The Syncfusion<sup>&reg;</sup> .NET PDF Library signs PDF documents, adds timestamps, keeps signatures verifiable over time, and validates signed documents.
+
+* **Sign** with PFX files, X509Certificate2, the Windows certificate store, or external signers such as HSMs, smart cards, USB tokens, and cloud key vaults. Signatures support RSA, DSA, and ECDSA keys, CMS and CAdES formats, and SHA-256, SHA-384, and SHA-512.
+* **Timestamp** signatures and documents with RFC 3161 timestamp authorities.
+* **Keep signatures verifiable** with long-term validation (PAdES B-LT) and archive timestamps (PAdES B-LTA).
+* **Validate** document integrity, certificate chains, timestamps, and revocation status, against your own trusted roots or the EU List of Trusted Lists.
+
+Signing and validation run in managed .NET code on Windows, Linux, macOS, and Docker.
+
+## Prerequisites
+
+* Install the [Syncfusion.Pdf.Net.Core](https://www.nuget.org/packages/Syncfusion.Pdf.Net.Core/) NuGet package for .NET (Core) projects, or [Syncfusion.Pdf.WinForms](https://www.nuget.org/packages/Syncfusion.Pdf.WinForms/) / [Syncfusion.Pdf.Wpf](https://www.nuget.org/packages/Syncfusion.Pdf.Wpf/) for Windows-specific projects. See [NuGet packages required](https://help.syncfusion.com/document-processing/pdf/pdf-library/net/nuget-packages-required) for the full list.
+* To sign, you need a certificate with a private key, either a PFX file or a key held by an external signer.
+* For timestamps, LTV, online revocation checks, and online trusted lists, the application needs network access to the timestamp authority, OCSP responders, CRL distribution points, and trusted-list URLs. For offline environments, see [Load trusted lists offline](#load-trusted-lists-offline), [External OCSP and CRL data](#external-ocsp-and-crl-data-for-pdf-signature-validation), and [Create offline LTV](#create-offline-ltv-using-document-security-store-data).
+* Register a valid Syncfusion<sup>&reg;</sup> license key in your application before you use the library. For details, see [Licensing overview](https://help.syncfusion.com/document-processing/licensing/overview).
+
+## Supported signature levels (PAdES)
+
+The following table maps each PAdES baseline level to the API and the section that shows how to create it.
+
+| PAdES level | What it adds | How to create it | Section |
+|---|---|---|---|
+| B-B | Basic CAdES signature | `CryptographicStandard.CADES` | [Adding a digital signature with CAdES format](#adding-a-digital-signature-with-cades-format) |
+| B-T | Signature timestamp from a TSA | `TimeStampServer` | [Adding a timestamp in a digital signature](#adding-a-timestamp-in-a-digital-signature) |
+| B-LT | Certificates, OCSP, and CRL embedded in the DSS | `EnableLtv` or `CreateLongTermValidity` | [Enable Long Term Validation (LTV) PDF signature](#enable-long-term-validation-ltv-pdf-signature) |
+| B-LTA | Document timestamp over the validation data | LTV plus a document timestamp | [Digitally sign a PDF document using long-term archive timestamps (LTA)](#digitally-sign-a-pdf-document-using-long-term-archive-timestamps-lta) |
+
+CMS (the default) is the PDF 1.7 signature format. Use CAdES for PAdES signatures.
+
+## Supported standards and compliance
+
+The following table lists the digital signature standards and their support status in the Syncfusion<sup>&reg;</sup> .NET PDF Library.
+
+| Standard | Coverage | Typical use | Status |
+|---|---|---|---|
+| PAdES (ETSI EN 319 142-1) | B-B, B-T, B-LT, B-LTA | Advanced electronic signatures for PDF, from basic signatures to long-term archives | Supported |
+| CMS / CAdES | CMS (default), CAdES; SHA-256, SHA-384, SHA-512 | Signature format inside the PDF; CAdES is required for PAdES | Supported |
+| RFC 3161 | Signature timestamps, document timestamps | Proving when a document was signed, from a trusted timestamp authority | Supported |
+| X.509 / RFC 5280 | RSA, DSA, ECDSA certificates; chain validation | Signing certificates and certificate path validation to a trusted root | Supported |
+| OCSP (RFC 6960) / CRL | Online checks, embedded evidence, supplied data | Revocation checking during signing and validation, including offline | Supported |
+| EU trusted lists (ETSI TS 119 612) | EU LOTL and national trusted lists, online or offline | Checking whether a certificate comes from a listed, qualified trust service | Supported |
+| ISO 32000 (PDF 1.7 / 2.0) | Signature fields, certification, DSS, incremental updates | Core PDF signature structures | Supported |
+| PDF/A (ISO 19005) | Creation: 1a–4f. Conversion: 1b, 2b, 2u, 3b, 3u, 4, 4e, 4f | Archival document format to sign and preserve | Supported |
+
+## Recommended order of operations
+
+Any change to a signed document after signing, other than an incremental update made by the library (such as another signature, LTV data, or a document timestamp), invalidates the signature. Finish all content changes before you sign:
+
+1. Assemble the document: [merge](https://help.syncfusion.com/document-processing/pdf/pdf-library/net/merge-documents), [split](https://help.syncfusion.com/document-processing/pdf/pdf-library/net/split-documents), add [attachments](https://help.syncfusion.com/document-processing/pdf/pdf-library/net/working-with-attachments) and [watermarks](https://help.syncfusion.com/document-processing/pdf/pdf-library/net/working-with-watermarks).
+2. Convert to [PDF/A](https://help.syncfusion.com/document-processing/pdf/pdf-library/net/working-with-pdf-conformance) if you need an archival format.
+3. Sign the document.
+4. Add LTV data and, for archives, a document timestamp (PAdES B-LTA).
+5. Validate the result.
+
+Merging, splitting, or converting an already-signed PDF creates a new document, so the original signatures are not valid in the output.
+
 ## Adding a digital signature
 
-Essential<sup>&reg;</sup> PDF enables you to add a [digital signature](https://www.syncfusion.com/document-processing/pdf-framework/net/pdf-library/digital-signature-pdf) to a PDF document. To add a digital signature, you need a certificate with a private key. Essential<sup>&reg;</sup> PDF supports digital signatures by using PFX files, Hardware Security Module (HSM), Online Certificate Status Protocol (OCSP), Certificate Revocation List (CRL), the Windows Certificate Store, and the Elliptic Curve Digital Signature Algorithm (ECDSA).
+The Syncfusion<sup>&reg;</sup> .NET PDF Library enables you to add a [digital signature](https://www.syncfusion.com/document-processing/pdf-framework/net/pdf-library/digital-signature-pdf) to a PDF document. To add a digital signature, you need a certificate with a private key. The library supports digital signatures by using PFX files, Hardware Security Module (HSM), Online Certificate Status Protocol (OCSP), Certificate Revocation List (CRL), the Windows Certificate Store, and the Elliptic Curve Digital Signature Algorithm (ECDSA).
 
 The following code example explains how to add a digital signature to the PDF document by using [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class.
 
@@ -131,9 +189,10 @@ document.Close(True)
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Add-a-digital-signature-to-the-PDF-document/).
 
-## Adding a digital signature using a stream
+<a id="adding-a-digital-signature-using-a-stream" aria-label="Adding a digital signature using a stream"></a>
+### Load the signing certificate from a stream
 
-The following code example illustrates how to add a digital signature in a PDF document as a stream using the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class.
+The following code example illustrates how to add a digital signature in a PDF document by loading the certificate as a stream, using the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class.
 
 {% tabs %}
 
@@ -252,7 +311,9 @@ document.Close(True)
 
 {% endtabs %}
 
-You can add a digital signature to an existing document as follows.
+### Add a signature field with a digital signature to an existing document
+
+You can add a digital signature to an existing document by creating a new signature field, as follows.
 
 {% tabs %}
 
@@ -348,6 +409,175 @@ loadedDocument.Close(True)
 {% endtabs %}
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Add-a-digital-signature-to-an-existing-document/).
+
+## Signing an existing document
+
+You can load the signature field from an existing PDF document using the [PdfLoadedSignatureField](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedSignatureField.html) class and add a certificate to the document using the [PdfCertificate](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html) class.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Signing-an-existing-PDF-document/.NET/Signing-an-existing-PDF-document/Program.cs" %}
+
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+//Load the PDF document
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
+//Gets the first page of the document
+PdfLoadedPage page = loadedDocument.Pages[0] as PdfLoadedPage;
+//Gets the first signature field of the PDF document
+PdfLoadedSignatureField field = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+
+//Creates a certificate
+FileStream certificateStream = new FileStream("PDF.pfx", FileMode.Open, FileAccess.Read);
+PdfCertificate certificate = new PdfCertificate(certificateStream, "password123");
+field.Signature = new PdfSignature(loadedDocument, page, certificate, "Signature", field);
+
+//Save the document
+loadedDocument.Save("Output.pdf");
+//Close the document.
+loadedDocument.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+//Loads a PDF document
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
+//Gets the first page of the document
+PdfLoadedPage page = loadedDocument.Pages[0] as PdfLoadedPage;
+//Gets the first signature field of the PDF document
+PdfLoadedSignatureField field = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+
+//Creates a certificate
+PdfCertificate certificate = new PdfCertificate(@"PDF.pfx", "password123");
+field.Signature = new PdfSignature(loadedDocument,page,certificate,"Signature",field);
+
+//Saves the document
+loadedDocument.Save("Output.pdf");
+//Close the document
+loadedDocument.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+ 
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+
+'Loads a PDF document
+Dim loadedDocument As New PdfLoadedDocument("Input.pdf")
+'Gets the first page of the document
+Dim page As PdfLoadedPage = TryCast(loadedDocument.Pages(0), PdfLoadedPage)
+'Gets the first signature field of the PDF document
+Dim field As PdfLoadedSignatureField = TryCast(loadedDocument.Form.Fields(0), PdfLoadedSignatureField)
+
+'Creates a certificate
+Dim certificate As New PdfCertificate("PDF.pfx", "password123")
+field.Signature = New PdfSignature(loadedDocument, page, certificate, "Signature", field)
+
+'Saves the document
+loadedDocument.Save("Output.pdf")
+'Close the document
+loadedDocument.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Signing-an-existing-PDF-document/).
+
+<a id="sign-an-existing-document-using-a-stream" aria-label="Sign an existing document using a stream"></a>
+### Sign an existing signature field using a certificate stream
+
+The following code example illustrates how to sign an existing signature field by adding the certificate to the document as a stream, using the [PdfCertificate](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html) class.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+//Load the PDF document
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
+//Gets the first page of the document
+PdfLoadedPage page = loadedDocument.Pages[0] as PdfLoadedPage;
+//Gets the first signature field of the PDF document
+PdfLoadedSignatureField field = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+
+//Creates a certificate
+FileStream certificateStream = new FileStream("PDF.pfx", FileMode.Open, FileAccess.Read);
+PdfCertificate certificate = new PdfCertificate(certificateStream, "password123");
+field.Signature = new PdfSignature(loadedDocument, page, certificate, "Signature", field);
+
+//Save the document
+loadedDocument.Save("Output.pdf");
+//Close the document.
+loadedDocument.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+ 
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+//Loads a PDF document
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
+//Gets the first page of the document
+PdfLoadedPage page = loadedDocument.Pages[0] as PdfLoadedPage;
+//Gets the first signature field of the PDF document
+PdfLoadedSignatureField field = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+
+//Gets the stream from .pfx file
+Stream pfxStream = File.OpenRead("PDF.pfx");
+//Creates a certificate instance from PFX file stream with private key
+PdfCertificate certificate = new PdfCertificate(pfxStream, "password123");
+field.Signature = new PdfSignature(loadedDocument, page, certificate, "Signature", field);
+
+//Save the document
+loadedDocument.Save("Output.pdf");
+//Close the document
+loadedDocument.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+
+'Loads a PDF document
+Dim loadedDocument As New PdfLoadedDocument("Input.pdf")
+'Gets the first page of the document
+Dim page As PdfLoadedPage = TryCast(loadedDocument.Pages(0), PdfLoadedPage)
+'Gets the first signature field of the PDF document
+Dim field As PdfLoadedSignatureField = TryCast(loadedDocument.Form.Fields(0), PdfLoadedSignatureField)
+
+'Gets the stream from .pfx file
+Dim pfxStream As Stream = File.OpenRead("PDF.pfx")
+'Creates a certificate instance from PFX file stream with private key
+Dim certificate As New PdfCertificate(pfxStream, "password123")
+field.Signature = New PdfSignature(loadedDocument, page, certificate, "Signature", field)
+
+'Save the document
+loadedDocument.Save("Output.pdf")
+'Close the document
+loadedDocument.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
 
 ## Adding a digital signature using X509Certificate2
 
@@ -474,29 +704,43 @@ document.Close(True)
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Add-digital-signature-using-X509Certificate2/).
 
-## Signing an existing document
+## Digitally sign a PDF document using the Windows certificate store
 
-You can load the signature field from an existing PDF document using the [PdfLoadedSignatureField](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedSignatureField.html) class and add a certificate to the document using the [PdfCertificate](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html) class.
+A Windows certificate store is a secure way to store a digital ID. If a root certificate is added to the Windows certificate store, you do not need to manually add and trust each of the certificates that are already present in the Windows certificate store.
+
+You can retrieve the digital ID [X509Certificate2](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html#Syncfusion_Pdf_Security_PdfCertificate__ctor_System_Security_Cryptography_X509Certificates_X509Certificate2_) from the Windows certificate store `X509Store` and use it to add a digital signature to a PDF document using the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class.
+
+The following code example shows how to create a PDF digital signature using the Windows certificate store.
+
+N> The Windows certificate store is available only on Windows. On Linux, macOS, and Docker, load certificates from a PFX file or stream, or use [external signing](#externally-sign-a-pdf-document) with an HSM or key vault.
 
 {% tabs %}
 
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Signing-an-existing-PDF-document/.NET/Signing-an-existing-PDF-document/Program.cs" %}
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Sign_PDF_Windows_Certificate/.NET/Sign_PDF_Windows_Certificate/Program.cs" %}
 
-using Syncfusion.Pdf;
 using Syncfusion.Pdf.Parsing;
 using Syncfusion.Pdf.Security;
+using Syncfusion.Pdf;
+using System.Security.Cryptography.X509Certificates;
 
-//Load the PDF document
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-//Gets the first page of the document
-PdfLoadedPage page = loadedDocument.Pages[0] as PdfLoadedPage;
-//Gets the first signature field of the PDF document
-PdfLoadedSignatureField field = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+//Initialize the Windows store.
+X509Store store = new X509Store("MY", StoreLocation.CurrentUser);
+store.Open(OpenFlags.ReadOnly | OpenFlags.OpenExistingOnly);
+X509Certificate2Collection collection = (X509Certificate2Collection)store.Certificates;
+//Find the certificate using thumb print.
+X509Certificate2Collection fcollection = (X509Certificate2Collection)collection.Find(X509FindType.FindByThumbprint, "F85E1C5D93115CA3F969DA3ABC8E0E9547FCCF5A", true);
+X509Certificate2 digitalID = fcollection[0];
 
-//Creates a certificate
-FileStream certificateStream = new FileStream("PDF.pfx", FileMode.Open, FileAccess.Read);
-PdfCertificate certificate = new PdfCertificate(certificateStream, "password123");
-field.Signature = new PdfSignature(loadedDocument, page, certificate, "Signature", field);
+//Load existing PDF document.
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("PDF_Succinctly.pdf");
+//Load X509Certificate2.
+PdfCertificate certificate = new PdfCertificate(digitalID);
+
+//Create a signature with the certificate from the store.
+PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], certificate, "DigitalSignature");
+//Changing the digital signature standard and hashing algorithm.
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA512;
 
 //Save the document
 loadedDocument.Save("Output.pdf");
@@ -507,81 +751,378 @@ loadedDocument.Close(true);
 
 {% highlight c# tabtitle="C# [Windows-specific]" %}
 
-using Syncfusion.Pdf;
 using Syncfusion.Pdf.Parsing;
 using Syncfusion.Pdf.Security;
+using Syncfusion.Pdf;
+using System.Security.Cryptography.X509Certificates;
 
-//Loads a PDF document
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-//Gets the first page of the document
-PdfLoadedPage page = loadedDocument.Pages[0] as PdfLoadedPage;
-//Gets the first signature field of the PDF document
-PdfLoadedSignatureField field = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+//Initialize the Windows store.
+X509Store store = new X509Store("MY", StoreLocation.CurrentUser);
+store.Open(OpenFlags.ReadOnly | OpenFlags.OpenExistingOnly);
+X509Certificate2Collection collection = (X509Certificate2Collection)store.Certificates;
+//Find the certificate using thumb print.
+X509Certificate2Collection fcollection = (X509Certificate2Collection)collection.Find(X509FindType.FindByThumbprint, "F85E1C5D93115CA3F969DA3ABC8E0E9547FCCF5A", true);
+X509Certificate2 digitalID = fcollection[0];
 
-//Creates a certificate
-PdfCertificate certificate = new PdfCertificate(@"PDF.pfx", "password123");
-field.Signature = new PdfSignature(loadedDocument,page,certificate,"Signature",field);
+//Load existing PDF document.
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("PDF_Succinctly.pdf");
+//Load X509Certificate2.
+PdfCertificate certificate = new PdfCertificate(digitalID);
 
-//Saves the document
-loadedDocument.Save("Output.pdf");
-//Close the document
+//Create a signature with the certificate from the store.
+PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], certificate, "DigitalSignature");
+//Changing the digital signature standard and hashing algorithm.
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA512;
+
+//Save the PDF document.
+loadedDocument.Save("WindowsStore.pdf");
+//Close the document.
 loadedDocument.Close(true);
 
 {% endhighlight %}
 
 {% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
- 
-Imports Syncfusion.Pdf
+
 Imports Syncfusion.Pdf.Parsing
 Imports Syncfusion.Pdf.Security
+Imports Syncfusion.Pdf
+Imports System.Security.Cryptography.X509Certificates
 
-'Loads a PDF document
-Dim loadedDocument As New PdfLoadedDocument("Input.pdf")
-'Gets the first page of the document
-Dim page As PdfLoadedPage = TryCast(loadedDocument.Pages(0), PdfLoadedPage)
-'Gets the first signature field of the PDF document
-Dim field As PdfLoadedSignatureField = TryCast(loadedDocument.Form.Fields(0), PdfLoadedSignatureField)
+'Initialize the Windows store.
+Dim store As X509Store = New X509Store("MY", StoreLocation.CurrentUser)
+store.Open(OpenFlags.[ReadOnly] Or OpenFlags.OpenExistingOnly)
+'Find the certificate using thumb print.
+Dim collection As X509Certificate2Collection = CType(store.Certificates, X509Certificate2Collection)
+Dim fcollection As X509Certificate2Collection = CType(collection.Find(X509FindType.FindByThumbprint, "F85E1C5D93115CA3F969DA3ABC8E0E9547FCCF5A", True), X509Certificate2Collection)
+Dim digitalID As X509Certificate2 = fcollection(0)
 
-'Creates a certificate
-Dim certificate As New PdfCertificate("PDF.pfx", "password123")
-field.Signature = New PdfSignature(loadedDocument, page, certificate, "Signature", field)
+'Load existing PDF document.
+Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument("PDF_Succinctly.pdf")
+'Load X509Certificate2.
+Dim certificate As PdfCertificate = New PdfCertificate(digitalID)
+'Create a signature with the certificate from the store.
+Dim signature As PdfSignature = New PdfSignature(loadedDocument, loadedDocument.Pages(0), certificate, "DigitalSignature")
+'Changing the digital signature standard and hashing algorithm.
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA512
 
-'Saves the document
-loadedDocument.Save("Output.pdf")
-'Close the document
+'Save the PDF document.
+loadedDocument.Save("WindowsStore.pdf")
+'Close the document.
 loadedDocument.Close(True)
 
 {% endhighlight %}
 
 {% endtabs %}
 
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Signing-an-existing-PDF-document/).
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Sign_PDF_Windows_Certificate/).
 
-## Sign an existing document using a stream
+## Adding a digital signature with customization
 
-You can load the signature field from an existing PDF document using the [PdfLoadedSignatureField](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedSignatureField.html) class and add a certificate to the document as a stream using the [PdfCertificate](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html) class.
+The [PdfSignatureSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureSettings.html) enables you to add customized digital signatures to the PDF document.
+
+### Adding a digital signature with CAdES format
+
+As per PDF specification 2.0, the Syncfusion PDF library now supports digital signatures based on CAdES (CMS Advanced Electronic Signatures). CAdES-based digital signatures can remain valid for long periods, even if the underlying cryptographic algorithms are broken. Using the [CryptographicStandard](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureSettings.html#Syncfusion_Pdf_Security_PdfSignatureSettings_CryptographicStandard) API, you can change the standard between CMS (Cryptographic Message Syntax) and CAdES.
+
+The following code example explains how to add a digital signature with the [cryptographic standard](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureSettings.html#Syncfusion_Pdf_Security_PdfSignatureSettings_CryptographicStandard) set to CAdES through the [CryptographicStandard](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.CryptographicStandard.html) enum when creating the PDF document.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Adding-a-digital-signature-with-CAdES-format/.NET/Adding-a-digital-signature-with-CAdES-format/Program.cs" %}
+
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Create a new PDF document
+PdfDocument document = new PdfDocument();
+//Add a new page
+PdfPageBase page = document.Pages.Add();
+//Create PDF graphics for the page
+PdfGraphics graphics = page.Graphics;
+
+//Creates a certificate instance from PFX file with private key
+FileStream certificateStream = new FileStream("PDF.pfx", FileMode.Open, FileAccess.Read);
+PdfCertificate pdfCert = new PdfCertificate(certificateStream, "password123");
+//Creates a digital signature
+PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
+//Sets signature settings to customize cryptographic standard specified
+PdfSignatureSettings settings = signature.Settings;
+settings.CryptographicStandard  = CryptographicStandard.CADES;
+
+//Sets an image for signature field
+FileStream imageStream = new FileStream("signature.jpg", FileMode.Open, FileAccess.Read);
+//Sets an image for signature field
+PdfBitmap signatureImage = new PdfBitmap(imageStream);
+//Sets signature information
+signature.Bounds = new RectangleF(new PointF(0, 0), signatureImage.PhysicalDimension);
+signature.SignedName = "Syncfusion";
+signature.ContactInfo = "johndoe@owned.us";
+signature.LocationInfo = "Honolulu, Hawaii";
+signature.Reason = "I am author of this document.";
+//Draws the signature image
+signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0);
+
+//Save the document
+document.Save("Output.pdf");
+//Close the document.
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Creates a new PDF document
+PdfDocument document = new PdfDocument();
+//Adds a new page
+PdfPageBase page = document.Pages.Add();
+//Create PDF graphics for the page
+PdfGraphics graphics = page.Graphics;
+
+//Creates a certificate instance from PFX file with private key
+PdfCertificate pdfCert = new PdfCertificate(@"PDF.pfx", "password123");
+//Creates a digital signature
+PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
+//Sets signature settings to customize cryptographic standard specified
+PdfSignatureSettings settings = signature.Settings;
+settings.CryptographicStandard  = CryptographicStandard.CADES;
+
+//Sets an image for signature field
+PdfBitmap signatureImage = new PdfBitmap(@"signature.jpg");
+//Sets signature information
+signature.Bounds = new RectangleF(new PointF(0, 0), signatureImage.PhysicalDimension);
+signature.SignedName = "Syncfusion";
+signature.ContactInfo = "johndoe@owned.us";
+signature.LocationInfo = "Honolulu, Hawaii";
+signature.Reason = "I am author of this document.";
+//Draws the signature image
+signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0);
+
+//Save and close the document
+document.Save("Output.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Security
+
+'Creates a new PDF document
+Dim document As New PdfDocument()
+'Adds a new page
+Dim page As PdfPageBase = document.Pages.Add()
+'Create PDF graphics for the page
+Dim graphics As PdfGraphics = page.Graphics
+
+'Creates a certificate instance from PFX file with private key
+Dim pdfCert As New PdfCertificate("PDF.pfx", "password123")
+'Creates a digital signature
+Dim signature As New PdfSignature(document, page, pdfCert, "Signature")
+'Sets signature settings to customize cryptographic standard specified
+Dim settings As PdfSignatureSettings = signature.Settings
+settings.CryptographicStandard  = CryptographicStandard.CADES
+
+'Sets an image for signature field
+Dim signatureImage As New PdfBitmap("signature.jpg")
+'Sets signature info
+signature.Bounds = New RectangleF(New PointF(0, 0), signatureImage.PhysicalDimension)
+signature.SignedName = "Syncfusion"
+signature.ContactInfo = "johndoe@owned.us"
+signature.LocationInfo = "Honolulu, Hawaii"
+signature.Reason = "I am author of this document."
+'Draws the signature image
+signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0)
+
+'Save and close the document
+document.Save("Output.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Adding-a-digital-signature-with-CAdES-format/).
+
+### Customizing the digest algorithm
+
+In addition, you can now set a different message digest algorithm to sign the PDF document using the [DigestAlgorithm](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureSettings.html#Syncfusion_Pdf_Security_PdfSignatureSettings_DigestAlgorithm) enum available in the [PdfSignatureSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureSettings.html) class.
+
+The following message digest algorithms are now supported:
+* SHA1
+* SHA256
+* SHA384
+* SHA512
+* RIPEMD160
+
+N> Use SHA256 or a stronger algorithm (SHA384 or SHA512) for new signatures. SHA1 and RIPEMD160 are available only for compatibility with older systems; validator such as Adobe Acrobat and EU validation services may flag signatures created with them.
+
+The following code example explains how to add a digital signature with various digest algorithms to the PDF document by specifying the [DigestAlgorithm](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureSettings.html#Syncfusion_Pdf_Security_PdfSignatureSettings_DigestAlgorithm) property as **SHA256** through the [DigestAlgorithm](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.DigestAlgorithm.html) enum in the [PdfSignatureSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureSettings.html) class.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Add-digital-signature-with-digest-algorithm/.NET/Add-digital-signature-with-digest-algorithm/Program.cs" %}
+
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Create a new PDF document
+PdfDocument document = new PdfDocument();
+//Add a new page
+PdfPageBase page = document.Pages.Add();
+//Create PDF graphics for the page
+PdfGraphics graphics = page.Graphics;
+
+//Creates a certificate instance from PFX file with private key
+FileStream certificateStream = new FileStream("PDF.pfx", FileMode.Open, FileAccess.Read);
+PdfCertificate pdfCert = new PdfCertificate(certificateStream, "password123");
+//Creates a digital signature
+PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
+//Sets signature settings to customize digest algorithm specified
+PdfSignatureSettings settings = signature.Settings;
+settings.DigestAlgorithm = DigestAlgorithm.SHA256;
+
+//Sets an image for signature field
+FileStream imageStream = new FileStream("signature.jpg", FileMode.Open, FileAccess.Read);
+//Sets an image for signature field
+PdfBitmap signatureImage = new PdfBitmap(imageStream);
+//Sets signature information
+signature.Bounds = new RectangleF(new PointF(0, 0), signatureImage.PhysicalDimension);
+signature.SignedName = "Syncfusion";
+signature.ContactInfo = "johndoe@owned.us";
+signature.LocationInfo = "Honolulu, Hawaii";
+signature.Reason = "I am author of this document.";
+//Draws the signature image
+signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0);
+
+//Save the document
+document.Save("Output.pdf");
+//Close the document.
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Create a new PDF document
+PdfDocument document = new PdfDocument();
+//Add a new page
+PdfPageBase page = document.Pages.Add();
+//Create PDF graphics for the page
+PdfGraphics graphics = page.Graphics;
+
+//Creates a certificate instance from PFX file with private key
+PdfCertificate pdfCert = new PdfCertificate(@"PDF.pfx", "password123");
+//Creates a digital signature
+PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
+//Sets signature settings to customize digest algorithm specified
+PdfSignatureSettings settings = signature.Settings;
+settings.DigestAlgorithm = DigestAlgorithm.SHA256;
+
+//Sets an image for signature field
+PdfBitmap signatureImage = new PdfBitmap(@"signature.jpg");
+//Sets signature information
+signature.Bounds = new RectangleF(new PointF(0, 0), signatureImage.PhysicalDimension);
+signature.SignedName = "Syncfusion";
+signature.ContactInfo = "johndoe@owned.us";
+signature.LocationInfo = "Honolulu, Hawaii";
+signature.Reason = "I am author of this document.";
+//Draws the signature image
+signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0);
+
+//Save and close the document
+document.Save("Output.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Security
+
+'Creates a new PDF document
+Dim document As New PdfDocument()
+'Adds a new page
+Dim page As PdfPageBase = document.Pages.Add()
+'Create PDF graphics for the page
+Dim graphics As PdfGraphics = page.Graphics
+
+'Creates a certificate instance from PFX file with private key
+Dim pdfCert As New PdfCertificate("PDF.pfx", "password123")
+'Creates a digital signature
+Dim signature As New PdfSignature(document, page, pdfCert, "Signature")
+'Sets signature settings to customize digest algorithm specified
+Dim settings As PdfSignatureSettings = signature.Settings
+settings.DigestAlgorithm = DigestAlgorithm.SHA256
+
+'Sets an image for signature field
+Dim signatureImage As New PdfBitmap("signature.jpg")
+'Sets signature info
+signature.Bounds = New RectangleF(New PointF(0, 0), signatureImage.PhysicalDimension)
+signature.SignedName = "Syncfusion"
+signature.ContactInfo = "johndoe@owned.us"
+signature.LocationInfo = "Honolulu, Hawaii"
+signature.Reason = "I am author of this document."
+'Draws the signature image
+signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0)
+
+'Save and close the document
+document.Save("Output.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Add-digital-signature-with-digest-algorithm/).
+
+## Sign with an ECDSA certificate
+
+Signing with an Elliptic Curve Digital Signature Algorithm (ECDSA) certificate uses the same API as an RSA certificate. Load the ECDSA PFX file into a [PdfCertificate](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html) and pass it to the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class.
 
 {% tabs %}
 
 {% highlight c# tabtitle="C# [Cross-platform]" %}
 
-using Syncfusion.Pdf;
+using Syncfusion.Drawing;
 using Syncfusion.Pdf.Parsing;
 using Syncfusion.Pdf.Security;
 
-//Load the PDF document
+//Load the PDF document.
 PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-//Gets the first page of the document
-PdfLoadedPage page = loadedDocument.Pages[0] as PdfLoadedPage;
-//Gets the first signature field of the PDF document
-PdfLoadedSignatureField field = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
 
-//Creates a certificate
-FileStream certificateStream = new FileStream("PDF.pfx", FileMode.Open, FileAccess.Read);
+//Load the ECDSA certificate from the PFX file.
+FileStream certificateStream = new FileStream("ECDSA.pfx", FileMode.Open, FileAccess.Read);
 PdfCertificate certificate = new PdfCertificate(certificateStream, "password123");
-field.Signature = new PdfSignature(loadedDocument, page, certificate, "Signature", field);
 
-//Save the document
+//Create a digital signature with the ECDSA certificate.
+PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], certificate, "Signature");
+signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(200, 100));
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
+
+//Save the document.
 loadedDocument.Save("Output.pdf");
 //Close the document.
 loadedDocument.Close(true);
@@ -589,134 +1130,352 @@ loadedDocument.Close(true);
 {% endhighlight %}
 
 {% highlight c# tabtitle="C# [Windows-specific]" %}
- 
-using Syncfusion.Pdf;
+
+using System.Drawing;
 using Syncfusion.Pdf.Parsing;
 using Syncfusion.Pdf.Security;
 
-//Loads a PDF document
+//Load the PDF document.
 PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-//Gets the first page of the document
-PdfLoadedPage page = loadedDocument.Pages[0] as PdfLoadedPage;
-//Gets the first signature field of the PDF document
-PdfLoadedSignatureField field = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
 
-//Gets the stream from .pfx file
-Stream pfxStream = File.OpenRead("PDF.pfx");
-//Creates a certificate instance from PFX file stream with private key
-PdfCertificate certificate = new PdfCertificate(pfxStream, "password123");
-field.Signature = new PdfSignature(loadedDocument, page, certificate, "Signature", field);
+//Load the ECDSA certificate from the PFX file.
+PdfCertificate certificate = new PdfCertificate("ECDSA.pfx", "password123");
 
-//Save the document
+//Create a digital signature with the ECDSA certificate.
+PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], certificate, "Signature");
+signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(200, 100));
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
+
+//Save the document.
 loadedDocument.Save("Output.pdf");
-//Close the document
+//Close the document.
 loadedDocument.Close(true);
 
 {% endhighlight %}
 
 {% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
 
-Imports Syncfusion.Pdf
+Imports System.Drawing
 Imports Syncfusion.Pdf.Parsing
 Imports Syncfusion.Pdf.Security
 
-'Loads a PDF document
+'Load the PDF document.
 Dim loadedDocument As New PdfLoadedDocument("Input.pdf")
-'Gets the first page of the document
-Dim page As PdfLoadedPage = TryCast(loadedDocument.Pages(0), PdfLoadedPage)
-'Gets the first signature field of the PDF document
-Dim field As PdfLoadedSignatureField = TryCast(loadedDocument.Form.Fields(0), PdfLoadedSignatureField)
 
-'Gets the stream from .pfx file
-Dim pfxStream As Stream = File.OpenRead("PDF.pfx")
-'Creates a certificate instance from PFX file stream with private key
-Dim certificate As New PdfCertificate(pfxStream, "password123")
-field.Signature = New PdfSignature(loadedDocument, page, certificate, "Signature", field)
+'Load the ECDSA certificate from the PFX file.
+Dim certificate As New PdfCertificate("ECDSA.pfx", "password123")
 
-'Save the document
+'Create a digital signature with the ECDSA certificate.
+Dim signature As New PdfSignature(loadedDocument, loadedDocument.Pages(0), certificate, "Signature")
+signature.Bounds = New RectangleF(New PointF(0, 0), New SizeF(200, 100))
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256
+
+'Save the document.
 loadedDocument.Save("Output.pdf")
-'Close the document
+'Close the document.
 loadedDocument.Close(True)
 
 {% endhighlight %}
 
 {% endtabs %}
 
-## Verify if a signature field is signed
+## Drawing text/image in the signature appearance
 
-The [IsSigned](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedSignatureField.html#Syncfusion_Pdf_Parsing_PdfLoadedSignatureField_IsSigned) property in the [PdfLoadedSignatureField](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedSignatureField.html) class allows you to determine whether a signature field in a PDF document has been signed.
-
-The following code example demonstrates how to check whether a signature field is signed.
+The following code example illustrates how to draw text/images in a digital signature appearance using the [Appearance](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_Appearance) property and the [DrawImage](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Graphics.PdfGraphics.html#Syncfusion_Pdf_Graphics_PdfGraphics_DrawImage_Syncfusion_Pdf_Graphics_PdfImage_System_Drawing_PointF_) method.
 
 {% tabs %}
 
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Check-If-PDF-Is-Signed/.NET/Check-If-PDF-Is-Signed/Program.cs" %}
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Draw-text-or-images-in-the-signature-appearance/.NET/Draw-text-or-images-in-the-signature-appearance/Program.cs" %}
+
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Creates a new PDF document.
+PdfDocument document = new PdfDocument();
+//Adds a new page.
+PdfPageBase page = document.Pages.Add();
+//Create PDF graphics for the page.
+PdfGraphics graphics = page.Graphics;
+
+//Creates a certificate instance from PFX file with private key.
+PdfCertificate pdfCert = new PdfCertificate(@"PDF.pfx", "password123");
+//Creates a digital signature.
+PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
+//Sets an image for signature field.
+PdfBitmap signatureImage = new PdfBitmap(@"signature.png");
+//Sets signature information.
+signature.Bounds = new RectangleF(0,0,200,100);
+signature.SignedName = "Syncfusion";
+signature.ContactInfo = "johndoe@owned.us";
+signature.LocationInfo = "Honolulu, Hawaii";
+signature.Reason = "I am author of this document.";
+//Create appearance for the digital siganture.
+signature.Appearance.Normal.Graphics.DrawImage(signatureImage, signature.Bounds);
+
+//Save the document.
+document.Save("DigitalSignature.pdf");
+//Close the document.
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Creates a new PDF document.
+PdfDocument document = new PdfDocument();
+//Adds a new page.
+PdfPageBase page = document.Pages.Add();
+//Create PDF graphics for the page.
+PdfGraphics graphics = page.Graphics;
+
+//Creates a certificate instance from PFX file with private key.
+PdfCertificate pdfCert = new PdfCertificate(@"PDF.pfx", "password123");
+//Creates a digital signature.
+PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
+//Sets an image for signature field.
+PdfBitmap signatureImage = new PdfBitmap(@"signature.png");
+//Sets signature information.
+signature.Bounds = new RectangleF(0,0,200,100);
+signature.SignedName = "Syncfusion";
+signature.ContactInfo = "johndoe@owned.us";
+signature.LocationInfo = "Honolulu, Hawaii";
+signature.Reason = "I am author of this document.";
+//Create appearance for the digital siganture.
+signature.Appearance.Normal.Graphics.DrawImage(signatureImage, signature.Bounds);
+
+//Save the document.
+document.Save("DigitalSignature.pdf");
+//Close the document.
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Security
+
+'Create a new PDF document.
+Dim document As New PdfDocument()
+'Add a new page.
+Dim page As PdfPageBase = document.Pages.Add()
+'Create PDF graphics for the page.
+Dim graphics As PdfGraphics = page.Graphics
+
+'Create a certificate instance from a PFX file with a private key.
+Dim pdfCert As New PdfCertificate("PDF.pfx", "password123")
+'Create a digital signature.
+Dim signature As New PdfSignature(document, page, pdfCert, "Signature")
+'Set an image for signature field.
+Dim signatureImage As New PdfBitmap("signature.jpg")
+'Set the signature information.
+signature.Bounds = New RectangleF(New PointF(0, 0), signatureImage.PhysicalDimension)
+signature.SignedName = "Syncfusion"
+signature.ContactInfo = "johndoe@owned.us"
+signature.LocationInfo = "Honolulu, Hawaii"
+signature.Reason = "I am author of this document."
+'Create appearance for the digital signature.
+signature.Appearance.Normal.Graphics.DrawImage(signatureImage, signature.Bounds)
+
+'Save and close the document.
+document.Save("Output.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Draw-text-or-images-in-the-signature-appearance/).
+
+## Adding a signature validation appearance based on the signature
+
+You can add a dynamic signature validation appearance to the signature field by enabling the [EnableValidationAppearance](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_EnableValidationAppearance) property available in the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class. The appearance will change based on the PDF reader validation.
+
+Refer to the following code sample.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Adding-a-signature-validation-appearance-in-a-PDF/.NET/Adding-a-signature-validation-appearance-in-a-PDF/Program.cs" %}
+
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Creates a new PDF document
+PdfDocument document = new PdfDocument();
+//Adds a new page
+PdfPageBase page = document.Pages.Add();
+//Create PDF graphics for the page.
+PdfGraphics graphics = page.Graphics;
+
+//Creates a certificate instance from the PFX file with private key
+FileStream certificateStream = new FileStream("PDF.pfx", FileMode.Open, FileAccess.Read);
+PdfCertificate pdfCert = new PdfCertificate(certificateStream, "password123");
+//Creates a digital signature
+PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
+//Sets an image for the signature field
+FileStream imageStream = new FileStream("signature.jpg", FileMode.Open, FileAccess.Read);
+//Sets an image for signature field
+PdfBitmap signatureImage = new PdfBitmap(imageStream);
+//Sets enable signature validation appearance
+signature.EnableValidationAppearance = true;
+//Sets signature information
+signature.Bounds = new RectangleF(new PointF(0, 0), signatureImage.PhysicalDimension);
+signature.SignedName = "Syncfusion";
+signature.ContactInfo = "johndoe@owned.us";
+signature.LocationInfo = "Honolulu, Hawaii";
+signature.Reason = "I am author of this document.";
+//Draws the signature image
+signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0);
+
+//Save the document
+document.Save("Output.pdf");
+//Close the document.
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Creates a new PDF document
+PdfDocument document = new PdfDocument();         
+//Add a new page
+PdfPageBase page = document.Pages.Add();
+//Create PDF graphics for the page
+PdfGraphics graphics=page.Graphics;
+
+//Creates a certificate instance from the PFX file with private key         
+PdfCertificate pdfCert = new PdfCertificate(@"PDF.pfx", "password123");
+//Creates a digital signature
+PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
+//Sets an image for the signature field
+PdfBitmap signatureImage = new PdfBitmap(@"signature.jpg");
+//Sets enable signature validation appearance
+signature.EnableValidationAppearance = true;
+//Sets signature information
+signature.SignedName = "Syncfusion";
+signature.ContactInfo = "johndoe@owned.us";
+signature.LocationInfo = "Honolulu, Hawaii";
+signature.Reason = "I am author of this document.";
+//Draw the signature image  
+signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0);
+ 
+//Save and close document
+document.Save("Output.pdf");
+document.Close( true );
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Security
+
+'Creates a new PDF document
+Dim document As New PdfDocument()
+'Adds a new page
+Dim page As PdfPageBase = document.Pages.Add()
+'Create PDF graphics for the page
+Dim graphics As PdfGraphics = page.Graphics
+
+'Creates a certificate instance from the PFX file with private key
+Dim pdfCert As New PdfCertificate("PDF.pfx", "password123")
+'Creates a digital signature
+Dim signature As New PdfSignature(document, page, pdfCert, "Signature")
+'Sets an image for the signature field
+Dim signatureImage As New PdfBitmap("signature.jpg")
+'Sets enable signature validation appearance    
+signature.EnableValidationAppearance = True
+'Sets signature info
+signature.Bounds = New RectangleF(New PointF(0, 0), signatureImage.PhysicalDimension)
+signature.SignedName = "Syncfusion"
+signature.ContactInfo = "johndoe@owned.us"
+signature.LocationInfo = "Honolulu, Hawaii"
+signature.Reason = "I am author of this document."
+'Draws the signature image
+signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0)
+
+'Save and close the document
+document.Save("Output.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Adding-a-signature-validation-appearance-in-a-PDF/).
+
+## Certified signature
+
+The following code snippet illustrates how to sign a PDF document without showing the digital signature using the [Certificated](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_Certificated) property in the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Sign-PDF-without-showing-digital-signature/.NET/Sign-PDF-without-showing-digital-signature/Program.cs" %}
 
 using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
 
-// Load the PDF document
+//Load an existing PDF document.
 PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
+//Load digital ID with password.
+PdfCertificate certificate = new PdfCertificate(@"PDF.pfx", "password123");
 
-// Check if the document contains a form with fields
-if (loadedDocument.Form == null || loadedDocument.Form.Fields.Count == 0)
-{
-    Console.WriteLine("No signature fields found in the document.");
-}
-else
-{
-    // Iterate through all fields in the form
-    foreach (PdfLoadedField field in loadedDocument.Form.Fields)
-    {
-        // Check if the field is a signature field
-        PdfLoadedSignatureField signatureField = field as PdfLoadedSignatureField;
-        if (signatureField != null)
-        {
-            // Determine whether the signature field is signed or not
-            string status = signatureField.IsSigned ? "Signed" : "UnSigned";
+//Create a signature with loaded digital ID.
+PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], certificate, "DigitalSignature");
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
+//This property enables the author or certifying signature.
+signature.Certificated = true;
+//Allow the form fill and and comments.
+signature.DocumentPermissions = PdfCertificationFlags.AllowFormFill | PdfCertificationFlags.AllowComments;
 
-            // Output the result for each signature field
-            Console.WriteLine("Signature Field " + signatureField.Name + " is: " + status);
-        }
-    }
-}
-
-// Close the document
+//Save and close the PDF document.
+loadedDocument.Save("Certifying.pdf");
 loadedDocument.Close(true);
-
 
 {% endhighlight %}
 
 {% highlight c# tabtitle="C# [Windows-specific]" %}
 
 using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
 
-// Load the PDF document
+//Load an existing PDF document.
 PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
+//Load digital ID with password.
+PdfCertificate certificate = new PdfCertificate(@"PDF.pfx", "password123");
 
-// Check if the document contains a form with fields
-if (loadedDocument.Form == null || loadedDocument.Form.Fields.Count == 0)
-{
-    Console.WriteLine("No signature fields found in the document.");
-}
-else
-{
-    // Iterate through all fields in the form
-    foreach (PdfLoadedField field in loadedDocument.Form.Fields)
-    {
-        // Check if the field is a signature field
-        PdfLoadedSignatureField signatureField = field as PdfLoadedSignatureField;
-        if (signatureField != null)
-        {
-            // Determine whether the signature field is signed or not
-            string status = signatureField.IsSigned ? "Signed" : "UnSigned";
+//Create a signature with loaded digital ID.
+PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], certificate, "DigitalSignature");
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
+//This property enables the author or certifying signature.
+signature.Certificated = true;
+//Allow the form fill and and comments.
+signature.DocumentPermissions = PdfCertificationFlags.AllowFormFill | PdfCertificationFlags.AllowComments;
 
-            // Output the result for each signature field
-            Console.WriteLine("Signature Field " + signatureField.Name + " is: " + status);
-        }
-    }
-}
-
-// Close the document
+//Save and close the PDF document.
+loadedDocument.Save("Certifying.pdf");
 loadedDocument.Close(true);
 
 {% endhighlight %}
@@ -724,43 +1483,285 @@ loadedDocument.Close(true);
 {% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
 
 Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
 
-' Load the PDF document
-Dim loadedDocument As New PdfLoadedDocument("Input.pdf")
+'Load an existing PDF document.
+Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument("Input.pdf")
+'Load digital ID with password. 
+Dim certificate As PdfCertificate = New PdfCertificate("PDF.pfx", "password123")
 
-' Check if the document contains a form with fields
-If loadedDocument.Form Is Nothing OrElse loadedDocument.Form.Fields.Count = 0 Then
-    Console.WriteLine("No signature fields found in the document.")
-Else
-    ' Iterate through all fields in the form
-    For Each field As PdfLoadedField In loadedDocument.Form.Fields
-        ' Check if the field is a signature field
-        Dim signatureField As PdfLoadedSignatureField = TryCast(field, PdfLoadedSignatureField)
-        If signatureField IsNot Nothing Then
-            ' Determine whether the signature field is signed or not
-            Dim status As String = If(signatureField.IsSigned, "Signed", "UnSigned")
+'Create a signature with loaded digital ID. 
+Dim signature As PdfSignature = New PdfSignature(loadedDocument, loadedDocument.Pages(0), certificate, "DigitalSignature")
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256
+'This property enables the author or certifying signature.
+signature.Certificated = True
+'Allow the form fill and and comments. 
+signature.DocumentPermissions = PdfCertificationFlags.AllowFormFill Or PdfCertificationFlags.AllowComments
 
-            ' Output the result for each signature field
-            Console.WriteLine("Signature Field " & signatureField.Name & " is: " & status)
-        End If
-    Next
-End If
-
-' Close the document
+'Save and close the PDF document.
+loadedDocument.Save("Certifying.pdf")
 loadedDocument.Close(True)
 
 {% endhighlight %}
 
 {% endtabs %}
 
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Check-If-PDF-Is-Signed/.NET).
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Sign-PDF-without-showing-digital-signature/).
+
+## Adding multiple signatures to a PDF document
+
+The following code example illustrates how to add multiple signatures to a PDF document without invalidating the previous signature.
+
+N> It is recommended to use licensed assemblies or registered license keys in your respective applications to add multiple digital signatures to the PDF documents without invalidating the previous signatures.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/refs/heads/master/Digital%20Signature/Multiple-digital-signature/.NET/Multiple-digital-signature/Program.cs" %}
+
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using Syncfusion.Pdf;
+
+//Load an existing PDF document. 
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
+//Get the first page of the document.
+PdfLoadedPage page = loadedDocument.Pages[0] as PdfLoadedPage;
+
+//Get the first signature field of the PDF document.
+PdfLoadedSignatureField signatureField1 = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+//Create a certificate instance from a PFX file with a private key.
+PdfCertificate certificate1 = new PdfCertificate("PDF.pfx", "password123");
+//Add a signature to the signature field.
+signatureField1.Signature = new PdfSignature(loadedDocument, page, certificate1, "Signature", signatureField1);
+//Set an image for the signature field.
+PdfBitmap signatureImage = new PdfBitmap(@"Student Signature.jpg");
+//Insert an image in the signature appearance. 
+signatureField1.Signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0, 90, 20);
+
+//Save the document into the stream.
+MemoryStream stream = new MemoryStream();
+loadedDocument.Save(stream);
+
+//Load the signed PDF document.
+PdfLoadedDocument signedDocument = new PdfLoadedDocument(stream);
+//Load the PDF page.
+PdfLoadedPage loadedPage = signedDocument.Pages[0] as PdfLoadedPage;
+
+//Get the first signature field of the PDF document.
+PdfLoadedSignatureField signatureField2 = signedDocument.Form.Fields[1] as PdfLoadedSignatureField;
+//Add a signature to the signature field. 
+signatureField2.Signature = new PdfSignature(signedDocument, loadedPage, certificate1, "Signature", signatureField2);
+//Set an image for the signature field.
+PdfBitmap signatureImage1 = new PdfBitmap(@"Teacher Signature.png");
+//Draw an image in the signature appearance. 
+signatureField2.Signature.Appearance.Normal.Graphics.DrawImage(signatureImage1, 0, 0, 90, 20);
+
+//Save the PDF document. 
+signedDocument.Save("Multiple_signature.pdf");
+//Close the PDF documents. 
+signedDocument.Close(true);
+loadedDocument.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using Syncfusion.Pdf;
+
+//Load an existing PDF document. 
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
+//Get the first page of the document.
+PdfLoadedPage page = loadedDocument.Pages[0] as PdfLoadedPage;
+
+//Get the first signature field of the PDF document.
+PdfLoadedSignatureField signatureField1 = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+//Create a certificate instance from a PFX file with a private key.
+PdfCertificate certificate1 = new PdfCertificate("PDF.pfx", "password123");
+//Add a signature to the signature field.
+signatureField1.Signature = new PdfSignature(loadedDocument, page, certificate1, "Signature", signatureField1);
+//Set an image for the signature field.
+PdfBitmap signatureImage = new PdfBitmap(@"Student Signature.jpg");
+//Insert an image in the signature appearance. 
+signatureField1.Signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0, 90, 20);
+
+//Save the document into the stream.
+MemoryStream stream = new MemoryStream();
+loadedDocument.Save(stream);
+
+//Load the signed PDF document.
+PdfLoadedDocument signedDocument = new PdfLoadedDocument(stream);
+//Load the PDF page.
+PdfLoadedPage loadedPage = signedDocument.Pages[0] as PdfLoadedPage;
+
+//Get the first signature field of the PDF document.
+PdfLoadedSignatureField signatureField2 = signedDocument.Form.Fields[1] as PdfLoadedSignatureField;
+//Add a signature to the signature field. 
+signatureField2.Signature = new PdfSignature(signedDocument, loadedPage, certificate1, "Signature", signatureField2);
+//Set an image for the signature field.
+PdfBitmap signatureImage1 = new PdfBitmap(@"Teacher Signature.png");
+//Draw an image in the signature appearance. 
+signatureField2.Signature.Appearance.Normal.Graphics.DrawImage(signatureImage1, 0, 0, 90, 20);
+
+//Save the PDF document. 
+signedDocument.Save("Multiple_signature.pdf");
+//Close the PDF documents. 
+signedDocument.Close(true);
+loadedDocument.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+Imports Syncfusion.Pdf
+
+'Load an existing PDF document. 
+Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument("Input.pdf")
+'Get the first page of the document.
+Dim page As PdfLoadedPage = TryCast(loadedDocument.Pages(0), PdfLoadedPage)
+
+'Get the first signature field of the PDF document.
+Dim signatureField1 As PdfLoadedSignatureField = TryCast(loadedDocument.Form.Fields(0), PdfLoadedSignatureField)
+'Create a certificate instance from the PFX file with a private key.
+Dim certificate1 As PdfCertificate = New PdfCertificate("PDF.pfx", "password123")
+'Add a signature to the signature field. 
+signatureField1.Signature = New PdfSignature(loadedDocument, page, certificate1, "Signature", signatureField1)
+'Set an image for the signature field.
+Dim signatureImage As PdfBitmap = New PdfBitmap("Student Signature.jpg")
+'Draw an image in the signature appearance. 
+signatureField1.Signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0, 90, 20)
+
+'Save the document into the stream.
+Dim stream As MemoryStream = New MemoryStream()
+loadedDocument.Save(stream)
+
+'Load the signed PDF document.
+Dim signedDocument As PdfLoadedDocument = New PdfLoadedDocument(stream)
+'Load the PDF page.
+Dim loadedPage As PdfLoadedPage = TryCast(signedDocument.Pages(0), PdfLoadedPage)
+
+'Get the first signature field of the PDF document.
+Dim signatureField2 As PdfLoadedSignatureField = TryCast(signedDocument.Form.Fields(1), PdfLoadedSignatureField)
+signatureField2.Signature = New PdfSignature(signedDocument, loadedPage, certificate1, "Signature", signatureField2)
+'Set an image for the signature field.
+Dim signatureImage1 As PdfBitmap = New PdfBitmap("Teacher Signature.png")
+'Draw an image in the signature appearance. 
+signatureField2.Signature.Appearance.Normal.Graphics.DrawImage(signatureImage1, 0, 0, 90, 20)
+
+'Save the PDF document. 
+signedDocument.Save("Multiple_signature.pdf")
+'Close the PDF documents. 
+signedDocument.Close(True)
+loadedDocument.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Multiple-digital-signature/).
+
+## Adding the estimated size of the signature
+
+The following code sample shows how to add the estimated size of the signature in a PDF document using the [EstimatedSignatureSize](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_EstimatedSignatureSize) property.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Adding-the-estimated-size-of-the-signature/.NET/Adding-the-estimated-size-of-the-signature/Program.cs" %}
+
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Security;
+
+//Creating a new PDF Document. 
+PdfDocument document = new PdfDocument();
+//Adding a new page to the PDF document.
+PdfPageBase page = document.Pages.Add();
+
+//Creates a certificate instance from the PFX file with a private key.
+FileStream certificateStream = new FileStream("PDF.pfx", FileMode.Open, FileAccess.Read);
+PdfCertificate pdfCert = new PdfCertificate(certificateStream, "password123"); 
+//Add a new signature to the PDF page.
+PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
+signature.Bounds = new Rectangle(10, 20, 400, 200);
+//Sets the estimated size of the signature.
+signature.EstimatedSignatureSize = 20000;
+
+//Save the document
+document.Save("Output.pdf");
+//Close the document.
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Security;
+
+//Creating a new PDF Document. 
+PdfDocument document = new PdfDocument();
+//Adding a new page to the PDF document. 
+PdfPageBase page = document.Pages.Add();
+
+//Create a PDF certificate.
+PdfCertificate pdfCert = new PdfCertificate(@"PDF.pfx", "password123");
+//Add a new signature to the PDF page.
+PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
+signature.Bounds = new Rectangle(10, 20, 400, 200);
+//Sets the estimated size of the signature.
+signature.EstimatedSignatureSize = 20000;
+
+//Save the PDF document.
+document.Save("Output.pdf");
+//Close the PDF document.
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+ 
+Imports System.Drawing
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+
+'Creating a new PDF Document. 
+Dim document As PdfDocument =  New PdfDocument()  
+'Adding a new page to the PDF document. 
+Dim page As PdfPageBase =  document.Pages.Add() 
+ 
+'Create a PDF certificate.
+Dim pdfCert As PdfCertificate =  New PdfCertificate("PDF.pfx","password123") 
+'Add a new signature to the PDF page.
+Dim signature As PdfSignature =  New PdfSignature(document,page,pdfCert,"Signature") 
+signature.Bounds = New Rectangle(10, 20, 400, 200)
+'Sets the estimated size of the signature.
+signature.EstimatedSignatureSize = 20000
+ 
+'Save the PDF document.
+document.Save("Output.pdf")
+'Close the PDF document.
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Adding-the-estimated-size-of-the-signature/).
 
 ## Externally sign a PDF document
 
 You can sign a PDF document with an external digital signature created from various sources, such as an HSM, USB token, smart card, or other cloud services such as DigitalSign. The following approaches are available for externally signing PDF documents.
 
 * [ComputeHash](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_ComputeHash) event 
-* [IPdfExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_ComputeHash) interface
+* [IPdfExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.IPdfExternalSigner.html) interface
 
 ### Externally sign the PDF document using ComputeHash event 
 
@@ -788,7 +1789,7 @@ document.Save("Output.pdf");
 //Close the document.
 document.Close(true);
 
-private static void Signature_ComputeHash1(object sender, PdfSignatureEventArgs ars)
+private static void Signature_ComputeHash(object sender, PdfSignatureEventArgs ars)
 {
     //Get the document bytes
     byte[] documentBytes = ars.Data;
@@ -912,10 +1913,10 @@ PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0
 //Sets the signature information.
 signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 30));
 signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA1;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
 
 //Create an external signer.
-IPdfExternalSigner externalSignature = new ExternalSigner("SHA1");
+IPdfExternalSigner externalSignature = new ExternalSigner("SHA256");
 
 //Add public certificates.
 List<X509Certificate2> certificates = new List<X509Certificate2>();
@@ -953,12 +1954,12 @@ class ExternalSigner : IPdfExternalSigner
         else if (digitalID.PrivateKey is RSACng)
         {
             RSACng rsa = (RSACng)digitalID.PrivateKey;
-            return rsa.SignData(message, System.Security.Cryptography.HashAlgorithmName.SHA1, RSASignaturePadding.Pkcs1);
+            return rsa.SignData(message, System.Security.Cryptography.HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
         }
         else if (digitalID.PrivateKey is System.Security.Cryptography.RSAOpenSsl)
         {       
             System.Security.Cryptography.RSAOpenSsl rsa = (System.Security.Cryptography.RSAOpenSsl)digitalID.PrivateKey;
-            return rsa.SignData(message, System.Security.Cryptography.HashAlgorithmName.SHA1, RSASignaturePadding.Pkcs1);
+            return rsa.SignData(message, System.Security.Cryptography.HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
         }
         return null;
     }
@@ -982,10 +1983,10 @@ PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0
 //Sets the signature information.
 signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 30));
 signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA1;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
 
 //Create an external signer.
-IPdfExternalSigner externalSignature = new ExternalSigner("SHA1");
+IPdfExternalSigner externalSignature = new ExternalSigner("SHA256");
 
 //Add public certificates.
 List<X509Certificate2> certificates = new List<X509Certificate2>();
@@ -1023,7 +2024,7 @@ class ExternalSigner : IPdfExternalSigner
         else if (digitalID.PrivateKey is RSACng)
         {
             RSACng rsa = (RSACng)digitalID.PrivateKey;
-            return rsa.SignData(message, System.Security.Cryptography.HashAlgorithmName.SHA1, RSASignaturePadding.Pkcs1);
+            return rsa.SignData(message, System.Security.Cryptography.HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
         }
         return null;
     }
@@ -1047,10 +2048,10 @@ Dim signature As PdfSignature = New PdfSignature(loadedDocument, loadedDocument.
 'Sets the signature information.
 signature.Bounds = New RectangleF(New PointF(0, 0), New SizeF(100, 30))
 signature.Settings.CryptographicStandard = CryptographicStandard.CADES
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA1
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256
 
 'Create an external signer.
-Dim externalSignature As IPdfExternalSigner = New ExternalSigner("SHA1")
+Dim externalSignature As IPdfExternalSigner = New ExternalSigner("SHA256")
 Dim certificates As List(Of X509Certificate2) = New List(Of X509Certificate2)()
 certificates.Add(New X509Certificate2(Convert.FromBase64String(PublicCert)))
 signature.AddExternalSigner(externalSignature, certificates, Nothing)
@@ -1084,7 +2085,7 @@ Class ExternalSigner
             Return rsa.SignData(message, HashAlgorithm)
         ElseIf TypeOf digitalID.PrivateKey Is RSACng Then
             Dim rsa As RSACng = CType(digitalID.PrivateKey, RSACng)
-            Return rsa.SignData(message, System.Security.Cryptography.HashAlgorithmName.SHA1, RSASignaturePadding.Pkcs1)
+            Return rsa.SignData(message, System.Security.Cryptography.HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1)
         End If
 
         Return Nothing
@@ -1117,7 +2118,7 @@ using Syncfusion.Drawing;
 using System.Security.Cryptography.X509Certificates;
 using System.Security.Cryptography;
 using Org.BouncyCastle.Tsp;
-using System.Net;
+using System.Net.Http;
 using System.Text;
 using Org.BouncyCastle.Math;
 
@@ -1130,10 +2131,10 @@ PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0
 // Set the signature bounds and cryptographic settings.
 signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 30));
 signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA1;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
 
-// Create an external signer using the SHA1 hash algorithm.
-IPdfExternalSigner externalSignature = new ExternalSigner("SHA1");
+// Create an external signer using the SHA256 hash algorithm.
+IPdfExternalSigner externalSignature = new ExternalSigner("SHA256");
 
 // Add the public certificates for the external signer.
 List<X509Certificate2> certificates = new List<X509Certificate2>();
@@ -1167,10 +2168,10 @@ PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0
 //Sets the signature information.
 signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 30));
 signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA1;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
 
 //Create an external signer.
-IPdfExternalSigner externalSignature = new ExternalSigner("SHA1");
+IPdfExternalSigner externalSignature = new ExternalSigner("SHA256");
 
 //Add public certificates.
 List<X509Certificate2> certificates = new List<X509Certificate2>();
@@ -1204,10 +2205,10 @@ Dim signature As PdfSignature = New PdfSignature(loadedDocument, loadedDocument.
 'Sets the signature information.
 signature.Bounds = New RectangleF(New PointF(0, 0), New SizeF(100, 30))
 signature.Settings.CryptographicStandard = CryptographicStandard.CADES
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA1
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256
 
 'Create an external signer.
-Dim externalSignature As IPdfExternalSigner = New ExternalSigner("SHA1")
+Dim externalSignature As IPdfExternalSigner = New ExternalSigner("SHA256")
 Dim certificates As List(Of X509Certificate2) = New List(Of X509Certificate2)()
 certificates.Add(New X509Certificate2(Convert.FromBase64String(PublicCert)))
 signature.AddExternalSigner(externalSignature, certificates, Nothing)
@@ -1259,7 +2260,7 @@ class ExternalSigner : IPdfExternalSigner
     else if (digitalID.PrivateKey is RSACng)
     {
         RSACng rsa = (RSACng)digitalID.PrivateKey;
-        signedBytes = rsa.SignData(message, System.Security.Cryptography.HashAlgorithmName.SHA1, RSASignaturePadding.Pkcs1);
+        signedBytes = rsa.SignData(message, System.Security.Cryptography.HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
     }
 
     // Generate an RFC3161 timestamp token for the signed data.
@@ -1270,34 +2271,31 @@ class ExternalSigner : IPdfExternalSigner
   // Generate the RFC3161 timestamp token using the provided signed data.
   public byte[] GetRFC3161TimeStampToken(byte[] bytes)
   {
-    SHA1 sha1 = SHA1CryptoServiceProvider.Create();
-    byte[] hash = sha1.ComputeHash(bytes);
+    SHA256 sha256 = SHA256.Create();
+    byte[] hash = sha256.ComputeHash(bytes);
 
-    // Create a timestamp request using the SHA1 hash.
+    // Create a timestamp request using the SHA256 hash.
     TimeStampRequestGenerator reqGen = new TimeStampRequestGenerator();
     reqGen.SetCertReq(true);
-    TimeStampRequest tsReq = reqGen.Generate(TspAlgorithms.Sha1, hash, BigInteger.ValueOf(100));
+    TimeStampRequest tsReq = reqGen.Generate(TspAlgorithms.Sha256, hash, BigInteger.ValueOf(100));
     byte[] tsData = tsReq.GetEncoded();
 
     // Send the timestamp request to the server.
-    HttpWebRequest req = (HttpWebRequest)WebRequest.Create("https://rfc3161.ai.moda"); // Update your timestamp URI here
-    req.Method = "POST";
-    req.ContentType = "application/timestamp-query";
-    req.Headers.Add("Authorization", "Basic " + Convert.ToBase64String(Encoding.ASCII.GetBytes("9024:yourPass")));
-    req.ContentLength = tsData.Length;
-
-    // Write the request data to the stream.
-    Stream reqStream = req.GetRequestStream();
-    reqStream.Write(tsData, 0, tsData.Length);
-    reqStream.Close();
-
-    // Get the timestamp response from the server.
-    HttpWebResponse res = (HttpWebResponse)req.GetResponse();
-    if (res != null)
+    using (HttpClient client = new HttpClient())
     {
-        Stream resStream = new BufferedStream(res.GetResponseStream());
-        TimeStampResponse tsRes = new TimeStampResponse(resStream);
-        return tsRes.TimeStampToken.GetEncoded();
+        client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.ASCII.GetBytes("9024:yourPass")));
+        ByteArrayContent content = new ByteArrayContent(tsData);
+        content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/timestamp-query");
+
+        // Update your timestamp URI here.
+        HttpResponseMessage response = client.PostAsync("https://rfc3161.ai.moda", content).GetAwaiter().GetResult();
+        if (response.IsSuccessStatusCode)
+        {
+            // Get the timestamp response from the server.
+            byte[] responseBytes = response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult();
+            TimeStampResponse tsRes = new TimeStampResponse(responseBytes);
+            return tsRes.TimeStampToken.GetEncoded();
+        }
     }
 
     return null;
@@ -1340,7 +2338,7 @@ class ExternalSigner : IPdfExternalSigner
     else if (digitalID.PrivateKey is RSACng)
     {
         RSACng rsa = (RSACng)digitalID.PrivateKey;
-        signedBytes = rsa.SignData(message, System.Security.Cryptography.HashAlgorithmName.SHA1, RSASignaturePadding.Pkcs1);
+        signedBytes = rsa.SignData(message, System.Security.Cryptography.HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
     }
 
     // Generate an RFC3161 timestamp token for the signed data.
@@ -1351,13 +2349,13 @@ class ExternalSigner : IPdfExternalSigner
   // Generate the RFC3161 timestamp token using the provided signed data.
   public byte[] GetRFC3161TimeStampToken(byte[] bytes)
   {
-    SHA1 sha1 = SHA1CryptoServiceProvider.Create();
-    byte[] hash = sha1.ComputeHash(bytes);
+    SHA256 sha256 = SHA256.Create();
+    byte[] hash = sha256.ComputeHash(bytes);
 
-    // Create a timestamp request using the SHA1 hash.
+    // Create a timestamp request using the SHA256 hash.
     TimeStampRequestGenerator reqGen = new TimeStampRequestGenerator();
     reqGen.SetCertReq(true);
-    TimeStampRequest tsReq = reqGen.Generate(TspAlgorithms.Sha1, hash, BigInteger.ValueOf(100));
+    TimeStampRequest tsReq = reqGen.Generate(TspAlgorithms.Sha256, hash, BigInteger.ValueOf(100));
     byte[] tsData = tsReq.GetEncoded();
 
     // Send the timestamp request to the server.
@@ -1420,9 +2418,9 @@ Public Class ExternalSigner
             Dim rsa As RSACryptoServiceProvider = CType(digitalID.PrivateKey, RSACryptoServiceProvider)
             signedBytes = rsa.SignData(message, HashAlgorithm)
         ElseIf TypeOf digitalID.PrivateKey Is RSACng Then
-            ' Use RSACng to sign the data with SHA1 and PKCS1 padding.
+            ' Use RSACng to sign the data with SHA256 and PKCS1 padding.
             Dim rsa As RSACng = CType(digitalID.PrivateKey, RSACng)
-            signedBytes = rsa.SignData(message, HashAlgorithmName.SHA1, RSASignaturePadding.Pkcs1)
+            signedBytes = rsa.SignData(message, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1)
         End If
 
         ' Generate an RFC3161 timestamp token for the signed data.
@@ -1434,14 +2432,14 @@ Public Class ExternalSigner
 
     ' Generate the RFC3161 timestamp token using the provided signed data.
     Public Function GetRFC3161TimeStampToken(bytes As Byte()) As Byte()
-        ' Create a SHA1 hash of the provided signed data.
-        Dim sha1 As SHA1 = SHA1CryptoServiceProvider.Create()
-        Dim hash As Byte() = sha1.ComputeHash(bytes)
+        ' Create a SHA256 hash of the provided signed data.
+        Dim sha256 As SHA256 = SHA256.Create()
+        Dim hash As Byte() = sha256.ComputeHash(bytes)
 
-        ' Create a timestamp request using the SHA1 hash.
+        ' Create a timestamp request using the SHA256 hash.
         Dim reqGen As New TimeStampRequestGenerator()
         reqGen.SetCertReq(True)
-        Dim tsReq As TimeStampRequest = reqGen.Generate(TspAlgorithms.Sha1, hash, BigInteger.ValueOf(100))
+        Dim tsReq As TimeStampRequest = reqGen.Generate(TspAlgorithms.Sha256, hash, BigInteger.ValueOf(100))
         Dim tsData As Byte() = tsReq.GetEncoded()
 
         ' Send the timestamp request to the server.
@@ -1477,6 +2475,1107 @@ End Class
 {% endtabs %}
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/TimestampingPDFwithExternalSigning/).
+
+## Deferred signing in a PDF document
+
+The following code sample shows how to perform deferred signing in a PDF document from an external signature using the [IPdfExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.IPdfExternalSigner.html) class and the [AddExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_AddExternalSigner_Syncfusion_Pdf_Security_IPdfExternalSigner_System_Collections_Generic_List_System_Security_Cryptography_X509Certificates_X509Certificate2__System_Byte___) method in the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class.
+
+Steps for deferred signing: 
+1.	Create a PDF document with an empty signature.
+2.	Users will sign the document hash using the external services.
+3.	Replace the empty signature with a signed hash from the external services using [ReplaceEmptySignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_ReplaceEmptySignature_System_IO_Stream_System_String_System_IO_Stream_System_String_Syncfusion_Pdf_Security_IPdfExternalSigner_System_Collections_Generic_List_System_Security_Cryptography_X509Certificates_X509Certificate2__) method. 
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/refs/heads/master/Digital%20Signature/Deferred-signing-in-PDF-document/.NET/Deferred-signing-in-PDF-document/Program.cs" %}
+
+using Syncfusion.Drawing;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
+
+//Load the PDF document
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
+
+//Creates a digital signature.
+PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], null, "Signature");
+//Sets the signature information.
+signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 30));
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
+
+//Create an external signer.
+IPdfExternalSigner externalSignature = new SignEmpty("SHA256");
+//Add public certificates.
+System.Collections.Generic.List<X509Certificate2> certificates = new System.Collections.Generic.List<X509Certificate2>();
+certificates.Add(new X509Certificate2(Convert.FromBase64String(PublicCert)));
+signature.AddExternalSigner(externalSignature, certificates, null);
+
+//Save the document
+loadedDocument.Save("Output.pdf");
+//Close the document.
+loadedDocument.Close(true);
+
+void DeferredSign()
+{
+    //Create an external signer with a signed hash message.
+    IPdfExternalSigner externalSigner = new ExternalSigner("SHA256", signedHash);
+    //Add public certificates.
+    System.Collections.Generic.List<X509Certificate2> publicCertificates = new System.Collections.Generic.List<X509Certificate2>();
+    publicCertificates.Add(new X509Certificate2(Convert.FromBase64String(PublicCert)));
+
+    //Create an output file stream.
+    MemoryStream outputFileStream = new MemoryStream();
+    //Get the stream from the document.
+    FileStream inputFileStream = new FileStream("EmptySignature.pdf", FileMode.Open, FileAccess.Read);
+    string pdfPassword = string.Empty;
+    //Replace an empty signature.
+    PdfSignature.ReplaceEmptySignature(inputFileStream, pdfPassword, outputFileStream, signatureName, externalSigner, publicCertificates);
+}
+
+/// <summary>
+/// Represents to sign an empty signature from the external signer.
+/// </summary>
+class SignEmpty : IPdfExternalSigner
+{
+    private string _hashAlgorithm;
+
+    public string HashAlgorithm
+    {
+        get { return _hashAlgorithm; }
+    }
+
+    public SignEmpty(string hashAlgorithm)
+    {
+        _hashAlgorithm = hashAlgorithm;
+    }
+
+    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
+    {
+        //Send document hash for signing using the external services.
+        SignDocumentHash(message);
+        //Set a null value to create an empty signed document.
+        byte[] signedBytes = null;
+        timeStampResponse = null;
+        return signedBytes;
+    }
+
+    private void SignDocumentHash(byte[] documentHash)
+    {
+      X509Certificate2 digitalID = new X509Certificate2(new X509Certificate2(Path.GetFullPath("../../../PDF.pfx"), "password123"));
+      if (digitalID.PrivateKey is System.Security.Cryptography.RSACryptoServiceProvider)
+      {
+        System.Security.Cryptography.RSACryptoServiceProvider rsa = (System.Security.Cryptography.RSACryptoServiceProvider)digitalID.PrivateKey;
+        Program.SignedHash = rsa.SignData(documentHash, HashAlgorithm);
+      }
+      else if (digitalID.PrivateKey is RSACng)
+      {
+        RSACng rsa = (RSACng)digitalID.PrivateKey;
+        Program.SignedHash = rsa.SignData(documentHash, System.Security.Cryptography.HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
+      }
+    }
+}
+
+/// <summary>
+/// Represents to replace an empty signature from an external signer.
+/// </summary>
+class ExternalSigner : IPdfExternalSigner
+{
+    private string _hashAlgorithm;
+    private byte[] _signedHash;
+    public string HashAlgorithm
+    {
+        get { return _hashAlgorithm; }
+    }
+
+    public ExternalSigner(string hashAlgorithm, byte[] hash)
+    {
+        _hashAlgorithm = hashAlgorithm;
+        _signedHash = hash;
+    }
+
+    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
+    {
+        //Set the signed hash message to replace an empty signature.
+        byte[] signedBytes = _signedHash;
+        timeStampResponse = null;
+        return signedBytes;
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
+
+//Load an existing PDF document.
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("PDF_Succinctly.pdf");
+
+//Creates a digital signature.
+PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], null, "Signature");
+//Sets the signature information.
+signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 30));
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
+
+//Create an external signer.
+IPdfExternalSigner externalSignature = new SignEmpty("SHA256");
+//Add public certificates.
+System.Collections.Generic.List<X509Certificate2> certificates = new System.Collections.Generic.List<X509Certificate2>();
+certificates.Add(new X509Certificate2(Convert.FromBase64String(PublicCert)));
+signature.AddExternalSigner(externalSignature, certificates, null);
+
+//Saves the document.
+loadedDocument.Save("EmptySignature.pdf");
+//Closes the document.
+loadedDocument.Close(true);
+
+void DeferredSign()
+{
+    //Create an external signer with a signed hash message.
+    IPdfExternalSigner externalSigner = new ExternalSigner("SHA256", signedHash);
+    //Add public certificates.
+    System.Collections.Generic.List<X509Certificate2> publicCertificates = new System.Collections.Generic.List<X509Certificate2>();
+    publicCertificates.Add(new X509Certificate2(Convert.FromBase64String(PublicCert)));
+
+    //Create an output file stream.
+    MemoryStream outputFileStream = new MemoryStream();
+    //Get the stream from the document.
+    FileStream inputFileStream = new FileStream("EmptySignature.pdf", FileMode.Open, FileAccess.Read);
+    string pdfPassword = string.Empty;
+    //Replace an empty signature.
+    PdfSignature.ReplaceEmptySignature(inputFileStream, pdfPassword, outputFileStream, signatureName, externalSigner, publicCertificates);
+}
+
+/// <summary>
+/// Represents to sign an empty signature from an external signer.
+/// </summary>
+class SignEmpty : IPdfExternalSigner
+{
+    private string _hashAlgorithm;
+    public string HashAlgorithm
+    {
+        get { return _hashAlgorithm; }
+    }
+
+    public SignEmpty(string hashAlgorithm)
+    {
+        _hashAlgorithm = hashAlgorithm;
+    }
+
+    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
+    {
+        //Send the document hash for signing using the external services.
+        SignDocumentHash(message);
+        //Set a null value to create an empty signed document.
+        byte[] signedBytes = null;
+        timeStampResponse = null;
+        return signedBytes;
+    }
+
+    private void SignDocumentHash(byte[] documentHash)
+    {
+      X509Certificate2 digitalID = new X509Certificate2(new X509Certificate2(Path.GetFullPath("../../../PDF.pfx"), "password123"));
+      if (digitalID.PrivateKey is System.Security.Cryptography.RSACryptoServiceProvider)
+      {
+        System.Security.Cryptography.RSACryptoServiceProvider rsa = (System.Security.Cryptography.RSACryptoServiceProvider)digitalID.PrivateKey;
+        Program.SignedHash = rsa.SignData(documentHash, HashAlgorithm);
+      }
+      else if (digitalID.PrivateKey is RSACng)
+      {
+        RSACng rsa = (RSACng)digitalID.PrivateKey;
+        Program.SignedHash = rsa.SignData(documentHash, System.Security.Cryptography.HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
+      }
+    }
+}
+
+
+/// <summary>
+/// Represents to replace an empty signature from an external signer.
+/// </summary>
+class ExternalSigner : IPdfExternalSigner
+{
+    private string _hashAlgorithm;
+    private byte[] _signedHash;
+    public string HashAlgorithm
+    {
+        get { return _hashAlgorithm; }
+    }
+
+    public ExternalSigner(string hashAlgorithm, byte[] hash)
+    {
+        _hashAlgorithm = hashAlgorithm;
+        _signedHash = hash;
+    }
+
+    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
+    {
+        //Set the signed hash message to replace an empty signature.
+        byte[] signedBytes = _signedHash;
+        timeStampResponse = null;
+        return signedBytes;
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+Imports System.Security.Cryptography
+
+'Load an existing PDF document.
+Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument("PDF_Succinctly.pdf")
+
+'Creates a digital signature.
+Dim signature As PdfSignature = New PdfSignature(loadedDocument, loadedDocument.Pages(0), Nothing, "Signature")
+'Sets the signature information.
+signature.Bounds = New RectangleF(New PointF(0, 0), New SizeF(100, 30))
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256
+
+'Create an external signer.
+Dim externalSignature As IPdfExternalSigner = New SignEmpty("SHA256")
+'Add public certificates.
+Dim certificates As System.Collections.Generic.List(Of X509Certificate2) = New System.Collections.Generic.List(Of X509Certificate2)
+certificates.Add(New X509Certificate2(Convert.FromBase64String(PublicCert)))
+signature.AddExternalSigner(externalSignature, certificates, Nothing)
+
+'Save the document.
+loadedDocument.Save("EmptySignature.pdf")
+'Close the document.
+loadedDocument.Close(True)
+
+Private Sub DeferredSign()
+    Dim externalSigner As IPdfExternalSigner = New ExternalSigner("SHA256", signedHash)
+    Dim publicCertificates As System.Collections.Generic.List(Of X509Certificate2) = New System.Collections.Generic.List(Of X509Certificate2)()
+    publicCertificates.Add(New X509Certificate2(Convert.FromBase64String(PublicCert)))
+    Dim outputFileStream As FileStream = New FileStream("DeferredSign.pdf", FileMode.Create, FileAccess.ReadWrite)
+    Dim inputFileStream As FileStream = New FileStream("EmptySignature.pdf", FileMode.Open, FileAccess.Read)
+    Dim pdfPassword As String = String.Empty
+    PdfSignature.ReplaceEmptySignature(inputFileStream, pdfPassword, outputFileStream, "Signature", externalSigner, publicCertificates)
+End Sub
+
+''' <summary>
+''' Represents to sign an empty signature. 
+''' </summary>
+Class SignEmpty
+    Implements IPdfExternalSigner
+
+    Private _hashAlgorithm As String
+
+    Public ReadOnly Property HashAlgorithm As String Implements IPdfExternalSigner.HashAlgorithm
+        Get
+            Return Me._hashAlgorithm
+        End Get
+    End Property
+
+    Public Sub New(ByVal hashAlgorithm As String)
+        MyBase.New
+        Me._hashAlgorithm = hashAlgorithm
+    End Sub
+
+    Private Function IPdfExternalSigner_Sign(message() As Byte, ByRef timeStampResponse() As Byte) As Byte() Implements IPdfExternalSigner.Sign
+        'Send document hash for signing using the external services.
+        Me.SignDocumentHash(message)
+        'Set a null value to create an empty signed document.
+        Dim signedBytes() As Byte = Nothing
+        timeStampResponse = Nothing
+        Return signedBytes
+    End Function
+
+    Private Sub SignDocumentHash(ByVal documentHash As Byte())
+    Dim digitalID As X509Certificate2 = New X509Certificate2(New X509Certificate2("PDF.pfx", "password123"))
+
+    If TypeOf digitalID.PrivateKey Is System.Security.Cryptography.RSACryptoServiceProvider Then
+        Dim rsa As System.Security.Cryptography.RSACryptoServiceProvider = CType(digitalID.PrivateKey, System.Security.Cryptography.RSACryptoServiceProvider)
+        SignedHash = rsa.SignData(documentHash, HashAlgorithm)
+    ElseIf TypeOf digitalID.PrivateKey Is RSACng Then
+        Dim rsa As RSACng = CType(digitalID.PrivateKey, RSACng)
+        SignedHash = rsa.SignData(documentHash, System.Security.Cryptography.HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1)
+    End If
+    End Sub
+End Class
+
+''' <summary>
+''' Represents to replace the empty signature.
+''' </summary>
+Class ExternalSigner
+    Implements IPdfExternalSigner
+    Private _hashAlgorithm As String
+    Private _signedHash() As Byte
+
+    Public ReadOnly Property HashAlgorithm As String Implements IPdfExternalSigner.HashAlgorithm
+        Get
+            Return Me._hashAlgorithm
+        End Get
+    End Property
+
+    Public Sub New(ByVal hashAlgorithm As String, ByVal hash() As Byte)
+        MyBase.New
+        Me._hashAlgorithm = hashAlgorithm
+        Me._signedHash = hash
+    End Sub
+
+    Private Function IPdfExternalSigner_Sign(message() As Byte, ByRef timeStampResponse() As Byte) As Byte() Implements IPdfExternalSigner.Sign
+        'Set the signed hash message to replace an empty signature.
+        Dim signedBytes() As Byte = Me._signedHash
+        timeStampResponse = Nothing
+        Return signedBytes
+    End Function
+End Class
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Deferred-signing-in-PDF-document/).
+
+## Deferred signing without PKCS7 encoding
+
+The following code sample shows deferred signing in a PDF document without PKCS7 encoding from an external signature using the [IPdfExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.IPdfExternalSigner.html) class and the [AddExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_AddExternalSigner_Syncfusion_Pdf_Security_IPdfExternalSigner_System_Collections_Generic_List_System_Security_Cryptography_X509Certificates_X509Certificate2__System_Byte___) method.
+
+Steps for deferred signing: 
+1.	Create a PDF document with an empty signature.
+2.	Users will sign the document hash using the external services.
+3.	Replace the empty signature with a PKCS7 encoded signed hash from the external services using [ReplaceEmptySignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_ReplaceEmptySignature_System_IO_Stream_System_String_System_IO_Stream_System_String_Syncfusion_Pdf_Security_IPdfExternalSigner_System_Collections_Generic_List_System_Security_Cryptography_X509Certificates_X509Certificate2__System_Boolean_s) method. 
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using Syncfusion.Drawing;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using System.Security.Cryptography.X509Certificates;
+
+//Load an existing PDF document.
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("PDF_Succinctly.pdf");
+
+//Creates a digital signature.
+PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], null, "Signature");
+//Sets the signature information.
+signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 30));
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
+
+//Create an external signer.
+IPdfExternalSigner externalSignature = new SignEmpty("SHA256");
+//Add public certificates.
+System.Collections.Generic.List<X509Certificate2> certificates = new System.Collections.Generic.List<X509Certificate2>();
+signature.AddExternalSigner(externalSignature, certificates, null);
+
+//Save a document.
+loadedDocument.Save("EmptySignature.pdf");
+//Close a document.
+loadedDocument.Close(true);
+
+//Create an external signer with a signed hash message.
+IPdfExternalSigner externalSigner = new ExternalSigner("SHA256");
+//Add public certificates.
+System.Collections.Generic.List<X509Certificate2> publicCertificates = new System.Collections.Generic.List<X509Certificate2>();
+publicCertificates.Add(new X509Certificate2(Convert.FromBase64String(PublicCert)));
+
+//Create an output file stream.
+MemoryStream outputFileStream = new MemoryStream();
+//Get the stream from a document.
+FileStream inputFileStream = new FileStream("EmptySignature.pdf", FileMode.Open, FileAccess.Read);
+string pdfPassword = string.Empty;
+//Deferred signing without PKCS7 encoding.
+PdfSignature.ReplaceEmptySignature(inputFileStream, pdfPassword, outputFileStream, signatureName, externalSigner, publicCertificates, false);
+
+/// <summary>
+/// Represents to create an empty signature.
+/// </summary>
+class SignEmpty : IPdfExternalSigner
+{
+    private string _hashAlgorithm;
+    public string HashAlgorithm
+    {
+        get { return _hashAlgorithm; }
+    }
+
+    public SignEmpty(string hashAlgorithm)
+    {
+        _hashAlgorithm = hashAlgorithm;
+    }
+
+    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
+    {
+        //Set a null value to create an empty signed document.
+        byte[] signedBytes = null;
+        timeStampResponse = null;
+        return signedBytes;
+    }
+}
+
+/// <summary>
+/// Represents to replace an empty signature from an external signer.
+/// </summary>
+class ExternalSigner : IPdfExternalSigner
+{
+    private string _hashAlgorithm;
+    public string HashAlgorithm
+    {
+        get { return _hashAlgorithm; }
+    }
+
+    public ExternalSigner(string hashAlgorithm)
+    {
+        _hashAlgorithm = hashAlgorithm;
+    }
+
+    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
+    {
+        //Set the signed encoded PKCS7 hash message to replace an empty signature.
+        byte[] signedBytes = EncodedPKCS7Hash;
+        timeStampResponse = null;
+        return signedBytes;
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using System.Security.Cryptography.X509Certificates;
+
+//Load an existing PDF document.
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("PDF_Succinctly.pdf");
+
+//Creates a digital signature.
+PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], null, "Signature");
+//Sets the signature information.
+signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 30));
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
+
+//Create an external signer.
+IPdfExternalSigner externalSignature = new SignEmpty("SHA256");
+//Add public certificates.
+System.Collections.Generic.List<X509Certificate2> certificates = new System.Collections.Generic.List<X509Certificate2>();
+signature.AddExternalSigner(externalSignature, certificates, null);
+
+//Save a document.
+loadedDocument.Save("EmptySignature.pdf");
+//Close a document.
+loadedDocument.Close(true);
+
+//Create an external signer with a signed hash message.
+IPdfExternalSigner externalSigner = new ExternalSigner("SHA256");
+//Add public certificates.
+System.Collections.Generic.List<X509Certificate2> publicCertificates = new System.Collections.Generic.List<X509Certificate2>();
+publicCertificates.Add(new X509Certificate2(Convert.FromBase64String(PublicCert)));
+
+//Create an output file stream.
+MemoryStream outputFileStream = new MemoryStream();
+//Get the stream from a document.
+FileStream inputFileStream = new FileStream("EmptySignature.pdf", FileMode.Open, FileAccess.Read);
+string pdfPassword = string.Empty;
+//Deferred signing without PKCS7 encoding.
+PdfSignature.ReplaceEmptySignature(inputFileStream, pdfPassword, outputFileStream, signatureName, externalSigner, publicCertificates, false);
+
+/// <summary>
+/// Represents to create an empty signature.
+/// </summary>
+class SignEmpty : IPdfExternalSigner
+{
+    private string _hashAlgorithm;
+    public string HashAlgorithm
+    {
+        get { return _hashAlgorithm; }
+    }
+
+    public SignEmpty(string hashAlgorithm)
+    {
+        _hashAlgorithm = hashAlgorithm;
+    }
+
+    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
+    {
+        //Set a null value to create an empty signed document.
+        byte[] signedBytes = null;
+        timeStampResponse = null;
+        return signedBytes;
+    }
+}
+
+/// <summary>
+/// Represents to replace an empty signature from an external signer.
+/// </summary>
+class ExternalSigner : IPdfExternalSigner
+{
+    private string _hashAlgorithm;
+    public string HashAlgorithm
+    {
+        get { return _hashAlgorithm; }
+    }
+
+    public ExternalSigner(string hashAlgorithm)
+    {
+        _hashAlgorithm = hashAlgorithm;
+    }
+
+    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
+    {
+        //Set the signed encoded PKCS7 hash message to replace an empty signature.
+        byte[] signedBytes = EncodedPKCS7Hash;
+        timeStampResponse = null;
+        return signedBytes;
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+Imports System.Security.Cryptography.X509Certificates
+
+'Load an existing PDF document.
+Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument("PDF_Succinctly.pdf")
+
+'Creates a digital signature.
+Dim signature As PdfSignature = New PdfSignature(loadedDocument, loadedDocument.Pages(0), Nothing, "Signature")
+'Sets the signature information.
+signature.Bounds = New RectangleF(New PointF(0, 0), New SizeF(100, 30))
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256
+
+'Create an external signer.
+Dim externalSignature As IPdfExternalSigner = New SignEmpty("SHA256")
+'Add public certificates.
+Dim certificates As System.Collections.Generic.List(Of X509Certificate2) = New System.Collections.Generic.List(Of X509Certificate2)
+signature.AddExternalSigner(externalSignature, certificates, Nothing)
+
+'Save the document.
+loadedDocument.Save("EmptySignature.pdf")
+'Close the document.
+loadedDocument.Close(True)
+
+'Create an external signer with a signed hash message.
+Dim externalSigner As IPdfExternalSigner = New ExternalSigner("SHA256")
+'Add public certificates.
+Dim publicCertificates As System.Collections.Generic.List(Of X509Certificate2) = New System.Collections.Generic.List(Of X509Certificate2)
+publicCertificates.Add(New X509Certificate2(Convert.FromBase64String(PublicCert)))
+
+'Create an output file stream.
+Dim outputFileStream As MemoryStream = New MemoryStream
+'Get the stream from the document.
+Dim documentStream As FileStream = New FileStream("EmptySignature.pdf ", FileMode.Open, FileAccess.Read)
+Dim pdfPassword As String = String.Empty
+'Deferred signing without PKCS7 encoding 
+PdfSignature.ReplaceEmptySignature(documentStream, pdfPassword, outputFileStream, "Signature", externalSigner, publicCertificates, False)
+
+''' <summary>
+''' Represents to create an empty signature.
+''' </summary>
+Class SignEmpty
+    Implements IPdfExternalSigner
+    Private _hashAlgorithm As String
+
+    Public ReadOnly Property HashAlgorithm As String Implements IPdfExternalSigner.HashAlgorithm
+        Get
+            Return Me._hashAlgorithm
+        End Get
+    End Property
+
+    Public Sub New(ByVal hashAlgorithm As String)
+        MyBase.New
+        Me._hashAlgorithm = hashAlgorithm
+    End Sub
+
+    Private Function IPdfExternalSigner_Sign(message() As Byte, ByRef timeStampResponse() As Byte) As Byte() Implements IPdfExternalSigner.Sign
+        'Set a null value to create an empty signed document.
+        Dim signedBytes() As Byte = Nothing
+        timeStampResponse = Nothing
+        Return signedBytes
+    End Function
+End Class
+
+''' <summary>
+''' Represents to replace the empty signature.
+''' </summary>
+Class ExternalSigner
+    Implements IPdfExternalSigner
+    Private _hashAlgorithm As String
+    Public ReadOnly Property HashAlgorithm As String Implements IPdfExternalSigner.HashAlgorithm
+        Get
+            Return Me._hashAlgorithm
+        End Get
+    End Property
+
+    Public Sub New(ByVal hashAlgorithm As String)
+        MyBase.New
+        Me._hashAlgorithm = hashAlgorithm
+    End Sub
+
+    Private Function IPdfExternalSigner_Sign(message() As Byte, ByRef timeStampResponse() As Byte) As Byte() Implements IPdfExternalSigner.Sign
+        'Set the signed encoded PKCS7 hash message to replace an empty signature.
+        Dim signedBytes() As Byte = EncodedPKCS7Hash
+        timeStampResponse = Nothing
+        Return signedBytes
+    End Function
+End Class
+
+{% endhighlight %}
+
+{% endtabs %}
+
+## Adding a timestamp in a digital signature
+
+The Syncfusion<sup>&reg;</sup> .NET PDF Library enables you to add a timestamp to the digital signature of a PDF document using the [TimeStampServer](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_TimeStampServer) property in the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class. The following code example demonstrates the same.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Adding-a-timestamp-in-digital-signature-of-PDF/.NET/Adding-a-timestamp-in-digital-signature-of-PDF/Program.cs" %}
+
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Creates a new PDF document
+PdfDocument document = new PdfDocument();
+//Adds a new page
+PdfPageBase page = document.Pages.Add();
+//Create PDF graphics for the page
+PdfGraphics graphics = page.Graphics;
+
+//Creates a certificate instance from PFX file with private key
+FileStream certificateStream = new FileStream("PDF.pfx", FileMode.Open, FileAccess.Read);
+PdfCertificate pdfCert = new PdfCertificate(certificateStream, "password123");
+//Creates a digital signature
+PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
+//Sets an image for signature field
+FileStream imageStream = new FileStream("syncfusion_logo.jpeg", FileMode.Open, FileAccess.Read);
+//Sets an image for signature field
+PdfBitmap image = new PdfBitmap(imageStream);
+//Adds time stamp by using the server URI and credentials
+signature.TimeStampServer = new TimeStampServer(new Uri("http://syncfusion.digistamp.com"), "user", "123456");
+//Sets signature info
+signature.Bounds = new RectangleF(new PointF(0, 0), image.PhysicalDimension);
+signature.SignedName = "Syncfusion";
+signature.ContactInfo = "johndoe@owned.us";
+signature.LocationInfo = "Honolulu, Hawaii";
+signature.Reason = "I am author of this document.";
+//Draws the signature image
+signature.Appearance.Normal.Graphics.DrawImage(image, 0, 0);
+
+//Save the document
+document.Save("Output.pdf");
+//Close the document.
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Security;
+
+//Creates a new PDF document
+PdfDocument document = new PdfDocument();
+//Adds a new page
+PdfPage page = document.Pages.Add();
+//Create PDF graphics for the page
+PdfGraphics graphics = page.Graphics;
+
+//Creates a certificate instance from PFX file with private key
+PdfCertificate pdfCert = new PdfCertificate(@"PDF.pfx", "password123");
+//Creates a digital signature
+PdfSignature signature = new PdfSignature(page, pdfCert, "Signature");
+//Change the digital signature standard and hashing algorithm
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA512;
+//Sets an image for signature field
+PdfBitmap image = new PdfBitmap(@"syncfusion_logo.jpeg");
+//Adds time stamp by using the server URI and credentials
+signature.TimeStampServer = new TimeStampServer(new Uri("http://syncfusion.digistamp.com"), "user", "123456");
+//Sets signature info
+signature.Bounds = new RectangleF(new PointF(0, 0), image.PhysicalDimension);
+signature.SignedName = "Syncfusion";
+signature.ContactInfo = "johndoe@owned.us";
+signature.LocationInfo = "Honolulu, Hawaii";
+signature.Reason = "I am author of this document.";
+//Draws the signature image
+signature.Appearance.Normal.Graphics.DrawImage(image, 0, 0);
+
+//Save and close the document
+document.Save("Output.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Security
+
+'Creates a new PDF document
+Dim document As New PdfDocument()
+'Adds a new page
+Dim page As PdfPage = document.Pages.Add()
+'Create PDF graphics for the page
+Dim graphics As PdfGraphics = page.Graphics
+
+'Creates a certificate instance from PFX file with private key
+Dim pdfCert As New PdfCertificate("PDF.pfx", "password123")
+'Creates a digital signature
+Dim signature As New PdfSignature(page, pdfCert, "Signature")
+'Sets an image for signature field
+Dim image As New PdfBitmap("syncfusion_logo.jpeg")
+'Adds time stamp by using the server URI and credentials
+signature.TimeStampServer = New TimeStampServer(New Uri("http://syncfusion.digistamp.com"), "user", "123456")
+'Sets signature info
+signature.Bounds = New RectangleF(New PointF(0, 0), image.PhysicalDimension)
+signature.SignedName = "Syncfusion"
+signature.ContactInfo = "johndoe@owned.us"
+signature.LocationInfo = "Honolulu, Hawaii"
+signature.Reason = "I am author of this document."
+'Draws the signature image
+signature.Appearance.Normal.Graphics.DrawImage(image, 0, 0)
+
+'Save and close the document
+document.Save("Output.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Adding-a-timestamp-in-digital-signature-of-PDF/).
+
+## Adding a timestamp to a PDF document
+
+A document timestamp (RFC 3161) proves that the document existed in its current form at a specific time. It does not need a signing certificate.
+
+You can add a timestamp to a new or an existing PDF document using the [TimeStampServer](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_TimeStampServer) property in the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class.
+
+### Add a timestamp to a new PDF document
+
+The following code example adds a timestamp to a new PDF document.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Adding-a-timestamp-to-PDF-document/.NET/Adding-a-timestamp-to-PDF-document/Program.cs" %}
+
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Security;
+
+//Create a new pdf document
+PdfDocument document = new PdfDocument();
+//Adds a new page
+PdfPage page = document.Pages.Add();
+
+//Creates a digital signature
+PdfSignature signature = new PdfSignature(page, "Signature");
+//Add the time stamp by using the server URI
+signature.TimeStampServer = new TimeStampServer(new Uri("http://syncfusion.digistamp.com"), "user", "123456");
+
+//Save the document
+document.Save("Output.pdf");
+//Close the document.
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Security;
+
+//Create a new PDF document
+PdfDocument document = new PdfDocument();
+//Add a new page
+PdfPage page = document.Pages.Add();
+
+//Creates a digital signature
+PdfSignature signature = new PdfSignature(page, "Signature");
+//Add the time stamp by using the server URI
+signature.TimeStampServer = new TimeStampServer(new Uri("http://syncfusion.digistamp.com"), "user", "123456");
+
+//Save and close the document
+document.Save("Output.pdf");
+document.Close(true);  
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Security
+
+'Creates a new PDF document
+Dim document As New PdfDocument()
+'Adds a new page
+Dim page As PdfPage = document.Pages.Add()
+
+'Creates a digital signature
+Dim signature As New PdfSignature(page, "Signature")
+'Adds time stamp by using the server URI
+signature.TimeStampServer = New TimeStampServer(New Uri("http://syncfusion.digistamp.com"), "user", "123456")
+
+'Save and close the document
+document.Save("Output.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Adding-a-timestamp-to-PDF-document/).
+
+### Adding a timestamp to an existing PDF document
+
+The following code example adds a timestamp to an existing PDF document.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Adding-a-timestamp-to-an-existing-PDF/.NET/Adding-a-timestamp-to-an-existing-PDF/Program.cs" %}
+
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+//Load the PDF document
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
+//Gets the page
+PdfLoadedPage page = loadedDocument.Pages[0] as PdfLoadedPage;
+
+//Creates a digital signature
+PdfSignature signature = new PdfSignature(page, "Signature");
+//Add the time stamp by using the server URI
+signature.TimeStampServer = new TimeStampServer(new Uri("http://syncfusion.digistamp.com"), "user", "123456");
+
+//Save the document
+loadedDocument.Save("Output.pdf");
+//Close the document.
+loadedDocument.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+//Load the existing PDF document
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
+//Add a new page
+PdfLoadedPage page = loadedDocument.Pages[0] as PdfLoadedPage;
+
+//Creates a digital signature
+PdfSignature signature = new PdfSignature(page, "Signature");
+//Add the time stamp by using the server URI
+signature.TimeStampServer = new TimeStampServer(new Uri("http://syncfusion.digistamp.com"), "user", "123456");
+
+//Save the PDF document
+loadedDocument.Save("Output.pdf");
+//Close the document
+loadedDocument.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Security
+
+'Load the PDF document
+Dim document As New PdfLoadedDocument("Input.pdf")
+'Gets the first page of the document
+Dim page As PdfLoadedPage = TryCast(document.Pages(0), PdfLoadedPage)
+
+'Creates a digital signature
+Dim signature As New PdfSignature(page, "Signature")
+'Adds time stamp by using the server URI
+signature.TimeStampServer = New TimeStampServer(New Uri("http://syncfusion.digistamp.com"), "user", "123456")
+
+'Save and close the document
+document.Save("Output.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Adding-a-timestamp-to-an-existing-PDF/).
+
+## Enable Long Term Validation (LTV) PDF signature
+
+The Syncfusion<sup>&reg;</sup> .NET PDF Library supports creating long-term signature validation when signing a PDF document. This creates a PAdES B-LT signature. The LTV signature allows you to check the validity of a signature long after the document was signed. To achieve long-term validation, all the required elements for signature validation must be embedded in the signed PDF.
+
+N> The resulting PDF document size will be large since all the necessary signature information, Certificate Revocation List (CRL), and Online Certificate Status Protocol (OCSP) are embedded.
+
+The following code example explains how to create an LTV PDF using the [EnableLtv](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_EnableLtv) property in the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class when signing the PDF document.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Enable-LTV-PDF-signature/.NET/Enable-LTV-PDF-signature/Program.cs" %}
+
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+//Creates a new PDF document.
+PdfDocument document = new PdfDocument();
+
+//Adds a new page.
+PdfPageBase page = document.Pages.Add();
+
+//Create graphics for the page. 
+PdfGraphics graphics = page.Graphics;
+
+//Creates a certificate instance from PFX file with private key.
+FileStream certificateStream = new FileStream(Path.GetFullPath(@"Data/PDF.pfx"), FileMode.Open, FileAccess.Read);
+PdfCertificate pdfCert = new PdfCertificate(certificateStream, "DigitalPass123");
+
+//Creates a digital signature.
+PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
+
+document.Save("SignedDocument.pdf");
+//Close the document
+document.Close(true);
+
+//Load an existing PDF stream.
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("SignedDocument.pdf");
+
+//Gets the first signature field of the PDF document
+PdfLoadedSignatureField signatureField = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+PdfSignature pdfSignature = signatureField.Signature;
+
+//Enable LTV on Signature.
+pdfSignature.EnableLtv = true;
+
+//Save the document
+loadedDocument.Save("Output.pdf");
+//Close the document.
+loadedDocument.Close(true);
+
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+//Creates a new PDF document.
+PdfDocument document = new PdfDocument();
+
+//Adds a new page.
+PdfPageBase page = document.Pages.Add();
+
+//Create graphics for the page. 
+PdfGraphics graphics = page.Graphics;
+
+//Creates a certificate instance from PFX file with private key.
+PdfCertificate pdfCert = new PdfCertificate(Path.GetFullPath(@"Data/PDF.pfx"), "DigitalPass123");
+
+//Creates a digital signature.
+PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
+
+//Save the document.
+
+document.Save("SignedDocument.pdf");
+//Close the document
+document.Close(true);
+
+//Load an existing PDF stream.
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("SignedDocument.pdf");
+
+//Gets the first signature field of the PDF document
+PdfLoadedSignatureField signatureField = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+PdfSignature pdfSignature = signatureField.Signature;
+
+//Enable LTV on Signature.
+pdfSignature.EnableLtv = true;
+
+//Save and close the document
+loadedDocument.Save("Output.pdf");
+loadedDocument.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+
+' Creates a new PDF document.
+Dim document As New PdfDocument()
+
+' Adds a new page.
+Dim page As PdfPageBase = document.Pages.Add()
+
+' Create graphics for the page.
+Dim graphics As PdfGraphics = page.Graphics
+
+' Creates a certificate instance from PFX file with private key.
+Dim pdfCert As New PdfCertificate(Path.GetFullPath("Data/PDF.pfx"), "DigitalPass123")
+
+' Creates a digital signature.
+Dim signature As New PdfSignature(document, page, pdfCert, "Signature")
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256
+
+' Save the document.
+document.Save("SignedDocument.pdf")
+
+' Close the document.
+document.Close(True)
+
+' Load an existing PDF stream.
+Dim loadedDocument As New PdfLoadedDocument("SignedDocument.pdf")
+
+' Gets the first signature field of the PDF document.
+Dim signatureField As PdfLoadedSignatureField = TryCast(loadedDocument.Form.Fields(0), PdfLoadedSignatureField)
+Dim pdfSignature As PdfSignature = signatureField.Signature
+
+' Enable LTV on Signature.
+pdfSignature.EnableLtv = True
+
+' Save and close the document.
+loadedDocument.Save("Output.pdf")
+loadedDocument.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Enable-LTV-PDF-signature/).
 
 ## Create Long Term Validation (LTV) when signing PDF documents externally
 
@@ -1637,12 +3736,12 @@ Dim signature As New PdfSignature(document, loadedPage, Nothing, "Signature1")
 AddHandler signature.ComputeHash, AddressOf Signature_ComputeHash
 
 ' Save the document.
-document.Save("SignedDocument")
+document.Save("SignedDocument.pdf")
 ' Close the document
 document.Close(True)
 
 ' Load an existing PDF stream.
-Dim loadedDocument As New PdfLoadedDocument("SignedDocument")
+Dim loadedDocument As New PdfLoadedDocument("SignedDocument.pdf")
 
 ' Gets the first signature field of the PDF document
 Dim signatureField As PdfLoadedSignatureField = TryCast(loadedDocument.Form.Fields(0), PdfLoadedSignatureField)
@@ -1683,7 +3782,266 @@ End Sub
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Create-LTV-when-signing-PDF-documents-externally/).
 
+## Integrating signature and timestamp certificates into the Document Security Store (DSS)
+
+Effortlessly integrate **signature and timestamp** certificates into the Document Security Store (DSS) with the Syncfusion<sup>&reg;</sup> .NET PDF Library. This streamlined process enhances certificate management, ensuring robust validation for your PDF documents. Below is a code example demonstrating how to include certificates when creating Long-Term Validity (LTV) from an external signature, utilizing the [CreateLongTermValidity](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_CreateLongTermValidity_System_Collections_Generic_List_System_Security_Cryptography_X509Certificates_X509Certificate2__System_Boolean_) method in the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using System.Security.Cryptography.X509Certificates;
+
+//Loads an existing document
+PdfLoadedDocument document = new PdfLoadedDocument("Input.pdf");
+//Gets the signature field
+PdfLoadedSignatureField signatureField = document.Form.Fields[0] as PdfLoadedSignatureField;
+//Add public Certificates
+List<X509Certificate2> x509Certificate2s = new List<X509Certificate2>();
+//Create long term validation of the signature.
+signatureField.Signature.CreateLongTermValidity(x509Certificate2s , true);
+//Save the document into stream
+MemoryStream stream = new MemoryStream();
+document.Save(stream);
+//Close the document
+document.Close(true);
+//Loads the stream from the document
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument(stream);
+// Access the Document Security Store details
+PdfDocumentSecureStore pdfDocumentSecureStore = loadedDocument.DocumentSecureStore;
+// Store the DSS certificates on X509Certificate2 certificates.
+X509Certificate2[] cert2 = pdfDocumentSecureStore.Certificates;
+foreach(X509Certificate2 cert in cert2)
+{
+    PdfCertificate certificate = new PdfCertificate(cert);
+}
+// Close the document
+loadedDocument.Close(true); 
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using System.Security.Cryptography.X509Certificates;
+
+//Gets the stream from the document
+FileStream documentStream = new FileStream("Input.pdf", FileMode.Open, FileAccess.Read);
+//Loads an existing signed PDF document
+PdfLoadedDocument document = new PdfLoadedDocument(documentStream);
+//Gets the signature field
+PdfLoadedSignatureField signatureField = document.Form.Fields[0] as PdfLoadedSignatureField;
+//Add public Certificates
+List<X509Certificate2> x509Certificate2s = new List<X509Certificate2>();
+//Create long term validation of the signature.
+signatureField.Signature.CreateLongTermValidity(x509Certificate2s, true);
+//Save the document into stream
+MemoryStream stream = new MemoryStream();
+document.Save(stream);
+//Close the document
+document.Close(true);
+//Loads an existing steam
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument(stream);
+//Access the Document Security Store details
+PdfDocumentSecureStore pdfDocumentSecureStore = loadedDocument.DocumentSecureStore;
+//Store the DSS certificates on X509Certificate2 certificates.
+X509Certificate2[] cert2 = pdfDocumentSecureStore.Certificates;
+foreach(X509Certificate2 cert in cert2)
+{
+    PdfCertificate certificate = new PdfCertificate(cert);
+}
+// Close the document
+loadedDocument.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+Imports System.Security.Cryptography.X509Certificates
+
+'Loads an existing signed PDF document
+Dim document As PdfLoadedDocument = New PdfLoadedDocument("Input.pdf")
+'Gets the signature field
+Dim signatureField As PdfLoadedSignatureField = CType(document.Form.Fields(0),PdfLoadedSignatureField)
+'Add public Certificates
+Dim x509Certificate2s As List(Of X509Certificate2) = New List(Of X509Certificate2)
+'Create long term validation of the signature.
+signatureField.Signature.CreateLongTermValidity(x509Certificate2s, true)
+Dim stream As MemoryStream = New MemoryStream
+document.Save(stream)
+'Close the document
+document.Close(true)
+Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument(stream)
+'Access the Document Security Store details
+Dim pdfDocumentSecureStore As PdfDocumentSecureStore = loadedDocument.DocumentSecureStore
+'Store the DSS certificates on X509Certificate2 certificates.
+Dim cert2() As X509Certificate2 = pdfDocumentSecureStore.Certificates
+For Each cert As X509Certificate2 In cert2
+    Dim certificate As PdfCertificate = New PdfCertificate(cert)
+Next
+' Close the document
+loadedDocument.Close(true)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+## Create offline LTV using document security store data
+
+Use `PdfDocumentSecureStore` to extract existing revocation records and pass them to `CreateLongTermValidity` through `PdfLongTermValidityOptions`. Set `OfflineOnly` to `true` to suppress online revocation discovery.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Security;
+using Syncfusion.Pdf.Parsing;
+
+List<byte[]> extractedOcsps = new List<byte[]>();
+List<byte[]> extractedCrls = new List<byte[]>();
+using (PdfLoadedDocument ltvDoc = new PdfLoadedDocument("existing_ltv.pdf"))
+{
+    PdfDocumentSecureStore dss = ltvDoc.DocumentSecureStore;
+    foreach (byte[] ocsp in dss.OcspResponses)
+    {
+        extractedOcsps.Add(ocsp);
+    }
+    foreach (byte[] crl in dss.Crls)
+    {
+        extractedCrls.Add(crl);
+    }
+}
+
+using (PdfLoadedDocument loadedDocument = new PdfLoadedDocument("existing_ltv.pdf"))
+using (X509Certificate2 signer = new X509Certificate2(Path.GetFullPath("Data/signer.cer")))
+using (X509Certificate2 intermediate = new X509Certificate2(Path.GetFullPath("Data/intermediate.cer")))
+using (X509Certificate2 root = new X509Certificate2(Path.GetFullPath("Data/root.cer")))
+{
+    PdfLoadedSignatureField signatureField =
+        loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+    PdfSignature pdfSignature = signatureField.Signature;
+
+    PdfLongTermValidityOptions options = new PdfLongTermValidityOptions();
+    options.OcspResponses = extractedOcsps;
+    options.Crls = extractedCrls;
+    options.IncludePublicCertificates = true;
+    options.OfflineOnly = true;
+
+    pdfSignature.CreateLongTermValidity(
+        new List<X509Certificate2> { signer, intermediate, root }, options);
+
+    loadedDocument.Save("OfflineLTVDocument.pdf");
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.IO;
+using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Security;
+using Syncfusion.Pdf.Parsing;
+
+List<byte[]> extractedOcsps = new List<byte[]>();
+List<byte[]> extractedCrls = new List<byte[]>();
+using (PdfLoadedDocument ltvDoc = new PdfLoadedDocument("existing_ltv.pdf"))
+{
+    PdfDocumentSecureStore dss = ltvDoc.DocumentSecureStore;
+    foreach (byte[] ocsp in dss.OcspResponses)
+    {
+        extractedOcsps.Add(ocsp);
+    }
+    foreach (byte[] crl in dss.Crls)
+    {
+        extractedCrls.Add(crl);
+    }
+}
+
+using (PdfLoadedDocument loadedDocument = new PdfLoadedDocument("existing_ltv.pdf"))
+using (X509Certificate2 signer = new X509Certificate2(Path.GetFullPath("Data/signer.cer")))
+using (X509Certificate2 intermediate = new X509Certificate2(Path.GetFullPath("Data/intermediate.cer")))
+using (X509Certificate2 root = new X509Certificate2(Path.GetFullPath("Data/root.cer")))
+{
+    PdfLoadedSignatureField signatureField =
+        loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+    PdfSignature pdfSignature = signatureField.Signature;
+
+    PdfLongTermValidityOptions options = new PdfLongTermValidityOptions();
+    options.OcspResponses = extractedOcsps;
+    options.Crls = extractedCrls;
+    options.IncludePublicCertificates = true;
+    options.OfflineOnly = true;
+
+    pdfSignature.CreateLongTermValidity(
+        new List<X509Certificate2> { signer, intermediate, root }, options);
+
+    loadedDocument.Save("OfflineLTVDocument.pdf");
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.IO
+Imports System.Collections.Generic
+Imports System.Security.Cryptography.X509Certificates
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Security
+Imports Syncfusion.Pdf.Parsing
+
+Dim extractedOcsps As New List(Of Byte())()
+Dim extractedCrls As New List(Of Byte())()
+Using ltvDoc As New PdfLoadedDocument("existing_ltv.pdf")
+    Dim dss As PdfDocumentSecureStore = ltvDoc.DocumentSecureStore
+    For Each ocsp As Byte() In dss.OcspResponses
+        extractedOcsps.Add(ocsp)
+    Next
+    For Each crl As Byte() In dss.Crls
+        extractedCrls.Add(crl)
+    Next
+End Using
+
+Using loadedDocument As New PdfLoadedDocument("existing_ltv.pdf"),
+      signer As New X509Certificate2(Path.GetFullPath("Data/signer.cer")),
+      intermediate As New X509Certificate2(Path.GetFullPath("Data/intermediate.cer")),
+      root As New X509Certificate2(Path.GetFullPath("Data/root.cer"))
+    Dim signatureField As PdfLoadedSignatureField =
+        TryCast(loadedDocument.Form.Fields(0), PdfLoadedSignatureField)
+    Dim pdfSignature As PdfSignature = signatureField.Signature
+
+    Dim options As New PdfLongTermValidityOptions()
+    options.OcspResponses = extractedOcsps
+    options.Crls = extractedCrls
+    options.IncludePublicCertificates = True
+    options.OfflineOnly = True
+
+    pdfSignature.CreateLongTermValidity(
+        New List(Of X509Certificate2) From {signer, intermediate, root}, options)
+
+    loadedDocument.Save("OfflineLTVDocument.pdf")
+End Using
+
+{% endhighlight %}
+
+{% endtabs %}
+
+N> Extracted records must apply to the target signature's certificate chain and validation time. Reusing DSS data does not by itself establish complete LTV evidence or a valid signature. This example updates an existing signature's LTV information; it does not create a new signature.
+
+
 ## Digitally sign a PDF document using long-term archive timestamps (LTA)
+
+This creates a PAdES B-LTA signature: a long-term validation (LTV) signature protected by a document timestamp.
 
 The PDF LTA signature is the next level of the LTV signature. It follows the standard PAdES B-LTA. According to the standard, the validation-related information of the timestamp is added to the DSS along with other signature information mentioned in the LTV signature.
 
@@ -1820,1084 +4178,15 @@ You can download a complete working sample from [GitHub](https://github.com/Sync
 N> When using a custom timestamp server for digital signatures with LTA, you may encounter  `OverflowException`  if the estimated signature size is too small.
 N> To avoid this, increase the [EstimatedSignatureSize](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_EstimatedSignatureSize) property to allocate enough space for the timestamp and LTV data returned by the server.
 
-## Digitally sign a PDF document using the Windows certificate store
-
-A Windows certificate store is a secure way to store a digital ID. If a root certificate is added to the Windows certificate store, you do not need to manually add and trust each of the certificates that are already present in the Windows certificate store.
-
-You can retrieve the digital ID [X509Certificate2](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html#Syncfusion_Pdf_Security_PdfCertificate__ctor_System_Security_Cryptography_X509Certificates_X509Certificate2_) from the Windows certificate store `X509Store` and use it to add a digital signature to a PDF document using the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class.
-
-The following code example shows how to create a PDF digital signature using the Windows certificate store.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Sign_PDF_Windows_Certificate/.NET/Sign_PDF_Windows_Certificate/Program.cs" %}
-
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-using Syncfusion.Pdf;
-using System.Security.Cryptography.X509Certificates;
-
-//Initialize the Windows store.
-X509Store store = new X509Store("MY", StoreLocation.CurrentUser);
-store.Open(OpenFlags.ReadOnly | OpenFlags.OpenExistingOnly);
-X509Certificate2Collection collection = (X509Certificate2Collection)store.Certificates;
-//Find the certificate using thumb print.
-X509Certificate2Collection fcollection = (X509Certificate2Collection)collection.Find(X509FindType.FindByThumbprint, "F85E1C5D93115CA3F969DA3ABC8E0E9547FCCF5A", true);
-X509Certificate2 digitalID = collection[0];
-
-//Load existing PDF document.
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("PDF_Succinctly.pdf");
-//Load X509Certificate2.
-PdfCertificate certificate = new PdfCertificate(digitalID);
-
-//Create a Revision 2 signature with loaded digital ID.
-PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], certificate, "DigitalSignature");
-//Changing the digital signature standard and hashing algorithm.
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA512;
-
-//Save the document
-loadedDocument.Save("Output.pdf");
-//Close the document.
-loadedDocument.Close(true);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-using Syncfusion.Pdf;
-using System.Security.Cryptography.X509Certificates;
-
-//Initialize the Windows store.
-X509Store store = new X509Store("MY", StoreLocation.CurrentUser);
-store.Open(OpenFlags.ReadOnly | OpenFlags.OpenExistingOnly);
-X509Certificate2Collection collection = (X509Certificate2Collection)store.Certificates;
-//Find the certificate using thumb print.
-X509Certificate2Collection fcollection = (X509Certificate2Collection)collection.Find(X509FindType.FindByThumbprint, "F85E1C5D93115CA3F969DA3ABC8E0E9547FCCF5A", true);
-X509Certificate2 digitalID = fcollection[0];
-
-//Load existing PDF document.
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("PDF_Succinctly.pdf");
-//Load X509Certificate2.
-PdfCertificate certificate = new PdfCertificate(digitalID);
-
-//Create a Revision 2 signature with loaded digital ID.
-PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], certificate, "DigitalSignature");
-//Changing the digital signature standard and hashing algorithm.
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA512;
-
-//Save the PDF document.
-loadedDocument.Save("WindowsStore.pdf");
-//Close the document.
-loadedDocument.Close(true);
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET" %}
-
-Imports Syncfusion.Pdf.Parsing
-Imports Syncfusion.Pdf.Security
-Imports Syncfusion.Pdf
-Imports System.Security.Cryptography.X509Certificates
-
-'Initialize the Windows store.
-Dim store As X509Store = New X509Store("MY", StoreLocation.CurrentUser)
-store.Open(OpenFlags.[ReadOnly] Or OpenFlags.OpenExistingOnly)
-'Find the certificate using thumb print.
-Dim collection As X509Certificate2Collection = CType(store.Certificates, X509Certificate2Collection)
-Dim fcollection As X509Certificate2Collection = CType(collection.Find(X509FindType.FindByThumbprint, "F85E1C5D93115CA3F969DA3ABC8E0E9547FCCF5A", True), X509Certificate2Collection)
-Dim digitalID As X509Certificate2 = fcollection(0)
-
-'Load existing PDF document.
-Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument("PDF_Succinctly.pdf")
-'Load X509Certificate2.
-Dim certificate As PdfCertificate = New PdfCertificate(digitalID)
-'Create a Revision 2 signature with loaded digital ID.
-Dim signature As PdfSignature = New PdfSignature(loadedDocument, loadedDocument.Pages(0), certificate, "DigitalSignature")
-'Changing the digital signature standard and hashing algorithm.
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA512
-
-'Save the PDF document.
-loadedDocument.Save("WindowsStore.pdf")
-'Close the document.
-loadedDocument.Close(True)
-
-{% endhighlight %}
-
-{% endtabs %}
-
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Sign_PDF_Windows_Certificate/).
-
-## Adding a signature validation appearance based on the signature
-
-You can add a dynamic signature validation appearance to the signature field by enabling the [EnableValidationAppearance](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_EnableValidationAppearance) property available in the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class. The appearance will change based on the PDF reader validation.
-
-Refer to the following code sample.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Adding-a-signature-validation-appearance-in-a-PDF/.NET/Adding-a-signature-validation-appearance-in-a-PDF/Program.cs" %}
-
-using Syncfusion.Drawing;
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Graphics;
-using Syncfusion.Pdf.Security;
-
-//Creates a new PDF document
-PdfDocument document = new PdfDocument();
-//Adds a new page
-PdfPageBase page = document.Pages.Add();
-//Create PDF graphics for the page.
-PdfGraphics graphics = page.Graphics;
-
-//Creates a certificate instance from the PFX file with private key
-FileStream certificateStream = new FileStream("PDF.pfx", FileMode.Open, FileAccess.Read);
-PdfCertificate pdfCert = new PdfCertificate(certificateStream, "password123");
-//Creates a digital signature
-PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
-//Sets an image for the signature field
-FileStream imageStream = new FileStream("signature.jpg", FileMode.Open, FileAccess.Read);
-//Sets an image for signature field
-PdfBitmap signatureImage = new PdfBitmap(imageStream);
-//Sets enable signature validation appearance
-signature.EnableValidationAppearance = true;
-//Sets signature information
-signature.Bounds = new RectangleF(new PointF(0, 0), signatureImage.PhysicalDimension);
-signature.SignedName = "Syncfusion";
-signature.ContactInfo = "johndoe@owned.us";
-signature.LocationInfo = "Honolulu, Hawaii";
-signature.Reason = "I am author of this document.";
-//Draws the signature image
-signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0);
-
-//Save the document
-document.Save("Output.pdf");
-//Close the document.
-document.Close(true);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System.Drawing;
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Graphics;
-using Syncfusion.Pdf.Security;
-
-//Creates a new PDF document
-PdfDocument document = new PdfDocument();         
-//Add a new page
-PdfPageBase page = document.Pages.Add();
-//Create PDF graphics for the page
-PdfGraphics graphics=page.Graphics;
-
-//Creates a certificate instance from the PFX file with private key         
-PdfCertificate pdfCert = new PdfCertificate(@"PDF.pfx", "password123");
-//Creates a digital signature
-PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
-//Sets an image for the signature field
-PdfBitmap signatureImage = new PdfBitmap(@"signature.jpg");
-//Sets enable signature validation appearance
-signature.EnableValidationAppearance = true;
-//Sets signature information
-signature.SignedName = "Syncfusion";
-signature.ContactInfo = "johndoe@owned.us";
-signature.LocationInfo = "Honolulu, Hawaii";
-signature.Reason = "I am author of this document.";
-//Draw the signature image  
-signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0);
- 
-//Save and close document
-document.Save("Output.pdf");
-document.Close( true );
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports System.Drawing
-Imports Syncfusion.Pdf
-Imports Syncfusion.Pdf.Graphics
-Imports Syncfusion.Pdf.Security
-
-'Creates a new PDF document
-Dim document As New PdfDocument()
-'Adds a new page
-Dim page As PdfPageBase = document.Pages.Add()
-'Create PDF graphics for the page
-Dim graphics As PdfGraphics = page.Graphics
-
-'Creates a certificate instance from the PFX file with private key
-Dim pdfCert As New PdfCertificate("PDF.pfx", "password123")
-'Creates a digital signature
-Dim signature As New PdfSignature(document, page, pdfCert, "Signature")
-'Sets an image for the signature field
-Dim signatureImage As New PdfBitmap("signature.jpg")
-'Sets enable signature validation appearance    
-signature.EnableValidationAppearance = True
-'Sets signature info
-signature.Bounds = New RectangleF(New PointF(0, 0), signatureImage.PhysicalDimension)
-signature.SignedName = "Syncfusion"
-signature.ContactInfo = "johndoe@owned.us"
-signature.LocationInfo = "Honolulu, Hawaii"
-signature.Reason = "I am author of this document."
-'Draws the signature image
-signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0)
-
-'Save and close the document
-document.Save("Output.pdf")
-document.Close(True)
-
-{% endhighlight %}
-
-{% endtabs %}
-
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Adding-a-signature-validation-appearance-in-a-PDF/).
-
-## Adding a timestamp in a digital signature
-
-Essential<sup>&reg;</sup> PDF enables you to add a timestamp to the digital signature of a PDF document using the [TimeStampServer](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_TimeStampServer) property in the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class. The following code example demonstrates the same.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Adding-a-timestamp-in-digital-signature-of-PDF/.NET/Adding-a-timestamp-in-digital-signature-of-PDF/Program.cs" %}
-
-using Syncfusion.Drawing;
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Graphics;
-using Syncfusion.Pdf.Security;
-
-//Creates a new PDF document
-PdfDocument document = new PdfDocument();
-//Adds a new page
-PdfPageBase page = document.Pages.Add();
-//Create PDF graphics for the page
-PdfGraphics graphics = page.Graphics;
-
-//Creates a certificate instance from PFX file with private key
-FileStream certificateStream = new FileStream("PDF.pfx", FileMode.Open, FileAccess.Read);
-PdfCertificate pdfCert = new PdfCertificate(certificateStream, "password123");
-//Creates a digital signature
-PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
-//Sets an image for signature field
-FileStream imageStream = new FileStream("syncfusion_logo.jpeg", FileMode.Open, FileAccess.Read);
-//Sets an image for signature field
-PdfBitmap image = new PdfBitmap(imageStream);
-//Adds time stamp by using the server URI and credentials
-signature.TimeStampServer = new TimeStampServer(new Uri("http://syncfusion.digistamp.com"), "user", "123456");
-//Sets signature info
-signature.Bounds = new RectangleF(new PointF(0, 0), image.PhysicalDimension);
-signature.SignedName = "Syncfusion";
-signature.ContactInfo = "johndoe@owned.us";
-signature.LocationInfo = "Honolulu, Hawaii";
-signature.Reason = "I am author of this document.";
-//Draws the signature image
-signature.Appearance.Normal.Graphics.DrawImage(image, 0, 0);
-
-//Save the document
-document.Save("Output.pdf");
-//Close the document.
-document.Close(true);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System.Drawing;
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Graphics;
-using Syncfusion.Pdf.Security;
-
-//Creates a new PDF document
-PdfDocument document = new PdfDocument();
-//Adds a new page
-PdfPage page = document.Pages.Add();
-//Create PDF graphics for the page
-PdfGraphics graphics = page.Graphics;
-
-//Creates a certificate instance from PFX file with private key
-PdfCertificate pdfCert = new PdfCertificate(@"PDF.pfx", "password123");
-//Creates a digital signature
-PdfSignature signature = new PdfSignature(page, pdfCert, "Signature");
-//Change the digital signature standard and hashing algorithm
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA512;
-//Sets an image for signature field
-PdfBitmap image = new PdfBitmap(@"syncfusion_logo.jpeg");
-//Adds time stamp by using the server URI and credentials
-signature.TimeStampServer = new TimeStampServer(new Uri("http://syncfusion.digistamp.com"), "user", "123456");
-//Sets signature info
-signature.Bounds = new RectangleF(new PointF(0, 0), image.PhysicalDimension);
-signature.SignedName = "Syncfusion";
-signature.ContactInfo = "johndoe@owned.us";
-signature.LocationInfo = "Honolulu, Hawaii";
-signature.Reason = "I am author of this document.";
-//Draws the signature image
-signature.Appearance.Normal.Graphics.DrawImage(image, 0, 0);
-
-//Save and close the document
-document.Save("Output.pdf");
-document.Close(true);
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports System.Drawing
-Imports Syncfusion.Pdf
-Imports Syncfusion.Pdf.Graphics
-Imports Syncfusion.Pdf.Security
-
-'Creates a new PDF document
-Dim document As New PdfDocument()
-'Adds a new page
-Dim page As PdfPage = document.Pages.Add()
-'Create PDF graphics for the page
-Dim graphics As PdfGraphics = page.Graphics
-
-'Creates a certificate instance from PFX file with private key
-Dim pdfCert As New PdfCertificate("PDF.pfx", "password123")
-'Creates a digital signature
-Dim signature As New PdfSignature(page, pdfCert, "Signature")
-'Sets an image for signature field
-Dim image As New PdfBitmap("syncfusion_logo.jpeg")
-'Adds time stamp by using the server URI and credentials
-signature.TimeStampServer = New TimeStampServer(New Uri("http://syncfusion.digistamp.com"), "user", "123456")
-'Sets signature info
-signature.Bounds = New RectangleF(New PointF(0, 0), image.PhysicalDimension)
-signature.SignedName = "Syncfusion"
-signature.ContactInfo = "johndoe@owned.us"
-signature.LocationInfo = "Honolulu, Hawaii"
-signature.Reason = "I am author of this document."
-'Draws the signature image
-signature.Appearance.Normal.Graphics.DrawImage(image, 0, 0)
-
-'Save and close the document
-document.Save("Output.pdf")
-document.Close(True)
-
-{% endhighlight %}
-
-{% endtabs %}
-
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Adding-a-timestamp-in-digital-signature-of-PDF/).
-
-## Adding a timestamp to a PDF document
-
-You can add a timestamp to a PDF document using the [TimeStampServer](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_TimeStampServer) property in the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class. The following code example demonstrates the same.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Adding-a-timestamp-to-PDF-document/.NET/Adding-a-timestamp-to-PDF-document/Program.cs" %}
-
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Security;
-
-//Create a new pdf document
-PdfDocument document = new PdfDocument();
-//Adds a new page
-PdfPage page = document.Pages.Add();
-
-//Creates a digital signature
-PdfSignature signature = new PdfSignature(page, "Signature");
-//Add the time stamp by using the server URI
-signature.TimeStampServer = new TimeStampServer(new Uri("http://syncfusion.digistamp.com"), "user", "123456");
-
-//Save the document
-document.Save("Output.pdf");
-//Close the document.
-document.Close(true);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Security;
-
-//Create a new PDF document
-PdfDocument document = new PdfDocument();
-//Add a new page
-PdfPage page = document.Pages.Add();
-
-//Creates a digital signature
-PdfSignature signature = new PdfSignature(page, "Signature");
-//Add the time stamp by using the server URI
-signature.TimeStampServer = new TimeStampServer(new Uri("http://syncfusion.digistamp.com"), "user", "123456");
-
-//Save and close the document
-document.Save("Output.pdf");
-document.Close(true);  
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports Syncfusion.Pdf
-Imports Syncfusion.Pdf.Security
-
-'Creates a new PDF document
-Dim document As New PdfDocument()
-'Adds a new page
-Dim page As PdfPage = document.Pages.Add()
-
-'Creates a digital signature
-Dim signature As New PdfSignature(page, "Signature")
-'Adds time stamp by using the server URI
-signature.TimeStampServer = New TimeStampServer(New Uri("http://syncfusion.digistamp.com"), "user", "123456")
-
-'Save and close the document
-document.Save("Output.pdf")
-document.Close(True)
-
-{% endhighlight %}
-
-{% endtabs %}
-
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Adding-a-timestamp-to-PDF-document/).
-
-## Adding a timestamp to an existing PDF document
-
-You can add a timestamp to an existing PDF document using the [TimeStampServer](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_TimeStampServer) property in the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class. The following code example demonstrates the same.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Adding-a-timestamp-to-an-existing-PDF/.NET/Adding-a-timestamp-to-an-existing-PDF/Program.cs" %}
-
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-
-//Load the PDF document
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-//Gets the page
-PdfLoadedPage page = loadedDocument.Pages[0] as PdfLoadedPage;
-
-//Creates a digital signature
-PdfSignature signature = new PdfSignature(page, "Signature");
-//Add the time stamp by using the server URI
-signature.TimeStampServer = new TimeStampServer(new Uri("http://syncfusion.digistamp.com"), "user", "123456");
-
-//Save the document
-loadedDocument.Save("Output.pdf");
-//Close the document.
-loadedDocument.Close(true);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-
-//Load the existing PDF document
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-//Add a new page
-PdfLoadedPage page = loadedDocument.Pages[0] as PdfLoadedPage;
-
-//Creates a digital signature
-PdfSignature signature = new PdfSignature(page, "Signature");
-//Add the time stamp by using the server URI
-signature.TimeStampServer = new TimeStampServer(new Uri("http://syncfusion.digistamp.com"), "user", "123456");
-
-//Save the PDF document
-loadedDocument.Save("Output.pdf");
-//Close the document
-loadedDocument.Close(true);
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports Syncfusion.Pdf.Parsing
-Imports Syncfusion.Pdf
-Imports Syncfusion.Pdf.Security
-
-'Load the PDF document
-Dim document As New PdfLoadedDocument("Input.pdf")
-'Gets the first page of the document
-Dim page As PdfLoadedPage = TryCast(document.Pages(0), PdfLoadedPage)
-
-'Creates a digital signature
-Dim signature As New PdfSignature(page, "Signature")
-'Adds time stamp by using the server URI
-signature.TimeStampServer = New TimeStampServer(New Uri("http://syncfusion.digistamp.com"), "user", "123456")
-
-'Save and close the document
-document.Save("Output.pdf")
-document.Close(True)
-
-{% endhighlight %}
-
-{% endtabs %}
-
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Adding-a-timestamp-to-an-existing-PDF/).
-
-## Retrieve certificate details from an existing signed PDF document
-
-Essential<sup>&reg;</sup> PDF supports retrieving the following certificate details from an existing signed PDF document:
-
-* [Signed date](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_SignedDate)
-* Expiry date
-* [Signed name](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_SignedName)
-* [Subject name](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_SignedName)
-* [Issuer name](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html#Syncfusion_Pdf_Security_PdfCertificate_IssuerName)
-* Certificate distinguished names (country, state, street, email, organization, organization unit, locality, and more).
-
-You can retrieve the certificate details from an existing signed PDF document using the [ValidFrom](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html#Syncfusion_Pdf_Security_PdfCertificate_ValidFrom) and [ValidTo](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html#Syncfusion_Pdf_Security_PdfCertificate_ValidTo) properties. The following code example demonstrates the same.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Retrieve-certificate-details-from-an-existing-PDF/.NET/Retrieve-certificate-details-from-an-existing-PDF/Program.cs" %}
-
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-
-//Load the PDF document
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-//Get the signature field
-PdfLoadedSignatureField signatureField = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
-
-//Get the certificate
-PdfCertificate certificate = signatureField.Signature.Certificate;
-//Get the signed date
-DateTime date = signatureField.Signature.SignedDate;
-//Get the signed name
-string name = signatureField.Signature.SignedName;
-//Gets the certificate subject's name
-string subjectName = certificate.SubjectName;
-//Gets the certificate issuer's name
-string issuerName = certificate.IssuerName;
-//Get certificate validation date information
-DateTime validFrom = certificate.ValidFrom;
-DateTime validTo = certificate.ValidTo;
-
-//Close the document
-loadedDocument.Close(true);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-
-//Load the existing signed PDF
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("SignedDocument.pdf");
-//Load the PDF form
-PdfLoadedForm loadedForm = loadedDocument.Form as PdfLoadedForm;
-//Get the signature field
-PdfLoadedSignatureField signatureField = loadedForm.Fields[0] as PdfLoadedSignatureField;
-
-//Get the certificate
-PdfCertificate certificate = signatureField.Signature.Certificate;
-//Get the signed date
-DateTime date = signatureField.Signature.SignedDate;
-//Get the signed name
-string name = signatureField.Signature.SignedName;
-//Get the certificate names based on their distinguished name.
-string subjectName = certificate.SubjectName
-string subjectCountry = certificate.GetValue(PdfCertificateDistinguishedName.Country, PdfCertificateField.Subject);
-string subjectOrganization = certificate.GetValue(PdfCertificateDistinguishedName.Organization, PdfCertificateField.Subject);
-//Issuer details
-string issuerName = certificate.IssuerName;
-string issuerOrganization = certificate.GetValue(PdfCertificateDistinguishedName.Organization, PdfCertificateField.Issuer);
-string issuerCountry = certificate.GetValue(PdfCertificateDistinguishedName.Country, PdfCertificateField.Issuer);
-//Get certificate validation date information
-DateTime validFrom = certificate.ValidFrom;
-DateTime validTo = certificate.ValidTo;
-
-//Close the document
-loadedDocument.Close(true);
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports Syncfusion.Pdf.Parsing
-Imports Syncfusion.Pdf.Security
-
-'Load the existing signed PDF
-Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument("../../Signed.pdf")
-'Load the PDF form
-Dim loadedForm As PdfLoadedForm = TryCast(loadedDocument.Form, PdfLoadedForm)
-'Get the signature field
-Dim signatureField As PdfLoadedSignatureField = TryCast(loadedForm.Fields(0), PdfLoadedSignatureField)
-
-'Get the certificate
-Dim certificate As PdfCertificate = signatureField.Signature.Certificate
-'Get the signed date
-Dim signedDate As DateTime = signatureField.Signature.SignedDate
-'Get the signed name
-Dim name As String = signatureField.Signature.SignedName
-'Get the certificate names based on their distinguished name
-Dim subjectName As String = certificate.SubjectName
-Dim subjectCountry As String = certificate.GetValue(PdfCertificateDistinguishedName.Country, PdfCertificateField.Subject)
-Dim subjectOrganization As String = certificate.GetValue(PdfCertificateDistinguishedName.Organization, PdfCertificateField.Subject)
-'Issuer details
-Dim issuerName As String = certificate.IssuerName
-Dim issuerOrganization As String = certificate.GetValue(PdfCertificateDistinguishedName.Organization, PdfCertificateField.Issuer)
-Dim issuerCountry As String = certificate.GetValue(PdfCertificateDistinguishedName.Country, PdfCertificateField.Issuer)
-'Get certificate validation date information
-Dim validFrom As DateTime = certificate.ValidFrom
-Dim validTo As DateTime = certificate.ValidTo
-
-'Close the PDF document
-loadedDocument.Close(True)
-
-{% endhighlight %}
-
-{% endtabs %}
-
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Retrieve-certificate-details-from-an-existing-PDF/).
-
-## Enable Long Term Validation (LTV) PDF signature
-
-Essential<sup>&reg;</sup> PDF supports creating long-term signature validation when signing a PDF document. The LTV signature allows you to check the validity of a signature long after the document was signed. To achieve long-term validation, all the required elements for signature validation must be embedded in the signed PDF.
-
-N> The resulting PDF document size will be large since all the necessary signature information, Certificate Revocation List (CRL), and Online Certificate Status Protocol (OCSP) are embedded.
-
-The following code example explains how to create an LTV PDF using the [EnableLtv](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_EnableLtv) property in the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class when signing the PDF document.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Enable-LTV-PDF-signature/.NET/Enable-LTV-PDF-signature/Program.cs" %}
-
-using Syncfusion.Drawing;
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Graphics;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-
-//Creates a new PDF document.
-PdfDocument document = new PdfDocument();
-
-//Adds a new page.
-PdfPageBase page = document.Pages.Add();
-
-//Create graphics for the page. 
-PdfGraphics graphics = page.Graphics;
-
-//Creates a certificate instance from PFX file with private key.
-FileStream certificateStream = new FileStream(Path.GetFullPath(@"Data/PDF.pfx"), FileMode.Open, FileAccess.Read);
-PdfCertificate pdfCert = new PdfCertificate(certificateStream, "DigitalPass123");
-
-//Creates a digital signature.
-PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
-
-document.Save("SignedDocument.pdf");
-//Close the document
-document.Close(true);
-
-//Load an existing PDF stream.
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("SignedDocument.pdf");
-
-//Gets the first signature field of the PDF document
-PdfLoadedSignatureField signatureField = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
-PdfSignature pdfSignature = signatureField.Signature;
-
-//Enable LTV on Signature.
-pdfSignature.EnableLtv = true;
-
-//Save the document
-loadedDocument.Save("Output.pdf");
-//Close the document.
-loadedDocument.Close(true);
-
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System.Drawing;
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Graphics;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-
-//Creates a new PDF document.
-PdfDocument document = new PdfDocument();
-
-//Adds a new page.
-PdfPageBase page = document.Pages.Add();
-
-//Create graphics for the page. 
-PdfGraphics graphics = page.Graphics;
-
-//Creates a certificate instance from PFX file with private key.
-PdfCertificate pdfCert = new PdfCertificate(Path.GetFullPath(@"Data/PDF.pfx"), "DigitalPass123");
-
-//Creates a digital signature.
-PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
-
-//Save the document.
-
-document.Save("SignedDocument.pdf");
-//Close the document
-document.Close(true);
-
-//Load an existing PDF stream.
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("SignedDocument.pdf");
-
-//Gets the first signature field of the PDF document
-PdfLoadedSignatureField signatureField = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
-PdfSignature pdfSignature = signatureField.Signature;
-
-//Enable LTV on Signature.
-pdfSignature.EnableLtv = true;
-
-//Save and close the document
-loadedDocument.Save("Output.pdf");
-loadedDocument.Close(true);
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports System.Drawing
-Imports Syncfusion.Pdf
-Imports Syncfusion.Pdf.Graphics
-Imports Syncfusion.Pdf.Parsing
-Imports Syncfusion.Pdf.Security
-
-' Creates a new PDF document.
-Dim document As New PdfDocument()
-
-' Adds a new page.
-Dim page As PdfPageBase = document.Pages.Add()
-
-' Create graphics for the page.
-Dim graphics As PdfGraphics = page.Graphics
-
-' Creates a certificate instance from PFX file with private key.
-Dim pdfCert As New PdfCertificate(Path.GetFullPath("Data/PDF.pfx"), "DigitalPass123")
-
-' Creates a digital signature.
-Dim signature As New PdfSignature(document, page, pdfCert, "Signature")
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256
-
-' Save the document.
-document.Save("SignedDocument.pdf")
-
-' Close the document.
-document.Close(True)
-
-' Load an existing PDF stream.
-Dim loadedDocument As New PdfLoadedDocument("SignedDocument.pdf")
-
-' Gets the first signature field of the PDF document.
-Dim signatureField As PdfLoadedSignatureField = TryCast(loadedDocument.Form.Fields(0), PdfLoadedSignatureField)
-Dim pdfSignature As PdfSignature = signatureField.Signature
-
-' Enable LTV on Signature.
-pdfSignature.EnableLtv = True
-
-' Save and close the document.
-loadedDocument.Save("Output.pdf")
-loadedDocument.Close(True)
-
-{% endhighlight %}
-
-{% endtabs %}
-
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Enable-LTV-PDF-signature/).
-
-## Adding a digital signature with customization
-
-The [PdfSignatureSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureSettings.html) enables you to add customized digital signatures to the PDF document.
-
-### Adding a digital signature with CAdES format
-
-As per PDF specification 2.0, the Syncfusion PDF library now supports digital signatures based on CAdES (CMS Advanced Electronic Signatures). CAdES-based digital signatures can remain valid for long periods, even if the underlying cryptographic algorithms are broken. Using the [CryptographicStandard](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureSettings.html#Syncfusion_Pdf_Security_PdfSignatureSettings_CryptographicStandard) API, you can change the standard between CMS (Cryptographic Message Syntax) and CAdES.
-
-The following code example explains how to add a digital signature with the [cryptographic standard](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureSettings.html#Syncfusion_Pdf_Security_PdfSignatureSettings_CryptographicStandard) set to CAdES through the [CryptographicStandard](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.CryptographicStandard.html) enum when creating the PDF document.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Adding-a-digital-signature-with-CAdES-format/.NET/Adding-a-digital-signature-with-CAdES-format/Program.cs" %}
-
-using Syncfusion.Drawing;
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Graphics;
-using Syncfusion.Pdf.Security;
-
-//Create a new PDF document
-PdfDocument document = new PdfDocument();
-//Add a new page
-PdfPageBase page = document.Pages.Add();
-//Create PDF graphics for the page
-PdfGraphics graphics = page.Graphics;
-
-//Creates a certificate instance from PFX file with private key
-FileStream certificateStream = new FileStream("PDF.pfx", FileMode.Open, FileAccess.Read);
-PdfCertificate pdfCert = new PdfCertificate(certificateStream, "password123");
-//Creates a digital signature
-PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
-//Sets signature settings to customize cryptographic standard specified
-PdfSignatureSettings settings = signature.Settings;
-settings.CryptographicStandard  = CryptographicStandard.CADES;
-
-//Sets an image for signature field
-FileStream imageStream = new FileStream("signature.jpg", FileMode.Open, FileAccess.Read);
-//Sets an image for signature field
-PdfBitmap signatureImage = new PdfBitmap(imageStream);
-//Sets signature information
-signature.Bounds = new RectangleF(new PointF(0, 0), signatureImage.PhysicalDimension);
-signature.SignedName = "Syncfusion";
-signature.ContactInfo = "johndoe@owned.us";
-signature.LocationInfo = "Honolulu, Hawaii";
-signature.Reason = "I am author of this document.";
-//Draws the signature image
-signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0);
-
-//Save the document
-document.Save("Output.pdf");
-//Close the document.
-document.Close(true);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System.Drawing;
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Graphics;
-using Syncfusion.Pdf.Security;
-
-//Creates a new PDF document
-PdfDocument document = new PdfDocument();
-//Adds a new page
-PdfPageBase page = document.Pages.Add();
-//Create PDF graphics for the page
-PdfGraphics graphics = page.Graphics;
-
-//Creates a certificate instance from PFX file with private key
-PdfCertificate pdfCert = new PdfCertificate(@"PDF.pfx", "password123");
-//Creates a digital signature
-PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
-//Sets signature settings to customize cryptographic standard specified
-PdfSignatureSettings settings = signature.Settings;
-settings.CryptographicStandard  = CryptographicStandard.CADES;
-
-//Sets an image for signature field
-PdfBitmap signatureImage = new PdfBitmap(@"signature.jpg");
-//Sets signature information
-signature.Bounds = new RectangleF(new PointF(0, 0), signatureImage.PhysicalDimension);
-signature.SignedName = "Syncfusion";
-signature.ContactInfo = "johndoe@owned.us";
-signature.LocationInfo = "Honolulu, Hawaii";
-signature.Reason = "I am author of this document.";
-//Draws the signature image
-signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0);
-
-//Save and close the document
-document.Save("Output.pdf");
-document.Close(true);
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports System.Drawing
-Imports Syncfusion.Pdf
-Imports Syncfusion.Pdf.Graphics
-Imports Syncfusion.Pdf.Security
-
-'Creates a new PDF document
-Dim document As New PdfDocument()
-'Adds a new page
-Dim page As PdfPageBase = document.Pages.Add()
-'Create PDF graphics for the page
-Dim graphics As PdfGraphics = page.Graphics
-
-'Creates a certificate instance from PFX file with private key
-Dim pdfCert As New PdfCertificate("PDF.pfx", "password123")
-'Creates a digital signature
-Dim signature As New PdfSignature(document, page, pdfCert, "Signature")
-'Sets signature settings to customize cryptographic standard specified
-Dim settings As PdfSignatureSettings = signature.Settings
-settings.CryptographicStandard  = CryptographicStandard.CADES
-
-'Sets an image for signature field
-Dim signatureImage As New PdfBitmap("signature.jpg")
-'Sets signature info
-signature.Bounds = New RectangleF(New PointF(0, 0), signatureImage.PhysicalDimension)
-signature.SignedName = "Syncfusion"
-signature.ContactInfo = "johndoe@owned.us"
-signature.LocationInfo = "Honolulu, Hawaii"
-signature.Reason = "I am author of this document."
-'Draws the signature image
-signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0)
-
-'Save and close the document
-document.Save("Output.pdf")
-document.Close(True)
-
-{% endhighlight %}
-
-{% endtabs %}
-
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Adding-a-digital-signature-with-CAdES-format/).
-
-### Customizing the digest algorithm
-
-In addition, you can now set a different message digest algorithm to sign the PDF document using the [DigestAlgorithm](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureSettings.html#Syncfusion_Pdf_Security_PdfSignatureSettings_DigestAlgorithm) enum available in the [PdfSignatureSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureSettings.html) class.
-
-The following message digest algorithms are now supported:
-* SHA1
-* SHA256
-* SHA384
-* SHA512
-* RIPEMD160
-
-The following code example explains how to add a digital signature with various digest algorithms to the PDF document by specifying the [DigestAlgorithm](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureSettings.html#Syncfusion_Pdf_Security_PdfSignatureSettings_DigestAlgorithm) property as **SHA256** through the [DigestAlgorithm](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.DigestAlgorithm.html) enum in the [PdfSignatureSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureSettings.html) class.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Add-digital-signature-with-digest-algorithm/.NET/Add-digital-signature-with-digest-algorithm/Program.cs" %}
-
-using Syncfusion.Drawing;
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Graphics;
-using Syncfusion.Pdf.Security;
-
-//Create a new PDF document
-PdfDocument document = new PdfDocument();
-//Add a new page
-PdfPageBase page = document.Pages.Add();
-//Create PDF graphics for the page
-PdfGraphics graphics = page.Graphics;
-
-//Creates a certificate instance from PFX file with private key
-FileStream certificateStream = new FileStream("PDF.pfx", FileMode.Open, FileAccess.Read);
-PdfCertificate pdfCert = new PdfCertificate(certificateStream, "password123");
-//Creates a digital signature
-PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
-//Sets signature settings to customize digest algorithm specified
-PdfSignatureSettings settings = signature.Settings;
-settings.DigestAlgorithm = DigestAlgorithm.SHA256;
-
-//Sets an image for signature field
-FileStream imageStream = new FileStream("signature.jpg", FileMode.Open, FileAccess.Read);
-//Sets an image for signature field
-PdfBitmap signatureImage = new PdfBitmap(imageStream);
-//Sets signature information
-signature.Bounds = new RectangleF(new PointF(0, 0), signatureImage.PhysicalDimension);
-signature.SignedName = "Syncfusion";
-signature.ContactInfo = "johndoe@owned.us";
-signature.LocationInfo = "Honolulu, Hawaii";
-signature.Reason = "I am author of this document.";
-//Draws the signature image
-signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0);
-
-//Save the document
-document.Save("Output.pdf");
-//Close the document.
-document.Close(true);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System.Drawing;
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Graphics;
-using Syncfusion.Pdf.Security;
-
-//Create a new PDF document
-PdfDocument document = new PdfDocument();
-//Add a new page
-PdfPageBase page = document.Pages.Add();
-//Create PDF graphics for the page
-PdfGraphics graphics = page.Graphics;
-
-//Creates a certificate instance from PFX file with private key
-PdfCertificate pdfCert = new PdfCertificate(@"PDF.pfx", "password123");
-//Creates a digital signature
-PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
-//Sets signature settings to customize digest algorithm specified
-PdfSignatureSettings settings = signature.Settings;
-settings.DigestAlgorithm = DigestAlgorithm.SHA256;
-
-//Sets an image for signature field
-PdfBitmap signatureImage = new PdfBitmap(@"signature.jpg");
-//Sets signature information
-signature.Bounds = new RectangleF(new PointF(0, 0), signatureImage.PhysicalDimension);
-signature.SignedName = "Syncfusion";
-signature.ContactInfo = "johndoe@owned.us";
-signature.LocationInfo = "Honolulu, Hawaii";
-signature.Reason = "I am author of this document.";
-//Draws the signature image
-signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0);
-
-//Save and close the document
-document.Save("Output.pdf");
-document.Close(true);
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports System.Drawing
-Imports Syncfusion.Pdf
-Imports Syncfusion.Pdf.Graphics
-Imports Syncfusion.Pdf.Security
-
-'Creates a new PDF document
-Dim document As New PdfDocument()
-'Adds a new page
-Dim page As PdfPageBase = document.Pages.Add()
-'Create PDF graphics for the page
-Dim graphics As PdfGraphics = page.Graphics
-
-'Creates a certificate instance from PFX file with private key
-Dim pdfCert As New PdfCertificate("PDF.pfx", "password123")
-'Creates a digital signature
-Dim signature As New PdfSignature(document, page, pdfCert, "Signature")
-'Sets signature settings to customize digest algorithm specified
-Dim settings As PdfSignatureSettings = signature.Settings
-settings.DigestAlgorithm = DigestAlgorithm.SHA256
-
-'Sets an image for signature field
-Dim signatureImage As New PdfBitmap("signature.jpg")
-'Sets signature info
-signature.Bounds = New RectangleF(New PointF(0, 0), signatureImage.PhysicalDimension)
-signature.SignedName = "Syncfusion"
-signature.ContactInfo = "johndoe@owned.us"
-signature.LocationInfo = "Honolulu, Hawaii"
-signature.Reason = "I am author of this document."
-'Draws the signature image
-signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0)
-
-'Save and close the document
-document.Save("Output.pdf")
-document.Close(True)
-
-{% endhighlight %}
-
-{% endtabs %}
-
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Add-digital-signature-with-digest-algorithm/).
-
 ## Digital signature validation
 
-Added support to validate the digital signatures in an existing PDF document. Digital signature validation covers the following steps to ensure the validity of the signatures:
+Validate the digital signatures in an existing PDF document. Validation checks:
 
-* Validate the document modification.
-* Validate the certificate chain.
-* Ensure the signature with timestamp.
-* Check the revocation status of the certificate with OCSP and CRL.
-* Ensure the multiple digital signatures.
+* whether the document was modified after signing
+* the certificate chain up to a trusted root
+* the signature timestamp
+* certificate revocation status, through OCSP and CRL
+* each signature in a document with multiple signatures
 
 You can use the [ValidateSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedSignatureField.html#Syncfusion_Pdf_Parsing_PdfLoadedSignatureField_ValidateSignature) method available in the [PdfLoadedSignatureField](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedSignatureField.html) class to validate the digital signature.
 
@@ -3307,7 +4596,7 @@ You can download a complete working sample from [GitHub](https://github.com/Sync
 
 ### Validate all signatures in a PDF document
 
-Added support to validate all the digital signatures in an existing PDF document.
+Validate all the digital signatures in an existing PDF document in a single call.
 
 You can use the [ValidateSignatures](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedFormFieldCollection.html#Syncfusion_Pdf_Parsing_PdfLoadedFormFieldCollection_ValidateSignatures_Syncfusion_Pdf_Parsing_PdfSignatureValidationOptions_System_Collections_Generic_List_Syncfusion_Pdf_Security_PdfSignatureValidationResult___) method available in the [PdfLoadedFormFieldCollection](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedFormFieldCollection.html) class to validate all the digital signatures. You can get the list of [PdfSignatureValidationResult](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureValidationResult.html) from the [ValidateSignatures](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedFormFieldCollection.html#Syncfusion_Pdf_Parsing_PdfLoadedFormFieldCollection_ValidateSignatures_Syncfusion_Pdf_Parsing_PdfSignatureValidationOptions_System_Collections_Generic_List_Syncfusion_Pdf_Security_PdfSignatureValidationResult___) method.
 
@@ -3616,989 +4905,24 @@ Next
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Validate-the-digitally-signed-PDF-signature/.NET).
 
-## Deferred signing in a PDF document
-
-The following code sample shows how to perform deferred signing in a PDF document from an external signature using the [IPdfExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.IPdfExternalSigner.html) class and the [AddExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_AddExternalSigner_Syncfusion_Pdf_Security_IPdfExternalSigner_System_Collections_Generic_List_System_Security_Cryptography_X509Certificates_X509Certificate2__System_Byte___) method in the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class.
-
-Steps for deferred signing: 
-1.	Create a PDF document with an empty signature.
-2.	Users will sign the document hash using the external services.
-3.	Replace the empty signature with a signed hash from the external services using [ReplaceEmptySignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_ReplaceEmptySignature_System_IO_Stream_System_String_System_IO_Stream_System_String_Syncfusion_Pdf_Security_IPdfExternalSigner_System_Collections_Generic_List_System_Security_Cryptography_X509Certificates_X509Certificate2__) method. 
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/refs/heads/master/Digital%20Signature/Deferred-signing-in-PDF-document/.NET/Deferred-signing-in-PDF-document/Program.cs" %}
-
-using Syncfusion.Drawing;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-using System.Security.Cryptography;
-using System.Security.Cryptography.X509Certificates;
-
-//Load the PDF document
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-
-//Creates a digital signature.
-PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], null, "Signature");
-//Sets the signature information.
-signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 30));
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA1;
-
-//Create an external signer.
-IPdfExternalSigner externalSignature = new SignEmpty("SHA1");
-//Add public certificates.
-System.Collections.Generic.List<X509Certificate2> certificates = new System.Collections.Generic.List<X509Certificate2>();
-certificates.Add(new X509Certificate2(Convert.FromBase64String(PublicCert)));
-signature.AddExternalSigner(externalSignature, certificates, null);
-
-//Save the document
-loadedDocument.Save("Output.pdf");
-//Close the document.
-loadedDocument.Close(true);
-
-void DeferredSign()
-{
-    //Create an external signer with a signed hash message.
-    IPdfExternalSigner externalSigner = new ExternalSigner("SHA1", signedHash);
-    //Add public certificates.
-    System.Collections.Generic.List<X509Certificate2> publicCertificates = new System.Collections.Generic.List<X509Certificate2>();
-    publicCertificates.Add(new X509Certificate2(Convert.FromBase64String(PublicCert)));
-
-    //Create an output file stream.
-    MemoryStream outputFileStream = new MemoryStream();
-    //Get the stream from the document.
-    FileStream inputFileStream = new FileStream("EmptySignature.pdf", FileMode.Open, FileAccess.Read);
-    string pdfPassword = string.Empty;
-    //Replace an empty signature.
-    PdfSignature.ReplaceEmptySignature(inputFileStream, pdfPassword, outputFileStream, signatureName, externalSigner, publicCertificates);
-}
-
-/// <summary>
-/// Represents to sign an empty signature from the external signer.
-/// </summary>
-class SignEmpty : IPdfExternalSigner
-{
-    private string _hashAlgorithm;
-
-    public string HashAlgorithm
-    {
-        get { return _hashAlgorithm; }
-    }
-
-    public SignEmpty(string hashAlgorithm)
-    {
-        _hashAlgorithm = hashAlgorithm;
-    }
-
-    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
-    {
-        //Send document hash for signing using the external services.
-        SignDocumentHash(message);
-        //Set a null value to create an empty signed document.
-        byte[] signedBytes = null;
-        timeStampResponse = null;
-        return signedBytes;
-    }
-
-    private void SignDocumentHash(byte[] documentHash)
-    {
-      X509Certificate2 digitalID = new X509Certificate2(new X509Certificate2(Path.GetFullPath("../../../PDF.pfx"), "password123"));
-      if (digitalID.PrivateKey is System.Security.Cryptography.RSACryptoServiceProvider)
-      {
-        System.Security.Cryptography.RSACryptoServiceProvider rsa = (System.Security.Cryptography.RSACryptoServiceProvider)digitalID.PrivateKey;
-        Program.SignedHash = rsa.SignData(documentHash, HashAlgorithm);
-      }
-      else if (digitalID.PrivateKey is RSACng)
-      {
-        RSACng rsa = (RSACng)digitalID.PrivateKey;
-        Program.SignedHash = rsa.SignData(documentHash, System.Security.Cryptography.HashAlgorithmName.SHA1, RSASignaturePadding.Pkcs1);
-      }
-    }
-}
-
-/// <summary>
-/// Represents to replace an empty signature from an external signer.
-/// </summary>
-class ExternalSigner : IPdfExternalSigner
-{
-    private string _hashAlgorithm;
-    private byte[] _signedHash;
-    public string HashAlgorithm
-    {
-        get { return _hashAlgorithm; }
-    }
-
-    public ExternalSigner(string hashAlgorithm, byte[] hash)
-    {
-        _hashAlgorithm = hashAlgorithm;
-        _signedHash = hash;
-    }
-
-    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
-    {
-        //Set the signed hash message to replace an empty signature.
-        byte[] signedBytes = _signedHash;
-        timeStampResponse = null;
-        return signedBytes;
-    }
-}
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System.Drawing;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-using System.Security.Cryptography;
-using System.Security.Cryptography.X509Certificates;
-
-//Load an existing PDF document.
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("PDF_Succinctly.pdf");
-
-//Creates a digital signature.
-PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], null, "Signature");
-//Sets the signature information.
-signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 30));
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA1;
-
-//Create an external signer.
-IPdfExternalSigner externalSignature = new SignEmpty("SHA1");
-//Add public certificates.
-System.Collections.Generic.List<X509Certificate2> certificates = new System.Collections.Generic.List<X509Certificate2>();
-certificates.Add(new X509Certificate2(Convert.FromBase64String(PublicCert)));
-signature.AddExternalSigner(externalSignature, certificates, null);
-
-//Saves the document.
-loadedDocument.Save("EmptySignature.pdf");
-//Closes the document.
-loadedDocument.Close(true);
-
-void DeferredSign()
-{
-    //Create an external signer with a signed hash message.
-    IPdfExternalSigner externalSigner = new ExternalSigner("SHA1", signedHash);
-    //Add public certificates.
-    System.Collections.Generic.List<X509Certificate2> publicCertificates = new System.Collections.Generic.List<X509Certificate2>();
-    publicCertificates.Add(new X509Certificate2(Convert.FromBase64String(PublicCert)));
-
-    //Create an output file stream.
-    MemoryStream outputFileStream = new MemoryStream();
-    //Get the stream from the document.
-    FileStream inputFileStream = new FileStream("EmptySignature.pdf", FileMode.Open, FileAccess.Read);
-    string pdfPassword = string.Empty;
-    //Replace an empty signature.
-    PdfSignature.ReplaceEmptySignature(inputFileStream, pdfPassword, outputFileStream, signatureName, externalSigner, publicCertificates);
-}
-
-/// <summary>
-/// Represents to sign an empty signature from an external signer.
-/// </summary>
-class SignEmpty : IPdfExternalSigner
-{
-    private string _hashAlgorithm;
-    public string HashAlgorithm
-    {
-        get { return _hashAlgorithm; }
-    }
-
-    public SignEmpty(string hashAlgorithm)
-    {
-        _hashAlgorithm = hashAlgorithm;
-    }
-
-    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
-    {
-        //Send the document hash for signing using the external services.
-        SignDocumentHash(message);
-        //Set a null value to create an empty signed document.
-        byte[] signedBytes = null;
-        timeStampResponse = null;
-        return signedBytes;
-    }
-
-    private void SignDocumentHash(byte[] documentHash)
-    {
-      X509Certificate2 digitalID = new X509Certificate2(new X509Certificate2(Path.GetFullPath("../../../PDF.pfx"), "password123"));
-      if (digitalID.PrivateKey is System.Security.Cryptography.RSACryptoServiceProvider)
-      {
-        System.Security.Cryptography.RSACryptoServiceProvider rsa = (System.Security.Cryptography.RSACryptoServiceProvider)digitalID.PrivateKey;
-        Program.SignedHash = rsa.SignData(documentHash, HashAlgorithm);
-      }
-      else if (digitalID.PrivateKey is RSACng)
-      {
-        RSACng rsa = (RSACng)digitalID.PrivateKey;
-        Program.SignedHash = rsa.SignData(documentHash, System.Security.Cryptography.HashAlgorithmName.SHA1, RSASignaturePadding.Pkcs1);
-      }
-    }
-}
-
-
-/// <summary>
-/// Represents to replace an empty signature from an external signer.
-/// </summary>
-class ExternalSigner : IPdfExternalSigner
-{
-    private string _hashAlgorithm;
-    private byte[] _signedHash;
-    public string HashAlgorithm
-    {
-        get { return _hashAlgorithm; }
-    }
-
-    public ExternalSigner(string hashAlgorithm, byte[] hash)
-    {
-        _hashAlgorithm = hashAlgorithm;
-        _signedHash = hash;
-    }
-
-    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
-    {
-        //Set the signed hash message to replace an empty signature.
-        byte[] signedBytes = _signedHash;
-        timeStampResponse = null;
-        return signedBytes;
-    }
-}
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports System.Drawing
-Imports Syncfusion.Pdf.Parsing
-Imports Syncfusion.Pdf.Security
-Imports System.Security.Cryptography
-
-'Load an existing PDF document.
-Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument("PDF_Succinctly.pdf")
-
-'Creates a digital signature.
-Dim signature As PdfSignature = New PdfSignature(loadedDocument, loadedDocument.Pages(0), Nothing, "Signature")
-'Sets the signature information.
-signature.Bounds = New RectangleF(New PointF(0, 0), New SizeF(100, 30))
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA1
-
-'Create an external signer.
-Dim externalSignature As IPdfExternalSigner = New SignEmpty("SHA1")
-'Add public certificates.
-Dim certificates As System.Collections.Generic.List(Of X509Certificate2) = New System.Collections.Generic.List(Of X509Certificate2)
-certificates.Add(New X509Certificate2(Convert.FromBase64String(PublicCert)))
-signature.AddExternalSigner(externalSignature, certificates, Nothing)
-
-'Save the document.
-loadedDocument.Save("EmptySignature.pdf")
-'Close the document.
-loadedDocument.Close(True)
-
-Private Sub DeferredSign()
-    Dim externalSigner As IPdfExternalSigner = New ExternalSigner("SHA1", signedHash)
-    Dim publicCertificates As System.Collections.Generic.List(Of X509Certificate2) = New System.Collections.Generic.List(Of X509Certificate2)()
-    publicCertificates.Add(New X509Certificate2(Convert.FromBase64String(PublicCert)))
-    Dim outputFileStream As FileStream = New FileStream("DeferredSign.pdf", FileMode.Create, FileAccess.ReadWrite)
-    Dim inputFileStream As FileStream = New FileStream("EmptySignature.pdf", FileMode.Open, FileAccess.Read)
-    Dim pdfPassword As String = String.Empty
-    PdfSignature.ReplaceEmptySignature(inputFileStream, pdfPassword, outputFileStream, "Signature", externalSigner, publicCertificates)
-End Sub
-
-''' <summary>
-''' Represents to sign an empty signature. 
-''' </summary>
-Class SignEmpty
-    Implements IPdfExternalSigner
-
-    Private _hashAlgorithm As String
-
-    Public ReadOnly Property HashAlgorithm As String Implements IPdfExternalSigner.HashAlgorithm
-        Get
-            Return Me._hashAlgorithm
-        End Get
-    End Property
-
-    Public Sub New(ByVal hashAlgorithm As String)
-        MyBase.New
-        Me._hashAlgorithm = hashAlgorithm
-    End Sub
-
-    Private Function IPdfExternalSigner_Sign(message() As Byte, ByRef timeStampResponse() As Byte) As Byte() Implements IPdfExternalSigner.Sign
-        'Send document hash for signing using the external services.
-        Me.SignDocumentHash(message)
-        'Set a null value to create an empty signed document.
-        Dim signedBytes() As Byte = Nothing
-        timeStampResponse = Nothing
-        Return signedBytes
-    End Function
-
-    Private Sub SignDocumentHash(ByVal documentHash As Byte())
-    Dim digitalID As X509Certificate2 = New X509Certificate2(New X509Certificate2("PDF.pfx", "password123"))
-
-    If TypeOf digitalID.PrivateKey Is System.Security.Cryptography.RSACryptoServiceProvider Then
-        Dim rsa As System.Security.Cryptography.RSACryptoServiceProvider = CType(digitalID.PrivateKey, System.Security.Cryptography.RSACryptoServiceProvider)
-        SignedHash = rsa.SignData(documentHash, HashAlgorithm)
-    ElseIf TypeOf digitalID.PrivateKey Is RSACng Then
-        Dim rsa As RSACng = CType(digitalID.PrivateKey, RSACng)
-        SignedHash = rsa.SignData(documentHash, System.Security.Cryptography.HashAlgorithmName.SHA1, RSASignaturePadding.Pkcs1)
-    End If
-    End Sub
-End Class
-
-''' <summary>
-''' Represents to replace the empty signature.
-''' </summary>
-Class ExternalSigner
-    Implements IPdfExternalSigner
-    Private _hashAlgorithm As String
-    Private _signedHash() As Byte
-
-    Public ReadOnly Property HashAlgorithm As String Implements IPdfExternalSigner.HashAlgorithm
-        Get
-            Return Me._hashAlgorithm
-        End Get
-    End Property
-
-    Public Sub New(ByVal hashAlgorithm As String, ByVal hash() As Byte)
-        MyBase.New
-        Me._hashAlgorithm = hashAlgorithm
-        Me._signedHash = hash
-    End Sub
-
-    Private Function IPdfExternalSigner_Sign(message() As Byte, ByRef timeStampResponse() As Byte) As Byte() Implements IPdfExternalSigner.Sign
-        'Set the signed hash message to replace an empty signature.
-        Dim signedBytes() As Byte = Me._signedHash
-        timeStampResponse = Nothing
-        Return signedBytes
-    End Function
-End Class
-
-{% endhighlight %}
-
-{% endtabs %}
-
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Deferred-signing-in-PDF-document/).
-
-## Adding the estimated size of the signature
-
-The following code sample shows how to add the estimated size of the signature in a PDF document using the [EstimatedSignatureSize](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_EstimatedSignatureSize) property.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Adding-the-estimated-size-of-the-signature/.NET/Adding-the-estimated-size-of-the-signature/Program.cs" %}
-
-using Syncfusion.Drawing;
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Security;
-
-//Creating a new PDF Document. 
-PdfDocument document = new PdfDocument();
-//Adding a new page to the PDF document.
-PdfPageBase page = document.Pages.Add();
-
-//Creates a certificate instance from the PFX file with a private key.
-FileStream certificateStream = new FileStream("PDF.pfx", FileMode.Open, FileAccess.Read);
-PdfCertificate pdfCert = new PdfCertificate(certificateStream, "password123"); 
-//Add a new signature to the PDF page.
-PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
-signature.Bounds = new Rectangle(10, 20, 400, 200);
-//Sets the estimated size of the signature.
-signature.EstimatedSignatureSize = 20000;
-
-//Save the document
-document.Save("Output.pdf");
-//Close the document.
-document.Close(true);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System.Drawing;
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Security;
-
-//Creating a new PDF Document. 
-PdfDocument document = new PdfDocument();
-//Adding a new page to the PDF document. 
-PdfPageBase page = document.Pages.Add();
-
-//Create a PDF certificate.
-PdfCertificate pdfCert = new PdfCertificate(@"PDF.pfx", "password123");
-//Add a new signature to the PDF page.
-PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
-signature.Bounds = new Rectangle(10, 20, 400, 200);
-//Sets the estimated size of the signature.
-signature.EstimatedSignatureSize = 20000;
-
-//Save the PDF document.
-document.Save("Output.pdf");
-//Close the PDF document.
-document.Close(true);
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
- 
-Imports System.Drawing
-Imports Syncfusion.Pdf.Parsing
-Imports Syncfusion.Pdf.Security
-
-'Creating a new PDF Document. 
-Dim document As PdfDocument =  New PdfDocument()  
-'Adding a new page to the PDF document. 
-Dim page As PdfPageBase =  document.Pages.Add() 
- 
-'Create a PDF certificate.
-Dim pdfCert As PdfCertificate =  New PdfCertificate("PDF.pfx","password123") 
-'Add a new signature to the PDF page.
-Dim signature As PdfSignature =  New PdfSignature(document,page,pdfCert,"Signature") 
-signature.Bounds = New Rectangle(10, 20, 400, 200)
-'Sets the estimated size of the signature.
-signature.EstimatedSignatureSize = 20000
- 
-'Save the PDF document.
-document.Save("Output.pdf")
-'Close the PDF document.
-document.Close(True)
-
-{% endhighlight %}
-
-{% endtabs %}
-
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Adding-the-estimated-size-of-the-signature/).
-
-## Deferred signing without PKCS7 encoding
-
-The following code sample shows deferred signing in a PDF document without PKCS7 encoding from an external signature using the [IPdfExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.IPdfExternalSigner.html) class and the [AddExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_AddExternalSigner_Syncfusion_Pdf_Security_IPdfExternalSigner_System_Collections_Generic_List_System_Security_Cryptography_X509Certificates_X509Certificate2__System_Byte___) method.
-
-Steps for deferred signing: 
-1.	Create a PDF document with an empty signature.
-2.	Users will sign the document hash using the external services.
-3.	Replace the empty signature with a PKCS7 encoded signed hash from the external services using [ReplaceEmptySignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_ReplaceEmptySignature_System_IO_Stream_System_String_System_IO_Stream_System_String_Syncfusion_Pdf_Security_IPdfExternalSigner_System_Collections_Generic_List_System_Security_Cryptography_X509Certificates_X509Certificate2__System_Boolean_s) method. 
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-
-using Syncfusion.Drawing;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-using System.Security.Cryptography.X509Certificates;
-
-//Load an existing PDF document.
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("PDF_Succinctly.pdf");
-
-//Creates a digital signature.
-PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], null, "Signature");
-//Sets the signature information.
-signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 30));
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA1;
-
-//Create an external signer.
-IPdfExternalSigner externalSignature = new SignEmpty("SHA1");
-//Add public certificates.
-System.Collections.Generic.List<X509Certificate2> certificates = new System.Collections.Generic.List<X509Certificate2>();
-signature.AddExternalSigner(externalSignature, certificates, null);
-
-//Save a document.
-loadedDocument.Save("EmptySignature.pdf");
-//Close a document.
-loadedDocument.Close(true);
-
-//Create an external signer with a signed hash message.
-IPdfExternalSigner externalSigner = new ExternalSigner("SHA1");
-//Add public certificates.
-System.Collections.Generic.List<X509Certificate2> publicCertificates = new System.Collections.Generic.List<X509Certificate2>();
-publicCertificates.Add(new X509Certificate2(Convert.FromBase64String(PublicCert)));
-
-//Create an output file stream.
-MemoryStream outputFileStream = new MemoryStream();
-//Get the stream from a document.
-FileStream inputFileStream = new FileStream("EmptySignature.pdf", FileMode.Open, FileAccess.Read);
-string pdfPassword = string.Empty;
-//Deferred signing without PKCS7 encoding.
-PdfSignature.ReplaceEmptySignature(inputFileStream, pdfPassword, outputFileStream, signatureName, externalSigner, publicCertificates, false);
-
-/// <summary>
-/// Represents to create an empty signature.
-/// </summary>
-class SignEmpty : IPdfExternalSigner
-{
-    private string _hashAlgorithm;
-    public string HashAlgorithm
-    {
-        get { return _hashAlgorithm; }
-    }
-
-    public SignEmpty(string hashAlgorithm)
-    {
-        _hashAlgorithm = hashAlgorithm;
-    }
-
-    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
-    {
-        //Set a null value to create an empty signed document.
-        byte[] signedBytes = null;
-        timeStampResponse = null;
-        return signedBytes;
-    }
-}
-
-/// <summary>
-/// Represents to replace an empty signature from an external signer.
-/// </summary>
-class ExternalSigner : IPdfExternalSigner
-{
-    private string _hashAlgorithm;
-    public string HashAlgorithm
-    {
-        get { return _hashAlgorithm; }
-    }
-
-    public ExternalSigner(string hashAlgorithm)
-    {
-        _hashAlgorithm = hashAlgorithm;
-    }
-
-    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
-    {
-        //Set the signed encoded PKCS7 hash message to replace an empty signature.
-        byte[] signedBytes = EncodedPKCS7Hash;
-        timeStampResponse = null;
-        return signedBytes;
-    }
-}
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System.Drawing;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-using System.Security.Cryptography.X509Certificates;
-
-//Load an existing PDF document.
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("PDF_Succinctly.pdf");
-
-//Creates a digital signature.
-PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], null, "Signature");
-//Sets the signature information.
-signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 30));
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA1;
-
-//Create an external signer.
-IPdfExternalSigner externalSignature = new SignEmpty("SHA1");
-//Add public certificates.
-System.Collections.Generic.List<X509Certificate2> certificates = new System.Collections.Generic.List<X509Certificate2>();
-signature.AddExternalSigner(externalSignature, certificates, null);
-
-//Save a document.
-loadedDocument.Save("EmptySignature.pdf");
-//Close a document.
-loadedDocument.Close(true);
-
-//Create an external signer with a signed hash message.
-IPdfExternalSigner externalSigner = new ExternalSigner("SHA1");
-//Add public certificates.
-System.Collections.Generic.List<X509Certificate2> publicCertificates = new System.Collections.Generic.List<X509Certificate2>();
-publicCertificates.Add(new X509Certificate2(Convert.FromBase64String(PublicCert)));
-
-//Create an output file stream.
-MemoryStream outputFileStream = new MemoryStream();
-//Get the stream from a document.
-FileStream inputFileStream = new FileStream("EmptySignature.pdf", FileMode.Open, FileAccess.Read);
-string pdfPassword = string.Empty;
-//Deferred signing without PKCS7 encoding.
-PdfSignature.ReplaceEmptySignature(inputFileStream, pdfPassword, outputFileStream, signatureName, externalSigner, publicCertificates, false);
-
-/// <summary>
-/// Represents to create an empty signature.
-/// </summary>
-class SignEmpty : IPdfExternalSigner
-{
-    private string _hashAlgorithm;
-    public string HashAlgorithm
-    {
-        get { return _hashAlgorithm; }
-    }
-
-    public SignEmpty(string hashAlgorithm)
-    {
-        _hashAlgorithm = hashAlgorithm;
-    }
-
-    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
-    {
-        //Set a null value to create an empty signed document.
-        byte[] signedBytes = null;
-        timeStampResponse = null;
-        return signedBytes;
-    }
-}
-
-/// <summary>
-/// Represents to replace an empty signature from an external signer.
-/// </summary>
-class ExternalSigner : IPdfExternalSigner
-{
-    private string _hashAlgorithm;
-    public string HashAlgorithm
-    {
-        get { return _hashAlgorithm; }
-    }
-
-    public ExternalSigner(string hashAlgorithm)
-    {
-        _hashAlgorithm = hashAlgorithm;
-    }
-
-    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
-    {
-        //Set the signed encoded PKCS7 hash message to replace an empty signature.
-        byte[] signedBytes = EncodedPKCS7Hash;
-        timeStampResponse = null;
-        return signedBytes;
-    }
-}
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports System.Drawing
-Imports Syncfusion.Pdf.Parsing
-Imports Syncfusion.Pdf.Security
-Imports System.Security.Cryptography.X509Certificates
-
-'Load an existing PDF document.
-Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument("PDF_Succinctly.pdf")
-
-'Creates a digital signature.
-Dim signature As PdfSignature = New PdfSignature(loadedDocument, loadedDocument.Pages(0), Nothing, "Signature")
-'Sets the signature information.
-signature.Bounds = New RectangleF(New PointF(0, 0), New SizeF(100, 30))
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA1
-
-'Create an external signer.
-Dim externalSignature As IPdfExternalSigner = New SignEmpty("SHA1")
-'Add public certificates.
-Dim certificates As System.Collections.Generic.List(Of X509Certificate2) = New System.Collections.Generic.List(Of X509Certificate2)
-signature.AddExternalSigner(externalSignature, certificates, Nothing)
-
-'Save the document.
-loadedDocument.Save("EmptySignature.pdf")
-'Close the document.
-loadedDocument.Close(True)
-
-'Create an external signer with a signed hash message.
-Dim externalSigner As IPdfExternalSigner = New ExternalSigner("SHA1")
-'Add public certificates.
-Dim publicCertificates As System.Collections.Generic.List(Of X509Certificate2) = New System.Collections.Generic.List(Of X509Certificate2)
-publicCertificates.Add(New X509Certificate2(Convert.FromBase64String(PublicCert)))
-
-'Create an output file stream.
-Dim outputFileStream As MemoryStream = New MemoryStream
-'Get the stream from the document.
-Dim documentStream As FileStream = New FileStream("EmptySignature.pdf ", FileMode.Open, FileAccess.Read)
-Dim pdfPassword As String = String.Empty
-'Deferred signing without PKCS7 encoding 
-PdfSignature.ReplaceEmptySignature(documentStream, pdfPassword, outputFileStream, "Signature", externalSigner, publicCertificates, False)
-
-''' <summary>
-''' Represents to create an empty signature.
-''' </summary>
-Class SignEmpty
-    Implements IPdfExternalSigner
-    Private _hashAlgorithm As String
-
-    Public ReadOnly Property HashAlgorithm As String Implements IPdfExternalSigner.HashAlgorithm
-        Get
-            Return Me._hashAlgorithm
-        End Get
-    End Property
-
-    Public Sub New(ByVal hashAlgorithm As String)
-        MyBase.New
-        Me._hashAlgorithm = hashAlgorithm
-    End Sub
-
-    Private Function IPdfExternalSigner_Sign(message() As Byte, ByRef timeStampResponse() As Byte) As Byte() Implements IPdfExternalSigner.Sign
-        'Set a null value to create an empty signed document.
-        Dim signedBytes() As Byte = Nothing
-        timeStampResponse = Nothing
-        Return signedBytes
-    End Function
-End Class
-
-''' <summary>
-''' Represents to replace the empty signature.
-''' </summary>
-Class ExternalSigner
-    Implements IPdfExternalSigner
-    Private _hashAlgorithm As String
-    Public ReadOnly Property HashAlgorithm As String Implements IPdfExternalSigner.HashAlgorithm
-        Get
-            Return Me._hashAlgorithm
-        End Get
-    End Property
-
-    Public Sub New(ByVal hashAlgorithm As String)
-        MyBase.New
-        Me._hashAlgorithm = hashAlgorithm
-    End Sub
-
-    Private Function IPdfExternalSigner_Sign(message() As Byte, ByRef timeStampResponse() As Byte) As Byte() Implements IPdfExternalSigner.Sign
-        'Set the signed encoded PKCS7 hash message to replace an empty signature.
-        Dim signedBytes() As Byte = EncodedPKCS7Hash
-        timeStampResponse = Nothing
-        Return signedBytes
-    End Function
-End Class
-
-{% endhighlight %}
-
-{% endtabs %}
-
-## Drawing text/image in the signature appearance
-
-The following code example illustrates how to draw text/images in a digital signature appearance using the [Appearance](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_Appearance) property and the [DrawImage](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Graphics.PdfGraphics.html#Syncfusion_Pdf_Graphics_PdfGraphics_DrawImage_Syncfusion_Pdf_Graphics_PdfImage_System_Drawing_PointF_) method.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Draw-text-or-images-in-the-signature-appearance/.NET/Draw-text-or-images-in-the-signature-appearance/Program.cs" %}
-
-using Syncfusion.Drawing;
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Graphics;
-using Syncfusion.Pdf.Security;
-
-//Creates a new PDF document.
-PdfDocument document = new PdfDocument();
-//Adds a new page.
-PdfPageBase page = document.Pages.Add();
-//Create PDF graphics for the page.
-PdfGraphics graphics = page.Graphics;
-
-//Creates a certificate instance from PFX file with private key.
-PdfCertificate pdfCert = new PdfCertificate(@"PDF.pfx", "password123");
-//Creates a digital signature.
-PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
-//Sets an image for signature field.
-PdfBitmap signatureImage = new PdfBitmap(@"signature.png");
-//Sets signature information.
-signature.Bounds = new RectangleF(0,0,200,100);
-signature.SignedName = "Syncfusion";
-signature.ContactInfo = "johndoe@owned.us";
-signature.LocationInfo = "Honolulu, Hawaii";
-signature.Reason = "I am author of this document.";
-//Create appearance for the digital siganture.
-signature.Appearance.Normal.Graphics.DrawImage(signatureImage, signature.Bounds);
-
-//Save the document.
-document.Save("DigitalSignature.pdf");
-//Close the document.
-document.Close(true);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System.Drawing;
-using Syncfusion.Pdf;
-using Syncfusion.Pdf.Graphics;
-using Syncfusion.Pdf.Security;
-
-//Creates a new PDF document.
-PdfDocument document = new PdfDocument();
-//Adds a new page.
-PdfPageBase page = document.Pages.Add();
-//Create PDF graphics for the page.
-PdfGraphics graphics = page.Graphics;
-
-//Creates a certificate instance from PFX file with private key.
-PdfCertificate pdfCert = new PdfCertificate(@"PDF.pfx", "password123");
-//Creates a digital signature.
-PdfSignature signature = new PdfSignature(document, page, pdfCert, "Signature");
-//Sets an image for signature field.
-PdfBitmap signatureImage = new PdfBitmap(@"signature.png");
-//Sets signature information.
-signature.Bounds = new RectangleF(0,0,200,100);
-signature.SignedName = "Syncfusion";
-signature.ContactInfo = "johndoe@owned.us";
-signature.LocationInfo = "Honolulu, Hawaii";
-signature.Reason = "I am author of this document.";
-//Create appearance for the digital siganture.
-signature.Appearance.Normal.Graphics.DrawImage(signatureImage, signature.Bounds);
-
-//Save the document.
-document.Save("DigitalSignature.pdf");
-//Close the document.
-document.Close(true);
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports System.Drawing
-Imports Syncfusion.Pdf
-Imports Syncfusion.Pdf.Graphics
-Imports Syncfusion.Pdf.Security
-
-'Create a new PDF document.
-Dim document As New PdfDocument()
-'Add a new page.
-Dim page As PdfPageBase = document.Pages.Add()
-'Create PDF graphics for the page.
-Dim graphics As PdfGraphics = page.Graphics
-
-'Create a certificate instance from a PFX file with a private key.
-Dim pdfCert As New PdfCertificate("PDF.pfx", "password123")
-'Create a digital signature.
-Dim signature As New PdfSignature(document, page, pdfCert, "Signature")
-'Set an image for signature field.
-Dim signatureImage As New PdfBitmap("signature.jpg")
-'Set the signature information.
-signature.Bounds = New RectangleF(New PointF(0, 0), signatureImage.PhysicalDimension)
-signature.SignedName = "Syncfusion"
-signature.ContactInfo = "johndoe@owned.us"
-signature.LocationInfo = "Honolulu, Hawaii"
-signature.Reason = "I am author of this document."
-'Create appearance for the digital signature.
-signature.Appearance.Normal.Graphics.DrawImage(signatureImage, signature.Bounds)
-
-'Save and close the document.
-document.Save("Output.pdf")
-document.Close(True)
-
-{% endhighlight %}
-
-{% endtabs %}
-
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Draw-text-or-images-in-the-signature-appearance/).
-
-## Long Term Validation (LTV) information
-
-Added support for LTV validation and retrieving CRL and OCSP embedded details from the digital signature using the [LtvVerificationInfo](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureValidationResult.html#Syncfusion_Pdf_Security_PdfSignatureValidationResult_LtvVerificationInfo) class.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Get-LTV-information/.NET/Get-LTV-information/Program.cs" %}
-
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-
-//Load the PDF document
-PdfLoadedDocument document = new PdfLoadedDocument("Input.pdf");
-
-// Gets the signature field
-PdfLoadedSignatureField signatureField = document.Form.Fields[0] as PdfLoadedSignatureField;
-
-// Validates signature and get validation result
-PdfSignatureValidationResult result = signatureField.ValidateSignature();
-
-// Gets the LTV verification Information.
-LtvVerificationInfo ltvVerificationInfo = result.LtvVerificationInfo;
-
-// Checks whether the signature document LTV is enabled.
-bool isLtvEnabled = ltvVerificationInfo.IsLtvEnabled;
-
-// Checks whether the signature document has CRL embedded.
-bool isCrlEmbedded = ltvVerificationInfo.IsCrlEmbedded;
-
-// Checks whether the signature document has OCSP embedded.
-bool isOcspEmbedded = ltvVerificationInfo.IsOcspEmbedded;
-
-Console.WriteLine("LTV enabled: " + isLtvEnabled);
-Console.WriteLine("CRL embedded: " + isCrlEmbedded);
-Console.WriteLine("OCSP embedded: " + isOcspEmbedded);
-
-// Closes the document
-document.Close(true);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-
-//Load the PDF document
-PdfLoadedDocument document = new PdfLoadedDocument("Input.pdf");
-
-// Gets the signature field
-PdfLoadedSignatureField signatureField = document.Form.Fields[0] as PdfLoadedSignatureField;
-
-// Validates signature and get validation result
-PdfSignatureValidationResult result = signatureField.ValidateSignature();
-
-// Gets the LTV verification Information.
-LtvVerificationInfo ltvVerificationInfo = result.LtvVerificationInfo;
-
-// Checks whether the signature document LTV is enabled.
-bool isLtvEnabled = ltvVerificationInfo.IsLtvEnabled;
-
-// Checks whether the signature document has CRL embedded.
-bool isCrlEmbedded = ltvVerificationInfo.IsCrlEmbedded;
-
-// Checks whether the signature document has OCSP embedded.
-bool isOcspEmbedded = ltvVerificationInfo.IsOcspEmbedded;
-
-Console.WriteLine("LTV enabled: " + isLtvEnabled);
-Console.WriteLine("CRL embedded: " + isCrlEmbedded);
-Console.WriteLine("OCSP embedded: " + isOcspEmbedded);
-
-// Closes the document
-document.Close(true);
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports Syncfusion.Pdf.Parsing
-Imports Syncfusion.Pdf.Security
-
-' Loads an existing signed PDF document
-Dim document As New PdfLoadedDocument("Input.pdf")
-
-' Gets the signature field
-Dim signatureField As PdfLoadedSignatureField = TryCast(document.Form.Fields(0), PdfLoadedSignatureField)
-
-' Validates signature and get validation result
-Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature()
-
-' Gets the LTV verification Information.
-Dim ltvVerificationInfo As LtvVerificationInfo = result.LtvVerificationInfo
-
-' Checks whether the signature document LTV is enabled.
-Dim isLtvEnabled As Boolean = ltvVerificationInfo.IsLtvEnabled
-
-' Checks whether the signature document has CRL embedded.
-Dim isCrlEmbedded As Boolean = ltvVerificationInfo.IsCrlEmbedded
-
-' Checks whether the signature document has OCSP embedded.
-Dim isOcspEmbedded As Boolean = ltvVerificationInfo.IsOcspEmbedded
-
-Console.WriteLine("LTV enabled: " & isLtvEnabled)
-Console.WriteLine("CRL embedded: " & isCrlEmbedded)
-Console.WriteLine("OCSP embedded: " & isOcspEmbedded)
-
-' Closes the document
-document.Close(True)
-
-{% endhighlight %}
-
-{% endtabs %}
-
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Get-LTV-information/).
+## Understand signature validation results
+
+The [PdfSignatureValidationResult](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureValidationResult.html) class returned by `ValidateSignature` and `ValidateSignatures` exposes the following properties.
+
+| Property | Meaning |
+|---|---|
+| [IsSignatureValid](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureValidationResult.html#Syncfusion_Pdf_Security_PdfSignatureValidationResult_IsSignatureValid) | Overall result: integrity, chain, and revocation checks all passed. |
+| [SignatureStatus](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureValidationResult.html#Syncfusion_Pdf_Security_PdfSignatureValidationResult_SignatureStatus) | Status of the signature. |
+| [IsDocumentModified](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureValidationResult.html#Syncfusion_Pdf_Security_PdfSignatureValidationResult_IsDocumentModified) | The document changed after this signature was applied. |
+| [TimeStampInformation](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureValidationResult.html#Syncfusion_Pdf_Security_PdfSignatureValidationResult_TimeStampInformation) | Timestamp time, policy ID, signer certificate, and validity. `null` when the signature has no timestamp. |
+| [LtvVerificationInfo](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureValidationResult.html#Syncfusion_Pdf_Security_PdfSignatureValidationResult_LtvVerificationInfo) | Whether LTV is enabled and whether OCSP and CRL data are embedded. |
+| `TrustedListResult` | EU trusted-list result. `null` when no trusted-list provider was used. See [Use trusted lists during PDF signature validation](#use-trusted-lists-during-pdf-signature-validation). |
+
+Accept a signature only when `IsSignatureValid` is `true` and `IsDocumentModified` is `false`. When you use trusted lists, also check `TrustedListResult`.
 
 ## Customized revocation validation
 
-Added support to customize revocation validation using the [PdfSignatureValidationOptions](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfSignatureValidationOptions.html) class.
+Customize revocation validation using the [PdfSignatureValidationOptions](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfSignatureValidationOptions.html) class.
 
 {% tabs %}
 
@@ -4711,27 +5035,890 @@ document.Close(True)
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Customized-revocation-validation/).
 
-## Remove existing digital signatures from a PDF document
+## External OCSP and CRL data for PDF signature validation
 
-The following code example illustrates how to remove existing digital signatures from a PDF document using the [Remove](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Interactive.PdfFieldCollection.html#Syncfusion_Pdf_Interactive_PdfFieldCollection_Remove_Syncfusion_Pdf_Interactive_PdfField_) method in the [PdfLoadedFormFieldCollection](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedFormFieldCollection.html) class.
+Set `PdfSignatureValidationOptions.OCSPResponseData` and `CRLResponseData` in `Syncfusion.Pdf.Parsing` to supply external revocation evidence. It supplements evidence in the signature and DSS. Both default to null; unusable items are ignored. Supplied data alone does not prove signature validity or complete revocation coverage.
 
 {% tabs %}
 
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Remove_existing_digital_signature_from_PDF/.NET/Remove_existing_digital_signature_from_PDF/Program.cs" %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Syncfusion.Pdf.Interactive;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+options.OCSPResponseData = new List<byte[]>
+{
+    File.ReadAllBytes("signer_ocsp.der")
+};
+options.CRLResponseData = new List<byte[]>
+{
+    File.ReadAllBytes("issuer_crl.der")
+};
+
+using (PdfLoadedDocument document = new PdfLoadedDocument("signed_document.pdf"))
+{
+    PdfLoadedSignatureField signatureField =
+        document.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+    if (signatureField != null)
+    {
+        PdfSignatureValidationResult result = signatureField.ValidateSignature(options);
+        Console.WriteLine("Signature valid: " + result.IsSignatureValid);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Syncfusion.Pdf.Interactive;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+options.OCSPResponseData = new List<byte[]>
+{
+    File.ReadAllBytes("signer_ocsp.der")
+};
+options.CRLResponseData = new List<byte[]>
+{
+    File.ReadAllBytes("issuer_crl.der")
+};
+
+using (PdfLoadedDocument document = new PdfLoadedDocument("signed_document.pdf"))
+{
+    PdfLoadedSignatureField signatureField =
+        document.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+    if (signatureField != null)
+    {
+        PdfSignatureValidationResult result = signatureField.ValidateSignature(options);
+        Console.WriteLine("Signature valid: " + result.IsSignatureValid);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.Collections.Generic
+Imports System.IO
+Imports Syncfusion.Pdf.Interactive
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+
+Dim options As New PdfSignatureValidationOptions()
+options.OCSPResponseData = New List(Of Byte()) From {
+    File.ReadAllBytes("signer_ocsp.der")
+}
+options.CRLResponseData = New List(Of Byte()) From {
+    File.ReadAllBytes("issuer_crl.der")
+}
+
+Using document As New PdfLoadedDocument("signed_document.pdf")
+    Dim signatureField As PdfLoadedSignatureField =
+        TryCast(document.Form.Fields("Signature1"), PdfLoadedSignatureField)
+    If signatureField IsNot Nothing Then
+        Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature(options)
+        Console.WriteLine("Signature valid: " & result.IsSignatureValid.ToString())
+    End If
+End Using
+
+{% endhighlight %}
+
+{% endtabs %}
+
+
+## Long Term Validation (LTV) information
+
+Check LTV status and retrieve the embedded CRL and OCSP details of a digital signature using the [LtvVerificationInfo](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureValidationResult.html#Syncfusion_Pdf_Security_PdfSignatureValidationResult_LtvVerificationInfo) class.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Get-LTV-information/.NET/Get-LTV-information/Program.cs" %}
+
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+//Load the PDF document
+PdfLoadedDocument document = new PdfLoadedDocument("Input.pdf");
+
+// Gets the signature field
+PdfLoadedSignatureField signatureField = document.Form.Fields[0] as PdfLoadedSignatureField;
+
+// Validates signature and get validation result
+PdfSignatureValidationResult result = signatureField.ValidateSignature();
+
+// Gets the LTV verification Information.
+LtvVerificationInfo ltvVerificationInfo = result.LtvVerificationInfo;
+
+// Checks whether the signature document LTV is enabled.
+bool isLtvEnabled = ltvVerificationInfo.IsLtvEnabled;
+
+// Checks whether the signature document has CRL embedded.
+bool isCrlEmbedded = ltvVerificationInfo.IsCrlEmbedded;
+
+// Checks whether the signature document has OCSP embedded.
+bool isOcspEmbedded = ltvVerificationInfo.IsOcspEmbedded;
+
+Console.WriteLine("LTV enabled: " + isLtvEnabled);
+Console.WriteLine("CRL embedded: " + isCrlEmbedded);
+Console.WriteLine("OCSP embedded: " + isOcspEmbedded);
+
+// Closes the document
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+//Load the PDF document
+PdfLoadedDocument document = new PdfLoadedDocument("Input.pdf");
+
+// Gets the signature field
+PdfLoadedSignatureField signatureField = document.Form.Fields[0] as PdfLoadedSignatureField;
+
+// Validates signature and get validation result
+PdfSignatureValidationResult result = signatureField.ValidateSignature();
+
+// Gets the LTV verification Information.
+LtvVerificationInfo ltvVerificationInfo = result.LtvVerificationInfo;
+
+// Checks whether the signature document LTV is enabled.
+bool isLtvEnabled = ltvVerificationInfo.IsLtvEnabled;
+
+// Checks whether the signature document has CRL embedded.
+bool isCrlEmbedded = ltvVerificationInfo.IsCrlEmbedded;
+
+// Checks whether the signature document has OCSP embedded.
+bool isOcspEmbedded = ltvVerificationInfo.IsOcspEmbedded;
+
+Console.WriteLine("LTV enabled: " + isLtvEnabled);
+Console.WriteLine("CRL embedded: " + isCrlEmbedded);
+Console.WriteLine("OCSP embedded: " + isOcspEmbedded);
+
+// Closes the document
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+
+' Loads an existing signed PDF document
+Dim document As New PdfLoadedDocument("Input.pdf")
+
+' Gets the signature field
+Dim signatureField As PdfLoadedSignatureField = TryCast(document.Form.Fields(0), PdfLoadedSignatureField)
+
+' Validates signature and get validation result
+Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature()
+
+' Gets the LTV verification Information.
+Dim ltvVerificationInfo As LtvVerificationInfo = result.LtvVerificationInfo
+
+' Checks whether the signature document LTV is enabled.
+Dim isLtvEnabled As Boolean = ltvVerificationInfo.IsLtvEnabled
+
+' Checks whether the signature document has CRL embedded.
+Dim isCrlEmbedded As Boolean = ltvVerificationInfo.IsCrlEmbedded
+
+' Checks whether the signature document has OCSP embedded.
+Dim isOcspEmbedded As Boolean = ltvVerificationInfo.IsOcspEmbedded
+
+Console.WriteLine("LTV enabled: " & isLtvEnabled)
+Console.WriteLine("CRL embedded: " & isCrlEmbedded)
+Console.WriteLine("OCSP embedded: " & isOcspEmbedded)
+
+' Closes the document
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Get-LTV-information/).
+
+## Validate certificates using the EU List of Trusted Lists (LOTL)
+
+`PdfTrustedListProvider` in `Syncfusion.Pdf.Security` authenticates the EU LOTL and referenced national lists to evaluate certificate trust under eIDAS. Accepting a PDF signature also requires revocation and signature integrity checks.
+
+### Load trusted lists and validate a certificate
+
+Configure a writable cache in `PdfTrustedListSettings`, create the provider, and call `Load()`. Check the load result, then call `ValidateCertificate` with the certificate and validation options.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Security;
+
+// 1. Initialize and load EU List of Trusted Lists
+PdfTrustedListSettings settings = new PdfTrustedListSettings();
+settings.CacheDirectory = @"C:\AppData\LOTLCache";
+settings.CacheValidity = TimeSpan.FromDays(7);
+settings.IncludedCountries.Add("DE"); // Germany
+settings.IncludedCountries.Add("FR"); // France
+
+PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
+provider.Load();
+PdfTrustedListLoadResult loadResult = provider.LoadResult;
+
+if (loadResult.Status == PdfTrustedListStatus.Valid || loadResult.Status == PdfTrustedListStatus.PartiallyValid)
+{
+    // 2. Validate signer certificate against qualified trust services
+    X509Certificate2 cert = new X509Certificate2("eidas_signer.cer");
+    PdfTrustedCertificateValidationOptions valOptions = new PdfTrustedCertificateValidationOptions();
+    valOptions.Usage = PdfTrustedCertificateUsage.Signature;
+
+    PdfTrustedListValidationResult valResult = provider.ValidateCertificate(cert, valOptions);
+
+    Console.WriteLine($"EU Trust Status: {valResult.IsTrusted}, Qualified: {valResult.IsQualified}");
+    if (valResult.TrustedService != null)
+    {
+        Console.WriteLine($"TSP Name: {valResult.TrustedService.ServiceProviderName}");
+        Console.WriteLine($"Service Name: {valResult.TrustedService.ServiceName}");
+        Console.WriteLine($"Service Type: {valResult.TrustedService.ServiceType}");
+        Console.WriteLine($"Status: {valResult.TrustedService.ServiceStatus}");
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Security;
+
+// 1. Initialize and load EU List of Trusted Lists
+PdfTrustedListSettings settings = new PdfTrustedListSettings();
+settings.CacheDirectory = @"C:\AppData\LOTLCache";
+settings.CacheValidity = TimeSpan.FromDays(7);
+settings.IncludedCountries.Add("DE"); // Germany
+settings.IncludedCountries.Add("FR"); // France
+
+PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
+provider.Load();
+PdfTrustedListLoadResult loadResult = provider.LoadResult;
+
+if (loadResult.Status == PdfTrustedListStatus.Valid || loadResult.Status == PdfTrustedListStatus.PartiallyValid)
+{
+    // 2. Validate signer certificate against qualified trust services
+    X509Certificate2 cert = new X509Certificate2("eidas_signer.cer");
+    PdfTrustedCertificateValidationOptions valOptions = new PdfTrustedCertificateValidationOptions();
+    valOptions.Usage = PdfTrustedCertificateUsage.Signature;
+
+    PdfTrustedListValidationResult valResult = provider.ValidateCertificate(cert, valOptions);
+
+    Console.WriteLine($"EU Trust Status: {valResult.IsTrusted}, Qualified: {valResult.IsQualified}");
+    if (valResult.TrustedService != null)
+    {
+        Console.WriteLine($"TSP Name: {valResult.TrustedService.ServiceProviderName}");
+        Console.WriteLine($"Service Name: {valResult.TrustedService.ServiceName}");
+        Console.WriteLine($"Service Type: {valResult.TrustedService.ServiceType}");
+        Console.WriteLine($"Status: {valResult.TrustedService.ServiceStatus}");
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.Security.Cryptography.X509Certificates
+Imports Syncfusion.Pdf.Security
+
+Dim settings As New PdfTrustedListSettings()
+settings.CacheDirectory = "C:\AppData\LOTLCache"
+settings.CacheValidity = TimeSpan.FromDays(7)
+
+settings.IncludedCountries.Add("DE") ' Germany
+settings.IncludedCountries.Add("FR") ' France
+
+Dim provider As New PdfTrustedListProvider(settings)
+provider.Load()
+
+Dim loadResult As PdfTrustedListLoadResult = provider.LoadResult
+
+If loadResult.Status = PdfTrustedListStatus.Valid OrElse
+   loadResult.Status = PdfTrustedListStatus.PartiallyValid Then
+
+    ' 2. Validate signer certificate against qualified trust services
+    Dim cert As New X509Certificate2("eidas_signer.cer")
+
+    Dim valOptions As New PdfTrustedCertificateValidationOptions()
+    valOptions.Usage = PdfTrustedCertificateUsage.Signature
+
+    Dim valResult As PdfTrustedListValidationResult =
+        provider.ValidateCertificate(cert, valOptions)
+
+    Console.WriteLine($"EU Trust Status: {valResult.IsTrusted}, Qualified: {valResult.IsQualified}")
+
+    If valResult.TrustedService IsNot Nothing Then
+        Console.WriteLine($"TSP Name: {valResult.TrustedService.ServiceProviderName}")
+        Console.WriteLine($"Service Name: {valResult.TrustedService.ServiceName}")
+        Console.WriteLine($"Service Type: {valResult.TrustedService.ServiceType}")
+        Console.WriteLine($"Status: {valResult.TrustedService.ServiceStatus}")
+    End If
+End If
+
+{% endhighlight %}
+
+{% endtabs %}
+
+N> Successful loading does not mean a certificate is trusted. Inspect `PdfTrustedListValidationResult.IsTrusted`, `IsQualified`, `TrustedService`, `CertificatePath`, `Errors`, and `Warnings`. Certificate trust alone proves neither PDF signature validity nor qualified electronic signature status.
+
+
+### Load trusted lists offline
+
+Set `AllowOnlineFetch` and `AutoRefresh` to `false`, then call `provider.Load(directoryPath)` with local LOTL and national list XML files. These files are still authenticated; provision and update them through a trusted process.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.IO;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Security;
+
+PdfTrustedListSettings settings = new PdfTrustedListSettings();
+settings.AllowOnlineFetch = false;
+settings.AutoRefresh = false;
+settings.CountryFailureAction = PdfTrustedListCountryFailureAction.Throw;
+
+PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
+provider.Load(Path.Combine(Environment.CurrentDirectory, "TrustedLists"));
+PdfTrustedListLoadResult loadResult = provider.LoadResult;
+Console.WriteLine("Load status: " + loadResult.Status);
+
+if (loadResult.Status == PdfTrustedListStatus.Valid)
+{
+    using (X509Certificate2 certificate = new X509Certificate2("signer.cer"))
+    {
+        PdfTrustedCertificateValidationOptions options =
+            new PdfTrustedCertificateValidationOptions();
+        options.Usage = PdfTrustedCertificateUsage.Signature;
+        options.ValidationTime = DateTime.UtcNow;
+        // Trusted-list options do not expose revocation controls; use PdfCertificateValidator for offline revocation validation.
+
+        PdfTrustedListValidationResult result =
+            provider.ValidateCertificate(certificate, options);
+        Console.WriteLine($"Certificate trusted: {result.IsTrusted}, Qualified: {result.IsQualified}");
+        foreach (PdfTrustedCertificatePathElement entry in result.CertificatePath)
+        {
+            Console.WriteLine($"{entry.Certificate.Subject}: source={entry.Source}, trust anchor={entry.IsTrustAnchor}");
+        }
+        foreach (PdfSignatureValidationException error in result.Errors)
+        {
+            Console.WriteLine(error.Message);
+        }
+        foreach (string warning in result.Warnings)
+        {
+            Console.WriteLine(warning);
+        }
+    }
+}
+else
+{
+    foreach (string error in loadResult.Errors)
+    {
+        Console.WriteLine(error);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.IO;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Security;
+
+PdfTrustedListSettings settings = new PdfTrustedListSettings();
+settings.AllowOnlineFetch = false;
+settings.AutoRefresh = false;
+settings.CountryFailureAction = PdfTrustedListCountryFailureAction.Throw;
+
+PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
+provider.Load(Path.Combine(Environment.CurrentDirectory, "TrustedLists"));
+PdfTrustedListLoadResult loadResult = provider.LoadResult;
+Console.WriteLine("Load status: " + loadResult.Status);
+
+if (loadResult.Status == PdfTrustedListStatus.Valid)
+{
+    using (X509Certificate2 certificate = new X509Certificate2("signer.cer"))
+    {
+        PdfTrustedCertificateValidationOptions options =
+            new PdfTrustedCertificateValidationOptions();
+        options.Usage = PdfTrustedCertificateUsage.Signature;
+        options.ValidationTime = DateTime.UtcNow;
+        // Trusted-list options do not expose revocation controls; use PdfCertificateValidator for offline revocation validation.
+
+        PdfTrustedListValidationResult result =
+            provider.ValidateCertificate(certificate, options);
+        Console.WriteLine($"Certificate trusted: {result.IsTrusted}, Qualified: {result.IsQualified}");
+        foreach (PdfTrustedCertificatePathElement entry in result.CertificatePath)
+        {
+            Console.WriteLine($"{entry.Certificate.Subject}: source={entry.Source}, trust anchor={entry.IsTrustAnchor}");
+        }
+        foreach (PdfSignatureValidationException error in result.Errors)
+        {
+            Console.WriteLine(error.Message);
+        }
+        foreach (string warning in result.Warnings)
+        {
+            Console.WriteLine(warning);
+        }
+    }
+}
+else
+{
+    foreach (string error in loadResult.Errors)
+    {
+        Console.WriteLine(error);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.IO
+Imports System.Security.Cryptography.X509Certificates
+Imports Syncfusion.Pdf.Security
+
+Dim settings As New PdfTrustedListSettings()
+settings.AllowOnlineFetch = False
+settings.AutoRefresh = False
+settings.CountryFailureAction = PdfTrustedListCountryFailureAction.Throw
+
+Dim provider As New PdfTrustedListProvider(settings)
+provider.Load(Path.Combine(Environment.CurrentDirectory, "TrustedLists"))
+
+Dim loadResult As PdfTrustedListLoadResult = provider.LoadResult
+
+Console.WriteLine("Load status: " & loadResult.Status)
+
+If loadResult.Status = PdfTrustedListStatus.Valid Then
+
+    Using certificate As New X509Certificate2("signer.cer")
+
+        Dim options As New PdfTrustedCertificateValidationOptions()
+        options.Usage = PdfTrustedCertificateUsage.Signature
+        options.ValidationTime = DateTime.UtcNow
+
+        ' Trusted-list options do not expose revocation controls;
+        ' use PdfCertificateValidator for offline revocation validation.
+
+        Dim result As PdfTrustedListValidationResult =
+            provider.ValidateCertificate(certificate, options)
+
+        Console.WriteLine($"Certificate trusted: {result.IsTrusted}, Qualified: {result.IsQualified}")
+
+        For Each entry As PdfTrustedCertificatePathElement In result.CertificatePath
+            Console.WriteLine($"{entry.Certificate.Subject}: source={entry.Source}, trust anchor={entry.IsTrustAnchor}")
+        Next
+
+        For Each [error] As PdfSignatureValidationException In result.Errors
+            Console.WriteLine([error].Message)
+        Next
+
+        For Each warning As String In result.Warnings
+            Console.WriteLine(warning)
+        Next
+
+    End Using
+
+Else
+
+    For Each [error] As String In loadResult.Errors
+        Console.WriteLine([error])
+    Next
+
+End If
+
+{% endhighlight %}
+
+{% endtabs %}
+
+N> This example disables only online list fetching. Trusted-list validation does not check certificate revocation. To check revocation offline, use [Validate using caller-supplied certificates and revocation data](#validate-using-caller-supplied-certificates-and-revocation-data). Inspect `CertificatePath`, `Errors`, and `Warnings` before accepting the result.
+
+
+### Use trusted lists during PDF signature validation
+
+Assign the loaded provider to `PdfSignatureValidationOptions.TrustedListProvider`. Inspect `PdfSignatureValidationResult.TrustedListResult` alongside the overall result; it is `null` when trusted lists were not used.
+
+The following example validates a PDF signature using EU trusted lists and a caller-supplied OCSP response. Replace the PDF path, signature field name, and OCSP response file with your inputs.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.IO;
+using System.Collections.Generic;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+PdfTrustedListProvider trustedLists = new PdfTrustedListProvider();
+trustedLists.Load();
+
+// 2. Configure signature validation options
+PdfSignatureValidationOptions valOptions = new PdfSignatureValidationOptions();
+valOptions.TrustedListProvider = trustedLists;
+// Inject pre-fetched OCSP response for offline or restricted proxy validation
+valOptions.OCSPResponseData = new List<byte[]> { File.ReadAllBytes("signer_ocsp.der") };
+
+using (PdfLoadedDocument doc = new PdfLoadedDocument("signed_document.pdf"))
+{
+    PdfLoadedSignatureField sigField = doc.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+    if (sigField != null)
+    {
+        PdfSignatureValidationResult result = sigField.ValidateSignature(valOptions);
+
+        Console.WriteLine($"Signature Valid: {result.IsSignatureValid}");
+        if (result.TrustedListResult != null)
+        {
+            Console.WriteLine($"eIDAS Qualified Trust Status: {result.TrustedListResult.IsTrusted}, Qualified: {result.TrustedListResult.IsQualified}");
+            if (result.TrustedListResult.TrustedService != null)
+            {
+                Console.WriteLine($"Service: {result.TrustedListResult.TrustedService.ServiceName}");
+            }
+        }
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.IO;
+using System.Collections.Generic;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+PdfTrustedListProvider trustedLists = new PdfTrustedListProvider();
+trustedLists.Load();
+
+// 2. Configure signature validation options
+PdfSignatureValidationOptions valOptions = new PdfSignatureValidationOptions();
+valOptions.TrustedListProvider = trustedLists;
+// Inject pre-fetched OCSP response for offline or restricted proxy validation
+valOptions.OCSPResponseData = new List<byte[]> { File.ReadAllBytes("signer_ocsp.der") };
+
+using (PdfLoadedDocument doc = new PdfLoadedDocument("signed_document.pdf"))
+{
+    PdfLoadedSignatureField sigField = doc.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+    if (sigField != null)
+    {
+        PdfSignatureValidationResult result = sigField.ValidateSignature(valOptions);
+
+        Console.WriteLine($"Signature Valid: {result.IsSignatureValid}");
+        if (result.TrustedListResult != null)
+        {
+            Console.WriteLine($"eIDAS Qualified Trust Status: {result.TrustedListResult.IsTrusted}, Qualified: {result.TrustedListResult.IsQualified}");
+            if (result.TrustedListResult.TrustedService != null)
+            {
+                Console.WriteLine($"Service: {result.TrustedListResult.TrustedService.ServiceName}");
+            }
+        }
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.IO
+Imports System.Collections.Generic
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+
+' 1. Load trusted lists
+Dim trustedLists As New PdfTrustedListProvider()
+trustedLists.Load()
+
+' 2. Configure signature validation options
+Dim valOptions As New PdfSignatureValidationOptions()
+valOptions.TrustedListProvider = trustedLists
+
+' Inject pre-fetched OCSP response for offline or restricted proxy validation
+valOptions.OCSPResponseData = New List(Of Byte()) From {
+    File.ReadAllBytes("signer_ocsp.der")
+}
+
+Using doc As New PdfLoadedDocument("signed_document.pdf")
+
+    Dim sigField As PdfLoadedSignatureField =
+        TryCast(doc.Form.Fields("Signature1"), PdfLoadedSignatureField)
+
+    If sigField IsNot Nothing Then
+
+        Dim result As PdfSignatureValidationResult =
+            sigField.ValidateSignature(valOptions)
+
+        Console.WriteLine($"Signature Valid: {result.IsSignatureValid}")
+
+        If result.TrustedListResult IsNot Nothing Then
+
+            Console.WriteLine(
+                $"eIDAS Qualified Trust Status: {result.TrustedListResult.IsTrusted}, Qualified: {result.TrustedListResult.IsQualified}")
+
+            If result.TrustedListResult.TrustedService IsNot Nothing Then
+                Console.WriteLine(
+                    $"Service: {result.TrustedListResult.TrustedService.ServiceName}")
+            End If
+
+        End If
+
+    End If
+
+End Using
+
+{% endhighlight %}
+
+{% endtabs %}
+
+N> Supplying an OCSP response does not disable network access. This example loads trusted lists using the default online settings. Check the trusted list load result before relying on its trust information.
+
+## Validate a certificate chain
+
+`PdfCertificateValidator` in `Syncfusion.Pdf.Security` validates X.509 chains and revocation without a PDF, following RFC 5280 and RFC 6960.
+
+Configure trusted anchors, intermediates, revocation evidence, and validation policy in `PdfCertificateValidationOptions`. Call `PdfCertificateValidator.Validate`, then inspect the status, chain entries.
+
+### Validate using caller-supplied certificates and revocation data
+
+Replace the sample certificate and revocation files with yours. Revocation files must be binary DER, not PEM or Base64 text.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Security;
+
+using (X509Certificate2 certificate = new X509Certificate2("signer.cer"))
+using (X509Certificate2 intermediate = new X509Certificate2("intermediate.cer"))
+using (X509Certificate2 root = new X509Certificate2("trusted-root.cer"))
+{
+    PdfCertificateValidationOptions options = new PdfCertificateValidationOptions();
+    options.TrustedCertificates = new X509Certificate2Collection { root };
+    options.IntermediateCertificates = new X509Certificate2Collection { intermediate };
+    options.OcspResponses = new List<byte[]>
+{
+    File.ReadAllBytes("signer_ocsp.der")
+};
+    options.Crls = new List<byte[]>
+{
+    File.ReadAllBytes("issuer_crl.der")
+};
+    options.ValidationTime = DateTime.UtcNow;
+    options.AllowOnlineRevocationCheck = false;
+
+    PdfCertificateValidationResult result =
+        new PdfCertificateValidator().Validate(certificate, options);
+    Console.WriteLine("Certificate chain status: " + result.Status);
+
+    foreach (PdfCertificateValidationEntry entry in result.Certificates)
+    {
+        Console.WriteLine(entry.Certificate.Subject + ": " + entry.Status);
+        foreach (PdfCertificateStatusReason reason in entry.Reasons)
+        {
+            Console.WriteLine("Reason: " + reason);
+        }
+        if (entry.RevocationTime.HasValue)
+        {
+            Console.WriteLine("Revoked at (UTC): " + entry.RevocationTime.Value);
+        }
+    }
+
+    foreach (string message in result.Log)
+    {
+        Console.WriteLine(message);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Security;
+
+using (X509Certificate2 certificate = new X509Certificate2("signer.cer"))
+using (X509Certificate2 intermediate = new X509Certificate2("intermediate.cer"))
+using (X509Certificate2 root = new X509Certificate2("trusted-root.cer"))
+{
+    PdfCertificateValidationOptions options = new PdfCertificateValidationOptions();
+    options.TrustedCertificates = new X509Certificate2Collection { root };
+    options.IntermediateCertificates = new X509Certificate2Collection { intermediate };
+    options.OcspResponses = new List<byte[]>
+{
+    File.ReadAllBytes("signer_ocsp.der")
+};
+    options.Crls = new List<byte[]>
+{
+    File.ReadAllBytes("issuer_crl.der")
+};
+    options.ValidationTime = DateTime.UtcNow;
+    options.AllowOnlineRevocationCheck = false;
+
+    PdfCertificateValidationResult result =
+        new PdfCertificateValidator().Validate(certificate, options);
+    Console.WriteLine("Certificate chain status: " + result.Status);
+
+    foreach (PdfCertificateValidationEntry entry in result.Certificates)
+    {
+        Console.WriteLine(entry.Certificate.Subject + ": " + entry.Status);
+        foreach (PdfCertificateStatusReason reason in entry.Reasons)
+        {
+            Console.WriteLine("Reason: " + reason);
+        }
+        if (entry.RevocationTime.HasValue)
+        {
+            Console.WriteLine("Revoked at (UTC): " + entry.RevocationTime.Value);
+        }
+    }
+
+    foreach (string message in result.Log)
+    {
+        Console.WriteLine(message);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.Collections.Generic
+Imports System.IO
+Imports System.Security.Cryptography.X509Certificates
+Imports Syncfusion.Pdf.Security
+
+Using certificate As New X509Certificate2("signer.cer"),
+      intermediate As New X509Certificate2("intermediate.cer"),
+      root As New X509Certificate2("trusted-root.cer")
+
+    Dim options As New PdfCertificateValidationOptions()
+
+    options.TrustedCertificates = New X509Certificate2Collection From {
+        root
+    }
+
+    options.IntermediateCertificates = New X509Certificate2Collection From {
+        intermediate
+    }
+
+    options.OcspResponses = New List(Of Byte()) From {
+        File.ReadAllBytes("signer_ocsp.der")
+    }
+
+    options.Crls = New List(Of Byte()) From {
+        File.ReadAllBytes("issuer_crl.der")
+    }
+
+    options.ValidationTime = DateTime.UtcNow
+    options.AllowOnlineRevocationCheck = False
+
+    Dim result As PdfCertificateValidationResult =
+        New PdfCertificateValidator().Validate(certificate, options)
+
+    Console.WriteLine("Certificate chain status: " & result.Status)
+
+    For Each entry As PdfCertificateValidationEntry In result.Certificates
+
+        Console.WriteLine(entry.Certificate.Subject & ": " & entry.Status)
+
+        For Each reason As PdfCertificateStatusReason In entry.Reasons
+            Console.WriteLine("Reason: " & reason)
+        Next
+
+        If entry.RevocationTime.HasValue Then
+            Console.WriteLine("Revoked at (UTC): " & entry.RevocationTime.Value)
+        End If
+
+    Next
+
+    For Each message As String In result.Log
+        Console.WriteLine(message)
+    Next
+
+End Using
+{% endhighlight %}
+
+{% endtabs %}
+
+N> Add only explicitly trusted anchors to `TrustedCertificates`, never unverified input certificates. `IntermediateCertificates` helps build a path but grants no trust.
+
+## Verify if a signature field is signed
+
+The [IsSigned](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedSignatureField.html#Syncfusion_Pdf_Parsing_PdfLoadedSignatureField_IsSigned) property in the [PdfLoadedSignatureField](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedSignatureField.html) class allows you to determine whether a signature field in a PDF document has been signed.
+
+The following code example demonstrates how to check whether a signature field is signed.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Check-If-PDF-Is-Signed/.NET/Check-If-PDF-Is-Signed/Program.cs" %}
 
 using Syncfusion.Pdf.Parsing;
 
-//Load an existing PDF document.
-PdfLoadedDocument pdfLoadedDocument = new PdfLoadedDocument("Input.pdf");
+// Load the PDF document
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
 
-//Get the signature field from PDF form field collection.
-PdfLoadedSignatureField signatureField = pdfLoadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
-//Remove signature field from form field collection.
-pdfLoadedDocument.Form.Fields.Remove(signatureField);
+// Check if the document contains a form with fields
+if (loadedDocument.Form == null || loadedDocument.Form.Fields.Count == 0)
+{
+    Console.WriteLine("No signature fields found in the document.");
+}
+else
+{
+    // Iterate through all fields in the form
+    foreach (PdfLoadedField field in loadedDocument.Form.Fields)
+    {
+        // Check if the field is a signature field
+        PdfLoadedSignatureField signatureField = field as PdfLoadedSignatureField;
+        if (signatureField != null)
+        {
+            // Determine whether the signature field is signed or not
+            string status = signatureField.IsSigned ? "Signed" : "UnSigned";
 
-//Save and close the PDF document.
-pdfLoadedDocument.Save("RemoveDigital.pdf");
-pdfLoadedDocument.Close(true);
+            // Output the result for each signature field
+            Console.WriteLine("Signature Field " + signatureField.Name + " is: " + status);
+        }
+    }
+}
+
+// Close the document
+loadedDocument.Close(true);
+
 
 {% endhighlight %}
 
@@ -4739,17 +5926,34 @@ pdfLoadedDocument.Close(true);
 
 using Syncfusion.Pdf.Parsing;
 
-//Load an existing PDF document.
-PdfLoadedDocument pdfLoadedDocument = new PdfLoadedDocument("Input.pdf");
+// Load the PDF document
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
 
-//Get the signature field from PDF form field collection.
-PdfLoadedSignatureField signatureField = pdfLoadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
-//Remove signature field from form field collection.
-pdfLoadedDocument.Form.Fields.Remove(signatureField);
+// Check if the document contains a form with fields
+if (loadedDocument.Form == null || loadedDocument.Form.Fields.Count == 0)
+{
+    Console.WriteLine("No signature fields found in the document.");
+}
+else
+{
+    // Iterate through all fields in the form
+    foreach (PdfLoadedField field in loadedDocument.Form.Fields)
+    {
+        // Check if the field is a signature field
+        PdfLoadedSignatureField signatureField = field as PdfLoadedSignatureField;
+        if (signatureField != null)
+        {
+            // Determine whether the signature field is signed or not
+            string status = signatureField.IsSigned ? "Signed" : "UnSigned";
 
-//Save and close the PDF document.
-pdfLoadedDocument.Save("RemoveDigital.pdf");
-pdfLoadedDocument.Close(true);
+            // Output the result for each signature field
+            Console.WriteLine("Signature Field " + signatureField.Name + " is: " + status);
+        }
+    }
+}
+
+// Close the document
+loadedDocument.Close(true);
 
 {% endhighlight %}
 
@@ -4757,51 +5961,77 @@ pdfLoadedDocument.Close(true);
 
 Imports Syncfusion.Pdf.Parsing
 
-'Load an existing PDF document.
-Dim pdfLoadedDocument As PdfLoadedDocument = New PdfLoadedDocument("Input.pdf")
+' Load the PDF document
+Dim loadedDocument As New PdfLoadedDocument("Input.pdf")
 
-'Get the signature field from PDF form field collection.
-Dim signatureField As PdfLoadedSignatureField = TryCast(pdfLoadedDocument.Form.Fields(0), PdfLoadedSignatureField)
-'Remove signature field from form field collection.
-pdfLoadedDocument.Form.Fields.Remove(signatureField)
+' Check if the document contains a form with fields
+If loadedDocument.Form Is Nothing OrElse loadedDocument.Form.Fields.Count = 0 Then
+    Console.WriteLine("No signature fields found in the document.")
+Else
+    ' Iterate through all fields in the form
+    For Each field As PdfLoadedField In loadedDocument.Form.Fields
+        ' Check if the field is a signature field
+        Dim signatureField As PdfLoadedSignatureField = TryCast(field, PdfLoadedSignatureField)
+        If signatureField IsNot Nothing Then
+            ' Determine whether the signature field is signed or not
+            Dim status As String = If(signatureField.IsSigned, "Signed", "UnSigned")
 
-'Save and close the PDF document.
-pdfLoadedDocument.Save("RemoveDigital.pdf")
-pdfLoadedDocument.Close(True)
+            ' Output the result for each signature field
+            Console.WriteLine("Signature Field " & signatureField.Name & " is: " & status)
+        End If
+    Next
+End If
+
+' Close the document
+loadedDocument.Close(True)
 
 {% endhighlight %}
 
 {% endtabs %}
 
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Remove_existing_digital_signature_from_PDF/).
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Check-If-PDF-Is-Signed/.NET).
 
-## Certified signature
+## Retrieve certificate details from an existing signed PDF document
 
-The following code snippet illustrates how to sign a PDF document without showing the digital signature using the [Certificated](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_Certificated) property in the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class.
+The Syncfusion<sup>&reg;</sup> .NET PDF Library supports retrieving the following certificate details from an existing signed PDF document:
+
+* [Signed date](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_SignedDate)
+* Expiry date
+* [Signed name](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_SignedName)
+* [Subject name](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html#Syncfusion_Pdf_Security_PdfCertificate_SubjectName)
+* [Issuer name](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html#Syncfusion_Pdf_Security_PdfCertificate_IssuerName)
+* Certificate distinguished names (country, state, street, email, organization, organization unit, locality, and more).
+* Hash algorithm and cryptographic standard of the signature (see [Retrieve digital signature information](#retrieve-digital-signature-information-from-an-existing-pdf-document)).
+
+You can retrieve the certificate details from an existing signed PDF document using the [ValidFrom](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html#Syncfusion_Pdf_Security_PdfCertificate_ValidFrom) and [ValidTo](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html#Syncfusion_Pdf_Security_PdfCertificate_ValidTo) properties. The following code example demonstrates the same.
 
 {% tabs %}
 
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Sign-PDF-without-showing-digital-signature/.NET/Sign-PDF-without-showing-digital-signature/Program.cs" %}
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Retrieve-certificate-details-from-an-existing-PDF/.NET/Retrieve-certificate-details-from-an-existing-PDF/Program.cs" %}
 
 using Syncfusion.Pdf.Parsing;
 using Syncfusion.Pdf.Security;
 
-//Load an existing PDF document.
+//Load the PDF document
 PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-//Load digital ID with password.
-PdfCertificate certificate = new PdfCertificate(@"PDF.pfx", "password123");
+//Get the signature field
+PdfLoadedSignatureField signatureField = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
 
-//Create a signature with loaded digital ID.
-PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], certificate, "DigitalSignature");
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
-//This property enables the author or certifying signature.
-signature.Certificated = true;
-//Allow the form fill and and comments.
-signature.DocumentPermissions = PdfCertificationFlags.AllowFormFill | PdfCertificationFlags.AllowComments;
+//Get the certificate
+PdfCertificate certificate = signatureField.Signature.Certificate;
+//Get the signed date
+DateTime date = signatureField.Signature.SignedDate;
+//Get the signed name
+string name = signatureField.Signature.SignedName;
+//Gets the certificate subject's name
+string subjectName = certificate.SubjectName;
+//Gets the certificate issuer's name
+string issuerName = certificate.IssuerName;
+//Get certificate validation date information
+DateTime validFrom = certificate.ValidFrom;
+DateTime validTo = certificate.ValidTo;
 
-//Save and close the PDF document.
-loadedDocument.Save("Certifying.pdf");
+//Close the document
 loadedDocument.Close(true);
 
 {% endhighlight %}
@@ -4811,22 +6041,32 @@ loadedDocument.Close(true);
 using Syncfusion.Pdf.Parsing;
 using Syncfusion.Pdf.Security;
 
-//Load an existing PDF document.
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-//Load digital ID with password.
-PdfCertificate certificate = new PdfCertificate(@"PDF.pfx", "password123");
+//Load the existing signed PDF
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("SignedDocument.pdf");
+//Load the PDF form
+PdfLoadedForm loadedForm = loadedDocument.Form as PdfLoadedForm;
+//Get the signature field
+PdfLoadedSignatureField signatureField = loadedForm.Fields[0] as PdfLoadedSignatureField;
 
-//Create a signature with loaded digital ID.
-PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], certificate, "DigitalSignature");
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
-//This property enables the author or certifying signature.
-signature.Certificated = true;
-//Allow the form fill and and comments.
-signature.DocumentPermissions = PdfCertificationFlags.AllowFormFill | PdfCertificationFlags.AllowComments;
+//Get the certificate
+PdfCertificate certificate = signatureField.Signature.Certificate;
+//Get the signed date
+DateTime date = signatureField.Signature.SignedDate;
+//Get the signed name
+string name = signatureField.Signature.SignedName;
+//Get the certificate names based on their distinguished name.
+string subjectName = certificate.SubjectName;
+string subjectCountry = certificate.GetValue(PdfCertificateDistinguishedName.Country, PdfCertificateField.Subject);
+string subjectOrganization = certificate.GetValue(PdfCertificateDistinguishedName.Organization, PdfCertificateField.Subject);
+//Issuer details
+string issuerName = certificate.IssuerName;
+string issuerOrganization = certificate.GetValue(PdfCertificateDistinguishedName.Organization, PdfCertificateField.Issuer);
+string issuerCountry = certificate.GetValue(PdfCertificateDistinguishedName.Country, PdfCertificateField.Issuer);
+//Get certificate validation date information
+DateTime validFrom = certificate.ValidFrom;
+DateTime validTo = certificate.ValidTo;
 
-//Save and close the PDF document.
-loadedDocument.Save("Certifying.pdf");
+//Close the document
 loadedDocument.Close(true);
 
 {% endhighlight %}
@@ -4836,33 +6076,43 @@ loadedDocument.Close(true);
 Imports Syncfusion.Pdf.Parsing
 Imports Syncfusion.Pdf.Security
 
-'Load an existing PDF document.
-Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument("Input.pdf")
-'Load digital ID with password. 
-Dim certificate As PdfCertificate = New PdfCertificate("PDF.pfx", "password123")
+'Load the existing signed PDF
+Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument("../../Signed.pdf")
+'Load the PDF form
+Dim loadedForm As PdfLoadedForm = TryCast(loadedDocument.Form, PdfLoadedForm)
+'Get the signature field
+Dim signatureField As PdfLoadedSignatureField = TryCast(loadedForm.Fields(0), PdfLoadedSignatureField)
 
-'Create a signature with loaded digital ID. 
-Dim signature As PdfSignature = New PdfSignature(loadedDocument, loadedDocument.Pages(0), certificate, "DigitalSignature")
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256
-'This property enables the author or certifying signature.
-signature.Certificated = True
-'Allow the form fill and and comments. 
-signature.DocumentPermissions = PdfCertificationFlags.AllowFormFill Or PdfCertificationFlags.AllowComments
+'Get the certificate
+Dim certificate As PdfCertificate = signatureField.Signature.Certificate
+'Get the signed date
+Dim signedDate As DateTime = signatureField.Signature.SignedDate
+'Get the signed name
+Dim name As String = signatureField.Signature.SignedName
+'Get the certificate names based on their distinguished name
+Dim subjectName As String = certificate.SubjectName
+Dim subjectCountry As String = certificate.GetValue(PdfCertificateDistinguishedName.Country, PdfCertificateField.Subject)
+Dim subjectOrganization As String = certificate.GetValue(PdfCertificateDistinguishedName.Organization, PdfCertificateField.Subject)
+'Issuer details
+Dim issuerName As String = certificate.IssuerName
+Dim issuerOrganization As String = certificate.GetValue(PdfCertificateDistinguishedName.Organization, PdfCertificateField.Issuer)
+Dim issuerCountry As String = certificate.GetValue(PdfCertificateDistinguishedName.Country, PdfCertificateField.Issuer)
+'Get certificate validation date information
+Dim validFrom As DateTime = certificate.ValidFrom
+Dim validTo As DateTime = certificate.ValidTo
 
-'Save and close the PDF document.
-loadedDocument.Save("Certifying.pdf")
+'Close the PDF document
 loadedDocument.Close(True)
 
 {% endhighlight %}
 
 {% endtabs %}
 
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Sign-PDF-without-showing-digital-signature/).
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Retrieve-certificate-details-from-an-existing-PDF/).
 
-## Retrieve digital signature information from an existing PDF document
+### Retrieve digital signature information from an existing PDF document
 
-The following code snippet illustrates how to retrieve digital signature information from an existing PDF document using the [IssuerName](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html#Syncfusion_Pdf_Security_PdfCertificate_IssuerName), [ValidFrom](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html#Syncfusion_Pdf_Security_PdfCertificate_ValidFrom), and [ValidTo](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html#Syncfusion_Pdf_Security_PdfCertificate_ValidTo) properties.
+You can also read the signature settings, such as the hash algorithm and the cryptographic standard, together with the certificate details. The following code snippet retrieves this information using the [IssuerName](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html#Syncfusion_Pdf_Security_PdfCertificate_IssuerName), [ValidFrom](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html#Syncfusion_Pdf_Security_PdfCertificate_ValidFrom), and [ValidTo](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfCertificate.html#Syncfusion_Pdf_Security_PdfCertificate_ValidTo) properties.
 
 {% tabs %}
 
@@ -4941,164 +6191,6 @@ loadedDocument.Close(True)
 {% endtabs %}
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Retrieve-digital-signature-information-from-PDF/).
-
-## Adding multiple signatures to a PDF document
-
-The following code example illustrates how to add multiple signatures to a PDF document without invalidating the previous signature.
-
-N> It is recommended to use licensed assemblies or registered license keys in your respective applications to add multiple digital signatures to the PDF documents without invalidating the previous signatures.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/refs/heads/master/Digital%20Signature/Multiple-digital-signature/.NET/Multiple-digital-signature/Program.cs" %}
-
-using Syncfusion.Pdf.Graphics;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-using Syncfusion.Pdf;
-
-//Load an existing PDF document. 
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-//Get the first page of the document.
-PdfLoadedPage page = loadedDocument.Pages[0] as PdfLoadedPage;
-
-//Get the first signature field of the PDF document.
-PdfLoadedSignatureField signatureField1 = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
-//Create a certificate instance from a PFX file with a private key.
-PdfCertificate certificate1 = new PdfCertificate("PDF.pfx", "password123");
-//Add a signature to the signature field.
-signatureField1.Signature = new PdfSignature(loadedDocument, page, certificate1, "Signature", signatureField1);
-//Set an image for the signature field.
-PdfBitmap signatureImage = new PdfBitmap(@"Student Signature.jpg");
-//Insert an image in the signature appearance. 
-signatureField1.Signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0, 90, 20);
-
-//Save the document into the stream.
-MemoryStream stream = new MemoryStream();
-loadedDocument.Save(stream);
-
-//Load the signed PDF document.
-PdfLoadedDocument signedDocument = new PdfLoadedDocument(stream);
-//Load the PDF page.
-PdfLoadedPage loadedPage = signedDocument.Pages[0] as PdfLoadedPage;
-
-//Get the first signature field of the PDF document.
-PdfLoadedSignatureField signatureField2 = signedDocument.Form.Fields[1] as PdfLoadedSignatureField;
-//Add a signature to the signature field. 
-signatureField2.Signature = new PdfSignature(signedDocument, loadedPage, certificate1, "Signature", signatureField2);
-//Set an image for the signature field.
-PdfBitmap signatureImage1 = new PdfBitmap(@"Teacher Signature.png");
-//Draw an image in the signature appearance. 
-signatureField2.Signature.Appearance.Normal.Graphics.DrawImage(signatureImage1, 0, 0, 90, 20);
-
-//Save the PDF document. 
-signedDocument.Save("Multiple_signature.pdf");
-//Close the PDF documents. 
-signedDocument.Close(true);
-loadedDocument.Close(true);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using Syncfusion.Pdf.Graphics;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-using Syncfusion.Pdf;
-
-//Load an existing PDF document. 
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-//Get the first page of the document.
-PdfLoadedPage page = loadedDocument.Pages[0] as PdfLoadedPage;
-
-//Get the first signature field of the PDF document.
-PdfLoadedSignatureField signatureField1 = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
-//Create a certificate instance from a PFX file with a private key.
-PdfCertificate certificate1 = new PdfCertificate("PDF.pfx", "password123");
-//Add a signature to the signature field.
-signatureField1.Signature = new PdfSignature(loadedDocument, page, certificate1, "Signature", signatureField1);
-//Set an image for the signature field.
-PdfBitmap signatureImage = new PdfBitmap(@"Student Signature.jpg");
-//Insert an image in the signature appearance. 
-signatureField1.Signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0, 90, 20);
-
-//Save the document into the stream.
-MemoryStream stream = new MemoryStream();
-loadedDocument.Save(stream);
-
-//Load the signed PDF document.
-PdfLoadedDocument signedDocument = new PdfLoadedDocument(stream);
-//Load the PDF page.
-PdfLoadedPage loadedPage = signedDocument.Pages[0] as PdfLoadedPage;
-
-//Get the first signature field of the PDF document.
-PdfLoadedSignatureField signatureField2 = signedDocument.Form.Fields[1] as PdfLoadedSignatureField;
-//Add a signature to the signature field. 
-signatureField2.Signature = new PdfSignature(signedDocument, loadedPage, certificate1, "Signature", signatureField2);
-//Set an image for the signature field.
-PdfBitmap signatureImage1 = new PdfBitmap(@"Teacher Signature.png");
-//Draw an image in the signature appearance. 
-signatureField2.Signature.Appearance.Normal.Graphics.DrawImage(signatureImage1, 0, 0, 90, 20);
-
-//Save the PDF document. 
-signedDocument.Save("Multiple_signature.pdf");
-//Close the PDF documents. 
-signedDocument.Close(true);
-loadedDocument.Close(true);
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports Syncfusion.Pdf.Graphics
-Imports Syncfusion.Pdf.Parsing
-Imports Syncfusion.Pdf.Security
-Imports Syncfusion.Pdf
-
-'Load an existing PDF document. 
-Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument("Input.pdf")
-'Get the first page of the document.
-Dim page As PdfLoadedPage = TryCast(loadedDocument.Pages(0), PdfLoadedPage)
-
-'Get the first signature field of the PDF document.
-Dim signatureField1 As PdfLoadedSignatureField = TryCast(loadedDocument.Form.Fields(0), PdfLoadedSignatureField)
-'Create a certificate instance from the PFX file with a private key.
-Dim certificate1 As PdfCertificate = New PdfCertificate("PDF.pfx", "password123")
-'Add a signature to the signature field. 
-signatureField1.Signature = New PdfSignature(loadedDocument, page, certificate1, "Signature", signatureField1)
-'Set an image for the signature field.
-Dim signatureImage As PdfBitmap = New PdfBitmap("Student Signature.jpg")
-'Draw an image in the signature appearance. 
-signatureField1.Signature.Appearance.Normal.Graphics.DrawImage(signatureImage, 0, 0, 90, 20)
-
-'Save the document into the stream.
-Dim stream As MemoryStream = New MemoryStream()
-loadedDocument.Save(stream)
-
-'Load the signed PDF document.
-Dim signedDocument As PdfLoadedDocument = New PdfLoadedDocument(stream)
-'Load the PDF page.
-Dim loadedPage As PdfLoadedPage = TryCast(signedDocument.Pages(0), PdfLoadedPage)
-
-'Get the first signature field of the PDF document.
-Dim signatureField2 As PdfLoadedSignatureField = TryCast(signedDocument.Form.Fields(1), PdfLoadedSignatureField)
-signatureField2.Signature = New PdfSignature(signedDocument, loadedPage, certificate1, "Signature", signatureField2)
-'Set an image for the signature field.
-Dim signatureImage1 As PdfBitmap = New PdfBitmap("Teacher Signature.png")
-'Draw an image in the signature appearance. 
-signatureField2.Signature.Appearance.Normal.Graphics.DrawImage(signatureImage1, 0, 0, 90, 20)
-
-'Save the PDF document. 
-signedDocument.Save("Multiple_signature.pdf")
-'Close the PDF documents. 
-signedDocument.Close(True)
-loadedDocument.Close(True)
-
-{% endhighlight %}
-
-{% endtabs %}
-
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Multiple-digital-signature/).
 
 ## Retrieve revocation certificate information from a digital signature
 
@@ -5272,6 +6364,75 @@ loadedDocument.Close(True)
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Retrieve-revocation-certificate-information).
 
+<a id="retrieve-revocation-certificate-information-from-digital-signature-embed-timestamp" aria-label="Retrieve revocation certificate information from digital signature embed timestamp"></a>
+
+## Retrieve revocation certificate information from a digital signature timestamp
+
+The following code example illustrates how to retrieve revocation certificate information from a digital signature embed timestamp using [PdfSignerCertificate](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignerCertificate.html).
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Retrieve-revocation-certificate-information-from-digital-signature-embed-timestamp/.NET/Program.cs" %}
+
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using System.Security.Cryptography.X509Certificates;
+
+//Load an existing PDF document
+PdfLoadedDocument document = new PdfLoadedDocument("Input.pdf");
+//Gets the signature field.
+PdfLoadedSignatureField signatureField = document.Form.Fields[0] as PdfLoadedSignatureField;
+//Validates signature and gets the validation result.
+PdfSignatureValidationResult result = signatureField.ValidateSignature();
+//Gets signer certificates
+PdfSignerCertificate[] certifcate = result.TimeStampInformation.SignerCertificates;
+//Close the document.
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using System.Security.Cryptography.X509Certificates;
+
+//Load an existing PDF document
+PdfLoadedDocument document = new PdfLoadedDocument("Input.pdf");
+//Gets the signature field.
+PdfLoadedSignatureField signatureField = document.Form.Fields[0] as PdfLoadedSignatureField;
+//Validates signature and gets the validation result.
+PdfSignatureValidationResult result = signatureField.ValidateSignature();
+//Gets signer certificates
+PdfSignerCertificate[] certifcate = result.TimeStampInformation.SignerCertificates;
+//Close the document.
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+Imports System.Security.Cryptography.X509Certificates
+
+'Load an existing PDF document.
+Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument("Input.pdf")
+'Gets the signature field.
+Dim loadedSignatureField As PdfLoadedSignatureField = TryCast(loadedDocument.Form.Fields(0), PdfLoadedSignatureField)
+'Validates signature and gets the validation result.
+Dim result As PdfSignatureValidationResult = loadedSignatureField.ValidateSignature()
+'Gets signer certificates
+Dim certifcate As PdfSignerCertificate() = result.TimeStampInformation.SignerCertificates
+'Close the document.
+loadedDocument.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Retrieve-revocation-certificate-information-from-digital-signature-embed-timestamp).
+
 ## Retrieve signed revision information from a digital signature
 
 The following code example illustrates how to retrieve signed revision information from a digital signature using the [Revision](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedSignatureField.html#Syncfusion_Pdf_Parsing_PdfLoadedSignatureField_Revision) property of [PdfLoadedSignatureField](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedSignatureField.html).
@@ -5346,73 +6507,6 @@ document.Close(True)
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Retrieve-signed-revision-information).
 
-## Retrieve revocation certificate information from digital signature embed timestamp
-
-The following code example illustrates how to retrieve revocation certificate information from a digital signature embed timestamp using [PdfSignerCertificate](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignerCertificate.html).
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Retrieve-revocation-certificate-information-from-digital-signature-embed-timestamp/.NET/Program.cs" %}
-
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-using System.Security.Cryptography.X509Certificates;
-
-//Load an existing PDF document
-PdfLoadedDocument document = new PdfLoadedDocument("Input.pdf");
-//Gets the signature field.
-PdfLoadedSignatureField signatureField = document.Form.Fields[0] as PdfLoadedSignatureField;
-//Validates signature and gets the validation result.
-PdfSignatureValidationResult result = signatureField.ValidateSignature();
-//Gets signer certificates
-PdfSignerCertificate[] certifcate = result.TimeStampInformation.SignerCertificates;
-//Close the document.
-document.Close(true);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-using System.Security.Cryptography.X509Certificates;
-
-//Load an existing PDF document
-PdfLoadedDocument document = new PdfLoadedDocument("Input.pdf");
-//Gets the signature field.
-PdfLoadedSignatureField signatureField = document.Form.Fields[0] as PdfLoadedSignatureField;
-//Validates signature and gets the validation result.
-PdfSignatureValidationResult result = signatureField.ValidateSignature();
-//Gets signer certificates
-PdfSignerCertificate[] certifcate = result.TimeStampInformation.SignerCertificates;
-//Close the document.
-document.Close(true);
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports Syncfusion.Pdf.Parsing
-Imports Syncfusion.Pdf.Security
-Imports System.Security.Cryptography.X509Certificates
-
-'Load an existing PDF document.
-Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument("Input.pdf")
-'Gets the signature field.
-Dim loadedSignatureField As PdfLoadedSignatureField = TryCast(loadedDocument.Form.Fields(0), PdfLoadedSignatureField)
-'Validates signature and gets the validation result.
-Dim result As PdfSignatureValidationResult = loadedSignatureField.ValidateSignature()
-'Gets signer certificates
-Dim certifcate As PdfSignerCertificate() = result.TimeStampInformation.SignerCertificates
-'Close the document.
-loadedDocument.Close(True)
-
-{% endhighlight %}
-
-{% endtabs %}
-
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Retrieve-revocation-certificate-information-from-digital-signature-embed-timestamp).
-
 ## Get images from the existing signed signature field
 
 Use the `GetImages` method within the [PdfLoadedSignatureField](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedSignatureField.html) class to obtain images from the appearance of an existing signed signature field. The following code example provides a demonstration of this functionality.
@@ -5483,114 +6577,69 @@ You can download a complete working sample from [GitHub](https://github.com/Sync
 
 N> This method retrieves the images when rendered on the signed signature field appearance; otherwise, it will return null.
 
-## Integrating signature and timestamp certificates into the Document Security Store (DSS)
+## Remove existing digital signatures from a PDF document
 
-Effortlessly integrate **signature and timestamp** certificates into the Document Security Store (DSS) with the Essential<sup>&reg;</sup> PDF Library. This streamlined process enhances certificate management, ensuring robust validation for your PDF documents. Below is a code example demonstrating how to include certificates when creating Long-Term Validity (LTV) from an external signature, utilizing the [CreateLongTermValidity](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_CreateLongTermValidity_System_Collections_Generic_List_System_Security_Cryptography_X509Certificates_X509Certificate2__System_Boolean_) method in the [PdfSignature](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html) class.
+The following code example illustrates how to remove existing digital signatures from a PDF document using the [Remove](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Interactive.PdfFieldCollection.html#Syncfusion_Pdf_Interactive_PdfFieldCollection_Remove_Syncfusion_Pdf_Interactive_PdfField_) method in the [PdfLoadedFormFieldCollection](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfLoadedFormFieldCollection.html) class.
 
 {% tabs %}
 
-{% highlight c# tabtitle="C# [Cross-platform]" %}
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Remove_existing_digital_signature_from_PDF/.NET/Remove_existing_digital_signature_from_PDF/Program.cs" %}
 
 using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-using System.Security.Cryptography.X509Certificates;
 
-//Loads an existing document
-PdfLoadedDocument document = new PdfLoadedDocument("Input.pdf");
-//Gets the signature field
-PdfLoadedSignatureField signatureField = document.Form.Fields[0] as PdfLoadedSignatureField;
-//Add public Certificates
-List<X509Certificate2> x509Certificate2s = new List<X509Certificate2>();
-//Create long term validation of the signature.
-signatureField.Signature.CreateLongTermValidity(x509Certificate2s , true);
-//Save the document into stream
-MemoryStream stream = new MemoryStream();
-document.Save(stream);
-//Close the document
-document.Close(true);
-//Loads the stream from the document
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument(stream);
-// Access the Document Security Store details
-PdfDocumentSecureStore pdfDocumentSecureStore = loadedDocument.DocumentSecureStore;
-// Store the DSS certificates on X509Certificate2 certificates.
-X509Certificate2[] cert2 = pdfDocumentSecureStore.Certificates;
-foreach(X509Certificate2 cert in cert2)
-{
-    PdfCertificate certificate = new PdfCertificate(cert);
-}
-// Close the document
-loadedDocument.Close(true); 
+//Load an existing PDF document.
+PdfLoadedDocument pdfLoadedDocument = new PdfLoadedDocument("Input.pdf");
+
+//Get the signature field from PDF form field collection.
+PdfLoadedSignatureField signatureField = pdfLoadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+//Remove signature field from form field collection.
+pdfLoadedDocument.Form.Fields.Remove(signatureField);
+
+//Save and close the PDF document.
+pdfLoadedDocument.Save("RemoveDigital.pdf");
+pdfLoadedDocument.Close(true);
 
 {% endhighlight %}
 
 {% highlight c# tabtitle="C# [Windows-specific]" %}
 
 using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-using System.Security.Cryptography.X509Certificates;
 
-//Gets the stream from the document
-FileStream documentStream = new FileStream("Input.pdf", FileMode.Open, FileAccess.Read);
-//Loads an existing signed PDF document
-PdfLoadedDocument document = new PdfLoadedDocument(documentStream);
-//Gets the signature field
-PdfLoadedSignatureField signatureField = document.Form.Fields[0] as PdfLoadedSignatureField;
-//Add public Certificates
-List<X509Certificate2> x509Certificate2s = new List<X509Certificate2>();
-//Create long term validation of the signature.
-signatureField.Signature.CreateLongTermValidity(x509Certificate2s, true);
-//Save the document into stream
-MemoryStream stream = new MemoryStream();
-document.Save(stream);
-//Close the document
-document.Close(true);
-//Loads an existing steam
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument(stream);
-//Access the Document Security Store details
-PdfDocumentSecureStore pdfDocumentSecureStore = loadedDocument.DocumentSecureStore;
-//Store the DSS certificates on X509Certificate2 certificates.
-X509Certificate2[] cert2 = pdfDocumentSecureStore.Certificates;
-foreach(X509Certificate2 cert in cert2)
-{
-    PdfCertificate certificate = new PdfCertificate(cert);
-}
-// Close the document
-loadedDocument.Close(true);
+//Load an existing PDF document.
+PdfLoadedDocument pdfLoadedDocument = new PdfLoadedDocument("Input.pdf");
+
+//Get the signature field from PDF form field collection.
+PdfLoadedSignatureField signatureField = pdfLoadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+//Remove signature field from form field collection.
+pdfLoadedDocument.Form.Fields.Remove(signatureField);
+
+//Save and close the PDF document.
+pdfLoadedDocument.Save("RemoveDigital.pdf");
+pdfLoadedDocument.Close(true);
 
 {% endhighlight %}
 
 {% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
 
 Imports Syncfusion.Pdf.Parsing
-Imports Syncfusion.Pdf.Security
-Imports System.Security.Cryptography.X509Certificates
 
-'Loads an existing signed PDF document
-Dim document As PdfLoadedDocument = New PdfLoadedDocument("Input.pdf")
-'Gets the signature field
-Dim signatureField As PdfLoadedSignatureField = CType(document.Form.Fields(0),PdfLoadedSignatureField)
-'Add public Certificates
-Dim x509Certificate2s As List(Of X509Certificate2) = New List(Of X509Certificate2)
-'Create long term validation of the signature.
-signatureField.Signature.CreateLongTermValidity(x509Certificate2s, true)
-Dim stream As MemoryStream = New MemoryStream
-document.Save(stream)
-'Close the document
-document.Close(true)
-Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument(stream)
-'Access the Document Security Store details
-Dim pdfDocumentSecureStore As PdfDocumentSecureStore = loadedDocument.DocumentSecureStore
-'Store the DSS certificates on X509Certificate2 certificates.
-Dim cert2() As X509Certificate2 = pdfDocumentSecureStore.Certificates
-For Each cert As X509Certificate2 In cert2
-    Dim certificate As PdfCertificate = New PdfCertificate(cert)
-Next
-' Close the document
-loadedDocument.Close(true)
+'Load an existing PDF document.
+Dim pdfLoadedDocument As PdfLoadedDocument = New PdfLoadedDocument("Input.pdf")
+
+'Get the signature field from PDF form field collection.
+Dim signatureField As PdfLoadedSignatureField = TryCast(pdfLoadedDocument.Form.Fields(0), PdfLoadedSignatureField)
+'Remove signature field from form field collection.
+pdfLoadedDocument.Form.Fields.Remove(signatureField)
+
+'Save and close the PDF document.
+pdfLoadedDocument.Save("RemoveDigital.pdf")
+pdfLoadedDocument.Close(True)
 
 {% endhighlight %}
 
 {% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Remove_existing_digital_signature_from_PDF/).
 
 ## Troubleshooting
 
@@ -5611,10 +6660,24 @@ loadedDocument.Close(true)
 <td>We recommend ensuring that the bounds value of the signature field is correctly set and drawing the image with the signature to ensure its visibility 
 {% tabs %}
 
-{% highlight c# tabtitle="C#" %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 
 //Set the signature bounds.
 signature.Bounds= new RectangleF(new PointF(0, 0), new SizeF(100, 100));
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+//Set the signature bounds.
+signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 100));
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+'Set the signature bounds.
+signature.Bounds = New RectangleF(New PointF(0, 0), New SizeF(100, 100))
 
 {% endhighlight %}
 {% endtabs %}
@@ -5646,14 +6709,100 @@ System.OverflowException: `Arithmetic operation resulted in an overflow`.
 <td>Increase the <a href="https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_EstimatedSignatureSize" aria-label="Class reference documentation link">EstimatedSignatureSize</a> property when configuring the PDF digital signature to ensure enough space is reserved for the full timestamp and LTV content.
 <br><br/>
 {% tabs %}
-{% highlight C# tabtitle="C#" %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 
 // Set the estimated signature size
 signature.EstimatedSignatureSize = 20000;
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+// Set the estimated signature size
+signature.EstimatedSignatureSize = 20000;
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+' Set the estimated signature size
+signature.EstimatedSignatureSize = 20000
 
 {% endhighlight %}
 {% endtabs %}
 </td>
 </tr>
 
+</table>
+
+<th style="font-size:14px"><b>Adobe Acrobat shows "signer's identity is unknown".
+</b></th>
+
+<table>
+<tr>
+<th style="font-size:14px" width="100px">Reason
+</th>
+<td>The signing certificate does not chain to a root trusted by Adobe Acrobat (the Adobe Approved Trust List or the EU trusted list), or the certificate is self-signed.
+</td>
+</tr>
+<tr>
+<th style="font-size:14px" width="100px">Solution
+</th>
+<td>Use a certificate issued by a trusted certificate authority. For testing, add the root certificate to the trusted certificates in the PDF reader.
+</td>
+</tr>
+</table>
+
+<th style="font-size:14px"><b>Signature becomes invalid after saving the document.
+</b></th>
+
+<table>
+<tr>
+<th style="font-size:14px" width="100px">Reason
+</th>
+<td>The document was changed after signing in a way that is not an incremental update made by the library.
+</td>
+</tr>
+<tr>
+<th style="font-size:14px" width="100px">Solution
+</th>
+<td>Make all content changes before signing. See <a href="#recommended-order-of-operations" aria-label="Go to the recommended order of operations section">Recommended order of operations</a>.
+</td>
+</tr>
+</table>
+
+<th style="font-size:14px"><b>Revocation check fails or times out.
+</b></th>
+
+<table>
+<tr>
+<th style="font-size:14px" width="100px">Reason
+</th>
+<td>The OCSP or CRL endpoint cannot be reached, often because of a proxy or a network restriction.
+</td>
+</tr>
+<tr>
+<th style="font-size:14px" width="100px">Solution
+</th>
+<td>Supply revocation data with the <code>OCSPResponseData</code> and <code>CRLResponseData</code> properties, or configure the proxy. See <a href="#external-ocsp-and-crl-data-for-pdf-signature-validation" aria-label="Go to the external OCSP and CRL data section">External OCSP and CRL data for PDF signature validation</a>.
+</td>
+</tr>
+</table>
+
+<th style="font-size:14px"><b>Trusted-list load returns <code>PartiallyValid</code> or <code>Invalid</code>.
+</b></th>
+
+<table>
+<tr>
+<th style="font-size:14px" width="100px">Reason
+</th>
+<td>One or more national trusted lists could not be downloaded or authenticated.
+</td>
+</tr>
+<tr>
+<th style="font-size:14px" width="100px">Solution
+</th>
+<td>Check <code>LoadResult</code> and its errors. Use <code>IncludedCountries</code> to limit the lists, or load the lists from local files. See <a href="#load-trusted-lists-offline" aria-label="Go to the load trusted lists offline section">Load trusted lists offline</a>.
+</td>
+</tr>
 </table>

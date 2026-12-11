@@ -138,5 +138,5 @@ If text selection remains active, ensure that the [`TextSelection`](https://ej2.
 
 ## See also
 
-- [Text Selection API reference](../text-selection/reference)
+- [Text Selection API reference](../text-selection/text-selection-api-events)
 - [React PDF Viewer events](../events)

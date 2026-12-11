@@ -23,13 +23,13 @@ Use [Vue CLI](https://cli.vuejs.org/#getting-started) to set up a Vue applicatio
 
 Install Vue CLI globally using the following command:
 
-```bash
+```
 npm install -g @vue/cli
 ```
 
 Create a new Vue application using the following command:
 
-```bash
+```
 vue create quickstart
 ```
 
@@ -37,7 +37,7 @@ When creating a new project, you will be prompted to choose a project type. Sele
 
 Move into the created project using the following command:
 
-```bash
+```
 cd quickstart
 ```
 
@@ -47,7 +47,7 @@ The PPTX Editor package is available in the public npm registry and can be insta
 
 To install the PPTX Editor component, use the following command:
 
-```bash
+```
 npm install @syncfusion/ej2-vue-pptxeditor --save
 ```
 
@@ -64,7 +64,7 @@ Themes for PPTX Editor can be applied using CSS or SASS files from the [npm them
 
 This guide uses the `Tailwind 3` theme as an example, sourced from the theme package. In this package, each component includes an `index.css` file that automatically loads all the required dependency styles. To install the [Tailwind 3](https://www.npmjs.com/package/@syncfusion/ej2-tailwind3-theme) theme package, use the following command:
 
-```bash
+```
 npm install @syncfusion/ej2-tailwind3-theme
 ```
 
@@ -76,7 +76,7 @@ The required styles for the PPTX Editor are imported in the `<style>` section of
 {% highlight css tabtitle="App.vue" %}
 
 <style>
-@import "@syncfusion/ej2-tailwind-theme/styles/pptxeditor/index.css";
+@import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 </style>
 
 {% endhighlight %}
@@ -91,7 +91,7 @@ Modify the `src/App.vue` file to render the PPTX Editor. Add the PPTX Editor com
 
 <template>
   <div id="app">
-    <ejs-pptxeditor ref="editor" id="container" theme="tailwind3" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+    <ejs-pptxeditor ref="editor" id="container" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
     </ejs-pptxeditor>
   </div>
 </template>
@@ -129,7 +129,7 @@ export default {
 
 Run the application using the following command:
 
-```bash
+```
 npm run serve
 ```
 
