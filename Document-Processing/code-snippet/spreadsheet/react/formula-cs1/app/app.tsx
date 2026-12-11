@@ -19,6 +19,11 @@ function App() {
         let multiplier: number = Math.pow(10, digit);
         return Math.floor(value * multiplier) / multiplier;
     }
+    // Asynchronous custom function to calculate spend status than previous year.
+    const spendStatusHandler = (currentYear: number, lastYear: number): Promise<string> =>
+        new Promise((resolve: (value: string) => void) => {
+            setTimeout(() => resolve(currentYear <= lastYear ? 'Cost Reduced' : 'Cost Increased'), 2000);
+        });
     React.useEffect(() => {
         let spreadsheet = spreadsheetRef.current;
         if (spreadsheet) {
@@ -29,10 +34,14 @@ function App() {
             spreadsheet.addCustomFunction(calculatePercentage, 'PERCENTAGE');
             // Adding custom function for calculating round down for the value.
             spreadsheet.addCustomFunction(roundDownHandler, 'ROUNDDOWN');
+            // Adding custom function for calculating spend status compared to the previous year.
+            spreadsheet.addCustomFunction(spendStatusHandler, 'SPENDSTATUS');
             // Calculate percentage using custom added formula in E12 cell.
             spreadsheet.updateCell({ formula: '=PERCENTAGE(C12,D12)' }, 'E12');
             // Calculate round down for average values using custom added formula in F12 cell.
             spreadsheet.updateCell({ formula: '=ROUNDDOWN(F11,1)' }, 'F12');
+            // Calculate spend status using Annual Spend (C12) and Last Year Spend (D12).
+            spreadsheet.updateCell({ formula: '=SPENDSTATUS(C12,D12)' }, 'D17');
         }
     }, []);
 
@@ -77,6 +86,11 @@ function App() {
                             <CellsDirective>
                                 <CellDirective index={1} value={'Max Spend'} style={fontStyle} colSpan={2}></CellDirective>
                                 <CellDirective formula={"=MAX(B3:B11)"} index={3} format={'$#,##0'}></CellDirective>
+                            </CellsDirective>
+                        </RowDirective>
+                        <RowDirective>
+                            <CellsDirective>
+                                <CellDirective index={1} value={'Spend Status'} style={fontStyle} colSpan={2}></CellDirective>
                             </CellsDirective>
                         </RowDirective>
                     </RowsDirective>
