@@ -187,6 +187,8 @@ documenteditor.selection.characterFormat.bidi = true;
 
 Automatic sentence capitalization capitalizes the first word of each sentence as you type. The first word of a sentence is capitalized after you type it and press Space or a delimiter.
 
+The first letter of a sentence is also capitalized when you type sentence-ending punctuation, press Enter, or use other supported delimiters.
+
 Enable this behavior with the `autoCorrectOptions.capitalizeFirstLetterOfSentences` property in the document editor settings.
 
 ```razor
