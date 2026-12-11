@@ -24,11 +24,11 @@ The following table describes supported formats and their conversion capabilitie
 | Word 97-2003 Template (.dot)         | Yes*   | Yes*   |
 | Rich Text Format (.rtf)              | Yes*   | Yes*   |
 | Word XML Document (.xml)             | Yes*   | Yes*   |
-| HyperText Markup Language (.html)    | Yes*   | Yes*   |
-| Plain Text (.txt)                    | Yes*   | Yes    |
+| HyperText Markup Language (.html)    | Yes*   | Yes    |
+| Plain Text (.txt)                    | Yes    | Yes    |
 | Syncfusion Document Text (.sfdt)     | Yes    | Yes    |
 | OpenDocument Text (.odt)             | No     | Yes*   |
-| Portable Document Format (.pdf)      | No     | Yes*   |
+| Portable Document Format (.pdf)      | No     | Yes    |
 
 N> * Requires server-side interactions for the operations.
 
