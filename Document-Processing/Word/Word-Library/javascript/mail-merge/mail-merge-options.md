@@ -6,7 +6,7 @@ control: Word Library
 documentation: UG
 ---
 
-# Mail Merge options in JavaScript Word Library
+# Mail merge options in JavaScript Word Library
 
 The JavaScript Word library provides options to customize mail merge execution, including field mapping, retrieving field and group names, removing empty paragraphs, fields, or groups, restarting numbering, inserting records as new rows, starting groups on a new page, and skipping specific images.
 

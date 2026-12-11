@@ -6,7 +6,7 @@ control: Word Library
 documentation: UG
 ---
 
-# Mail Merge events in JavaScript Word Library
+# Mail merge events in JavaScript Word Library
 
 The JavaScript Word library provides mail merge events that allow you to customize formatting, insert images, and handle unmerged fields or groups during mail merge execution.
 
