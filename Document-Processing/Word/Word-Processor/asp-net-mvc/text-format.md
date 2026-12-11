@@ -187,21 +187,12 @@ documenteditor.selection.characterFormat.bidi = true;
 
 The DOCX Editor can capitalize the first letter of each sentence as you type. You can enable this behavior using the `autoCorrectOptions` property in the Document Editor settings.
 
-{% tabs %}
-{% highlight razor tabtitle="CSHTML" %}
+```razor
 @Html.EJS().DocumentEditorContainer("container").EnableToolbar(true).DocumentEditorSettings("settings").Render()
 <script>
     var settings = { autoCorrectOptions: { capitalizeFirstLetterOfSentences: true } };
 </script>
-{% endhighlight %}
-{% highlight html tabtitle="Tag helper" %}
-<ejs-documenteditorcontainer id="container" documentEditorSettings="settings" enableToolbar=true height="590px"></ejs-documenteditorcontainer>
-
-<script>
-    var settings = { autoCorrectOptions: { capitalizeFirstLetterOfSentences: true } };
-</script>
-{% endhighlight %}
-{% endtabs %}
+```
 
 ## Online demo
 

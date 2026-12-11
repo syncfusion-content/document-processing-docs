@@ -224,8 +224,6 @@ Refer to the following example.
 The DOCX Editor can capitalize the first letter of each sentence as you type. You can enable this behavior using the `autoCorrectOptions` property in the Document Editor settings.
 
 ```ts
-import { DocumentEditor } from '@syncfusion/ej2-documenteditor';
-
 let documenteditor: DocumentEditor = new DocumentEditor({
     documentEditorSettings: {
         autoCorrectOptions: {
