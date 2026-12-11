@@ -137,11 +137,13 @@ The following example shows how to export the document as a PDF document (.pdf).
 
 N> The ASP.NET MVC DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all Word documents to match the pagination of the Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
 
-```cshtml
+{% highlight cshtml tabtitle="CSHTML" %}
+{% raw %}
 @Html.EJS().Button("element").Content("PDF Export").Click("exportPdf").Render()
-@Html.EJS().DocumentEditorContainer("container").Created("onCreated").EnableToolbar(true).Render()
+@Html.EJS().DocumentEditorContainer("container").ToolbarMode(Syncfusion.EJ2.DocumentEditor.ToolbarMode.Ribbon).Created("onCreated").Height("590px").Render()
 
 <script>
+ej.documenteditor.DocumentEditorContainer.Inject(ej.documenteditor.Toolbar, ej.documenteditor.Ribbon);
     // Base URL where the required font files are available.
     var FONTS_BASE_URL = '/Fonts/';
 
@@ -223,7 +225,9 @@ N> The ASP.NET MVC DOCX Editor component's document pagination (page-by-page dis
         container.documentEditor.exportAsPdf('Sample');
     }
 </script>
-```
+
+{% endraw %}
+{% endhighlight %}
 
 ## Export as blob
 
