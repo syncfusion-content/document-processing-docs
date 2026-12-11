@@ -404,15 +404,25 @@ export class AppComponent {
 The DOCX Editor can capitalize the first letter of each sentence as you type. You can enable this behavior using the `autoCorrectOptions` property in the Document Editor settings.
 
 ```ts
-public settings = {
-    autoCorrectOptions: {
-        capitalizeFirstLetterOfSentences: true
-    }
-};
-```
+import { Component, OnInit } from '@angular/core';
+import { ToolbarService, DocumentEditorSettingsModel } from '@syncfusion/ej2-angular-documenteditor';
 
-```html
-<ejs-documenteditorcontainer [documentEditorSettings]="settings" [enableToolbar]="true" height="590px"></ejs-documenteditorcontainer>
+@Component({
+      selector: 'app-root',
+      // specifies the template string for the DocumentEditorContainer component
+      template: `<ejs-documenteditorcontainer [documentEditorSettings]="settings" [enableToolbar]=true height="590px"></ejs-documenteditorcontainer>`,
+      providers: [ToolbarService]
+})
+export class AppComponent implements OnInit {
+
+    public settings: DocumentEditorSettingsModel = {
+        autoCorrectOptions: {
+            capitalizeFirstLetterOfSentences: true
+        }
+    };
+    ngOnInit(): void {
+    }
+}
 ```
 
 ## Online demo
