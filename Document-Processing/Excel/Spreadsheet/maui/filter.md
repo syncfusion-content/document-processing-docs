@@ -17,17 +17,17 @@ Filtering shows only the rows of a data range that meet a condition, and hides t
 2. Select the **Home** tab in the ribbon.
 3. In the **Editing** group, select **Sort & Filter**.
 
-   ![Sort & Filter menu in the Editing group of the Home tab](./images/MAUI_Spreadsheet_Sort&Filter.png)
+   ![Sort & Filter menu in the Editing group of the Home tab](./images/maui-spreadsheet-sort-filter.png)
 
 4. Select **Filter**. A filter button appears in each column header cell of the data range.
 
-   ![Filter buttons in the first row of the data range](./images/MAUI_Spreadsheet_FilterColumn.png)
+   ![Filter buttons in the first row of the data range](./images/maui-spreadsheet-filter-column.png)
 
 5. Select a filter button, and choose the values or the condition to keep. The worksheet hides the rows that do not match.
 
    Verify the result as shown in the following image.
 
-   ![Worksheet with filtered rows](./images/MAUI_Spreadsheet_FilterApply.png)
+   ![Worksheet with filtered rows](./images/maui-spreadsheet-filter-apply.png)
 
 The filter dialog that opens from a filter button is part of the Spreadsheet engine that the control hosts. The repository does not describe its options, so they are not documented here.
 
@@ -37,7 +37,7 @@ The filter dialog that opens from a filter button is part of the Spreadsheet eng
 2. Select **Sort & Filter**, and then select **Clear**.
 3. The Spreadsheet removes the filter conditions, shows all rows again, and removes the filter buttons.
 
-   ![Worksheet after the filter is cleared](./images/MAUI_Spreadsheet_FilterClear.png)
+   ![Worksheet after the filter is cleared](./images/maui-spreadsheet-filter-clear.png)
 
 The **Sort & Filter** menu is enabled when a filter is active, so you can reach **Clear** even when the selection has no resolvable data range.
 
@@ -52,7 +52,7 @@ The **Sort & Filter** menu is enabled when a filter is active, so you can reach 
    | **Reapply** | Applies the current filter conditions again, for example after the data changed. |
    | **Filter by Value of Selected Cell** | Keeps only the rows whose value in the column matches the value of the selected cell. |
 
-   ![Filter submenu in the cell context menu](./images/MAUI_Spreadsheet_FilterContextMenu.png)
+   ![Filter submenu in the cell context menu](./images/maui-spreadsheet-filter-context-menu.png)
 
 For the full list of context menu items, see [Context menu](./contextmenu).
 

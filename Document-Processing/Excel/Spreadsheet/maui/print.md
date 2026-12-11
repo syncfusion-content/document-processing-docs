@@ -17,17 +17,17 @@ The Print command prints the active worksheet. The command is in the **File Oper
 2. Select the **File** tab in the ribbon.
 3. In the **File Operations** group, select **Print**. The ScreenTip reads "Print the active worksheet."
 
-   ![Print command in the File Operations group](./images/MAUI_Spreadsheet_PrintRibbon.png)
+   ![Print command in the File Operations group](./images/maui-spreadsheet-print-ribbon.png)
 
 4. The print preview or the print dialog of the platform appears. Choose the printer or the destination, and confirm.
 
-   ![Print dialog shown after selecting Print](./images/MAUI_Spreadsheet_PrintDialog.png)
+   ![Print dialog shown after selecting Print](./images/maui-spreadsheet-print-dialog.png)
 
 5. The Spreadsheet sends the worksheet to the printer or to the chosen destination.
 
    Verify the result as shown in the following image.
 
-   ![Printed output of the active worksheet](./images/MAUI_Spreadsheet_PrintResult.png)
+   ![Printed output of the active worksheet](./images/maui-spreadsheet-print-result.png)
 
 ## Print dialog behavior by platform
 
@@ -100,6 +100,6 @@ public partial class MainPage : ContentPage
 
 ## See also
 
-* [Open Excel files from the ribbon](./open-excel-files/ui-open-from-ribbon)
-* [Save Excel files from the ribbon](./save-excel-files/ui-save-from-ribbon)
-* [Show or hide headers](./worksheet/show-hide-headers)
+* [Open Excel files from the ribbon](./open-excel-files#open-excel-files-from-the-ribbon-in-net-maui-spreadsheet)
+* [Save Excel files from the ribbon](./save-excel-files#save-excel-files-from-the-ribbon-in-net-maui-spreadsheet)
+* [Show or hide headers](./worksheet#show-or-hide-headers-in-net-maui-spreadsheet)

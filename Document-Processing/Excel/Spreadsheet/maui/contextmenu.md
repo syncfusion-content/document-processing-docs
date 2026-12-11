@@ -9,14 +9,14 @@ documentation: ug
 
 # Context menu in .NET MAUI Spreadsheet
 
-The [.NET MAUI Spreadsheet](https://www.syncfusion.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) shows a context menu when the user right-clicks a cell, a row header, a column header, or a sheet tab. Each target has its own set of commands. The menus come from the Spreadsheet engine that the control hosts.
+The [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) shows a context menu when the user right-clicks a cell, a row header, a column header, or a sheet tab. Each target has its own set of commands. The menus come from the Spreadsheet engine that the control hosts.
 
 ## Open the context menu
 
 1. Right-click the target: a cell, a row header, a column header, or a sheet tab.
 2. The menu opens next to the pointer. Select a command.
 
-   ![Context menu opened on a cell](./images/MAUI_Spreadsheet_ContextMenu.png)
+   ![Context menu opened on a cell](./images/maui-spreadsheet-context-menu.png)
 
 When a context menu opens, the Spreadsheet closes any open ribbon popup, so that two menus never overlap.
 
@@ -52,7 +52,7 @@ Right-click a row header.
 | **Hide Row** (**Hide Rows** for several rows) | Hides the selected rows. |
 | **Unhide Rows** | Shows hidden rows in the selection. The item appears only when the selection has hidden rows. |
 
-![Context menu opened on a row header](./images/MAUI_Spreadsheet_RowHeaderContextMenu.png)
+![Context menu opened on a row header](./images/maui-spreadsheet-row-header-context-menu.png)
 
 ## Column header context menu
 
@@ -66,7 +66,7 @@ Right-click a column header.
 | **Hide Column** (**Hide Columns** for several columns) | Hides the selected columns. |
 | **Unhide Columns** | Shows hidden columns in the selection. The item appears only when the selection has hidden columns. |
 
-![Context menu opened on a column header](./images/MAUI_Spreadsheet_ColumnHeaderContextMenu.png)
+![Context menu opened on a column header](./images/maui-spreadsheet-column-header-context-menu.png)
 
 ## Select-all cell context menu
 
@@ -78,16 +78,16 @@ Right-click a sheet tab at the bottom of the Spreadsheet.
 
 | Menu item | Description |
 | --- | --- |
-| **Insert** | Inserts a new worksheet. See [Add a worksheet](./worksheet/add-sheet). |
-| **Delete** | Deletes the worksheet after a confirmation. See [Delete a worksheet](./worksheet/delete-sheet). |
+| **Insert** | Inserts a new worksheet. See [Add a worksheet](./worksheet#add-a-worksheet-in-net-maui-spreadsheet). |
+| **Delete** | Deletes the worksheet after a confirmation. See [Delete a worksheet](./worksheet#delete-a-worksheet-in-net-maui-spreadsheet). |
 | **Duplicate** | Creates a copy of the worksheet. |
-| **Rename** | Makes the tab text editable. See [Rename a worksheet](./worksheet/rename-sheet). |
-| **Hide** | Hides the worksheet. See [Sheet visibility](./worksheet/sheet-visibility). |
+| **Rename** | Makes the tab text editable. See [Rename a worksheet](./worksheet#rename-a-worksheet-in-net-maui-spreadsheet). |
+| **Hide** | Hides the worksheet. See [Sheet visibility](./worksheet#sheet-visibility-in-net-maui-spreadsheet). |
 | **Protect Sheet** | Protects the worksheet. For a protected worksheet, the item shows **Unprotect Sheet**. |
 | **Move Right** | Moves the worksheet one position to the right. |
 | **Move Left** | Moves the worksheet one position to the left. |
 
-![Context menu opened on a sheet tab](./images/MAUI_Spreadsheet_BottomContextMenu.png)
+![Context menu opened on a sheet tab](./images/maui-spreadsheet-bottom-context-menu.png)
 
 Some items are disabled in these cases.
 
@@ -100,8 +100,7 @@ Some items are disabled in these cases.
 
 On Android and iOS, the Spreadsheet turns on a compact clipboard popup. The first tap selects a cell. A second tap on the active cell opens a popup with three buttons: **Cut**, **Copy**, and **Paste**. A drag of more than 8 pixels, a scroll, or a second finger does not open the popup. Tapping the active cell again closes it.
 
-![Compact clipboard popup on a mobile device](./images/contextmenu-mobile-popup.png)
-
+**Screenshot unavailable in the repository:** Compact clipboard popup on a mobile device
 On these platforms, the long-press context menu of the browser is turned off for the Spreadsheet.
 
 ## Limitations
@@ -114,5 +113,5 @@ On these platforms, the long-press context menu of the browser is turned off for
 
 * [Sort](./sort)
 * [Filter](./filter)
-* [Add a worksheet](./worksheet/add-sheet)
-* [Sheet visibility](./worksheet/sheet-visibility)
+* [Add a worksheet](./worksheet#add-a-worksheet-in-net-maui-spreadsheet)
+* [Sheet visibility](./worksheet#sheet-visibility-in-net-maui-spreadsheet)

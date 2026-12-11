@@ -16,15 +16,14 @@ Find and Replace searches the cells of the active worksheet or the whole workboo
 1. Select the **Home** tab in the ribbon.
 2. In the **Editing** group, select **Find**. The ScreenTip reads "Find and Replace (Ctrl+F)" and "Find and replace text in the workbook."
 
-   ![Find command in the Editing group of the Home tab](./images/find-ribbon-command.png)
-
+   **Screenshot unavailable in the repository:** Find command in the Editing group of the Home tab
 3. The Spreadsheet shows a find bar at the upper-right corner of the worksheet. It contains a **Find value** box, **Find Previous** and **Find Next** buttons, a **More Options** button, and a **Close** button.
 
-   ![Find bar in the upper-right corner of the worksheet](./images/MAUI_Spreadsheet_FindBar.png)
+   ![Find bar in the upper-right corner of the worksheet](./images/maui-spreadsheet-find-bar.png)
 
 4. Select **More Options** in the find bar to open the **Find and Replace** dialog.
 
-   ![Find and Replace dialog](./images/MAUI_Spreadsheet_DialogBox.png)
+   ![Find and Replace dialog](./images/maui-spreadsheet-dialog-box.png)
 
 The **Find** command is enabled when the Spreadsheet has finished loading and is not busy.
 
@@ -49,7 +48,7 @@ The buttons in the dialog are **Find Previous**, **Find Next**, **Replace**, and
 
    Verify the result as shown in the following image.
 
-   ![Matching cell selected after Find Next](./images/MAUI_Spreadsheet_FindResult.png)
+   ![Matching cell selected after Find Next](./images/maui-spreadsheet-find-result.png)
 
 The find bar shows the match count as a position, for example `2 of 5`. When nothing matches, it shows `0 of 0`, and the dialog shows the message "We couldn't find what you were looking for."
 
@@ -62,7 +61,7 @@ The find bar always searches the active worksheet, with **Match case** and **Mat
 3. Set **Search within**, **Search by**, **Match case**, and **Match entire cell contents** as needed.
 4. Select **Replace** to replace the current match, or **Replace All** to replace every match.
 
-   ![Cells updated after Replace All](./images/MAUI_Spreadsheet_ReplaceAll.png)
+   ![Cells updated after Replace All](./images/maui-spreadsheet-replace-all.png)
 
 ## Close Find and Replace
 

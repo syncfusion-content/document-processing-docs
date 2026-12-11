@@ -17,7 +17,7 @@ Sorting arranges the rows of a data range in ascending or descending order of on
 2. Select the **Home** tab in the ribbon.
 3. In the **Editing** group, select **Sort & Filter**. The ScreenTip reads "Sort the selection, apply a filter, or clear the current filter."
 
-   ![Sort & Filter menu in the Editing group of the Home tab](./images/MAUI_Spreadsheet_Sort.png)
+   ![Sort & Filter menu in the Editing group of the Home tab](./images/maui-spreadsheet-sort.png)
 
 4. Select a sort command.
 
@@ -30,8 +30,7 @@ Sorting arranges the rows of a data range in ascending or descending order of on
 
    Verify the result as shown in the following image.
 
-   ![Worksheet data sorted in ascending order](./images/sort-ascending-result.png)
-
+   **Screenshot unavailable in the repository:** Worksheet data sorted in ascending order
 ## Sort using the context menu
 
 1. Right-click a cell inside the data range.
@@ -43,7 +42,7 @@ Sorting arranges the rows of a data range in ascending or descending order of on
    | **Descending** | Sorts the data in descending order. |
    | **Custom Sort...** | Opens the Custom Sort dialog. |
 
-   ![Sort submenu in the cell context menu](./images/MAUI_Spreadsheet_SortContextMenu.png)
+   ![Sort submenu in the cell context menu](./images/maui-spreadsheet-sort-context-menu.png)
 
 The Custom Sort dialog is part of the Spreadsheet engine that the control hosts. The repository does not describe its options, so they are not documented here.
 

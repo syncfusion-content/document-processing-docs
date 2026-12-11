@@ -17,7 +17,7 @@ Undo reverses the most recent change to the workbook. Redo applies the change th
 2. Select the **Home** tab in the ribbon.
 3. Select **Undo**. The ScreenTip reads "Undo (Ctrl+Z)" and "Undo the last spreadsheet action."
 
-   ![Undo and Redo commands in the Home tab](./images/MAUI_Spreadsheet_UndoRedo.png)
+   ![Undo and Redo commands in the Home tab](./images/maui-spreadsheet-undo-redo.png)
 
 4. The Spreadsheet restores the cell or the formatting to the state before the change.
 
@@ -134,7 +134,7 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-N> The sample does not verify whether a change made with `SetCellValueAsync` is added to the history. The repository documents that `UndoAsync` uses the same history as the ribbon **Undo** button, but it does not state which code operations add entries. Make a change in the worksheet by typing in a cell to test undo.
+> **Note** The sample does not verify whether a change made with `SetCellValueAsync` is added to the history. The repository documents that `UndoAsync` uses the same history as the ribbon **Undo** button, but it does not state which code operations add entries. Make a change in the worksheet by typing in a cell to test undo.
 
 ## See also
 
