@@ -33,12 +33,30 @@ The Spreadsheet supports the following font formatting options:
 
 ## Text Alignment
 
-You can align text in cells using the following options:
+Text alignment controls where a cell's content sits inside the cell. You can align text horizontally, from left to right, and vertically, from top to bottom.
 
-| Alignment Type | Options | Description |
-|----------------|---------|-------------|
-| [`textAlign`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/textalign) | Left, Center, Right | Aligns text horizontally from left to right within the cell. |
-| [`verticalAlign`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/verticalalign) | Top, Middle, Bottom | Aligns text from top to bottom within the cell. |
+## Horizontal text alignment
+
+Aligns text horizontally from left to right within the cell. Set it with the [`textAlign`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/textalign) property of the cell style.
+
+| Option | Description |
+|--------|-------------|
+| **left** | Aligns text to the left edge of the cell. |
+| **center** | Aligns text to the centre of the cell. |
+| **right** | Aligns text to the right edge of the cell. |
+| **justify** | Distributes wrapped text evenly between the left and right edges of the cell for improved readability. Wrap text is turned on automatically for justified cells. |
+
+## Vertical text alignment
+
+Aligns text from top to bottom within the cell. Set it with the [`verticalAlign`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/verticalalign) property of the cell style.
+
+| Option | Description |
+|--------|-------------|
+| **top** | Aligns text to the top edge of the cell. |
+| **middle** | Aligns text to the middle of the cell, between the top and bottom edges. |
+| **bottom** | Aligns text to the bottom edge of the cell. This is the default. |
+| **sub** | Lowers the selected characters below the baseline, as a subscript. |
+| **super** | Raises the selected characters above the baseline, as a superscript. |
 
 ## Indents
 
