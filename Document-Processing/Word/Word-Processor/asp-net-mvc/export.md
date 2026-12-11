@@ -131,6 +131,104 @@ The following example shows how to export the document as a text document (.txt)
 
 N>To enable text export for a DOCX Editor instance, set [`enableTextExport`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.DocumentEditor.DocumentEditor.html#Syncfusion_EJ2_DocumentEditor_DocumentEditor_EnableTextExport) to true.
 
+## PDF export
+
+The following example shows how to export the document as a PDF document (.pdf).
+
+N> The ASP.NET MVC DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all Word documents to match the pagination of the Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
+
+{% highlight cshtml tabtitle="CSHTML" %}
+{% raw %}
+@Html.EJS().Button("element").Content("PDF Export").Click("exportPdf").Render()
+@Html.EJS().DocumentEditorContainer("container").ToolbarMode(Syncfusion.EJ2.DocumentEditor.ToolbarMode.Ribbon).Created("onCreated").Height("590px").Render()
+
+<script>
+ej.documenteditor.DocumentEditorContainer.Inject(ej.documenteditor.Toolbar, ej.documenteditor.Ribbon);
+    // Base URL where the required font files are available.
+    var FONTS_BASE_URL = '/Fonts/';
+
+    // Register the required fonts for PDF export.
+    var FONT_FILES = [
+        'calibri.ttf',
+        'calibrib.ttf',
+        'calibrii.ttf',
+        'calibril.ttf',
+        'calibrili.ttf',
+        'calibriz.ttf'
+    ];
+
+    function fontToBase64(fontPath) {
+        return fetch(fontPath).then(function (response) {
+            if (!response.ok) {
+                console.warn('Font fetch failed:', fontPath, response.status);
+                return null;
+            }
+            return response.blob().then(function (blob) {
+                return new Promise(function (resolve, reject) {
+                    var reader = new FileReader();
+                    reader.onloadend = function () {
+                        var result = reader.result;
+                        if (!result || result.indexOf(',') < 0) {
+                            resolve(null);
+                            return;
+                        }
+                        resolve(result.split(',')[1]);
+                    };
+                    reader.onerror = reject;
+                    reader.readAsDataURL(blob);
+                });
+            });
+        }).catch(function (e) {
+            console.warn('Font load error:', fontPath, e);
+            return null;
+        });
+    }
+
+    function loadFonts() {
+        var concurrency = 8;
+        var base64Fonts = [];
+        var index = 0;
+        function worker() {
+            if (index >= FONT_FILES.length) {
+                return Promise.resolve();
+            }
+            var fileName = FONT_FILES[index++];
+            return fontToBase64(FONTS_BASE_URL + fileName).then(function (base64) {
+                if (base64) {
+                    base64Fonts.push(base64);
+                }
+                return worker();
+            });
+        }
+        var workers = [];
+        for (var i = 0; i < concurrency; i++) {
+            workers.push(worker());
+        }
+        return Promise.all(workers).then(function () {
+            ej.fileutils.FontManager.registerFonts(base64Fonts);
+            console.log(
+                'Registered fonts (' + ej.fileutils.FontManager.registeredFontNames().length + '):',
+                ej.fileutils.FontManager.registeredFontNames()
+            );
+        });
+    }
+
+    var container;
+    function onCreated() {
+        var documenteditorElement = document.getElementById("container");
+        container = documenteditorElement.ej2_instances[0];
+        loadFonts();
+    }
+
+    // Exports the document as a PDF file.
+    function exportPdf() {
+        container.documentEditor.exportAsPdf('Sample');
+    }
+</script>
+
+{% endraw %}
+{% endhighlight %}
+
 ## Export as blob
 
 DOCX Editor also supports an API to store the document into a blob.

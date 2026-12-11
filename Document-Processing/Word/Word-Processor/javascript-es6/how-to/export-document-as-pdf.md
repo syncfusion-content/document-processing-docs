@@ -14,82 +14,95 @@ In this article, we are going to see how to export the document in PDF format. Y
 
 ## Export the document as PDF on the client side
 
-Use the [`pdf export component`](https://www.npmjs.com/package/@syncfusion/ej2-pdf-export) at the application level to export the document as PDF using the [`exportAsImage`](https://ej2.syncfusion.com/documentation/api/document-editor#exportasimage) API. Here, all pages will be converted to an image and inserted as PDF pages (works like printing as PDF).
-
-N> 1. The DOCX Editor exports PDFs by converting pages into images on the client side, which may slightly increase file size compared to text-based PDFs.
-N> 2. Text search is not supported in the exported PDF, as the content is stored as images.
-N> 3. You can install the PDF export packages from this [`link`](https://www.npmjs.com/package/@syncfusion/ej2-pdf-export).
+Use the [`Font Manager component`](https://www.npmjs.com/package/@syncfusion/ej2-file-utils) at the application level to export the document as PDF using the `exportAsPdf` API.
 
 The following example code illustrates how to export the document as PDF on the client side.
 
- 
-
 ```ts
-import {
-    DocumentEditorContainer,
-    ImageFormat,
-    Toolbar,
-} from '@syncfusion/ej2-documenteditor';
-import {
-    PdfBitmap,
-    PdfDocument,
-    PdfPageOrientation,
-    PdfPageSettings,
-    PdfSection,
-    SizeF,
-} from '@syncfusion/ej2-pdf-export';
+import { DocumentEditorContainer, Toolbar, Ribbon } from '@syncfusion/ej2-documenteditor';
+import { FontManager } from '@syncfusion/ej2-file-utils';
+
+// Base URL where the required font files are available.
+const FONTS_BASE_URL: string = 'Fonts/';
+
+// Register the required fonts for PDF export.
+const FONT_FILES: string[] = [
+  'calibri.ttf',
+  'calibrib.ttf',
+  'calibrii.ttf',
+  'calibril.ttf',
+  'calibrili.ttf',
+  'calibriz.ttf'
+];
+
+async function fontToBase64(fontPath: string): Promise<string | null> {
+    try {
+        const response: Response = await fetch(fontPath);
+        if (!response.ok) {
+            console.warn('Font fetch failed:', fontPath, response.status);
+            return null;
+        }
+        const blob: Blob = await response.blob();
+        return await new Promise((resolve: (value: string | null) => void, reject: (reason?: any) => void) => {
+            const reader: FileReader = new FileReader();
+            reader.onloadend = () => {
+                const result: string = reader.result as string;
+                if (!result || result.indexOf(',') < 0) {
+                    resolve(null);
+                    return;
+                }
+                resolve(result.split(',')[1]);
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+        });
+    } catch (e) {
+        console.warn('Font load error:', fontPath, e);
+        return null;
+    }
+}
+
+async function loadFonts(): Promise<void> {
+    const concurrency: number = 8;
+    const base64Fonts: string[] = [];
+    let index: number = 0;
+    async function worker(): Promise<void> {
+        while (index < FONT_FILES.length) {
+            const current: number = index++;
+            const fileName: string = FONT_FILES[current as number];
+            const base64: string | null = await fontToBase64(FONTS_BASE_URL + fileName);
+            if (base64) {
+                base64Fonts.push(base64);
+            }
+        }
+    }
+    const workers: Promise<void>[] = [];
+    for (let i: number = 0; i < concurrency; i++) {
+        workers.push(worker());
+    }
+    await Promise.all(workers);
+    FontManager.registerFonts(base64Fonts);
+    console.log(
+        'Registered fonts (' + FontManager.registeredFontNames().length + '):',
+        FontManager.registeredFontNames()
+    );
+}
+
+DocumentEditorContainer.Inject(Toolbar, Ribbon);
 
 let container: DocumentEditorContainer = new DocumentEditorContainer({
     enableToolbar: true,
     height: '590px',
+    toolbarMode: 'Ribbon',
+    serviceUrl: 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/'
 });
-DocumentEditorContainer.Inject(Toolbar);
-container.serviceUrl =
-    'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
-
 container.appendTo('#container');
 
-document.getElementById('export').addEventListener('click', function () {
-    let pdfdocument: PdfDocument = new PdfDocument();
-    let count: number = container.documentEditor.pageCount;
-    container.documentEditor.documentEditorSettings.printDevicePixelRatio = 2;
-    let loadedPage = 0;
-    for (let i = 1; i <= count; i++) {
-        setTimeout(() => {
-            let format: ImageFormat = 'image/jpeg' as ImageFormat;
-            // Getting pages as image
-            let image = container.documentEditor.exportAsImage(i, format);
-            image.onload = function () {
-                let imageHeight = parseInt(
-                    image.style.height.toString().replace('px', '')
-                );
-                let imageWidth = parseInt(
-                    image.style.width.toString().replace('px', '')
-                );
-                let section: PdfSection = pdfdocument.sections.add() as PdfSection;
-                let settings: PdfPageSettings = new PdfPageSettings(0);
-                if (imageWidth > imageHeight) {
-                    settings.orientation = PdfPageOrientation.Landscape;
-                }
-                settings.size = new SizeF(imageWidth, imageHeight);
-                (section as PdfSection).setPageSettings(settings);
-                let page = section.pages.add();
-                let graphics = page.graphics;
-                let imageStr = image.src.replace('data:image/jpeg;base64,', '');
-                let pdfImage = new PdfBitmap(imageStr);
-                graphics.drawImage(pdfImage, 0, 0, imageWidth, imageHeight);
-                loadedPage++;
-                if (loadedPage === count) {
-                    // Exporting the document as pdf
-                    pdfdocument.save(
-                        (container.documentEditor.documentName === ''
-                            ? 'sample'
-                            : container.documentEditor.documentName) + '.pdf'
-                    );
-                }
-            };
-        }, 500);
-    }
+loadFonts();
+
+document.getElementById('export').addEventListener('click', () => {
+    // Exports the document as a PDF file.
+    container.documentEditor.exportAsPdf('Sample');
 });
 ```
 

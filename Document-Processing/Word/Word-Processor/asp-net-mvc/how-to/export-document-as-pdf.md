@@ -14,21 +14,101 @@ This article explains how to export the document as PDF format. You can export t
 
 ## Export the document as PDF in client-side
 
-Use [`pdf export component`](https://www.npmjs.com/package/@syncfusion/ej2-pdf-export) in application level to export the document as PDF using `exportAsImage` API. Here, all pages will be converted to image and inserted as PDF pages (works like print as PDF).
+Use the [`Font Manager component`](https://www.npmjs.com/package/@syncfusion/ej2-file-utils) at the application level to export the document as PDF using the `exportAsPdf` API.
 
-N> 1. The DOCX Editor exports PDFs by converting pages into images on the client side, which may slightly increase file size compared to text-based PDFs.
-N> 2. Text search is not supported in the exported PDF, as the content is stored as images.
-N> 3. You can install the PDF export packages from this [`link`](https://www.npmjs.com/package/@syncfusion/ej2-pdf-export).
+The following example code illustrates how to export the document as PDF on the client side.
 
+{% highlight cshtml tabtitle="CSHTML" %}
+{% raw %}
 
-{% tabs %}
-{% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/document-editor/asp-net-mvc/document-editor-container/export-pdf-client/razor %}
+@Html.EJS().Button("element").Content("PDF Export").Click("exportPdf").Render()
+@Html.EJS().DocumentEditorContainer("container").ToolbarMode(Syncfusion.EJ2.DocumentEditor.ToolbarMode.Ribbon).Created("onCreated").Height("590px").Render()
+
+<script>
+ej.documenteditor.DocumentEditorContainer.Inject(ej.documenteditor.Toolbar, ej.documenteditor.Ribbon);
+    // Base URL where the required font files are available.
+    var FONTS_BASE_URL = '/Fonts/';
+
+    // Register the required fonts for PDF export.
+    var FONT_FILES = [
+        'calibri.ttf',
+        'calibrib.ttf',
+        'calibrii.ttf',
+        'calibril.ttf',
+        'calibrili.ttf',
+        'calibriz.ttf'
+    ];
+
+    function fontToBase64(fontPath) {
+        return fetch(fontPath).then(function (response) {
+            if (!response.ok) {
+                console.warn('Font fetch failed:', fontPath, response.status);
+                return null;
+            }
+            return response.blob().then(function (blob) {
+                return new Promise(function (resolve, reject) {
+                    var reader = new FileReader();
+                    reader.onloadend = function () {
+                        var result = reader.result;
+                        if (!result || result.indexOf(',') < 0) {
+                            resolve(null);
+                            return;
+                        }
+                        resolve(result.split(',')[1]);
+                    };
+                    reader.onerror = reject;
+                    reader.readAsDataURL(blob);
+                });
+            });
+        }).catch(function (e) {
+            console.warn('Font load error:', fontPath, e);
+            return null;
+        });
+    }
+
+    function loadFonts() {
+        var concurrency = 8;
+        var base64Fonts = [];
+        var index = 0;
+        function worker() {
+            if (index >= FONT_FILES.length) {
+                return Promise.resolve();
+            }
+            var fileName = FONT_FILES[index++];
+            return fontToBase64(FONTS_BASE_URL + fileName).then(function (base64) {
+                if (base64) {
+                    base64Fonts.push(base64);
+                }
+                return worker();
+            });
+        }
+        var workers = [];
+        for (var i = 0; i < concurrency; i++) {
+            workers.push(worker());
+        }
+        return Promise.all(workers).then(function () {
+            ej.fileutils.FontManager.registerFonts(base64Fonts);
+            console.log(
+                'Registered fonts (' + ej.fileutils.FontManager.registeredFontNames().length + '):',
+                ej.fileutils.FontManager.registeredFontNames()
+            );
+        });
+    }
+
+    var container;
+    function onCreated() {
+        var documenteditorElement = document.getElementById("container");
+        container = documenteditorElement.ej2_instances[0];
+        loadFonts();
+    }
+
+    // Exports the document as a PDF file.
+    function exportPdf() {
+        container.documentEditor.exportAsPdf('Sample');
+    }
+</script>
+{% endraw %}
 {% endhighlight %}
-{% highlight c# tabtitle="Export-pdf-client.cs" %}
-{% include code-snippet/document-editor/asp-net-mvc/document-editor-container/export-pdf-client/document-editor.cs %}
-{% endhighlight %}
-{% endtabs %}
 
 
 

@@ -120,6 +120,107 @@ The following example shows how to export document as text document (.txt).
 
 > The Web API hosted link `https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/` utilized in the DOCX Editor's serviceUrl property is intended solely for demonstration and evaluation purposes. For production deployment, please host your own web service with your required server configurations. You can refer and reuse the [GitHub Web Service example](https://github.com/SyncfusionExamples/EJ2-DocumentEditor-WebServices) or [Docker image](https://hub.docker.com/r/syncfusion/word-processor-server) for hosting your own web service and use for the serviceUrl property.
 
+## PDF export
+
+The following example shows how to export the document as a PDF document (.pdf).
+
+N> The Vue DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all Word documents to match the pagination of the Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
+
+```html
+<template>
+  <div id="app">
+    <button id='export' v-on:click="onClick">PDF Export</button>
+    <ejs-documenteditorcontainer ref='container' :serviceUrl='serviceUrl' height="590px" id='container'
+      :enableToolbar='true'></ejs-documenteditorcontainer>
+  </div>
+</template>
+<script setup>
+import { DocumentEditorContainerComponent as EjsDocumenteditorcontainer, Toolbar } from '@syncfusion/ej2-vue-documenteditor';
+import { FontManager } from '@syncfusion/ej2-file-utils';
+import { onMounted, provide, ref } from 'vue';
+
+const container = ref(null);
+const serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
+// Base URL where the required font files are available.
+const FONTS_BASE_URL = '/Fonts/';
+
+// Register the required fonts for PDF export.
+const FONT_FILES = [
+  'calibri.ttf',
+  'calibrib.ttf',
+  'calibrii.ttf',
+  'calibril.ttf',
+  'calibrili.ttf',
+  'calibriz.ttf'
+];
+
+async function fontToBase64(fontPath) {
+  try {
+    const response = await fetch(fontPath);
+    if (!response.ok) {
+      console.warn('Font fetch failed:', fontPath, response.status);
+      return null;
+    }
+    const blob = await response.blob();
+    return await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const result = reader.result;
+        if (!result || result.indexOf(',') < 0) {
+          resolve(null);
+          return;
+        }
+        resolve(result.split(',')[1]);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  } catch (e) {
+    console.warn('Font load error:', fontPath, e);
+    return null;
+  }
+}
+
+async function loadFonts() {
+  const concurrency = 8;
+  const base64Fonts = [];
+  let index = 0;
+  async function worker() {
+    while (index < FONT_FILES.length) {
+      const current = index++;
+      const fileName = FONT_FILES[current];
+      const base64 = await fontToBase64(FONTS_BASE_URL + fileName);
+      if (base64) {
+        base64Fonts.push(base64);
+      }
+    }
+  }
+  const workers = [];
+  for (let i = 0; i < concurrency; i++) {
+    workers.push(worker());
+  }
+  await Promise.all(workers);
+  FontManager.registerFonts(base64Fonts);
+  console.log(
+    'Registered fonts (' + FontManager.registeredFontNames().length + '):',
+    FontManager.registeredFontNames()
+  );
+}
+
+//Inject require modules.
+provide('DocumentEditorContainer', [Toolbar]);
+
+onMounted(() => {
+  loadFonts();
+});
+
+const onClick = function () {
+  // Exports the document as a PDF file.
+  container.value.ej2Instances.documentEditor.exportAsPdf('Sample');
+}
+</script>
+```
+
 ## Export as blob
 
 DOCX Editor also supports API to store the document into a blob. Refer to the following sample to export document into blob in client-side.
