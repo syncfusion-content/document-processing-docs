@@ -11,8 +11,6 @@ documentation: ug
 
 The Spreadsheet component supports a comprehensive set of built-in formulas organized by category. These formulas can be used to perform calculations, analyze data, manipulate text, process dates and times, evaluate logical conditions, retrieve information, and work with financial, engineering, and database data.
 
-To simplify formula creation, the Spreadsheet provides Excel-like formula guidance with function syntax, argument details, and active parameter highlighting during formula entry. Function descriptions and argument information are also available through the Insert Function dialog.The formulas supported in the Spreadsheet component are listed below by category.
-
 ## Math & Trigonometry
 
 | Formula | Description |

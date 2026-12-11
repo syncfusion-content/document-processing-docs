@@ -36,9 +36,9 @@ function App() {
             spreadsheet.cellFormat({ color: '#62c9e8' }, 'E6');
             spreadsheet.cellFormat({ color: '#62c9e8' }, 'E10');
             spreadsheet.cellFormat({ color: '#ff5b5b' }, 'E7');
-            spreadsheet.merge('A18:I20', 'All');
-            spreadsheet.updateCell({ value: 'Data Overview: This report contains customer order records with order IDs, product details, order dates, purchaser information, and shipment status. The data provides an overview of order processing and delivery progress, helping track fulfilled, shipped, pending, and cancelled orders while monitoring order fulfillment activities and shipment updates.' }, 'A18');
-            spreadsheet.cellFormat({ textAlign: 'justify', fontFamily: 'Helvetica New' }, 'A18:I20');
+            spreadsheet.merge('A14:E16', 'All');
+            spreadsheet.updateCell({ value: 'Data Overview: This report contains customer order information, including order IDs, products, order dates, customer details, and shipment status. It provides a summary of order fulfillment and delivery progress by tracking shipped, pending, completed, and cancelled orders.' }, 'A14');
+            spreadsheet.cellFormat({ textAlign: 'justify', fontFamily: 'Helvetica New' }, 'A14:E16');
         }
     }, []);
 
