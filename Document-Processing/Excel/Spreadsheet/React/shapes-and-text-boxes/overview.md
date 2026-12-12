@@ -15,7 +15,7 @@ Shapes are drawn objects that sit on top of the cells of a worksheet. You can us
 
 You insert a shape from the **Insert** tab of the ribbon or with the [insertShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#insertshape) method. After you insert a shape, you can move it, resize it, format its fill and outline, and add text to it. Shapes are part of the worksheet, so they are saved with it.
 
-![Shapes in React Spreadsheet](../images/spreadsheet-shapes-overview.png)
+![Shapes in React Spreadsheet](../images/spreadsheet-shapes.png)
 
 ## Supported Shape Types
 
@@ -140,7 +140,7 @@ By default, shapes are enabled in the Spreadsheet through the `allowShape` prope
 
 The following pages describe how to work with shapes:
 
-- **[Shape Ribbon Operations](./shape-ribbon-operations)**: Insert shapes, and use the **Shape Format** tab to change the shape type, style, fill, and outline. Also covers the `insertShape` method.
+- **[Shape Ribbon Operations](./shape-ribbon-operations)**: Insert shapes, and use the **Shape Format** tab to change the shape type, style, fill, and outline.
 - **[Format Shape Pane](./format-shape-pane)**: Set fill, line, and text options in the side pane, and format shapes in code.
 - **[Shape Text Editing and Formatting](./shape-text-editing-and-formatting)**: Add, edit, and format text inside a shape, including rich text.
 - **[Text Boxes](./text-boxes)**: Insert and format Text Boxes.
@@ -152,8 +152,6 @@ The following features have some limitations in shapes:
 
 * Corner resizing is not available. Resize a shape from its edge handles.
 * The Spreadsheet has no UI option to rotate a shape.
-* A shape cannot be changed into a Text Box.
-* Changes made with the `insertShape` and `deleteShape` methods are not added to the undo stack.
 
 ## See Also
 * [Images](../images-and-illustrations/overview)

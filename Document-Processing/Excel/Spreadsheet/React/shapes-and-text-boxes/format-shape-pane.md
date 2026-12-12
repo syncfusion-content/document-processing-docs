@@ -13,8 +13,6 @@ documentation: ug
 
 The **Format Shape** pane is a panel on the right side of the Spreadsheet. It collects the appearance settings of the selected shape in one place. Changes apply to the selected shape as you make them, and the pane shows the current settings of the shape you select. It has two tabs: **Shape Options** and **Text Options**.
 
-![Format Shape pane in React Spreadsheet](../images/spreadsheet-format-shape-pane.png)
-
 ### Open and close the pane
 
 To open the pane:
@@ -27,6 +25,8 @@ To close the pane, use the close button in the pane header.
 ## Shape Options
 
 Use **Shape Options** to change the fill and the outline of the shape.
+
+![Format Shape pane shape options in React Spreadsheet](../images/spreadsheet-shape-pane.png)
 
 ### Fill
 
@@ -57,6 +57,8 @@ The available dash types are:
 ## Text Options
 
 Use **Text Options** to change how the text of the shape looks. The settings apply to all the text in the shape. To format only part of the text, see [Shape Text Editing and Formatting](./shape-text-editing-and-formatting#format-selected-text).
+
+![Format Shape pane text options in React Spreadsheet](../images/spreadsheet-shape-pane-text.png)
 
 ### Text Fill
 

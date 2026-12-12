@@ -19,7 +19,7 @@ To add text to a shape:
 
 To cancel your changes, press <kbd>Escape</kbd>. The text returns to its value before you started editing.
 
-![Adding text to a shape in React Spreadsheet](../images/spreadsheet-shape-add-text.gif)
+![Adding text to a shape in React Spreadsheet](../images/spreadsheet-shape-text-edit.gif)
 
 ## Edit Existing Text
 
@@ -57,7 +57,7 @@ Rich text means that different parts of the same text can have different formatt
 3. Use the **Home** tab controls: font family, font size, bold, italic, underline, strikethrough, and font color.
 4. Press <kbd>Enter</kbd> or click outside the shape to finish.
 
-![Rich text in a shape in React Spreadsheet](../images/spreadsheet-shape-rich-text.gif)
+![Rich text in a shape in React Spreadsheet](../images/spreadsheet-shape-richtext.png)
 
 ### Selected text and whole text
 

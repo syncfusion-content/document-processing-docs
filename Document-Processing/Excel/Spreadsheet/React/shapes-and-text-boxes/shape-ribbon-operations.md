@@ -77,6 +77,8 @@ A style sets the fill, outline, and text color of the selected shape in one step
 * **Solid with Border**: A solid fill with an outline and white text.
 * **Without Border**: A solid fill with no outline and white text.
 
+![Shape style options in React Spreadsheet](../images/spreadsheet-shape-style-option.gif)
+
 ## Shape Fill
 
 To change the fill color:

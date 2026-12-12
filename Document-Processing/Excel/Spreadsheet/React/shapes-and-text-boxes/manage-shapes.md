@@ -21,7 +21,7 @@ Drag a selected shape to a new position on the worksheet.
 
 Drag an edge handle of the selected shape. The left and right handles change the width, and the top and bottom handles change the height. Corner resizing is not available.
 
-![Moving and resizing a shape in React Spreadsheet](../images/spreadsheet-move-resize-shape.gif)
+![Moving and resizing a shape in React Spreadsheet](../images/spreadsheet-shape-move-resize.gif)
 
 ## Rotate Shapes
 
@@ -34,6 +34,8 @@ Select the shape and press <kbd>Delete</kbd>, or right-click the shape and selec
 ## Shape Context Menu
 
 Right-click a shape to open its context menu:
+
+![Shape context menu in React Spreadsheet](../images/spreadsheet-shape-context-menu.png)
 
 | Item | Action |
 |---|---|

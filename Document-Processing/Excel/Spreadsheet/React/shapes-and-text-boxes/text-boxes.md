@@ -30,7 +30,7 @@ A Text Box is a shape of the `TextBox` type, so you move, resize, and format it 
 3. Click and drag on the worksheet to draw the Text Box.
 4. Release the mouse button.
 
-![Inserting a Text Box in React Spreadsheet](../images/spreadsheet-insert-text-box.gif)
+![Inserting a Text Box in React Spreadsheet](../images/spreadsheet-shape-textbox.gif)
 
 ## Enter and Edit Text
 
