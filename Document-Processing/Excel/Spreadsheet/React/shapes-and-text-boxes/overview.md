@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Shapes and Text Boxes in React Spreadsheet | Syncfusion
-description: Learn about shapes and text boxes in the Syncfusion React Spreadsheet component, including inserting, formatting, managing, and file support.
+description: Learn about shapes and text boxes in the Syncfusion React Spreadsheet component, including supported shape types, behavior, and operations.
 control: Spreadsheet
 platform: document-processing
 documentation: ug
@@ -11,62 +11,152 @@ documentation: ug
 
 ## Understanding Shapes
 
-**Shapes** are drawn objects that you place on a worksheet over the cells. Shapes are separate from cell values, so they do not change the data in the cells. You can insert a Shape from the ribbon, move and resize it, change its type and format, edit its text, and delete it. You can also insert and delete Shapes in code.
+Shapes are drawn objects that sit on top of the cells of a worksheet. You can use them to highlight data, add labels and callouts, or build simple diagrams without changing cell values.
 
-![Shapes and a Text Box in React Spreadsheet](../images/spreadsheet-shapes-and-text-box.png)
+You insert a shape from the **Insert** tab of the ribbon or with the [insertShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#insertshape) method. After you insert a shape, you can move it, resize it, format its fill and outline, and add text to it. Shapes are part of the worksheet, so they are saved with it.
 
-## Understanding Text Boxes
-
-A **Text Box** is a Shape of the Text Box type that holds text in a rectangle. A Text Box has a white fill and a 1-pixel light gray outline by default, and it keeps its Text Box behavior even after you change its type to another Shape.
+![Shapes in React Spreadsheet](../images/spreadsheet-shapes-overview.png)
 
 ## Supported Shape Types
 
-The Shapes gallery groups the supported Shapes into the following categories:
+The `type` property of a shape takes the API type names in the following tables.
 
->* Rectangles
->* Basic Shapes (including Text Box)
->* Block Arrows
->* Equation Shapes
->* Stars
->* Callouts
->* Flowchart
+**Rectangles**
 
-For the Shapes in each category, see [Insert Shapes and Text Boxes](./insert-shapes-and-text-boxes#supported-shape-categories).
+| Display name | API type |
+|---|---|
+| Rectangle | `Rect` |
+| Rounded Rectangle | `RoundRect` |
+| Snip Single Corner Rectangle | `Snip1Rect` |
+| Snip Same Side Corner Rectangle | `Snip2SameRect` |
+| Snip Diagonal Corner Rectangle | `Snip2DiagRect` |
+| Snip and Round Single Corner Rectangle | `SnipRoundRect` |
+| Round Single Corner Rectangle | `Round1Rect` |
+| Round Same Side Corner Rectangle | `Round2SameRect` |
+| Round Diagonal Corner Rectangle | `Round2DiagRect` |
+
+**Basic Shapes**
+
+| Display name | API type |
+|---|---|
+| Oval | `Ellipse` |
+| Parallelogram | `Parallelogram` |
+| Trapezoid | `Trapezoid` |
+| Diamond | `Diamond` |
+| Pentagon | `Pentagon` |
+| Hexagon | `Hexagon` |
+| Heptagon | `Heptagon` |
+| Octagon | `Octagon` |
+| Decagon | `Decagon` |
+| Dodecagon | `Dodecagon` |
+| Frame | `Frame` |
+| Half Frame | `HalfFrame` |
+| Pie | `Pie` |
+| Teardrop | `Teardrop` |
+| Chord | `Chord` |
+| Cross | `Plus` |
+| Donut | `Donut` |
+| Heart | `Heart` |
+
+**Block Arrows**
+
+| Display name | API type |
+|---|---|
+| Right Arrow | `RightArrow` |
+| Left Arrow | `LeftArrow` |
+| Up Arrow | `UpArrow` |
+| Down Arrow | `DownArrow` |
+| Left-Right Arrow | `LeftRightArrow` |
+| Up-Down Arrow | `UpDownArrow` |
+| Quad Arrow | `QuadArrow` |
+| Notched Right Arrow | `NotchedRightArrow` |
+| Striped Right Arrow | `StripedRightArrow` |
+| Pentagon Arrow | `HomePlate` |
+| Chevron | `Chevron` |
+| Right Arrow Callout | `RightArrowCallout` |
+| Left Arrow Callout | `LeftArrowCallout` |
+| Up Arrow Callout | `UpArrowCallout` |
+| Down Arrow Callout | `DownArrowCallout` |
+
+**Equation Shapes**
+
+| Display name | API type |
+|---|---|
+| Plus | `MathPlus` |
+| Minus | `MathMinus` |
+| Multiply | `MathMultiply` |
+| Divide | `MathDivide` |
+| Equal | `MathEqual` |
+
+**Stars**
+
+| Display name | API type |
+|---|---|
+| 4-Point Star | `Star4` |
+| 5-Point Star | `Star5` |
+| 6-Point Star | `Star6` |
+| 7-Point Star | `Star7` |
+| 8-Point Star | `Star8` |
+| 10-Point Star | `Star10` |
+| 12-Point Star | `Star12` |
+| 16-Point Star | `Star16` |
+| 24-Point Star | `Star24` |
+| 32-Point Star | `Star32` |
+
+**Callouts**
+
+| Display name | API type |
+|---|---|
+| Rectangular Callout | `WedgeRectCallout` |
+| Rounded Rectangular Callout | `WedgeRoundRectCallout` |
+
+**Flowchart**
+
+| Display name | API type |
+|---|---|
+| Process | `FlowChartProcess` |
+| Alternate Process | `FlowChartAlternateProcess` |
+| Decision | `FlowChartDecision` |
+| Data | `FlowChartInputOutput` |
+| Terminator | `FlowChartTerminator` |
+| Connector | `FlowChartConnector` |
+| Off-page Connector | `FlowChartOffpageConnector` |
+| Delay | `FlowChartDelay` |
+
+>The **Text Box** is listed under **Basic Shapes** in the ribbon, but it has its own behavior. For details, see [Text Boxes](./text-boxes).
 
 ## Shape Behavior
 
-By default, Shapes are enabled in the Spreadsheet (via the [allowShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#allowshape) property). Set it to `false` to hide the Shapes gallery. Once inserted, Shapes behave as objects within the worksheet. They can be selected, moved, resized, and formatted without affecting the underlying data. Only one Shape is selected at a time. Each Shape is drawn as an SVG path that matches its type, and the path is drawn again when you resize the Shape.
+By default, shapes are enabled in the Spreadsheet through the `allowShape` property. A shape behaves as an object on the worksheet, not as cell content:
 
-## How Shapes Are Stored
-
-Shapes are stored in the `shapes` collection of each sheet, so they are part of the worksheet model. The JSON that `saveAsJson` returns includes them. Set `ignoreShape` to `true` in the options of `saveAsJson` or `openFromJson` to leave Shapes out of the JSON. For more details, see [Shapes API and File Support](./shapes-api-and-file-support).
+* **Selection**: Click a shape to select it. One shape is selected at a time. Selecting a shape shows the **Shape Format** tab in the ribbon.
+* **Positioning**: A shape is placed at a cell address and can be dragged to a new position.
+* **Resizing**: Drag the edge handles of a selected shape to change its width or height.
+* **Formatting**: You can change the fill, outline, and text appearance of a shape from the ribbon or the **Format Shape** pane.
+* **Text**: A shape can hold text, including text with mixed formatting.
+* **Cells**: A shape does not change cell values or formulas. Moving or editing cells does not edit the shape.
 
 ## Overview of Shape Operations
 
-The React Spreadsheet component provides a variety of features for working with Shapes and Text Boxes. Below is a quick overview of each feature, with links to their respective documentation sections:
+The following pages describe how to work with shapes:
 
-- **[Insert Shapes](./insert-shapes-and-text-boxes)**: Add Shapes and Text Boxes to the worksheet using the UI or code.
-- **[Format Shapes](./format-shapes-and-text)**: Change the Shape type, style, fill, outline, and text appearance.
-- **[Edit Shape Text](./format-shapes-and-text#edit-shape-text)**: Add and edit text inside a Shape or Text Box.
-- **[Manage Shapes](./manage-shapes)**: Select, move, resize, delete, and use the context menu, Undo, and Redo.
-- **[Open and Save Shapes](./shapes-api-and-file-support#excel-open-and-save-support)**: Keep Shapes when you open and save Excel files with server-side processing.
+- **[Shape Ribbon Operations](./shape-ribbon-operations)**: Insert shapes, and use the **Shape Format** tab to change the shape type, style, fill, and outline. Also covers the `insertShape` method.
+- **[Format Shape Pane](./format-shape-pane)**: Set fill, line, and text options in the side pane, and format shapes in code.
+- **[Shape Text Editing and Formatting](./shape-text-editing-and-formatting)**: Add, edit, and format text inside a shape, including rich text.
+- **[Text Boxes](./text-boxes)**: Insert and format Text Boxes.
+- **[Manage Shapes](./manage-shapes)**: Select, move, resize, delete, copy, and save shapes.
 
 ## Limitations of Shapes
 
-The following features have some limitations in Shapes:
+The following features have some limitations in shapes:
 
-* Only the Shapes in the gallery are documented as supported. Other Shape types are not documented.
-* Corner resizing option in Shapes. Use the edge handles to resize.
-* The Spreadsheet has no UI option to rotate a Shape. Rotation is available only through the model.
-* A Shape cannot be changed into a Text Box, because the Text Box type is not listed in the **Change Shape** gallery.
-* Changes made through the `insertShape` and `deleteShape` methods are not added to the Undo stack.
-* Excel shapes that cannot be converted are skipped when the file is opened or saved.
+* Corner resizing is not available. Resize a shape from its edge handles.
+* The Spreadsheet has no UI option to rotate a shape.
+* A shape cannot be changed into a Text Box.
+* Changes made with the `insertShape` and `deleteShape` methods are not added to the undo stack.
 
 ## See Also
 * [Images](../images-and-illustrations/overview)
 * [Charts](../charts-and-visualizations/overview)
 * [Undo and Redo](../undo-redo)
 * [Context menu](../context-menu)
-* [Keyboard shortcuts](../keyboard-shortcuts)
-* [Open Excel files](../open-excel-files)
-* [Save Excel files](../save-excel-files)

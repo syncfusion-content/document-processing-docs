@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Manage Shapes in React Spreadsheet | Syncfusion
-description: Learn how to select, move, resize, delete, and use the context menu, undo, and redo with shapes in the Syncfusion React Spreadsheet component.
+description: Learn how to select, move, resize, delete, copy, undo, and save shapes in the Syncfusion React Spreadsheet component.
 control: Spreadsheet
 platform: document-processing
 documentation: ug
@@ -9,70 +9,94 @@ documentation: ug
 
 # Manage Shapes in React Spreadsheet
 
-## Select a Shape
+## Select Shapes
 
-Click a Shape to select it. A selected Shape shows resize handles on its top, right, bottom, and left edges. Only one Shape is selected at a time.
+Click a shape to select it. A selected shape shows resize handles on its edges, and the **Shape Format** tab appears in the ribbon. Only one shape is selected at a time.
 
-## Move a Shape
+## Move Shapes
 
-Drag the selected Shape to a new position on the worksheet.
+Drag a selected shape to a new position on the worksheet.
 
-## Resize a Shape
+## Resize Shapes
 
-Drag one of the edge handles. Drag the right or left handle to change the width, and the top or bottom handle to change the height. Corner resizing is not supported.
+Drag an edge handle of the selected shape. The left and right handles change the width, and the top and bottom handles change the height. Corner resizing is not available.
 
-![Moving and resizing a Shape in React Spreadsheet](../images/spreadsheet-move-resize-shape.gif)
+![Moving and resizing a shape in React Spreadsheet](../images/spreadsheet-move-resize-shape.gif)
 
-## Delete a Shape
+## Rotate Shapes
 
-To delete a Shape or Text Box:
+The Spreadsheet has no UI option to rotate a shape. The `rotation` property of `ShapeModel` stores the angle in degrees, and positive values rotate the shape clockwise. This property is part of the model only.
 
-* Select the Shape or Text Box, and then press <kbd>Delete</kbd>.
-* Right-click the Shape or Text Box, and then select **Delete**.
+## Delete Shapes
 
-You can also delete a Shape in code using the [deleteShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#deleteshape) method. See [Shapes API and File Support](./shapes-api-and-file-support#methods).
+Select the shape and press <kbd>Delete</kbd>, or right-click the shape and select **Delete**.
 
-## Context Menu Operations
+## Shape Context Menu
 
-Right-click a selected Shape to open its context menu. The menu contains these actions:
+Right-click a shape to open its context menu:
 
-* **Cut**: Cuts the Shape. Paste it to place the Shape on the worksheet.
-* **Copy**: Copies the Shape. Paste it to place a copy on the worksheet.
-* **Paste**: Places the cut or copied Shape on the worksheet.
-* **Delete**: Deletes the Shape.
-* **Edit Text**: Opens the Shape for text editing.
-* **Shape Format**: Opens the **Format Shape** pane.
+| Item | Action |
+|---|---|
+| **Cut** | Cuts the shape. |
+| **Copy** | Copies the shape. |
+| **Delete** | Deletes the shape. |
+| **Edit Text** | Starts text editing. |
+| **Shape Format** | Opens the [Format Shape pane](./format-shape-pane). |
+
+## Cut, Copy, and Paste
+
+1. Select the shape.
+2. Select **Cut** or **Copy** in the context menu.
+3. Paste to place the shape on the worksheet. **Cut** moves the shape, and **Copy** places a copy.
 
 ## Undo and Redo
 
-Undo and Redo reverse the following Shape actions:
+**Undo** and **Redo** reverse these actions:
 
-* Inserting and deleting a Shape or Text Box
-* Moving and resizing a Shape
-* Changing the Shape type
-* Applying a Shape style
-* Changing the Shape fill and outline
-* Editing Shape text
-* Changing the Shape text formatting
+* Inserting and deleting a shape
+* Moving and resizing a shape
+* Changing the shape type
+* Applying a shape style, fill, or outline
+* Editing shape text and text formatting
 
-For more information about the Undo and Redo commands, see [Undo and Redo](../undo-redo).
+For more information, see [Undo and Redo](../undo-redo). Changes made with the `insertShape` and `deleteShape` methods are not added to the undo stack.
 
-Changes made through the `insertShape` and `deleteShape` methods are not added to the Undo stack.
+## Delete a Shape Programmatically
 
-## Supported Operations
+Use the [deleteShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#deleteshape) method.
 
-| Operation | UI | Undo and Redo |
+| Parameter | Type | Description |
 |-----|------|----|
-| Insert | Insert > Shapes | Yes |
-| Delete | <kbd>Delete</kbd> key, context menu | Yes |
-| Move | Drag | Yes |
-| Resize | Edge handles | Yes |
-| Change Type | Shape Format > Change Shape | Yes |
-| Formatting | Shape Format tab, Format Shape pane, Home tab | Yes |
-| Text Editing | Double-click, Edit Text | Yes |
+| id | `string` | The `id` of the shape to delete. |
+
+The following example inserts a shape with an `id` and deletes it with a button.
+
+{% tabs %}
+{% highlight js tabtitle="app.jsx" %}
+{% include code-snippet/spreadsheet/react/shapes-delete-cs1/app/app.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="app.tsx" %}
+{% include code-snippet/spreadsheet/react/shapes-delete-cs1/app/app.tsx %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "/document-processing/code-snippet/spreadsheet/react/shapes-delete-cs1" %}
+
+## Open and Save Shapes
+
+Shapes are opened and saved as part of an Excel file with server-side processing. For more information, see [Open Excel files](../open-excel-files) and [Save Excel files](../save-excel-files).
+
+* **Open**: Supported Excel shapes open as shapes, and Excel text boxes open as Text Boxes.
+* **Save**: Shapes are saved as Excel shapes, and Text Boxes as Excel text boxes.
+* **Kept**: Position, size, text, rich text formatting (bold, italic, underline, strikethrough, font family, size, and color), fill color, and outline width, color, and dash style.
+* **Not kept exactly**: A dash-dot outline opens as dashed. An outline with a dash style other than dashed or dotted is saved as solid.
+* **Skipped**: Excel shapes that cannot be converted are skipped.
+
+## JSON Serialization
+
+Shapes are stored in the `shapes` collection of each sheet (`SheetModel.shapes`), so the JSON from `saveAsJson` includes them and `openFromJson` restores them. Set `ignoreShape` to `true` in the options of either method to leave shapes out.
 
 ## See Also
-* [Insert Shapes and Text Boxes](./insert-shapes-and-text-boxes)
-* [Format Shapes and Text](./format-shapes-and-text)
+* [Shape Ribbon Operations](./shape-ribbon-operations)
 * [Context menu](../context-menu)
 * [Keyboard shortcuts](../keyboard-shortcuts)
