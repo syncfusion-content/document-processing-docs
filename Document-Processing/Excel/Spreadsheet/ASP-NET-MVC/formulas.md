@@ -58,6 +58,8 @@ The Spreadsheet includes a number of built-in formulas. For your convenience, a 
 
 You can define and use an unsupported formula, i.e. a user defined/custom formula, in the spreadsheet by using the `addCustomFunction` function. Meanwhile, remember that you should define a user defined/custom formula whose results should only return a single value. If a user-defined/custom formula returns an array, it will be time-consuming to update adjacent cell values.
 
+Custom formulas can return values synchronously, or asynchronously through a Promise, including implementations that use `async`/`await`. For an asynchronous formula, the cell displays `#BUSY!` until the Promise resolves. After it resolves, the cell shows the returned value, and dependent formulas recalculate with that value. If the operation exceeds the allowed execution time, the cell displays `#TIMEOUT!`. If the operation fails or the Promise is rejected, the cell displays `#VALUE!`.
+
 To create and use a custom function:
 
 1. Define a function that accepts the required arguments and returns a single value.
@@ -94,6 +96,86 @@ The following code example shows how to use `computeExpression` method in the sp
 {% endtabs %}
 
 After running the sample, verify that the formula or expression is evaluated and returns the expected result.
+
+## Formula guidance
+
+Formula guidance helps you find and enter formulas in two ways. The **Insert Function** dialog lets you browse functions by category, read their syntax, and insert one into a cell. **Formula guidance** suggests functions as you type, shows the syntax of the function you are entering, and highlights the argument you are editing.
+
+### Insert Function dialog
+
+The Insert Function dialog inserts a function into the active cell without typing its name.
+
+#### Open the dialog
+
+Use any of these methods:
+
+* Select the cell where the formula should go, then click the **Insert Function (fx)** button at the left of the formula bar.
+* Select the cell, open the **Formulas** tab in the ribbon, then click **Insert Function**.
+* Select the cell, then press **Shift+F3**.
+
+The dialog does not open when the active cell is locked on a protected sheet or is read-only. The Spreadsheet shows an alert instead.
+
+#### Find a function by category
+
+The dialog does not have a keyword search. Find a function by its category:
+
+1. In the **Pick a category** dropdown, select a category, such as **Math & Trig**.
+2. The function list shows only the functions in that category, in alphabetical order.
+3. To list every function, select **All** in the dropdown.
+
+#### Read a function's description and syntax
+
+Select a function in the list. The panel below the list shows the function's description and syntax, so you can check its arguments before you insert it.
+
+#### Insert a function
+
+Insert the selected function with either method:
+
+* Select the function, then click **OK**.
+* Double-click the function in the list.
+
+The active cell receives `=FUNCTIONNAME(`, and the formula bar shows the same text. Type the arguments, then press **Enter**.
+
+#### Example: insert SUM into cell F12
+
+| Step | Action | Result |
+|------|--------|--------|
+| 1 | Click cell F12. | F12 is the active cell. |
+| 2 | Click the **Insert Function (fx)** button, select **Formulas** > **Insert Function**, or press **Shift+F3**. | The Insert Function dialog opens. |
+| 3 | In the **Pick a category** dropdown, select **Math & Trig**. | The list shows the math and trigonometry functions. |
+| 4 | Select **SUM**. | The panel shows the description and syntax of SUM. |
+| 5 | Click **OK**. | The formula bar shows `=SUM(`. |
+| 6 | Type `F1:F11)` and press **Enter**. | F12 shows the sum of F1 to F11. |
+
+### Formula guidance while typing
+
+Formula guidance works while you type a formula. It has three parts: function suggestions, the syntax popup, and argument highlighting.
+
+#### Function suggestions
+
+1. In a cell, type `=` followed by the first letter of a function name. For example, type `=S`.
+2. A list of functions whose names start with the typed text appears. For example, `=SU` lists SUM, SUMIF, and other matching functions.
+3. Select a function with the mouse, or with the arrow keys and **Enter**.
+4. The formula editor receives `=FUNCTIONNAME(`, so you can type the arguments.
+
+A bare `=` does not show the list. Type at least one letter of the function name first.
+
+#### Syntax popup
+
+When you type an opening parenthesis after a function name, a popup shows the syntax of that function. The popup stays open while you enter the arguments.
+
+#### Argument highlighting
+
+In the syntax popup, the argument you are currently entering is highlighted. To move to the next argument, type the list separator (a comma). The highlight moves to the next argument.
+
+#### Formula entry example
+
+| You type | What you see |
+|----------|--------------|
+| `=SU` | The suggestion list shows SUM, SUMIF, and other matching functions. |
+| `=SUM(` | The syntax popup shows **SUM(number1, [number2], …)**, with **number1** highlighted. |
+| `=SUM(F1:F5,` | The highlight moves to **number2**. |
+| `=SUM(F1:F5,F6:F11)` | Press **Enter**. The cell shows the total of F1:F5 and F6:F11. |
 
 ## Formula bar
 

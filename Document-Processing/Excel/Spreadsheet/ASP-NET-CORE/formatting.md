@@ -183,7 +183,28 @@ Various font formats supported in the spreadsheet are font-family, font-size, bo
 
 ### Text Alignment
 
-You can align text in a cell either vertically or horizontally using the  `textAlign` and `verticalAlign` property.
+Text alignment controls where a cell's content sits inside the cell. You can align text horizontally, from left to right, and vertically, from top to bottom.
+
+#### Horizontal alignment
+
+Set the `textAlign` property of the cell style to one of the following values.
+
+| Option | Description |
+|--------|-------------|
+| left | Aligns text to the left edge of the cell. |
+| center | Aligns text to the center of the cell. |
+| right | Aligns text to the right edge of the cell. |
+| justify | Spreads wrapped text evenly between the left and right edges of the cell. Wrap text turns on automatically for justified cells. |
+
+#### Vertical alignment
+
+Set the `verticalAlign` property of the cell style to one of the following values.
+
+| Option | Description |
+|--------|-------------|
+| top | Aligns text to the top edge of the cell. |
+| middle | Aligns text to the middle of the cell, between the top and bottom edges. |
+| bottom | Aligns text to the bottom edge of the cell. This is the default. |
 
 ### Indents
 
