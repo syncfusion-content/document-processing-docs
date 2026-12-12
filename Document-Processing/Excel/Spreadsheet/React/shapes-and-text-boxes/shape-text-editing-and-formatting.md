@@ -14,8 +14,8 @@ documentation: ug
 To add text to a shape:
 
 1. Double-click the text area of the shape. The text area is the central part of the shape, and its size depends on the shape type. You can also right-click the shape and select **Edit Text**.
-2. Type the text.
-3. Press <kbd>Enter</kbd> to finish. You can also click outside the shape.
+2. Type the text. Press <kbd>Enter</kbd> or <kbd>Shift</kbd> + <kbd>Enter</kbd> to add a new line.
+3. Click outside the shape to finish editing.
 
 To cancel your changes, press <kbd>Escape</kbd>. The text returns to its value before you started editing.
 
@@ -27,7 +27,7 @@ Double-click the shape, or select **Edit Text** in the context menu, to edit the
 
 ### Multiline text
 
-Press <kbd>Shift</kbd> + <kbd>Enter</kbd> to add a line break while you edit. Press <kbd>Enter</kbd> to finish editing.
+Press <kbd>Enter</kbd> or <kbd>Shift</kbd> + <kbd>Enter</kbd> to add a new line while you edit. Click outside the shape to finish editing.
 
 ## Format Shape Text
 
@@ -55,7 +55,7 @@ Rich text means that different parts of the same text can have different formatt
 1. Double-click the shape to start editing.
 2. Select the part of the text to change.
 3. Use the **Home** tab controls: font family, font size, bold, italic, underline, strikethrough, and font color.
-4. Press <kbd>Enter</kbd> or click outside the shape to finish.
+4. Click outside the shape to finish.
 
 ![Rich text in a shape in React Spreadsheet](../images/spreadsheet-shape-richtext.png)
 

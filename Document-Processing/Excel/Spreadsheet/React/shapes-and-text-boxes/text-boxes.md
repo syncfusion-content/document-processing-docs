@@ -35,8 +35,8 @@ A Text Box is a shape of the `TextBox` type, so you move, resize, and format it 
 ## Enter and Edit Text
 
 1. Click the Text Box to start editing.
-2. Type the text. Press <kbd>Shift</kbd> + <kbd>Enter</kbd> to add a line break.
-3. Press <kbd>Enter</kbd> or click outside the Text Box to finish. Press <kbd>Escape</kbd> to cancel.
+2. Type the text. Press <kbd>Enter</kbd> or <kbd>Shift</kbd> + <kbd>Enter</kbd> to add a new line.
+3. Click outside the Text Box to finish editing.
 
 To edit existing text, click the Text Box again. To select part of the text, drag over it while you edit.
 
@@ -71,6 +71,12 @@ Use [insertShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet
 {% endhighlight %}
 {% highlight ts tabtitle="app.tsx" %}
 {% include code-snippet/spreadsheet/react/shapes-textbox-cs1/app/app.tsx %}
+{% endhighlight %}
+{% highlight js tabtitle="datasource.jsx" %}
+{% include code-snippet/spreadsheet/react/shapes-textbox-cs1/app/datasource.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="datasource.tsx" %}
+{% include code-snippet/spreadsheet/react/shapes-textbox-cs1/app/datasource.tsx %}
 {% endhighlight %}
 {% endtabs %}
 

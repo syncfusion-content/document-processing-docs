@@ -63,26 +63,37 @@ Right-click a shape to open its context menu:
 
 For more information, see [Undo and Redo](../undo-redo). Changes made with the `insertShape` and `deleteShape` methods are not added to the undo stack.
 
-## Delete a Shape Programmatically
+## Insert and Delete Shapes Programmatically
 
-Use the [deleteShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#deleteshape) method.
+You can add shapes in two ways:
+
+* Set the `shapes` collection of a sheet. The shapes are rendered when the sheet loads.
+* Call the [insertShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#insertshape) method. See [Shape Ribbon Operations](./shape-ribbon-operations#insert-a-shape-programmatically).
+
+Use the [deleteShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#deleteshape) method to delete a shape.
 
 | Parameter | Type | Description |
 |-----|------|----|
 | id | `string` | The `id` of the shape to delete. |
 
-The following example inserts a shape with an `id` and deletes it with a button.
+The following example is a project tracker. A status shape is defined in the `shapes` collection of the sheet. The **Add Risk Flag** button inserts a shape with `insertShape`, and the **Remove Risk Flag** button deletes it with `deleteShape`.
 
 {% tabs %}
 {% highlight js tabtitle="app.jsx" %}
-{% include code-snippet/spreadsheet/react/shapes-delete-cs1/app/app.jsx %}
+{% include code-snippet/spreadsheet/react/shapes-sheet-cs1/app/app.jsx %}
 {% endhighlight %}
 {% highlight ts tabtitle="app.tsx" %}
-{% include code-snippet/spreadsheet/react/shapes-delete-cs1/app/app.tsx %}
+{% include code-snippet/spreadsheet/react/shapes-sheet-cs1/app/app.tsx %}
+{% endhighlight %}
+{% highlight js tabtitle="datasource.jsx" %}
+{% include code-snippet/spreadsheet/react/shapes-sheet-cs1/app/datasource.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="datasource.tsx" %}
+{% include code-snippet/spreadsheet/react/shapes-sheet-cs1/app/datasource.tsx %}
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "/document-processing/code-snippet/spreadsheet/react/shapes-delete-cs1" %}
+{% previewsample "/document-processing/code-snippet/spreadsheet/react/shapes-sheet-cs1" %}
 
 ## Open and Save Shapes
 

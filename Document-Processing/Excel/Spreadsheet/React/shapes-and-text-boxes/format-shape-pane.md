@@ -90,27 +90,37 @@ The `style` property of a shape takes a `ShapeStyleModel`.
 
 | Property | Type | Description |
 |---|---|---|
-| `fillColor` | `string` | The fill color, for example `#FFE699`. |
-| `outline` | `string` | The outline in the format `<width>px <style> <color>`, for example `2px dashed #000000`. |
-| `color` | `string` | The text color. |
-| `fontFamily` | `string` | The font family of the text. |
-| `fontSize` | `string` | The font size, for example `16pt`. |
-| `fontWeight` | `string` | `normal` or `bold`. |
-| `fontStyle` | `string` | `normal` or `italic`. |
-| `textDecoration` | `string` | `none`, `underline`, `line-through`, or `underline line-through`. |
+| `backgroundColor` | `string` | The fill color. Accepts any valid CSS color. Default is `#ffffff`. |
+| `outline` | `string` | The outline in the format `<width>px <style> <color>`, for example `2px dashed #000000`. Default is empty. |
+| `color` | `string` | The text color. Default is `#000000`. |
+| `fontFamily` | `string` | The font family of the text. Default is `Calibri`. |
+| `fontSize` | `string` | The font size, for example `16pt`. Default is `11pt`. |
+| `fontWeight` | `string` | `normal` or `bold`. Default is `normal`. |
+| `fontStyle` | `string` | `normal` or `italic`. Default is `normal`. |
+| `textDecoration` | `string` | `none`, `underline`, `line-through`, or `underline line-through`. Default is `none`. |
 
-The following example inserts a Hexagon with a fill color, a dashed outline, and formatted text.
+The following code inserts a Hexagon with a fill color, a dashed outline, and formatted text. Call it after the Spreadsheet is created, for example in the `created` event.
 
-{% tabs %}
-{% highlight js tabtitle="app.jsx" %}
-{% include code-snippet/spreadsheet/react/shapes-format-cs1/app/app.jsx %}
-{% endhighlight %}
-{% highlight ts tabtitle="app.tsx" %}
-{% include code-snippet/spreadsheet/react/shapes-format-cs1/app/app.tsx %}
-{% endhighlight %}
-{% endtabs %}
+```js
+spreadsheet.insertShape([{
+  type: 'Hexagon',
+  address: 'B3',
+  width: 200,
+  height: 120,
+  text: 'Styled shape',
+  style: {
+    backgroundColor: '#FFE699',
+    outline: '3px dashed #C00000',
+    color: '#1F4E79',
+    fontFamily: 'Georgia',
+    fontSize: '16pt',
+    fontWeight: 'bold',
+    fontStyle: 'italic'
+  }
+}]);
+```
 
-{% previewsample "/document-processing/code-snippet/spreadsheet/react/shapes-format-cs1" %}
+For complete samples that use `style`, see [Shape Ribbon Operations](./shape-ribbon-operations#insert-a-shape-programmatically) and [Manage Shapes](./manage-shapes#insert-and-delete-shapes-programmatically).
 
 ## See Also
 * [Shape Ribbon Operations](./shape-ribbon-operations)

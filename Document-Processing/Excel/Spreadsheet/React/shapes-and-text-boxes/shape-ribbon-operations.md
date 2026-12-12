@@ -113,6 +113,7 @@ The following `ShapeModel` properties are used to insert a shape:
 |---|---|---|
 | `type` | `string` | The shape type. Use an API type name from [Supported Shape Types](./overview#supported-shape-types), for example `RoundRect`. |
 | `address` | `string \| number[]` | The cell where the shape is placed. This is a single cell, not a range. |
+| `left`, `top` | `number` | The position in pixels. If you do not set them, the position is calculated from `address`. |
 | `width` | `number` | The width in pixels. |
 | `height` | `number` | The height in pixels. |
 | `style` | `ShapeStyleModel` | The appearance of the shape. See [Format Shape Pane](./format-shape-pane#format-a-shape-programmatically). |
@@ -127,7 +128,7 @@ Set `address` as a cell name, or as a zero-based `[rowIndex, columnIndex]` array
 | `address: [4, 2]` | C5 (row index 4, column index 2) |
 | `address: [0, 0]` | A1 |
 
-The following example inserts a Rounded Rectangle with a cell name and a Star with an index address.
+The following example inserts a regional sales report with `insertShape`. A Rounded Rectangle highlights the top region by using a cell name, and a Star marks the Q4 result by using an index address.
 
 {% tabs %}
 {% highlight js tabtitle="app.jsx" %}
@@ -135,6 +136,12 @@ The following example inserts a Rounded Rectangle with a cell name and a Star wi
 {% endhighlight %}
 {% highlight ts tabtitle="app.tsx" %}
 {% include code-snippet/spreadsheet/react/shapes-insert-cs1/app/app.tsx %}
+{% endhighlight %}
+{% highlight js tabtitle="datasource.jsx" %}
+{% include code-snippet/spreadsheet/react/shapes-insert-cs1/app/datasource.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="datasource.tsx" %}
+{% include code-snippet/spreadsheet/react/shapes-insert-cs1/app/datasource.tsx %}
 {% endhighlight %}
 {% endtabs %}
 
