@@ -9,13 +9,6 @@ You can insert an image from your local device onto the current slide. When inse
 The following example demonstrates how to open a file picker and insert an image using the `insertPictureFile()` method.
 
 {% tabs %}
-{% highlight html tabtitle="index.html" %}
-<input type="file" id="insertImageButton" accept=".jpg,.jpeg,.png,.bmp,.svg,.gif"
-  style="position: fixed; left: -110em" />
-<button id="insertPicture">Insert picture</button>
-<div id="pptxEditor"></div>
-<script type="module" src="index.ts"></script>
-{% endhighlight %}
 {% highlight ts tabtitle="index.ts" %}
 import { PptxEditor, Editor } from '@syncfusion/ej2-pptxeditor';
 
@@ -40,6 +33,13 @@ const file: File | undefined = input.files?.[0] ?? undefined;
     void pptxEditor.insertPictureFile(file);
   }
 });
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+<input type="file" id="insertImageButton" accept=".jpg,.jpeg,.png,.bmp,.svg,.gif"
+  style="position: fixed; left: -110em" />
+<button id="insertPicture">Insert picture</button>
+<div id="pptxEditor"></div>
+<script type="module" src="index.ts"></script>
 {% endhighlight %}
 {% endtabs %}
 

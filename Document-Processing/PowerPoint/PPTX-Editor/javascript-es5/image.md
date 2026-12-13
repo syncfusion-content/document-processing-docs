@@ -9,14 +9,6 @@ You can insert an image from your local device onto the current slide. When inse
 The following example demonstrates how to open a file picker and insert an image using the `insertPictureFile()` method.
 
 {% tabs %}
-{% highlight html tabtitle="index.html" %}
-
-    <input type="file" id="insertImageButton" accept=".jpg,.jpeg,.png,.bmp,.svg,.gif" style="position: fixed; left: -110em" />
-    <button id="insertPicture">Insert picture</button>
-    <div id="container"></div>
-    <script src="./ej2.min.js"></script>
-    <script src="./index.js"></script>
-{% endhighlight %}
 {% highlight js tabtitle="index.js" %}
 
 var editor = new ej.pptxeditor.PptxEditor({
@@ -38,6 +30,14 @@ document.getElementById('insertImageButton').addEventListener('change', function
     void editor.insertPictureFile(file);
   }
 });
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+
+    <input type="file" id="insertImageButton" accept=".jpg,.jpeg,.png,.bmp,.svg,.gif" style="position: fixed; left: -110em" />
+    <button id="insertPicture">Insert picture</button>
+    <div id="container"></div>
+    <script src="./ej2.min.js"></script>
+    <script src="./index.js"></script>
 {% endhighlight %}
 {% endtabs %}
 
