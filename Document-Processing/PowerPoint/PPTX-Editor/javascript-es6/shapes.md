@@ -1,0 +1,107 @@
+## Insert Shape
+
+Insert a shape from the **Insert** tab or from code. Use the `insertShape` method with a preset id, such as `rect` for a rectangle. The editor then waits for the next press on the slide: a drag draws the shape at that size, and a click places a shape with a default size.
+
+{% tabs %}
+{% highlight js tabtitle="app.ts" %}
+
+import { PptxEditor, Editor } from '@syncfusion/ej2-pptxeditor';
+PptxEditor.Inject(Editor);
+const editor = new PptxEditor({}, document.getElementById('host')!);
+document.getElementById('insert-shape')!.addEventListener('click', () => {
+  editor.insertShape('rect');
+});
+});
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Essential JS 2</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="description" content=" TypeScript PPTX Editor" />
+    <meta name="author" content="Syncfusion" />
+    <link rel="shortcut icon" href="resources/favicon.ico" />
+    
+ <!-- Add your style references here -->
+
+</head>
+<body>
+   <button id="insert-shape">Insert Rectangle</button>
+  <div id="host"></div>
+</body>
+</html>
+{% endhighlight %}
+{% endtabs %}
+
+## Insert Text Box
+
+A text box holds text on a slide. The editor places it on the current slide and puts the caret inside it, so the user can type straight away.
+
+Text boxes are added from the **Insert** tab. You can also start text box placement from code with the `insertTextBox` method, as shown below.
+
+{% tabs %}
+{% highlight js tabtitle="app.ts %}
+
+import { PptxEditor, Editor } from '@syncfusion/ej2-pptxeditor';
+PptxEditor.Inject(Editor);
+const editor = new PptxEditor({}, document.getElementById('host')!);
+document.getElementById('insert-text-box')!.addEventListener('click', () => {
+  editor.insertTextBox();
+});
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Essential JS 2</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="description" content=" TypeScript PPTX Editor" />
+    <meta name="author" content="Syncfusion" />
+    <link rel="shortcut icon" href="resources/favicon.ico" />
+    
+ <!-- Add your style references here -->
+
+</head>
+<body>
+<button id="insert-text-box">Insert Text Box</button>
+  <div id="host"></div>
+</body>
+</html>
+{% endhighlight %}
+{% endtabs %}
+
+### Insert Text Box Using the UI
+
+1. Open the **Insert** tab on the ribbon.
+2. In the **Text** group, select **Text Box**. The editor arms placement for the next press on the slide.
+3. On the slide, do one of the following:
+  * Press and drag to draw a text box of the size you need.
+  * Click once to place a text box with a default size.
+4. Type the text. The caret is already inside the new text box.
+5. Select outside the text box to finish editing.
+
+To cancel placement before you place the box, press **Esc**.
+
+N> The **Shapes** gallery on the **Insert** tab also lists **Text Box**. Selecting it from the gallery starts the same placement.
+
+## Positioning the Shape
+
+Each shape has a position on the slide. The editor measures the position from the top-left corner of the slide. To change the position, move the shape with the pointer.
+
+1. Select the shape. The editor shows the selection outline and resize handles.
+2. Press the pointer on the shape and drag it to a new place on the slide.
+3. Release the pointer. The shape stays at the new position.
+
+A move is one undo step. Undoing the move returns the shape to its previous position.
+
+## Resizing the Shape
+
+Resizing changes the width and height of a selected shape. The editor shows eight resize handles around a selected shape: four at the corners and four at the middle of each side.
+
+1. Select the shape.
+2. Press the pointer on a resize handle and drag it. Drag a corner handle to change the width and height together, or a side handle to change one dimension.
+3. Release the pointer. The shape keeps its new size.

@@ -1,0 +1,105 @@
+## Insert Shape
+
+Insert a shape from the **Insert** tab or from code. Use the `insertShape` method with a preset id, such as `rect` for a rectangle. The editor then waits for the next press on the slide: a drag draws the shape at that size, and a click places a shape with a default size.
+
+{% tabs %}
+{% highlight js tabtitle="index.js" %}
+
+ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
+var editor = new ej.pptxeditor.PptxEditor({
+    id: 'editor'
+});
+editor.appendTo('#container');
+function insertShape() {
+    editor.insertShape('rect');
+}
+
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Syncfusion PPTX Editor</title>
+    <link rel="stylesheet" href="./ej2-tailwind-theme-36.1.1/package/styles/pptxeditor/index.css">
+</head>
+<body>
+    <button onclick="insertShape()">Insert Rectangle</button>
+    <div id="container"></div>
+    <script src="./ej2.min.js"></script>
+    <script src="./index.js"></script>
+</body>
+</html>
+{% endhighlight %}
+{% endtabs %}
+
+## Insert Text Box
+
+A text box holds text on a slide. The editor places it on the current slide and puts the caret inside it, so the user can type straight away.
+
+Text boxes are added from the **Insert** tab. You can also start text box placement from code with the `insertTextBox` method, as shown below.
+
+{% tabs %}
+{% highlight html tabtitle="index.html" %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Syncfusion PPTX Editor</title>
+    <link rel="stylesheet" href="./ej2-tailwind-theme-36.1.1/package/styles/pptxeditor/index.css">
+</head>
+<body>
+    <button onclick="addTextBox()">Insert Text Box</button>
+    <div id="container"></div>
+    <script src="./ej2.min.js"></script>
+    <script src="./index.js"></script>
+</body>
+</html>
+{% endhighlight %}
+{% highlight js tabtitle="index.js" %}
+
+    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
+    var editor = new ej.pptxeditor.PptxEditor({id: 'editor'});
+    function addTextBox() {
+        editor.insertTextBox();
+    }
+editor.appendTo('#container');  
+{% endhighlight %}
+{% endtabs %}
+
+### Insert Text Box Using the UI
+
+1. Open the **Insert** tab on the ribbon.
+2. In the **Text** group, select **Text Box**. The editor arms placement for the next press on the slide.
+3. On the slide, do one of the following:
+  * Press and drag to draw a text box of the size you need.
+  * Click once to place a text box with a default size.
+4. Type the text. The caret is already inside the new text box.
+5. Select outside the text box to finish editing.
+
+To cancel placement before you place the box, press **Esc**.
+
+N> The **Shapes** gallery on the **Insert** tab also lists **Text Box**. Selecting it from the gallery starts the same placement.
+
+
+## Positioning the Shape
+
+Each shape has a position on the slide. The editor measures the position from the top-left corner of the slide. To change the position, move the shape with the pointer.
+
+1. Select the shape. The editor shows the selection outline and resize handles.
+2. Press the pointer on the shape and drag it to a new place on the slide.
+3. Release the pointer. The shape stays at the new position.
+
+A move is one undo step. Undoing the move returns the shape to its previous position.
+
+## Resizing the Shape
+
+Resizing changes the width and height of a selected shape. The editor shows eight resize handles around a selected shape: four at the corners and four at the middle of each side.
+
+1. Select the shape.
+2. Press the pointer on a resize handle and drag it. Drag a corner handle to change the width and height together, or a side handle to change one dimension.
+3. Release the pointer. The shape keeps its new size.
