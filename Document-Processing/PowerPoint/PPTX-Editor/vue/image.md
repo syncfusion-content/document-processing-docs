@@ -57,6 +57,10 @@ export default {
   }
 };
 </script>
+
+<style>
+@import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
+</style>
 {% endhighlight %}
 {% highlight html tabtitle="App.vue (Options API)" %}
 <template>
@@ -99,6 +103,10 @@ export default {
   }
 };
 </script>
+
+<style>
+@import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
+</style>
 {% endhighlight %}
 {% endtabs %}
 
