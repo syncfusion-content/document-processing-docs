@@ -7,7 +7,7 @@ The following example demonstrates how to insert a rectangle using the `insertSh
 {% tabs %}
 {% highlight html tabtitle="Index.cshtml" %}
 <button id="insertShape">Insert Rectangle</button>
-@Html.EJS().PptxEditor("pptxEditor").EnableEditor(true).Render()
+@Html.EJS().PptxEditor("pptxEditor").Render()
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
@@ -29,7 +29,7 @@ The following example demonstrates how to start text box placement using the `in
 {% tabs %}
 {% highlight html tabtitle="Index.cshtml" %}
 <button id="insertTextBox">Insert Text Box</button>
-@Html.EJS().PptxEditor("pptxEditor").EnableEditor(true).Render()
+@Html.EJS().PptxEditor("pptxEditor").Render()
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
