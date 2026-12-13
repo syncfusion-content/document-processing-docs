@@ -225,4 +225,5 @@ Custom track changes colors are not stored in document formats. The Document Edi
 
 ## See Also
 
-*   [How to customize track changes color in Blazor DOCX Editor?](https://support.syncfusion.com/kb/article/25229/)
+- [How to customize track changes color in Blazor DOCX Editor?](https://support.syncfusion.com/kb/article/25229/)
+- [How to compare Word documents in Blazor DOCX Editor](./how-to/compare-documents)

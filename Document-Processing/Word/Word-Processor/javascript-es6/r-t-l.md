@@ -12,7 +12,7 @@ domainurl: ##DomainURL##
 
 [TypeScript DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/javascript-docx-editor) (Document Editor) provides RTL (right-to-left) support. This can be enabled using the `enableRtl` property.
 
- ## Enable right-to-left layout
+## Enable right-to-left layout
 
 Set the [`enableRtl`](https://ej2.syncfusion.com/documentation/api/document-editor/documenteditormodel#enablertl) property to `true` to render the DOCX Editor user interface — including the toolbar or ribbon, menus, dialogs, and property pane - in a right-to-left layout.
 
