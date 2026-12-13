@@ -10,7 +10,6 @@ The following example demonstrates how to insert a rectangle using the `insertSh
 @Html.EJS().PptxEditor("pptxEditor").Render()
 
 <script>
-    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
     document.getElementById('insertShape').addEventListener('click', function () {
         document.getElementById('pptxEditor').ej2_instances[0].insertShape('rect');
     });
@@ -32,7 +31,6 @@ The following example demonstrates how to start text box placement using the `in
 @Html.EJS().PptxEditor("pptxEditor").Render()
 
 <script>
-    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
     document.getElementById('insertTextBox').addEventListener('click', function () {
         document.getElementById('pptxEditor').ej2_instances[0].insertTextBox();
     });
