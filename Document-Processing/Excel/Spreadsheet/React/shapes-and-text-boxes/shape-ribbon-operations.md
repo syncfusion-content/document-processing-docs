@@ -128,7 +128,9 @@ Set `address` as a cell name, or as a zero-based `[rowIndex, columnIndex]` array
 | `address: [4, 2]` | C5 (row index 4, column index 2) |
 | `address: [0, 0]` | A1 |
 
-The following example inserts a regional sales report with `insertShape`. A Rounded Rectangle highlights the top region by using a cell name, and a Star marks the Q4 result by using an index address.
+You can also define shapes in the sheet model. Store the shape models in a variable and assign it to the `shapes` property of the sheet directive, for example `<SheetDirective shapes={topRegionShape}>`. These shapes are rendered when the sheet loads.
+
+The following example is a regional sales report. A Rounded Rectangle highlights the top region and is defined in the sheet model with a cell name address. A Star marks the Q4 result and is added with `insertShape` by using an index address.
 
 {% tabs %}
 {% highlight js tabtitle="app.jsx" %}

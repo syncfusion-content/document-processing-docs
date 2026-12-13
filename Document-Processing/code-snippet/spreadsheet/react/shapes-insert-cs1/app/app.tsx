@@ -6,6 +6,18 @@ import { salesData } from './datasource';
 function App(): React.ReactElement {
   const spreadsheetRef = React.useRef<SpreadsheetComponent>(null);
 
+  // Highlight the best region with a shape defined in the sheet model.
+  const topRegionShape: any[] = [
+    {
+      type: 'RoundRect',
+      address: 'G2',
+      width: 240,
+      height: 90,
+      text: 'Top region: West\n$1.42M annual sales',
+      style: { backgroundColor: '#1F4E79', outline: '2px solid #12324F', color: '#FFFFFF', fontSize: '14pt', fontWeight: 'bold' }
+    }
+  ];
+
   const handleCreated = (): void => {
     const spreadsheet = spreadsheetRef.current;
 
@@ -13,16 +25,8 @@ function App(): React.ReactElement {
     spreadsheet.cellFormat({ backgroundColor: '#1F4E79', color: '#FFFFFF', fontWeight: 'bold', textAlign: 'center' }, 'A1:E1');
     spreadsheet.numberFormat('$#,##0', 'B2:E6');
 
-    // Highlight the best region and the Q4 result with shapes.
+    // Mark the Q4 result with a shape inserted by the insertShape method.
     spreadsheet.insertShape([
-      {
-        type: 'RoundRect',
-        address: 'G2',
-        width: 240,
-        height: 90,
-        text: 'Top region: West\n$1.42M annual sales',
-        style: { backgroundColor: '#1F4E79', outline: '2px solid #12324F', color: '#FFFFFF', fontSize: '14pt', fontWeight: 'bold' }
-      },
       {
         type: 'Star5',
         address: [7, 6], // Cell G8 (zero-based row 7, column 6)
@@ -37,7 +41,7 @@ function App(): React.ReactElement {
   return (
     <SpreadsheetComponent ref={spreadsheetRef} created={handleCreated}>
       <SheetsDirective>
-        <SheetDirective name="Regional Sales">
+        <SheetDirective name="Regional Sales" shapes={topRegionShape}>
           <RangesDirective>
             <RangeDirective dataSource={salesData}></RangeDirective>
           </RangesDirective>
