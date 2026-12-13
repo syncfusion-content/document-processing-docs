@@ -26,7 +26,7 @@ To close the pane, use the close button in the pane header.
 
 Use **Shape Options** to change the fill and the outline of the shape.
 
-![Format Shape pane shape options in React Spreadsheet](../images/spreadsheet-shape-pane.png)
+![Format Shape pane shape options in React Spreadsheet](../images/spreadsheet-shape-panel.gif)
 
 ### Fill
 
@@ -58,7 +58,7 @@ The available dash types are:
 
 Use **Text Options** to change how the text of the shape looks. The settings apply to all the text in the shape. To format only part of the text, see [Shape Text Editing and Formatting](./shape-text-editing-and-formatting#format-selected-text).
 
-![Format Shape pane text options in React Spreadsheet](../images/spreadsheet-shape-pane-text.png)
+![Format Shape pane text options in React Spreadsheet](../images/spreadsheet-shape-panel-text.gif)
 
 ### Text Fill
 
