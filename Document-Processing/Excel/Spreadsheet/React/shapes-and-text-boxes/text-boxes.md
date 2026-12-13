@@ -49,7 +49,7 @@ To edit existing text, click the Text Box again. To select part of the text, dra
 ## Move and Resize a Text Box
 
 * To move a Text Box, drag it to a new position.
-* To resize it, drag one of the edge handles. Corner resizing is not available.
+* To resize it, drag one of the edge handles.
 
 ## Insert a Text Box Programmatically
 
@@ -84,7 +84,6 @@ Use [insertShape](https://ej2.syncfusion.com/react/documentation/api/spreadsheet
 
 ## Limitations of Text Boxes
 
-* A shape cannot be changed into a Text Box, because Text Box is not in the **Change Shape** dropdown.
 * Corner resizing is not available.
 
 ## See Also
