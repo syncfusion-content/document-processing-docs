@@ -2,18 +2,18 @@
 
 Insert a shape from the **Insert** tab or from code. Use the `insertShape` method with a preset id, such as `rect` for a rectangle. The editor then waits for the next press on the slide: a drag draws the shape at that size, and a click places a shape with a default size.
 
-{% tabs %}
-{% highlight html tabtitle="Views/Home/Index.cshtml" %}
+The following example demonstrates how to insert a rectangle using the `insertShape()` method.
 
-<button onclick="insertShape()">Insert Rectangle</button>
-<div id="host"></div>
+{% tabs %}
+{% highlight html tabtitle="Index.cshtml" %}
+<button id="insertShape">Insert Rectangle</button>
+@Html.EJS().PptxEditor("pptxEditor").EnableEditor(true).Render()
+
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
-    var editor = new ej.pptxeditor.PptxEditor({}, document.getElementById('host'));
-
-    function insertShape() {
-        editor.insertShape('rect');
-    }
+    document.getElementById('insertShape').addEventListener('click', function () {
+        document.getElementById('pptxEditor').ej2_instances[0].insertShape('rect');
+    });
 </script>
 {% endhighlight %}
 {% endtabs %}
@@ -24,19 +24,18 @@ A text box holds text on a slide. The editor places it on the current slide and 
 
 Text boxes are added from the **Insert** tab. You can also start text box placement from code with the `insertTextBox` method, as shown below.
 
-{% tabs %}
-{% highlight html tabtitle="Views/Home/Index.cshtml" %}
+The following example demonstrates how to start text box placement using the `insertTextBox()` method.
 
-<button onclick="addTextBox()">Insert Text Box</button>
-<div id="host"></div>
+{% tabs %}
+{% highlight html tabtitle="Index.cshtml" %}
+<button id="insertTextBox">Insert Text Box</button>
+@Html.EJS().PptxEditor("pptxEditor").EnableEditor(true).Render()
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
-    var editor = new ej.pptxeditor.PptxEditor({}, document.getElementById('host'));
-
-    function addTextBox() {
-        editor.insertTextBox();
-    }
+    document.getElementById('insertTextBox').addEventListener('click', function () {
+        document.getElementById('pptxEditor').ej2_instances[0].insertTextBox();
+    });
 </script>
 {% endhighlight %}
 {% endtabs %}
@@ -54,8 +53,6 @@ Text boxes are added from the **Insert** tab. You can also start text box placem
 To cancel placement before you place the box, press **Esc**.
 
 N> The **Shapes** gallery on the **Insert** tab also lists **Text Box**. Selecting it from the gallery starts the same placement.
-
-
 
 ## Positioning the Shape
 
