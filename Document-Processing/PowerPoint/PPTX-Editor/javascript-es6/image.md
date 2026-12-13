@@ -10,7 +10,7 @@ The following example demonstrates how to open a file picker and insert an image
 
 {% tabs %}
 {% highlight html tabtitle="index.html" %}
-<input type="file" id="insertImageButton" accept=".jpg,.jpeg,.png,.gif"
+<input type="file" id="insertImageButton" accept=".jpg,.jpeg,.png,.bmp,.svg,.gif"
   style="position: fixed; left: -110em" />
 <button id="insertPicture">Insert picture</button>
 <div id="pptxEditor"></div>
@@ -46,4 +46,5 @@ const file: File | undefined = input.files?.[0] ?? undefined;
 ## Image Restrictions
 
 	• Inserting images directly from a URL is not supported in the current release.
+
 N>  Image editing features are available only when the `Editor` module is injected and `enableEditor` is set to `true`.

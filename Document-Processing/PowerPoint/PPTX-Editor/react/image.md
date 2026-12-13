@@ -41,7 +41,7 @@ function App() {
         type="file"
         id="insertImageButton"
         style={{ position: 'fixed', left: '-110em' }}
-        accept=".jpg,.jpeg,.png,.gif"
+        accept=".jpg,.jpeg,.png,.bmp,.svg,.gif"
         onChange={onInsertImage}
       />
       <button onClick={insertPicture}>Insert picture</button>
@@ -63,4 +63,5 @@ export default App;
 ## Image Restrictions
 
 	• Inserting images directly from a URL is not supported in the current release.
+  
 N>  Image editing features are available only when the `Editor` module is injected and `enableEditor` is set to `true`.

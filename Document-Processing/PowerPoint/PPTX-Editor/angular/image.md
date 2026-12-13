@@ -16,7 +16,7 @@ import { PptxEditorComponent, EditorService } from '@syncfusion/ej2-angular-pptx
 @Component({
     selector: 'app-root',
     template: `<div class="content-wrapper">
-        <input #pictureUpload type="file" accept=".jpg,.jpeg,.png,.gif"
+        <input #pictureUpload type="file" accept=".jpg,.jpeg,.png,.bmp,.svg,.gif"
             style="position: fixed; left: -110em" (change)="onInsertImage($event)" />
         <button (click)="insertPicture()">Insert picture</button>
         <ejs-pptxeditor #editor id="pptxEditor" [enableEditor]="true">
@@ -50,5 +50,6 @@ export class AppComponent {
 ## Image Restrictions
 
 	• Inserting images directly from a URL is not supported in the current release.
+
 N>  Image editing features are available only when the `Editor` module is injected and 
 `enableEditor` is set to `true`.

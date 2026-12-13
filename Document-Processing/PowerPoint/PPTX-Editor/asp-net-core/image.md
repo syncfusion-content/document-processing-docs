@@ -10,10 +10,10 @@ The following example demonstrates how to open a file picker and insert an image
 
 {% tabs %}
 {% highlight html tabtitle="Index.cshtml" %}
-<input type="file" id="insertImageButton" accept=".jpg,.jpeg,.png,.gif"
+<input type="file" id="insertImageButton" accept=".jpg,.jpeg,.png,.bmp,.svg,.gif"
        style="position: fixed; left: -110em" />
 <button id="insertPicture">Insert picture</button>
-<ejs-pptxeditor id="pptxEditor"></ejs-pptxeditor>
+<ejs-pptxeditor id="pptxEditor" enable-editor="true"></ejs-pptxeditor>
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
     document.getElementById('insertPicture').addEventListener('click', function () {
@@ -36,4 +36,5 @@ document.getElementById('insertImageButton').addEventListener('change', function
 ## Image Restrictions
 
 	• Inserting images directly from a URL is not supported in the current release.
+
 N>  Image editing features are available only when the `Editor` module is injected and `enableEditor` is set to `true`.

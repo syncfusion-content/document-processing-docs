@@ -12,7 +12,7 @@ The following example demonstrates how to open a file picker and insert an image
 {% highlight html tabtitle="App.vue (Composition API)" %}
 <template>
   <div id="app">
-    <input ref="pictureUpload" type="file" id="insertImageButton" accept=".jpg,.jpeg,.png,.gif"
+    <input ref="pictureUpload" type="file" id="insertImageButton" accept=".jpg,.jpeg,.png,.bmp,.svg,.gif"
       style="position: fixed; left: -110em" @change="onInsertImage" />
     <button @click="insertPicture">Insert picture</button>
     <ejs-pptxeditor ref="pptxEditor" id="pptxEditor" :enableEditor="true">
@@ -61,7 +61,7 @@ export default {
 {% highlight html tabtitle="App.vue (Options API)" %}
 <template>
   <div id="app">
-    <input ref="pictureUpload" type="file" id="insertImageButton" accept=".jpg,.jpeg,.png,.gif"
+    <input ref="pictureUpload" type="file" id="insertImageButton" accept=".jpg,.jpeg,.png,.bmp,.svg,.gif"
       style="position: fixed; left: -110em" @change="onInsertImage" />
     <button @click="insertPicture">Insert picture</button>
     <ejs-pptxeditor ref="pptxEditor" id="pptxEditor" :enableEditor="true">
@@ -105,4 +105,5 @@ export default {
 ## Image Restrictions
 
 	• Inserting images directly from a URL is not supported in the current release.
+  
 N>  Image editing features are available only when the `Editor` module is injected and `enableEditor` is set to `true`.

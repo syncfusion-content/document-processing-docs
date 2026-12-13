@@ -11,7 +11,7 @@ The following example demonstrates how to open a file picker and insert an image
 {% tabs %}
 {% highlight html tabtitle="index.html" %}
 
-    <input type="file" id="insertImageButton" accept=".jpg,.jpeg,.png,.gif" style="position: fixed; left: -110em" />
+    <input type="file" id="insertImageButton" accept=".jpg,.jpeg,.png,.bmp,.svg,.gif" style="position: fixed; left: -110em" />
     <button id="insertPicture">Insert picture</button>
     <div id="container"></div>
     <script src="./ej2.min.js"></script>
@@ -20,7 +20,7 @@ The following example demonstrates how to open a file picker and insert an image
 {% highlight js tabtitle="index.js" %}
 
 var editor = new ej.pptxeditor.PptxEditor({
-    id: 'editor', theme: 'tailwind'
+    id: 'editor', theme: 'tailwind', enableEditor: true
 });
 editor.appendTo('#container');
 
@@ -44,4 +44,5 @@ document.getElementById('insertImageButton').addEventListener('change', function
 ## Image Restrictions
 
 	• Inserting images directly from a URL is not supported in the current release.
+  
 N>  Image editing features are available only when the `Editor` module is injected and `enableEditor` is set to `true`.
