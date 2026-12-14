@@ -97,8 +97,6 @@ SfDocumentEditor documentEditor = new SfDocumentEditor
 {% endhighlight %}
 {% endtabs %}
 
-![Enable Image Resizer](images\enable-image-resizer.png)
-
 ## Check whether an image is selected
 
 Use the `GetSelectionContextAsync` method to get a `SelectionContext`. Its `IsImageSelected`, `ImageWidth`, `ImageHeight`, and `ImageAltText` properties describe the selected image. The context is built from the last state reported by the editor, so it can lag slightly behind the selection.
