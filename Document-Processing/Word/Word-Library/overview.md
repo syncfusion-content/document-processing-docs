@@ -1,7 +1,7 @@
 ---
 title: About Syncfusion Word Document Processing Library | Syncfusion
 canonical_url: "https://www.syncfusion.com/document-sdk/net-word-library"
-description: Learn about the overview of the Syncfusion Word Document Processing Library, its key features, and more details in this section.
+description: Learn about the overview of the Syncfusion Word Document Processing Library for creating, reading, and editing Word files in .NET, JavaScript, and Java.
 platform: document-processing
 control: general
 documentation: UG
@@ -15,6 +15,8 @@ keywords: Word, SDK, Automation, API, create, read, write
 {% doccards %}
 
 {% doccard text="Blazor" link="/document-processing/word/word-library/net/Create-Word-document-in-Blazor" icon="/document-processing/word/word-library/net/images/Blazor.svg" %}
+
+{% doccard text="JavaScript" link="/document-processing/word/word-library/javascript/create-word-document-javascript" icon="/document-processing/word/word-library/net/images/Javascript.svg" %}
 
 {% doccard text="ASP.NET Core" link="/document-processing/word/word-library/net/Create-Word-document-in-ASP-NET-Core" icon="/document-processing/word/word-library/net/images/ASP.NET Core.png" %}
 
@@ -48,6 +50,6 @@ keywords: Word, SDK, Automation, API, create, read, write
 
 {% enddoccards %}
 
-Syncfusion<sup>&reg;</sup> Word Document Processing library is a class library used to create, read, and write Word documents through code in .NET [Windows Forms, WPF, ASP.NET MVC, ASP.NET Core, Blazor, .NET MAUI] and Java applications without Microsoft Office dependencies. It supports various Word processing functionalities like mail merge, find and replace, bookmarks, split and merge documents, compare documents, and more. It enables developers to integrate this library to achieve the required Word document processing functionalities and concentrate on the core logic of their applications.
+Syncfusion<sup>&reg;</sup> Word Document Processing library is a class library used to create, read, and write Word documents through code in .NET [Windows Forms, WPF, ASP.NET MVC, ASP.NET Core, Blazor, .NET MAUI], JavaScript, and Java applications without Microsoft Office dependencies. It supports various Word processing functionalities like mail merge, find and replace, bookmarks, split and merge documents, compare documents, and more. It enables developers to integrate this library to achieve the required Word document processing functionalities and concentrate on the core logic of their applications.
 
 N> Looking for the full .NET Word Library overview, features, pricing, and documentation? Visit the [.NET Word Library](https://www.syncfusion.com/document-sdk/net-word-library) page.
