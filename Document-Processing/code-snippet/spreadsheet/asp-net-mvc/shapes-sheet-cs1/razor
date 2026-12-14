@@ -1,0 +1,53 @@
+<button class="e-btn" onclick="addRiskFlag()" style="margin-right: 8px;">Add Risk Flag</button>
+<button class="e-btn" onclick="removeRiskFlag()">Remove Risk Flag</button>
+
+@Html.EJS().Spreadsheet("spreadsheet").Created("created").Sheets(sheet =>
+{
+    sheet.Name("Project Tracker").Ranges(ranges =>
+    {
+        ranges.DataSource((IEnumerable<object>)ViewBag.DefaultData).Add();
+    }).Columns(column =>
+    {
+        column.Width(180).Add();
+        column.Width(110).Add();
+        column.Width(110).Add();
+        column.Width(110).Add();
+    }).Add();
+}).Render()
+
+<script>
+    function created() {
+        this.cellFormat({ backgroundColor: '#1F4E79', color: '#FFFFFF', fontWeight: 'bold' }, 'A1:D1');
+
+        // Insert the status shape with the insertShape method.
+        this.insertShape([{
+            id: 'status_on_track',
+            type: 'RoundRect',
+            address: 'F2',
+            width: 200,
+            height: 60,
+            text: 'Overall status: On track',
+            style: { backgroundColor: '#2E7D32', outline: '2px solid #1B5E20', color: '#FFFFFF', fontSize: '13pt', fontWeight: 'bold' }
+        }]);
+    }
+
+    // Insert a shape with the insertShape method.
+    function addRiskFlag() {
+        var spreadsheet = ej.base.getComponent(document.getElementById('spreadsheet'), 'spreadsheet');
+        spreadsheet.insertShape([{
+            id: 'risk_flag',
+            type: 'Diamond',
+            address: 'F6',
+            width: 200,
+            height: 90,
+            text: 'Risk: vendor delay',
+            style: { backgroundColor: '#FFF2CC', outline: '2px dashed #BF8F00', color: '#7F6000', fontSize: '12pt', fontWeight: 'bold' }
+        }]);
+    }
+
+    // Delete a shape by its id.
+    function removeRiskFlag() {
+        var spreadsheet = ej.base.getComponent(document.getElementById('spreadsheet'), 'spreadsheet');
+        spreadsheet.deleteShape('risk_flag');
+    }
+</script>
