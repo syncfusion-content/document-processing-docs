@@ -6,33 +6,6 @@ Pictures can be inserted, resized, moved, and deleted directly in the ASP.NET Co
 
 You can insert an image from your local device onto the current slide. When inserted, the image is automatically centered on the slide and scaled to fit within the available slide area. The file picker accepts PNG, JPG, JPEG, SVG, BMP and GIF files.
 
-The following example demonstrates how to open a file picker and insert an image using the `insertPictureFile()` method.
-
-{% tabs %}
-{% highlight html tabtitle="Index.cshtml" %}
-<input type="file" id="insertImageButton" accept=".jpg,.jpeg,.png,.bmp,.svg,.gif"
-       style="position: fixed; left: -110em" />
-<button id="insertPicture">Insert picture</button>
-<ejs-pptxeditor id="pptxEditor" enable-editor="true"></ejs-pptxeditor>
-<script>
-    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
-    document.getElementById('insertPicture').addEventListener('click', function () {
-        var pictureUpload = document.getElementById('insertImageButton');
-        pictureUpload.value = '';
-        // Open the file picker.
-        pictureUpload.click();
-    });
-document.getElementById('insertImageButton').addEventListener('change', function (args) {
-        var file = args.target.files && args.target.files[0];
-        if (file) {
-            // Insert the chosen image as a picture on the current slide.
-            document.getElementById('pptxEditor').ej2_instances[0].insertPictureFile(file);
-        }
-    });
-</script>
-{% endhighlight %}
-{% endtabs %}
-
 ## Image Restrictions
 
 	• Inserting images directly from a URL is not supported in the current release.
