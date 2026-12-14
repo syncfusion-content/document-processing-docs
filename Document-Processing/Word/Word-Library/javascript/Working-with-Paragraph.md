@@ -355,7 +355,7 @@ import { WordDocument } from '@syncfusion/ej2-docx';
 let document = WordDocument.open(data);
 
 // Apply the built-in Emphasis style
-document.lastParagraph.applyStyle('Emphasis');
+document.lastParagraph.applyStyle(BuiltInStyle.Emphasis);
 
 // Save the document
 document.save('Output.docx');
@@ -365,7 +365,7 @@ document.save('Output.docx');
 let document = ej.docx.WordDocument.open(data);
 
 // Apply the built-in Emphasis style
-document.lastParagraph.applyStyle('Emphasis');
+document.lastParagraph.applyStyle(ej.docx.BuiltInStyle.Emphasis);
 
 // Save the document
 document.save('Output.docx');

@@ -435,11 +435,15 @@ let section = document.sections[0];
 let firstParagraph = section.body.paragraphs[0];
 
 // Load the SVG image data
-let response = await fetch('Image.svg');
-let imageBytes = new Uint8Array(await response.arrayBuffer());
+let responseSVG = await fetch('Image.svg');
+let imageBytesSVG= new Uint8Array(await response.arrayBuffer());
+
+// Load the PNG image data
+let responsePNG = await fetch('Image.png');
+let imageBytesPNG = new Uint8Array(await response.arrayBuffer());
 
 // Add the image to the paragraph and set the height and width
-let picture = firstParagraph.appendImage(imageBytes, {
+let picture = firstParagraph.appendImage(imageBytesSVG, imageBytesPNG {
     width: 200,
     height: 100,
 });
@@ -458,11 +462,15 @@ let section = document.sections[0];
 let firstParagraph = section.body.paragraphs[0];
 
 // Load the SVG image data
-let response = await fetch('Image.svg');
-let imageBytes = new Uint8Array(await response.arrayBuffer());
+let responseSVG = await fetch('Image.svg');
+let imageBytesSVG= new Uint8Array(await response.arrayBuffer());
+
+// Load the PNG image data
+let responsePNG = await fetch('Image.png');
+let imageBytesPNG = new Uint8Array(await response.arrayBuffer());
 
 // Add the image to the paragraph and set the height and width
-let picture = firstParagraph.appendImage(imageBytes, {
+let picture = firstParagraph.appendImage(imageBytesSVG, imageBytesPNG {
     width: 200,
     height: 100,
 });
