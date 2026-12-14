@@ -182,7 +182,7 @@ Set the [`textAlign`](https://ej2.syncfusion.com/documentation/api/spreadsheet/c
 | left | Aligns text to the left edge of the cell. |
 | center | Aligns text to the center of the cell. |
 | right | Aligns text to the right edge of the cell. |
-| justify | Spreads wrapped text evenly between the left and right edges of the cell. Wrap text turns on automatically for justified cells. |
+| justify | Spreads text evenly between the left and right edges of the cell. |
 
 #### Vertical alignment
 
