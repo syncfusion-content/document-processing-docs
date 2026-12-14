@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Insert Function and Formula Suggestions in Spreadsheet | Syncfusion
-description: Learn how to insert functions with the Insert Function dialog and how formula suggestions list functions, show syntax and highlight arguments in the Syncfusion Spreadsheet component.
+description: Learn to insert functions with the Insert Function dialog and use formula suggestions, syntax popups and argument highlighting in Spreadsheet.
 control: Formulas
 platform: document-processing
 documentation: ug
@@ -19,7 +19,7 @@ The Insert Function dialog inserts a function into the active cell without typin
 
 Use any of these methods:
 
-* Select the cell where the formula should go, then click the **Insert Function (fx)** button at the left of the formula bar.
+* Select the cell where the formula should go, then click the **Insert Function** button at the left of the formula bar.
 * Select the cell, open the **Formulas** tab in the ribbon, then click **Insert Function**.
 * Select the cell, then press **Shift+F3**.
 
@@ -51,7 +51,7 @@ The active cell receives **=FUNCTIONNAME(**, and the formula bar shows the same 
 | Step | Action | Result |
 |------|--------|--------|
 | 1 | Click cell F12. | F12 is the active cell. |
-| 2 | Click the **Insert Function (fx)** button, select **Formulas** > **Insert Function**, or press **Shift+F3**. | The Insert Function dialog opens. |
+| 2 | Click the **Insert Function** button, select **Formulas** > **Insert Function**, or press **Shift+F3**. | The Insert Function dialog opens. |
 | 3 | In the **Pick a category** dropdown, select **Math & Trig**. | The list shows the math and trigonometry functions. |
 | 4 | Select **SUM**. | The panel shows the description and syntax of SUM. |
 | 5 | Click **OK**. | The formula bar shows **=SUM(**. |
