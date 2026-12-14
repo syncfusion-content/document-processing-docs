@@ -10,7 +10,9 @@ domainurl: ##DomainURL##
 
 # Tables in Angular PPTX Editor
 
-The Angular PPTX Editor lets users add tables to presentation slides. A table presents data in rows and columns, which makes it easy to compare values, summarize results, and organize information on a slide. This page explains how to insert a table into a slide from code and from the editor interface, and how to enter and edit text in its cells.
+The Angular PPTX Editor allows users to insert and edit tables in presentation slides. Tables organize data into rows and columns, making it easier to compare values and present information clearly.
+
+This section explains how to insert tables programmatically or through the editor ribbon, and how to add and edit text within table cells.
 
 ## Insert Table
 
@@ -48,16 +50,16 @@ export class AppComponent {
 ## Insert Table Using the UI
 
 1. Open the **Insert** tab on the ribbon.
-2. In the **Text** group, select **Table**. A grid of cells opens.
-3. Move the pointer over the grid. The heading above the grid shows the number of columns and rows that are highlighted, such as `6x4 Table`.
-4. Select the cell in the grid that matches the table size you need. The editor inserts a table of that size on the current slide.
+2. In the **Text** group, click **Table** to open the table grid.
+3. Hover over the grid to select the required number of rows and columns. The heading displays the selected table size, such as `6x4 Table`.
+4. Select the desired cell to insert a table with the selected rows and columns into the current slide.
 
 The grid offers up to 10 columns and 8 rows. To insert a larger table, use the `insertTable` method described above.
 
 ## Enter Text in a Table
 
-1. Select a cell in the table.
-2. Type the text. The text stays in the cell and wraps inside the cell's width.
-3. Select a cell in another position to continue editing there.
+1. Click a cell in the table to start editing.
+2. Type the required text. The text automatically wraps within the cell's width.
+3. Click another cell to continue editing.
 
-Each cell holds its own text, so you can enter labels, headings, and values in any order.
+Each cell contains its own text, allowing you to enter headings, labels, and values independently.
