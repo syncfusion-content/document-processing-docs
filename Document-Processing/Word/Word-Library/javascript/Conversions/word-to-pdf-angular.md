@@ -150,7 +150,7 @@ N> If your project uses a different root component class name or selector, keep 
 - The template reference `#fileInput` is passed to `convert` when you click the button.
 - `open(file)` reads the file and lays out the pages. `exportAsPdfBlob()` returns the PDF as a `Blob`, and `Save.save` downloads it.
 
-N> The TypeScript guide lists the complete set of font files. See [Convert Word to PDF in a TypeScript app](https://help.syncfusion.com/document-processing/word/word-library/javascript/conversions/word-to-pdf-typescript).
+N> The TypeScript guide lists the complete set of font files. See [Convert Word to PDF in a TypeScript app](/document-processing/word/word-library/javascript/conversions/word-to-pdf-typescript).
 
 ## Run the Application
 
