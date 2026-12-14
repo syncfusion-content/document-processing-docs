@@ -16,6 +16,8 @@ The JavaScript ES6 PPTX Editor allows users to add and edit shapes within presen
 
 The PPTX Editor supports Lines, Rectangles, Basic Shapes, Block Arrows, Equation Shapes, Flowchart Shapes, and Stars and Banners. Users can insert these shapes, reposition them on slides, resize them, and customize their content and appearance within the editor.
 
+![Supported Shapes](../images/SupportedShapes.png)
+
 ## Insert Shape
 
 Insert a shape from the **Insert** tab or from code. Use the `insertShape` method with a preset id, such as `rect` for a rectangle. The editor then waits for the next press on the slide: a drag draws the shape at that size, and a click places a shape with a default size.
