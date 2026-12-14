@@ -78,3 +78,38 @@ export class AppComponent {
 {% endtabs %}
 
 N> Use a valid slide layout identifier from the **Slide Layouts** table with the `newSlide` method. For example, `newSlide('twoObj')` adds a **Two Content** slide. Invalid identifiers will not add a slide.
+
+## Enable or Disable Slide Reordering
+
+Slide reordering lets users drag slides to change their order in the presentation. Set the `enableSlideDragAndDrop` property to `true` to allow reordering, or to `false` to keep the slide order fixed. The default value enables reordering.
+
+The following example adds a button that turns slide reordering on and off.
+
+{% tabs %}
+{% highlight ts tabtitle="app.ts" %}
+import { Component } from '@angular/core';
+import { PptxEditorComponent, ToolbarService } from '@syncfusion/ej2-angular-pptxeditor';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  templateUrl: './app.html',
+  imports: [PptxEditorComponent],
+  providers: [ToolbarService]
+})
+export class AppComponent {
+  enableSlideDragAndDrop: boolean = true;
+
+  toggleSlideDragAndDrop(): void {
+    this.enableSlideDragAndDrop = !this.enableSlideDragAndDrop;
+  }
+}
+{% endhighlight %}
+{% highlight html tabtitle="app.html" %}
+<button (click)="toggleSlideDragAndDrop()">Toggle Slide Reordering</button>
+<ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" [enableSlideDragAndDrop]="enableSlideDragAndDrop"></ejs-pptxeditor>
+{% endhighlight %}
+{% highlight css tabtitle="styles.css" %}
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
+{% endhighlight %}
+{% endtabs %}
