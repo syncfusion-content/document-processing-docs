@@ -49,6 +49,7 @@ const FONT_FILES = [
   'calibriz.ttf'
 ];
 
+// Loads a font file and converts it to base64 for FontManager registration.
 async function fontToBase64(fontPath) {
   try {
     // Fetch the font file and convert its contents to base64 for registration.
@@ -77,16 +78,20 @@ async function fontToBase64(fontPath) {
   }
 }
 
+// Loads the required fonts concurrently before PDF export.
 async function loadFonts() {
+  // Limit the number of simultaneous font-loading workers.
   const concurrency = 8;
   const base64Fonts = [];
   let index = 0;
+  // Each worker loads fonts from the shared list until all files are processed.
   async function worker() {
     while (index < FONT_FILES.length) {
       const current = index++;
       const fileName = FONT_FILES[current];
       const base64 = await fontToBase64(FONTS_BASE_URL + fileName);
       if (base64) {
+        // Keep successfully loaded font data for batch registration.
         base64Fonts.push(base64);
       }
     }
@@ -96,6 +101,7 @@ async function loadFonts() {
     workers.push(worker());
   }
   await Promise.all(workers);
+  // Register all loaded font data for use by PDF export.
   FontManager.registerFonts(base64Fonts);
   console.log(
     'Registered fonts (' + FontManager.registeredFontNames().length + '):',
@@ -143,6 +149,7 @@ const FONT_FILES = [
   'calibriz.ttf'
 ];
 
+// Loads a font file and converts it to base64 for FontManager registration.
 async function fontToBase64(fontPath) {
   try {
     // Fetch the font file and convert its contents to base64 for registration.
@@ -171,16 +178,20 @@ async function fontToBase64(fontPath) {
   }
 }
 
+// Loads the required fonts concurrently before PDF export.
 async function loadFonts() {
+  // Limit the number of simultaneous font-loading workers.
   const concurrency = 8;
   const base64Fonts = [];
   let index = 0;
+  // Each worker loads fonts from the shared list until all files are processed.
   async function worker() {
     while (index < FONT_FILES.length) {
       const current = index++;
       const fileName = FONT_FILES[current];
       const base64 = await fontToBase64(FONTS_BASE_URL + fileName);
       if (base64) {
+        // Keep successfully loaded font data for batch registration.
         base64Fonts.push(base64);
       }
     }
@@ -190,6 +201,7 @@ async function loadFonts() {
     workers.push(worker());
   }
   await Promise.all(workers);
+  // Register all loaded font data for use by PDF export.
   FontManager.registerFonts(base64Fonts);
   console.log(
     'Registered fonts (' + FontManager.registeredFontNames().length + '):',

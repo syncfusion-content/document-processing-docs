@@ -32,6 +32,7 @@ var FONT_FILES = [
   'calibriz.ttf'
 ];
 
+// Loads a font file and converts it to base64 for FontManager registration.
 function fontToBase64(fontPath) {
   // Fetch the font file and convert its contents to base64 for registration.
   return fetch(fontPath).then(function (response) {
@@ -60,10 +61,13 @@ function fontToBase64(fontPath) {
   });
 }
 
+// Loads the required fonts concurrently before PDF export.
 function loadFonts() {
+  // Limit the number of simultaneous font-loading workers.
   var concurrency = 8;
   var base64Fonts = [];
   var index = 0;
+  // Each worker loads fonts from the shared list until all files are processed.
   function worker() {
     if (index >= FONT_FILES.length) {
       return Promise.resolve();
@@ -71,6 +75,7 @@ function loadFonts() {
     var fileName = FONT_FILES[index++];
     return fontToBase64(FONTS_BASE_URL + fileName).then(function (base64) {
       if (base64) {
+        // Keep successfully loaded font data for batch registration.
         base64Fonts.push(base64);
       }
       return worker();
@@ -81,6 +86,7 @@ function loadFonts() {
     workers.push(worker());
   }
   return Promise.all(workers).then(function () {
+    // Register all loaded font data for use by PDF export.
     ej.fileutils.FontManager.registerFonts(base64Fonts);
     console.log(
       'Registered fonts (' + ej.fileutils.FontManager.registeredFontNames().length + '):',

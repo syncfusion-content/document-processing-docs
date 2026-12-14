@@ -35,6 +35,7 @@ const FONT_FILES: string[] = [
   'calibriz.ttf'
 ];
 
+// Loads a font file and converts it to base64 for FontManager registration.
 async function fontToBase64(fontPath: string): Promise<string | null> {
     try {
         // Fetch the font file and convert its contents to base64 for registration.
@@ -63,16 +64,20 @@ async function fontToBase64(fontPath: string): Promise<string | null> {
     }
 }
 
+// Loads the required fonts concurrently before PDF export.
 async function loadFonts(): Promise<void> {
+    // Limit the number of simultaneous font-loading workers.
     const concurrency: number = 8;
     const base64Fonts: string[] = [];
     let index: number = 0;
+    // Each worker loads fonts from the shared list until all files are processed.
     async function worker(): Promise<void> {
         while (index < FONT_FILES.length) {
             const current: number = index++;
             const fileName: string = FONT_FILES[current as number];
             const base64: string | null = await fontToBase64(FONTS_BASE_URL + fileName);
             if (base64) {
+                // Keep successfully loaded font data for batch registration.
                 base64Fonts.push(base64);
             }
         }
@@ -82,6 +87,7 @@ async function loadFonts(): Promise<void> {
         workers.push(worker());
     }
     await Promise.all(workers);
+    // Register all loaded font data for use by PDF export.
     FontManager.registerFonts(base64Fonts);
     console.log(
         'Registered fonts (' + FontManager.registeredFontNames().length + '):',
