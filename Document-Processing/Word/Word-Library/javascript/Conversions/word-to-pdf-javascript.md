@@ -5,7 +5,7 @@ description: Learn how to convert a Word document to PDF in a JavaScript app wit
 platform: document-processing
 control: Word
 documentation: ug
-keywords: javascript word to pdf, docx to pdf javascript, ej2 docx renderer, cdn
+keywords: javascript word to pdf, html to pdf javascript, ej2 docx renderer, cdn
 canonical_url: https://help.syncfusion.com/document-processing/word/word-library/javascript/conversions/word-to-pdf-javascript
 ---
 
@@ -42,10 +42,10 @@ Step 2: Create `index.html` in `my-app` with the following code. The script runs
 <head>
     <meta charset="UTF-8">
     <title>Word to PDF</title>
-    <script src="https://cdn.syncfusion.com/ej2/33.1.44/dist/ej2.min.js"></script>
+    <script src="https://cdn.syncfusion.com/ej2/36.1.1/dist/ej2.min.js"></script>
 </head>
 <body>
-    <input type="file" id="file-upload" accept=".docx,.docm,.dotx,.dotm,.sfdt" />
+    <input type="file" id="file-upload" accept=".docx,.docm,.dotx,.dotm,.html" />
     <button id="convertButton">Convert to PDF</button>
 
     <script>
@@ -96,12 +96,12 @@ Step 2: Create `index.html` in `my-app` with the following code. The script runs
         document.getElementById('convertButton').addEventListener('click', function () {
             var files = document.getElementById('file-upload').files;
             if (files && files.length > 0) {
-                // Open the selected file. The renderer detects DOCX or SFDT from the content.
+                // Open the selected file. The renderer detects DOCX or html from the content.
                 docxRenderer.open(files[0]).then(function () {
                     // Export the rendered pages as a PDF and download it.
                     return docxRenderer.exportAsPdfBlob();
                 }).then(function (blob) {
-                    Save.save('demo.pdf', blob);
+                    Save.save('Output.pdf', blob);
                 }).catch(function (error) {
                     console.error('Failed to convert the file:', error);
                 });
@@ -120,9 +120,9 @@ Step 2: Create `index.html` in `my-app` with the following code. The script runs
 - The click handler of `convertButton` reads the file selected in `file-upload` and starts the conversion.
 - `docxRenderer.open(file)` reads the selected file and lays out the pages. The promise resolves after layout finishes.
 - `docxRenderer.exportAsPdfBlob()` renders the pages into a PDF and returns a `Blob`.
-- `Save.save('demo.pdf', blob)` downloads the PDF to the browser's default downloads folder.
+- `Save.save('Output.pdf', blob)` downloads the PDF to the browser's default downloads folder.
 
-N> The TypeScript guide lists the complete set of font files. See [Convert Word to PDF in a TypeScript app](https://help.syncfusion.com/document-processing/word/word-library/javascript/conversions/word-to-pdf-typescript).
+N> The TypeScript guide lists the complete set of font files. See [Convert Word to PDF in a TypeScript app](/document-processing/word/word-library/javascript/conversions/word-to-pdf-typescript).
 
 ## Run the Sample
 
@@ -132,7 +132,7 @@ Step 3: Open a terminal in `my-app` and start a static file server:
 npx serve
 ```
 
-Step 4: Open `http://localhost:3000`, choose a Word document, and click **Convert to PDF**. The browser downloads `demo.pdf`.
+Step 4: Open `http://localhost:3000`, choose a Word document, and click **Convert to PDF**. The browser downloads `Output.pdf`.
 
 ## Troubleshooting
 

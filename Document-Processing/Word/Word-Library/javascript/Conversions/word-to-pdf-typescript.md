@@ -100,7 +100,7 @@ Create `index.html` in the project root. The file input selects the Word documen
     <title>Word to PDF</title>
 </head>
 <body>
-    <input type="file" id="file-upload" accept=".docx,.docm,.dotx,.dotm,.sfdt" />
+    <input type="file" id="file-upload" accept=".docx,.docm,.dotx,.dotm,.html" />
     <button id="convertButton">Convert to PDF</button>
 
     <script type="module" src="/src/index.ts"></script>
@@ -197,7 +197,7 @@ if (convertButton) {
             docxRenderer.open(file).then((): void => {
                 // Export the rendered pages as a PDF and download it.
                 docxRenderer.exportAsPdfBlob().then((blob: Blob): void => {
-                    Save.save('demo.pdf', blob as any);
+                    Save.save('Output.pdf', blob as any);
                 });
             }).catch((error: unknown): void => {
                 console.error('Failed to open the file:', error);
@@ -215,7 +215,7 @@ if (convertButton) {
 - The click handler of `convertButton` reads the file selected in `file-upload` and starts the conversion.
 - `docxRenderer.open(file)` reads the selected file, detects whether it is DOCX or SFDT, and lays out the pages. The promise resolves after layout finishes.
 - `docxRenderer.exportAsPdfBlob()` renders the laid-out pages into a PDF and returns a `Blob`.
-- `Save.save('demo.pdf', blob)` downloads the PDF to the browser's default downloads folder.
+- `Save.save('Output.pdf', blob)` downloads the PDF to the browser's default downloads folder.
 
 N> Wait until fonts finish loading before you click **Convert to PDF**. If you convert earlier, the PDF uses fallback fonts.
 
@@ -235,7 +235,7 @@ word-to-pdf-typescript/
 npm start
 ```
 
-Vite serves the application at `http://localhost:5173`. Open the URL, choose a Word document, and click **Convert to PDF**. The browser downloads `demo.pdf`.
+Vite serves the application at `http://localhost:5173`. Open the URL, choose a Word document, and click **Convert to PDF**. The browser downloads `Output.pdf`.
 
 ## Troubleshooting
 
@@ -243,7 +243,7 @@ Vite serves the application at `http://localhost:5173`. Open the URL, choose a W
 |---|---|---|
 | `Cannot find module '@syncfusion/ej2-docx-renderer'` | The package is not installed | Run `npm install @syncfusion/ej2-docx-renderer @syncfusion/ej2-file-utils --save` |
 | The PDF text uses different fonts | The fonts were not loaded or registered | Check the browser console for `Font fetch failed` messages and confirm the font URL is reachable |
-| `Failed to open the file` in the console | The file is not a supported Word or SFDT file | Select a `.docx`, `.docm`, `.dotx`, `.dotm`, or `.sfdt` file |
+| `Failed to open the file` in the console | The file is not a supported Word or SFDT file | Select a `.docx`, `.docm`, `.dotx`, `.dotm`, or `.html` file |
 | Nothing happens after clicking the button | No file is selected, or an element ID does not match | Select a file, and confirm the IDs are `file-upload` and `convertButton` |
 
 ## See Also

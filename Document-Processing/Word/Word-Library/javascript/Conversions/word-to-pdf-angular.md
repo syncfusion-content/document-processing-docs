@@ -63,7 +63,7 @@ Step 1: Add a file input to `src/app/app.html`.
 
 {% tabs %}
 {% highlight html tabtitle="app.html" %}
-<input type="file" #fileInput accept=".docx,.docm,.dotx,.dotm,.sfdt" />
+<input type="file" #fileInput accept=".docx,.docm,.dotx,.dotm,.html" />
 <button id="convertButton" (click)="convert(fileInput)">Convert to PDF</button>
 {% endhighlight %}
 {% endtabs %}
@@ -129,11 +129,11 @@ export class App {
       return;
     }
     try {
-      // Open the file. The renderer detects DOCX or SFDT from the content.
+      // Open the file. The renderer detects DOCX or HTML from the content.
       await this.docxRenderer.open(fileInput.files[0]);
       // Export the rendered pages as a PDF and download it.
       const blob: Blob = await this.docxRenderer.exportAsPdfBlob();
-      Save.save('demo.pdf', blob as any);
+      Save.save('Output.pdf', blob as any);
     } catch (error) {
       console.error('Failed to convert the file:', error);
     }
@@ -158,7 +158,7 @@ N> The TypeScript guide lists the complete set of font files. See [Convert Word 
 ng serve --open
 ```
 
-Choose a Word document and click **Convert to PDF**. The browser downloads `demo.pdf`.
+Choose a Word document and click **Convert to PDF**. The browser downloads `Output.pdf`.
 
 ## Troubleshooting
 
@@ -166,7 +166,7 @@ Choose a Word document and click **Convert to PDF**. The browser downloads `demo
 |---|---|---|
 | `Cannot find module '@syncfusion/ej2-docx-renderer'` | The package is not installed | Run the `npm install` command in this guide |
 | The PDF text uses different fonts | The fonts were not loaded | Check the console for `Font fetch failed` messages |
-| `Failed to convert the file` in the console | The file is not a supported Word or SFDT file | Select a `.docx`, `.docm`, `.dotx`, `.dotm`, or `.sfdt` file |
+| `Failed to convert the file` in the console | The file is not a supported Word or HTML file | Select a `.docx`, `.docm`, `.dotx`, `.dotm`, or `.html` file |
 | Errors during server-side rendering | The renderer needs browser APIs | Run the conversion only in the browser, for example from an event handler |
 
 ## See Also

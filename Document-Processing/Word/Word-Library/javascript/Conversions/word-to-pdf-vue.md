@@ -5,7 +5,7 @@ description: Learn how to convert a Word document to PDF in a Vue app with the S
 platform: document-processing
 control: Word
 documentation: ug
-keywords: vue word to pdf, docx to pdf vue, ej2 docx renderer, javascript word library
+keywords: vue word to pdf, html to pdf vue, ej2 docx renderer, javascript word library
 canonical_url: https://help.syncfusion.com/document-processing/word/word-library/javascript/conversions/word-to-pdf-vue
 ---
 
@@ -109,11 +109,11 @@ async function convert() {
     return;
   }
   try {
-    // Open the file. The renderer detects DOCX or SFDT from the content.
+    // Open the file. The renderer detects DOCX or HTML from the content.
     await docxRenderer.open(file);
     // Export the rendered pages as a PDF and download it.
     const blob = await docxRenderer.exportAsPdfBlob();
-    Save.save('demo.pdf', blob);
+    Save.save('Output.pdf', blob);
   } catch (error) {
     console.error('Failed to convert the file:', error);
   }
@@ -122,7 +122,7 @@ async function convert() {
 
 <template>
   <div id="app">
-    <input type="file" ref="fileInput" accept=".docx,.docm,.dotx,.dotm,.sfdt" />
+    <input type="file" ref="fileInput" accept=".docx,.docm,.dotx,.dotm,.html" />
     <button id="convertButton" @click="convert">Convert to PDF</button>
   </div>
 </template>
@@ -136,7 +136,7 @@ async function convert() {
 - `onMounted(loadFonts)` loads the fonts once, after the component is mounted.
 - `open(file)` reads the file and lays out the pages. `exportAsPdfBlob()` returns the PDF as a `Blob`, and `Save.save` downloads it.
 
-N> The TypeScript guide lists the complete set of font files. See [Convert Word to PDF in a TypeScript app](https://help.syncfusion.com/document-processing/word/word-library/javascript/conversions/word-to-pdf-typescript).
+N> The TypeScript guide lists the complete set of font files. See [Convert Word to PDF in a TypeScript app](/document-processing/word/word-library/javascript/conversions/word-to-pdf-typescript).
 
 ## Run the Application
 
@@ -144,7 +144,7 @@ N> The TypeScript guide lists the complete set of font files. See [Convert Word 
 npm run dev
 ```
 
-Vite serves the application at `http://localhost:5173`. Choose a Word document and click **Convert to PDF**. The browser downloads `demo.pdf`.
+Vite serves the application at `http://localhost:5173`. Choose a Word document and click **Convert to PDF**. The browser downloads `Output.pdf`.
 
 ## Troubleshooting
 
@@ -152,7 +152,7 @@ Vite serves the application at `http://localhost:5173`. Choose a Word document a
 |---|---|---|
 | `Failed to resolve import "@syncfusion/ej2-docx-renderer"` | The package is not installed | Run the `npm install` command in this guide |
 | The PDF text uses different fonts | The fonts were not loaded | Check the console for `Font fetch failed` messages |
-| `Failed to convert the file` in the console | The file is not a supported Word or SFDT file | Select a `.docx`, `.docm`, `.dotx`, `.dotm`, or `.sfdt` file |
+| `Failed to convert the file` in the console | The file is not a supported Word or HTML file | Select a `.docx`, `.docm`, `.dotx`, `.dotm`, or `.html` file |
 
 ## See Also
 

@@ -9,7 +9,7 @@ canonical_url: https://help.syncfusion.com/document-processing/word/word-library
 
 # About Syncfusion JavaScript Word to PDF Conversion
 
-The [Syncfusion JavaScript Word Library](https://www.syncfusion.com/document-processing/word-framework/javascript) converts Word documents to PDF in the browser, without Microsoft Word. The `DocxRenderer` class opens a document, lays out its pages, and exports them as a PDF `Blob`. The conversion runs on the client, so the document does not need to be uploaded to a server.
+The Syncfusion JavaScript Word Library converts Word documents to PDF in the browser, without Microsoft Word. The `DocxRenderer` class opens a document, lays out its pages, and exports them as a PDF `Blob`. The conversion runs on the client, so the document does not need to be uploaded to a server.
 
 ## Prerequisites
 
@@ -33,16 +33,16 @@ The conversion runs in the browser. Use the guide for your framework:
 
 | Platform | Guide |
 |---|---|
-| JavaScript (CDN) | [Convert Word to PDF in a JavaScript app](https://help.syncfusion.com/document-processing/word/word-library/javascript/conversions/word-to-pdf-javascript) |
-| TypeScript | [Convert Word to PDF in a TypeScript app](https://help.syncfusion.com/document-processing/word/word-library/javascript/conversions/word-to-pdf-typescript) |
-| React | [Convert Word to PDF in a React app](https://help.syncfusion.com/document-processing/word/word-library/javascript/conversions/word-to-pdf-react) |
-| Angular | [Convert Word to PDF in an Angular app](https://help.syncfusion.com/document-processing/word/word-library/javascript/conversions/word-to-pdf-angular) |
-| Vue | [Convert Word to PDF in a Vue app](https://help.syncfusion.com/document-processing/word/word-library/javascript/conversions/word-to-pdf-vue) |
-| Node.js | [Convert Word to PDF in a Node.js app](https://help.syncfusion.com/document-processing/word/word-library/javascript/conversions/word-to-pdf-node-js) |
+| JavaScript (CDN) | [Convert Word to PDF in a JavaScript app](/document-processing/word/word-library/javascript/conversions/word-to-pdf-javascript) |
+| TypeScript | [Convert Word to PDF in a TypeScript app](/document-processing/word/word-library/javascript/conversions/word-to-pdf-typescript) |
+| React | [Convert Word to PDF in a React app](/document-processing/word/word-library/javascript/conversions/word-to-pdf-react) |
+| Angular | [Convert Word to PDF in an Angular app](/document-processing/word/word-library/javascript/conversions/word-to-pdf-angular) |
+| Vue | [Convert Word to PDF in a Vue app](/document-processing/word/word-library/javascript/conversions/word-to-pdf-vue) |
+| Node.js | [Convert Word to PDF in a Node.js app](/document-processing/word/word-library/javascript/conversions/word-to-pdf-node-js) |
 
 ## Key Features
 
-* Convert DOCX, DOCM, DOTX, DOTM, and SFDT documents to PDF.
+* Convert DOCX, DOCM, DOTX, DOTM, and HTML documents to PDF.
 * Detect the input format from the file content, so the same call opens every supported format.
 * Register custom fonts with `FontManager.registerFonts` to keep the layout of the original document.
 * Download the PDF with `Save.save`, or use the returned `Blob` to preview or upload it.

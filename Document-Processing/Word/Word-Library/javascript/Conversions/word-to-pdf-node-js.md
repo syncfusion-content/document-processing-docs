@@ -5,7 +5,7 @@ description: Learn how to host a Word to PDF conversion page with Node.js and th
 platform: document-processing
 control: Word
 documentation: ug
-keywords: node word to pdf, docx to pdf node, ej2 docx renderer, express
+keywords: node word to pdf, html to pdf node, ej2 docx renderer, express
 canonical_url: https://help.syncfusion.com/document-processing/word/word-library/javascript/conversions/word-to-pdf-node-js
 ---
 
@@ -42,7 +42,7 @@ word-to-pdf-node/
 ## Install Dependencies
 
 ```bash
-npm install @syncfusion/ej2 express --save
+npm install @syncfusion/ej2-docx-renderer express --save
 ```
 
 - `@syncfusion/ej2` provides the `dist/ej2.min.js` browser bundle that exposes `ej.docxrenderer` and `ej.fileutils`.
@@ -88,7 +88,7 @@ Create `public/index.html` with the following code. It loads the bundle from the
     <script src="/vendor/ej2.min.js"></script>
 </head>
 <body>
-    <input type="file" id="file-upload" accept=".docx,.docm,.dotx,.dotm,.sfdt" />
+    <input type="file" id="file-upload" accept=".docx,.docm,.dotx,.dotm,.html" />
     <button id="convertButton">Convert to PDF</button>
 
     <script>
@@ -136,12 +136,12 @@ Create `public/index.html` with the following code. It loads the bundle from the
         document.getElementById('convertButton').addEventListener('click', function () {
             var files = document.getElementById('file-upload').files;
             if (files && files.length > 0) {
-                // Open the file. The renderer detects DOCX or SFDT from the content.
+                // Open the file. The renderer detects DOCX or HTML from the content.
                 docxRenderer.open(files[0]).then(function () {
                     // Export the rendered pages as a PDF and download it.
                     return docxRenderer.exportAsPdfBlob();
                 }).then(function (blob) {
-                    Save.save('demo.pdf', blob);
+                    Save.save('Output.pdf', blob);
                 }).catch(function (error) {
                     console.error('Failed to convert the file:', error);
                 });
@@ -153,7 +153,7 @@ Create `public/index.html` with the following code. It loads the bundle from the
 {% endhighlight %}
 {% endtabs %}
 
-N> The TypeScript guide lists the complete set of font files. See [Convert Word to PDF in a TypeScript app](https://help.syncfusion.com/document-processing/word/word-library/javascript/conversions/word-to-pdf-typescript).
+N> The TypeScript guide lists the complete set of font files. See [Convert Word to PDF in a TypeScript app](/document-processing/word/word-library/javascript/conversions/word-to-pdf-typescript).
 
 ## License Registration
 
@@ -171,7 +171,7 @@ Replace `YOUR_LICENSE_KEY` with the key from your Syncfusion account. For more i
 node server.js
 ```
 
-Open `http://localhost:3000`, choose a Word document, and click **Convert to PDF**. The browser downloads `demo.pdf`.
+Open `http://localhost:3000`, choose a Word document, and click **Convert to PDF**. The browser downloads `Output.pdf`.
 
 ## Troubleshooting
 
