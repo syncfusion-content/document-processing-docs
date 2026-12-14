@@ -7,6 +7,8 @@ control: SfDocumentEditor
 documentation: ug
 ---
 
+# Page Settings in .NET MAUI Document Editor
+
 ## Zoom the document
 
 Use the `ZoomFactor` property to set the zoom of the document. The value is clamped between 0.1 and 5 (10 to 500 percent), the default value is 1, and the property is also updated when the user zooms the document. Use the `FitPage` method with a `PageFitType` value (`FitOnePage`, `FitPageWidth`, or `None`) to fit the page or the page width into the viewport. The `ZoomChanged` event is described in [Events](events.md).
