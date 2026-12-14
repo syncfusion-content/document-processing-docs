@@ -183,7 +183,7 @@ paragraph.paragraphFormat.tabs.addTab(62, TabJustification.Left, TabLeader.Singl
 paragraph.appendText('This sample\t illustrates the use of tabs in the paragraph. Tabs\t can be inserted or removed from the paragraph.');
 
 // Optionally remove a tab stop by position
-paragraph.paragraphFormat.tabs.removeByPosition(11);
+paragraph.paragraphFormat.tabs.removeByTabPosition(11);
 
 // Save the document
 document.save('Sample.docx');
@@ -201,7 +201,7 @@ paragraph.paragraphFormat.tabs.addTab(62, ej.docx.TabJustification.Left, ej.docx
 paragraph.appendText('This sample\t illustrates the use of tabs in the paragraph. Tabs\t can be inserted or removed from the paragraph.');
 
 // Optionally remove a tab stop by position
-paragraph.paragraphFormat.tabs.removeByPosition(11);
+paragraph.paragraphFormat.tabs.removeByTabPosition(11);
 
 // Save the document
 document.save('Sample.docx');
