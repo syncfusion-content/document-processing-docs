@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Images in React PPTX Editor | Syncfusion
-description: Learn how to insert, resize, move and delete pictures on slides in the React PPTX Editor, and insert local image files with insertPictureFile().
+description: Learn how to insert, resize, move and delete pictures on slides in the React PPTX Editor, and review the restrictions for adding images.
 platform: document-processing
 control: Images
 documentation: ug
