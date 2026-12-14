@@ -50,11 +50,22 @@ Use the `SelectTableRegionAsync` method to select the cell, row, column, or the 
 * `Table` – Selects the whole table.
 
 {% tabs %}
+{% highlight XAML %}
+
+<Grid RowDefinitions="0.9*, 0.1*">
+    <editor:SfDocumentEditor x:Name="documentEditor" />
+    <Button Text="Select Table Row" Grid.Row="1" Clicked="OnSelectTableRowClicked" />
+</Grid>
+
+{% endhighlight %}
 {% highlight C# %}
 
 using Syncfusion.Maui.DocumentEditor;
 
-await documentEditor.SelectTableRegionAsync(TableSelectionRegion.Row);
+private async void OnSelectTableRowClicked(object? sender, EventArgs e)
+{
+    await documentEditor.SelectTableRegionAsync(TableSelectionRegion.Row);
+}
 
 {% endhighlight %}
 {% endtabs %}
@@ -68,13 +79,52 @@ Use the `InsertTableRowOrColumnAsync` method to add a row or column next to the 
 * `ColumnLeft` – Inserts a column to the left of the current column.
 * `ColumnRight` – Inserts a column to the right of the current column.
 
+## Insert table row
+
+Use the `InsertTableRowOrColumnAsync` method with `TableInsertionPosition.RowBelow` to insert a new row below the currently selected table row.
+
 {% tabs %}
+{% highlight XAML %}
+
+<Grid RowDefinitions="0.9*, 0.1*">
+    <editor:SfDocumentEditor x:Name="documentEditor" />
+    <Button Text="Insert Table Row" Grid.Row="1" Clicked="OnInsertTableRowClicked" />
+</Grid>
+
+{% endhighlight %}
 {% highlight C# %}
 
 using Syncfusion.Maui.DocumentEditor;
 
-await documentEditor.InsertTableRowOrColumnAsync(TableInsertionPosition.RowBelow);
-await documentEditor.InsertTableRowOrColumnAsync(TableInsertionPosition.ColumnRight);
+private async void OnInsertTableRowClicked(object? sender, EventArgs e)
+{
+    await documentEditor.InsertTableRowOrColumnAsync(TableInsertionPosition.RowBelow);
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+## Insert table column
+
+Use the `InsertTableRowOrColumnAsync` method with `TableInsertionPosition.ColumnRight` to insert a new column to the right of the currently selected table column.
+
+{% tabs %}
+{% highlight XAML %}
+
+<Grid RowDefinitions="0.9*, 0.1*">
+    <editor:SfDocumentEditor x:Name="documentEditor" />
+    <Button Text="Insert Table Column" Grid.Row="1" Clicked="OnInsertTableColumnClicked" />
+</Grid>
+
+{% endhighlight %}
+{% highlight C# %}
+
+using Syncfusion.Maui.DocumentEditor;
+
+private async void OnInsertTableColumnClicked(object? sender, EventArgs e)
+{
+    await documentEditor.InsertTableRowOrColumnAsync(TableInsertionPosition.ColumnRight);
+}
 
 {% endhighlight %}
 {% endtabs %}
@@ -84,11 +134,22 @@ await documentEditor.InsertTableRowOrColumnAsync(TableInsertionPosition.ColumnRi
 Use the `DeleteTablePartAsync` method to delete the current row, the current column, or the whole table. The `TablePart` enum supports the values `Row`, `Column`, and `Table`.
 
 {% tabs %}
+{% highlight XAML %}
+
+<Grid RowDefinitions="0.9*, 0.1*">
+    <editor:SfDocumentEditor x:Name="documentEditor" />
+    <Button Text="Delete Table Column" Grid.Row="1" Clicked="OnDeleteTableColumnClicked" />
+</Grid>
+
+{% endhighlight %}
 {% highlight C# %}
 
 using Syncfusion.Maui.DocumentEditor;
 
-await documentEditor.DeleteTablePartAsync(TablePart.Column);
+private async void OnDeleteTableColumnClicked(object? sender, EventArgs e)
+{
+    await documentEditor.DeleteTablePartAsync(TablePart.Column);
+}
 
 {% endhighlight %}
 {% endtabs %}
@@ -98,13 +159,24 @@ await documentEditor.DeleteTablePartAsync(TablePart.Column);
 Use the `CanMergeTableCellsAsync` method to check whether the selected cells can be merged, and the `MergeTableCellsAsync` method to merge them. `CanMergeTableCellsAsync` returns `true` when the selection can be merged.
 
 {% tabs %}
+{% highlight XAML %}
+
+<Grid RowDefinitions="0.9*, 0.1*">
+    <editor:SfDocumentEditor x:Name="documentEditor" />
+    <Button Text="Merge Table Cells" Grid.Row="1" Clicked="OnMergeTableCellsClicked" />
+</Grid>
+
+{% endhighlight %}
 {% highlight C# %}
 
 using Syncfusion.Maui.DocumentEditor;
 
-if (await documentEditor.CanMergeTableCellsAsync())
+private async void OnMergeTableCellsClicked(object? sender, EventArgs e)
 {
-    await documentEditor.MergeTableCellsAsync();
+    if (await documentEditor.CanMergeTableCellsAsync())
+    {
+        await documentEditor.MergeTableCellsAsync();
+    }
 }
 
 {% endhighlight %}
@@ -119,11 +191,47 @@ Use the `AutoFitTableAsync` method to change how the current table is sized. The
 * `FixedColumnWidth` – Uses fixed column widths.
 
 {% tabs %}
+{% highlight XAML %}
+
+<Grid RowDefinitions="0.9*, 0.1*">
+    <editor:SfDocumentEditor x:Name="documentEditor" />
+    <Button Text="AutoFit Table" Grid.Row="1" Clicked="OnAutoFitTableClicked" />
+</Grid>
+
+{% endhighlight %}
 {% highlight C# %}
 
 using Syncfusion.Maui.DocumentEditor;
 
-await documentEditor.AutoFitTableAsync(TableAutoFitType.FitToWindow);
+private async void OnAutoFitTableClicked(object? sender, EventArgs e)
+{
+    await documentEditor.AutoFitTableAsync(TableAutoFitType.FitToWindow);
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+## Vertical alignment of table cells
+
+Use the `SetTableCellVerticalAlignmentAsync` method to align the content of the selected cells. The `TableCellVerticalAlignment` enum supports `Top`, `Middle`, and `Bottom`.
+
+{% tabs %}
+{% highlight XAML %}
+
+<Grid RowDefinitions="0.9*, 0.1*">
+    <editor:SfDocumentEditor x:Name="documentEditor" />
+    <Button Text="Set Cell Vertical Alignment" Grid.Row="1" Clicked="OnSetCellVerticalAlignmentClicked" />
+</Grid>
+
+{% endhighlight %}
+{% highlight C# %}
+
+using Syncfusion.Maui.DocumentEditor;
+
+private async void OnSetCellVerticalAlignmentClicked(object? sender, EventArgs e)
+{
+    await documentEditor.SetTableCellVerticalAlignmentAsync(TableCellVerticalAlignment.Middle);
+}
 
 {% endhighlight %}
 {% endtabs %}
