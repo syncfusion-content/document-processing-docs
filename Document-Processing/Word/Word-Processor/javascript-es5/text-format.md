@@ -217,15 +217,15 @@ Refer to the following example.
 
 ## Capitalize first letter of sentences
 
-The Document Editor provides an `autoCorrectOptions` to automatically capitalize the first letter of a sentence while typing. A sentence-start word is identified as the first word in a paragraph, the first word after a line break, or the first word that follows a sentence-ending delimiter and a space.
+The `autoCorrectOptions.capitalizeFirstLetterOfSentences` property automatically converts the first letter of a new sentence to uppercase while typing, helping users maintain proper sentence capitalization.
 
-The following sentence-ending delimiters are supported:
+A new sentence is identified at:
 
-* Period (`.`)
-* Question mark (`?`)
-* Exclamation mark (`!`)
+* The beginning of a paragraph.
+* The beginning of a new line after pressing Enter.
+* After a sentence-ending delimiter (`.`, `?`, or `!`) followed by a space.
 
-When this option is enabled, the first letter of a sentence is automatically converted to uppercase when the user types a space, enters a supported delimiter, or presses Enter.
+When this option is enabled, capitalization is applied automatically when the user types a space, enters a supported delimiter, or presses Enter.
 
 The following example enables automatic capitalization of the first letter of sentences.
 
