@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Slides in JavaScript PPTX Editor | Syncfusion
-description: Learn how to add slides to a presentation with the New Slide command, choose a slide layout, and insert a slide from code in the Syncfusion JavaScript PPTX Editor.
+description: Learn how to add slides, choose a layout, and turn slide reordering on or off in the JavaScript PPTX Editor.
 control: Slides
 platform: document-processing
 documentation: ug

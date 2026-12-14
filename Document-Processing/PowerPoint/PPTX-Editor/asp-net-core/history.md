@@ -1,7 +1,7 @@
 ---
 layout: post
 title: History in ASP.NET Core PPTX Editor | Syncfusion
-description: Learn how to undo and redo changes in the Syncfusion ASP.NET Core PPTX Editor, which elements support history, and which keyboard shortcuts and Home tab buttons to use.
+description: Learn how to undo and redo changes, see which elements support history, and use the keyboard shortcuts in the ASP.NET Core PPTX Editor.
 control: History
 platform: document-processing
 documentation: ug

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Slides in ASP.NET Core PPTX Editor | Syncfusion
-description: Learn how to add slides to a presentation with the New Slide command, choose a slide layout, and turn slide reordering on or off in the Syncfusion ASP.NET Core PPTX Editor.
+description: Learn how to add slides, choose a layout, and turn slide reordering on or off in the ASP.NET Core PPTX Editor.
 control: Slides
 platform: document-processing
 documentation: ug

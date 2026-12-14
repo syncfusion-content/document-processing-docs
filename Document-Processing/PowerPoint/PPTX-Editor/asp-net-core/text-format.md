@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Text Format in ASP.NET Core PPTX Editor | Syncfusion
-description: Learn how to change the font family, font size, emphasis, and color of slide text in the Syncfusion ASP.NET Core PPTX Editor from the Font group on the Home tab.
+description: Learn how to change the font family, font size, emphasis, and color of slide text in the ASP.NET Core PPTX Editor from the Font group on the Home tab.
 control: Text Format
 platform: document-processing
 documentation: ug
@@ -42,7 +42,7 @@ The **U** button adds a line under the selected text. Use it to mark a link, a t
 
 ## Strikethrough
 
-The **S** button draws a line through the selected text. Use it to show that an item is cancelled, out of date, or replaced, while keeping the original text visible.
+The **S** button draws a line through the selected text. Use it to show an item that you cancel, an item that is out of date, or one that was replaced, while keeping the original text visible.
 
 ## Font Color
 

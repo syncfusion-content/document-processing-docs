@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Paragraph Format in ASP.NET Core PPTX Editor | Syncfusion
-description: Learn how to create bulleted and numbered lists, change indentation, and align paragraphs in slide text using the Paragraph group on the Home tab of the Syncfusion ASP.NET Core PPTX Editor.
+description: Learn how to create bulleted and numbered lists, change indentation, and align paragraphs using the Paragraph group in the ASP.NET Core PPTX Editor.
 control: Paragraph Format
 platform: document-processing
 documentation: ug

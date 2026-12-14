@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Slides in React PPTX Editor | Syncfusion
-description: Learn how to add slides to a presentation with the New Slide command, choose a slide layout, and insert a slide from code in the Syncfusion React PPTX Editor.
+description: Learn how to add slides, choose a layout, and turn slide reordering on or off in the React PPTX Editor.
 control: Slides
 platform: document-processing
 documentation: ug

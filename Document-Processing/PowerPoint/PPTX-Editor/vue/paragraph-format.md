@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Paragraph Format in Vue PPTX Editor | Syncfusion
-description: Learn how to create bulleted and numbered lists, change indentation, and align paragraphs in slide text using the Paragraph group on the Home tab of the Vue PPTX Editor.
+description: Learn how to create bulleted and numbered lists, change indentation, and align paragraphs using the Paragraph group in the Vue PPTX Editor.
 control: Paragraph Format
 platform: document-processing
 documentation: ug

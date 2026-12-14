@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Slides in ASP.NET MVC PPTX Editor | Syncfusion
-description: Learn how to add slides to a presentation with the New Slide command, choose a slide layout, and reorder slides in the Syncfusion ASP.NET MVC PPTX Editor.
+description: Learn how to add slides, choose a layout, and turn slide reordering on or off in the ASP.NET MVC PPTX Editor.
 control: Slides
 platform: document-processing
 documentation: ug
