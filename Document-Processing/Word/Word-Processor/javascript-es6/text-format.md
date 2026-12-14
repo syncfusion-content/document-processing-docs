@@ -219,6 +219,31 @@ Refer to the following example.
 
 {% previewsample "/document-processing/code-snippet/document-editor/javascript-es6/text-format-cs1" %}
 
+## Capitalize first letter of sentences
+
+The `autoCorrectOptions.capitalizeFirstLetterOfSentences` property automatically converts the first letter of a new sentence to uppercase while typing, helping users maintain proper sentence capitalization.
+
+A new sentence is identified at:
+
+* The beginning of a paragraph.
+* The beginning of a new line after pressing Enter.
+* After a sentence-ending delimiter (`.`, `?`, or `!`) followed by a space.
+
+When this option is enabled, capitalization is applied automatically when the user types a space, enters a supported delimiter, or presses Enter.
+
+The following example enables automatic capitalization of the first letter of sentences.
+
+```ts
+let documenteditor: DocumentEditor = new DocumentEditor({
+    documentEditorSettings: {
+        autoCorrectOptions: {
+            capitalizeFirstLetterOfSentences: true
+        }
+    }
+});
+```
+> The `capitalizeFirstLetterOfSentences` setting does not capitalize the first letter of sentences inside table cells.
+
 ## Online demo
 
 Explore how to apply text formatting in Word documents using the JavaScript DOCX Editor in this live [JavaScript Text Format demo](https://document.syncfusion.com/demos/docx-editor/javascript/#/material3/document-editor/character-formatting.html).
