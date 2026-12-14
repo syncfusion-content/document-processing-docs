@@ -452,7 +452,17 @@ export default {
 
 ## Capitalize first letter of sentences
 
-Automatic sentence capitalization capitalizes the first word of each sentence as you type. The first word of a sentence is capitalized after you type it and press Space or a delimiter. The first letter of a sentence is also capitalized when you type sentence-ending punctuation, press Enter, or use other supported delimiters. You can enable this behavior using the `autoCorrectOptions` property in the Document Editor settings.
+The Document Editor provides an `autoCorrectOptions` to automatically capitalize the first letter of a sentence while typing. A sentence-start word is identified as the first word in a paragraph, the first word after a line break, or the first word that follows a sentence-ending delimiter and a space.
+
+The following sentence-ending delimiters are supported:
+
+* Period (`.`)
+* Question mark (`?`)
+* Exclamation mark (`!`)
+
+When this option is enabled, the first letter of a sentence is automatically converted to uppercase when the user types a space, enters a supported delimiter, or presses Enter.
+
+The following example enables automatic capitalization of the first letter of sentences.
 
 ```html
 <ejs-documenteditorcontainer ref="documenteditor" :documentEditorSettings="settings" :enableToolbar="true" height="590px"></ejs-documenteditorcontainer>
@@ -471,6 +481,7 @@ export default {
   }
 };
 ```
+> This feature is not supported inside table cells.
 
 ## Online demo
 
