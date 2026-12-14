@@ -46,6 +46,7 @@ Step 2: Create `index.html` in `my-app` with the following code. The script runs
 </head>
 <body>
     <input type="file" id="file-upload" accept=".docx,.docm,.dotx,.dotm,.sfdt" />
+    <button id="convertButton">Convert to PDF</button>
 
     <script>
         var docxRenderer = new ej.docxrenderer.DocxRenderer();
@@ -92,8 +93,8 @@ Step 2: Create `index.html` in `my-app` with the following code. The script runs
         }
         loadFonts();
 
-        document.getElementById('file-upload').addEventListener('change', function (event) {
-            var files = event.target.files;
+        document.getElementById('convertButton').addEventListener('click', function () {
+            var files = document.getElementById('file-upload').files;
             if (files && files.length > 0) {
                 // Open the selected file. The renderer detects DOCX or SFDT from the content.
                 docxRenderer.open(files[0]).then(function () {
@@ -116,6 +117,7 @@ Step 2: Create `index.html` in `my-app` with the following code. The script runs
 
 - `new ej.docxrenderer.DocxRenderer()` creates the renderer.
 - `FontManager.registerFonts(fonts)` registers the fonts that the renderer uses to measure text and embed glyphs in the PDF. Unregistered fonts are replaced, which can change the page layout.
+- The click handler of `convertButton` reads the file selected in `file-upload` and starts the conversion.
 - `docxRenderer.open(file)` reads the selected file and lays out the pages. The promise resolves after layout finishes.
 - `docxRenderer.exportAsPdfBlob()` renders the pages into a PDF and returns a `Blob`.
 - `Save.save('demo.pdf', blob)` downloads the PDF to the browser's default downloads folder.
@@ -130,7 +132,7 @@ Step 3: Open a terminal in `my-app` and start a static file server:
 npx serve
 ```
 
-Step 4: Open `http://localhost:3000`, choose a Word document, and the browser downloads `demo.pdf`.
+Step 4: Open `http://localhost:3000`, choose a Word document, and click **Convert to PDF**. The browser downloads `demo.pdf`.
 
 ## Troubleshooting
 
@@ -139,7 +141,7 @@ Step 4: Open `http://localhost:3000`, choose a Word document, and the browser do
 | `ej.docxrenderer is undefined` | The CDN script is missing or blocked | Confirm the `ej2.min.js` URL is reachable |
 | The PDF text uses different fonts | The fonts were not loaded | Check the console for `Font fetch failed` messages |
 | Font downloads fail | The page is opened from disk | Serve the folder over `http://` |
-| Nothing happens after selecting a file | The input ID does not match | Confirm the input `id` is `file-upload` |
+| Nothing happens after clicking the button | No file is selected, or an element ID does not match | Select a file, and confirm the IDs are `file-upload` and `convertButton` |
 
 ## See Also
 

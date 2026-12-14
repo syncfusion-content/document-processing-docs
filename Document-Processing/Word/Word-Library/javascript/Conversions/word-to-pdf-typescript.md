@@ -101,6 +101,7 @@ Create `index.html` in the project root. The file input selects the Word documen
 </head>
 <body>
     <input type="file" id="file-upload" accept=".docx,.docm,.dotx,.dotm,.sfdt" />
+    <button id="convertButton">Convert to PDF</button>
 
     <script type="module" src="/src/index.ts"></script>
 </body>
@@ -186,11 +187,11 @@ async function loadFonts(): Promise<void> {
 loadFonts();
 
 const fileUpload: HTMLInputElement = document.getElementById('file-upload') as HTMLInputElement;
-if (fileUpload) {
-    fileUpload.addEventListener('change', function(event: Event): void {
-        const target: HTMLInputElement = event.target as HTMLInputElement;
-        if (target.files && target.files.length > 0) {
-            const file: File = target.files[0];
+const convertButton: HTMLButtonElement = document.getElementById('convertButton') as HTMLButtonElement;
+if (convertButton) {
+    convertButton.addEventListener('click', function(): void {
+        if (fileUpload.files && fileUpload.files.length > 0) {
+            const file: File = fileUpload.files[0];
             // Open the selected file. The renderer detects the format from the content: DOCX (ZIP package) or SFDT (JSON text).
             // The document is laid out and rendered before the promise resolves.
             docxRenderer.open(file).then((): void => {
@@ -211,11 +212,12 @@ if (fileUpload) {
 
 - `FontManager.registerFonts(base64Fonts)` registers the fonts that the renderer uses to measure text and embed glyphs in the PDF. Fonts that are not registered are replaced, which can change the page layout.
 - `loadFonts()` downloads the font files from the Syncfusion font resource URL with eight parallel requests and registers them.
+- The click handler of `convertButton` reads the file selected in `file-upload` and starts the conversion.
 - `docxRenderer.open(file)` reads the selected file, detects whether it is DOCX or SFDT, and lays out the pages. The promise resolves after layout finishes.
 - `docxRenderer.exportAsPdfBlob()` renders the laid-out pages into a PDF and returns a `Blob`.
 - `Save.save('demo.pdf', blob)` downloads the PDF to the browser's default downloads folder.
 
-N> Wait until fonts finish loading before you select a file. If you convert earlier, the PDF uses fallback fonts.
+N> Wait until fonts finish loading before you click **Convert to PDF**. If you convert earlier, the PDF uses fallback fonts.
 
 ## Project Structure
 
@@ -233,7 +235,7 @@ word-to-pdf-typescript/
 npm start
 ```
 
-Vite serves the application at `http://localhost:5173`. Open the URL, choose a Word document, and the browser downloads `demo.pdf`.
+Vite serves the application at `http://localhost:5173`. Open the URL, choose a Word document, and click **Convert to PDF**. The browser downloads `demo.pdf`.
 
 ## Troubleshooting
 
@@ -242,7 +244,7 @@ Vite serves the application at `http://localhost:5173`. Open the URL, choose a W
 | `Cannot find module '@syncfusion/ej2-docx-renderer'` | The package is not installed | Run `npm install @syncfusion/ej2-docx-renderer @syncfusion/ej2-file-utils --save` |
 | The PDF text uses different fonts | The fonts were not loaded or registered | Check the browser console for `Font fetch failed` messages and confirm the font URL is reachable |
 | `Failed to open the file` in the console | The file is not a supported Word or SFDT file | Select a `.docx`, `.docm`, `.dotx`, `.dotm`, or `.sfdt` file |
-| Nothing happens after selecting a file | The input ID does not match | Confirm the input `id` is `file-upload` |
+| Nothing happens after clicking the button | No file is selected, or an element ID does not match | Select a file, and confirm the IDs are `file-upload` and `convertButton` |
 
 ## See Also
 

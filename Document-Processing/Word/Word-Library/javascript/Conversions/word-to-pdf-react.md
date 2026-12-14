@@ -51,7 +51,7 @@ Replace `YOUR_LICENSE_KEY` with the key from your Syncfusion account. For more i
 
 ## Convert Word to PDF
 
-Replace the contents of `src/App.jsx` with the following code. The component loads the fonts once when it mounts and converts the selected file when the input changes.
+Replace the contents of `src/App.jsx` with the following code. The component loads the fonts once when it mounts and converts the selected file when you click the button.
 
 {% tabs %}
 {% highlight js tabtitle="src/App.jsx" %}
@@ -103,12 +103,14 @@ export default function App() {
     rendererRef.current = new DocxRenderer();
   }
 
+  const fileInputRef = useRef(null);
+
   useEffect(() => {
     loadFonts();
   }, []);
 
-  const convert = async (event) => {
-    const file = event.target.files && event.target.files[0];
+  const convert = async () => {
+    const file = fileInputRef.current.files && fileInputRef.current.files[0];
     if (!file) {
       return;
     }
@@ -125,7 +127,8 @@ export default function App() {
 
   return (
     <div style={{ padding: '1.5rem' }}>
-      <input type="file" accept=".docx,.docm,.dotx,.dotm,.sfdt" onChange={convert} />
+      <input type="file" ref={fileInputRef} accept=".docx,.docm,.dotx,.dotm,.sfdt" />
+      <button id="convertButton" onClick={convert}>Convert to PDF</button>
     </div>
   );
 }
@@ -137,6 +140,7 @@ export default function App() {
 
 - `FontManager.registerFonts(fonts)` registers the fonts that the renderer uses to measure text and embed glyphs in the PDF. Unregistered fonts are replaced, which can change the page layout.
 - `useRef` keeps one `DocxRenderer` instance across renders.
+- `fileInputRef` gives the button's click handler access to the selected file.
 - `useEffect` with an empty dependency list loads the fonts once.
 - `open(file)` reads the file and lays out the pages. `exportAsPdfBlob()` returns the PDF as a `Blob`, and `Save.save` downloads it.
 
@@ -148,7 +152,7 @@ N> The TypeScript guide lists the complete set of font files. See [Convert Word 
 npm run dev
 ```
 
-Vite serves the application at `http://localhost:5173`. Choose a Word document and the browser downloads `demo.pdf`.
+Vite serves the application at `http://localhost:5173`. Choose a Word document and click **Convert to PDF**. The browser downloads `demo.pdf`.
 
 ## Troubleshooting
 

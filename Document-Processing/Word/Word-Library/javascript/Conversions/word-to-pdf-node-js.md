@@ -76,7 +76,7 @@ app.listen(PORT, () => {
 
 ## Create the Page
 
-Create `public/index.html` with the following code. It loads the bundle from the server and converts the selected file in the browser.
+Create `public/index.html` with the following code. It loads the bundle from the server and converts the selected file in the browser when you click **Convert to PDF**.
 
 {% tabs %}
 {% highlight html tabtitle="public/index.html" %}
@@ -89,6 +89,7 @@ Create `public/index.html` with the following code. It loads the bundle from the
 </head>
 <body>
     <input type="file" id="file-upload" accept=".docx,.docm,.dotx,.dotm,.sfdt" />
+    <button id="convertButton">Convert to PDF</button>
 
     <script>
         var docxRenderer = new ej.docxrenderer.DocxRenderer();
@@ -132,8 +133,8 @@ Create `public/index.html` with the following code. It loads the bundle from the
             FontManager.registerFonts(fonts.filter(function (font) { return font; }));
         });
 
-        document.getElementById('file-upload').addEventListener('change', function (event) {
-            var files = event.target.files;
+        document.getElementById('convertButton').addEventListener('click', function () {
+            var files = document.getElementById('file-upload').files;
             if (files && files.length > 0) {
                 // Open the file. The renderer detects DOCX or SFDT from the content.
                 docxRenderer.open(files[0]).then(function () {
@@ -170,7 +171,7 @@ Replace `YOUR_LICENSE_KEY` with the key from your Syncfusion account. For more i
 node server.js
 ```
 
-Open `http://localhost:3000`, choose a Word document, and the browser downloads `demo.pdf`.
+Open `http://localhost:3000`, choose a Word document, and click **Convert to PDF**. The browser downloads `demo.pdf`.
 
 ## Troubleshooting
 

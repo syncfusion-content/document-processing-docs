@@ -63,11 +63,12 @@ Step 1: Add a file input to `src/app/app.html`.
 
 {% tabs %}
 {% highlight html tabtitle="app.html" %}
-<input type="file" accept=".docx,.docm,.dotx,.dotm,.sfdt" (change)="convert($event)" />
+<input type="file" #fileInput accept=".docx,.docm,.dotx,.dotm,.sfdt" />
+<button id="convertButton" (click)="convert(fileInput)">Convert to PDF</button>
 {% endhighlight %}
 {% endtabs %}
 
-Step 2: Replace the contents of `src/app/app.ts` with the following code. The component loads the fonts when it is created and converts the selected file on the `change` event.
+Step 2: Replace the contents of `src/app/app.ts` with the following code. The component loads the fonts when it is created and converts the selected file when you click the button.
 
 {% tabs %}
 {% highlight ts tabtitle="app.ts" %}
@@ -123,14 +124,13 @@ export class App {
     FontManager.registerFonts(fonts.filter((font: string | null): font is string => !!font));
   }
 
-  async convert(event: Event): Promise<void> {
-    const target: HTMLInputElement = event.target as HTMLInputElement;
-    if (!target.files || target.files.length === 0) {
+  async convert(fileInput: HTMLInputElement): Promise<void> {
+    if (!fileInput.files || fileInput.files.length === 0) {
       return;
     }
     try {
       // Open the file. The renderer detects DOCX or SFDT from the content.
-      await this.docxRenderer.open(target.files[0]);
+      await this.docxRenderer.open(fileInput.files[0]);
       // Export the rendered pages as a PDF and download it.
       const blob: Blob = await this.docxRenderer.exportAsPdfBlob();
       Save.save('demo.pdf', blob as any);
@@ -147,6 +147,7 @@ N> If your project uses a different root component class name or selector, keep 
 ## Code Explanation
 
 - `FontManager.registerFonts(fonts)` registers the fonts that the renderer uses to measure text and embed glyphs in the PDF. Unregistered fonts are replaced, which can change the page layout.
+- The template reference `#fileInput` is passed to `convert` when you click the button.
 - `open(file)` reads the file and lays out the pages. `exportAsPdfBlob()` returns the PDF as a `Blob`, and `Save.save` downloads it.
 
 N> The TypeScript guide lists the complete set of font files. See [Convert Word to PDF in a TypeScript app](https://help.syncfusion.com/document-processing/word/word-library/javascript/conversions/word-to-pdf-typescript).
@@ -157,7 +158,7 @@ N> The TypeScript guide lists the complete set of font files. See [Convert Word 
 ng serve --open
 ```
 
-Choose a Word document and the browser downloads `demo.pdf`.
+Choose a Word document and click **Convert to PDF**. The browser downloads `demo.pdf`.
 
 ## Troubleshooting
 

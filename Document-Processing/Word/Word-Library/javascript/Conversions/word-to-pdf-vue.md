@@ -56,7 +56,7 @@ Replace the contents of `src/App.vue` with the following code.
 {% tabs %}
 {% highlight html tabtitle="App.vue" %}
 <script setup>
-import { onMounted } from 'vue';
+import { onMounted, ref } from 'vue';
 import { FontManager, Save } from '@syncfusion/ej2-file-utils';
 import { DocxRenderer } from '@syncfusion/ej2-docx-renderer';
 
@@ -101,8 +101,10 @@ async function loadFonts() {
 
 onMounted(loadFonts);
 
-async function convert(event) {
-  const file = event.target.files && event.target.files[0];
+const fileInput = ref(null);
+
+async function convert() {
+  const file = fileInput.value.files && fileInput.value.files[0];
   if (!file) {
     return;
   }
@@ -120,7 +122,8 @@ async function convert(event) {
 
 <template>
   <div id="app">
-    <input type="file" accept=".docx,.docm,.dotx,.dotm,.sfdt" @change="convert" />
+    <input type="file" ref="fileInput" accept=".docx,.docm,.dotx,.dotm,.sfdt" />
+    <button id="convertButton" @click="convert">Convert to PDF</button>
   </div>
 </template>
 {% endhighlight %}
@@ -129,6 +132,7 @@ async function convert(event) {
 ## Code Explanation
 
 - `FontManager.registerFonts(fonts)` registers the fonts that the renderer uses to measure text and embed glyphs in the PDF. Unregistered fonts are replaced, which can change the page layout.
+- `ref="fileInput"` and `fileInput.value` give the button's click handler access to the selected file.
 - `onMounted(loadFonts)` loads the fonts once, after the component is mounted.
 - `open(file)` reads the file and lays out the pages. `exportAsPdfBlob()` returns the PDF as a `Blob`, and `Save.save` downloads it.
 
@@ -140,7 +144,7 @@ N> The TypeScript guide lists the complete set of font files. See [Convert Word 
 npm run dev
 ```
 
-Vite serves the application at `http://localhost:5173`. Choose a Word document and the browser downloads `demo.pdf`.
+Vite serves the application at `http://localhost:5173`. Choose a Word document and click **Convert to PDF**. The browser downloads `demo.pdf`.
 
 ## Troubleshooting
 
