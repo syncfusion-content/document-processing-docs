@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: Context Menu in .NET MAUI Spreadsheet | Syncfusion
 description: Learn about the cell, row header, column header, and sheet tab context menus in the Syncfusion .NET MAUI Spreadsheet, and the commands that each menu offers.

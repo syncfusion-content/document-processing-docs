@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: Print in .NET MAUI Spreadsheet | Syncfusion
 description: Learn how to print the active worksheet from the File tab of the Syncfusion .NET MAUI Spreadsheet ribbon, and what to expect on each platform.

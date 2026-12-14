@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: Find and Replace in .NET MAUI Spreadsheet | Syncfusion
 description: Learn how to find and replace text in the Syncfusion .NET MAUI Spreadsheet with the Find and Replace dialog and the find bar.

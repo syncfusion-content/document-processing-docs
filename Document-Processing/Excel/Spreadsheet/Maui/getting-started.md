@@ -50,7 +50,7 @@ cd SpreadsheetGettingStarted
 
 ## Install the NuGet package
 
-Add the [Syncfusion.Maui.Spreadsheet](https://www.nuget.org/packages/Syncfusion.Maui.Spreadsheet) package to the application.
+Add the [Syncfusion.Maui.Spreadsheet](https://www.nuget.org/packages) package to the application.
 
 {% tabs %}
 {% highlight bash tabtitle=".NET CLI" %}
@@ -201,11 +201,11 @@ After the application starts, the Spreadsheet shows the ribbon, the formula bar,
 
 A live sample for the Getting Started scenario will be available at the following link.
 
-* [.NET MAUI Spreadsheet getting started sample](https://github.com/SyncfusionExamples/maui-spreadsheet-getting-started-sample)
+* [.NET MAUI Spreadsheet getting started sample](https://github.com/SyncfusionExamples)
 
 ## See also
 
 * [Open Excel files from the ribbon](./open-excel-files#open-excel-files-from-the-ribbon-in-net-maui-spreadsheet)
 * [Save Excel files from the ribbon](./save-excel-files#save-excel-files-from-the-ribbon-in-net-maui-spreadsheet)
 * [Add a worksheet](./worksheet#add-a-worksheet-in-net-maui-spreadsheet)
-* [.NET MAUI Spreadsheet on NuGet](https://www.nuget.org/packages/Syncfusion.Maui.Spreadsheet)
+* [.NET MAUI Spreadsheet on NuGet](https://www.nuget.org/packages)

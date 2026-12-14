@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: Undo and Redo in .NET MAUI Spreadsheet | Syncfusion
 description: Learn how to undo and redo changes from the Home tab of the Syncfusion .NET MAUI Spreadsheet ribbon, and how to call undo and redo from code.

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Worksheet in .NET MAUI Spreadsheet | Syncfusion
-description: Learn how to add, delete, rename, show, and hide worksheets, headers, and grid lines.
+description: Learn to add, delete, rename, hide, and show worksheets in the .NET MAUI Spreadsheet, and manage row headers, column headers, and grid lines.
 platform: document-processing
 control: Spreadsheet
 documentation: ug
@@ -11,7 +11,7 @@ documentation: ug
 
 ## Add a worksheet in .NET MAUI Spreadsheet
 
-A workbook in the [.NET MAUI Spreadsheet](https://www.syncfusion.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) can contain several worksheets. Users add a worksheet from the sheet tab bar at the bottom of the control. The ribbon does not contain a command for adding worksheets.
+A workbook in the [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) can contain several worksheets. Users add a worksheet from the sheet tab bar at the bottom of the control. The ribbon does not contain a command for adding worksheets.
 
 ### Add a worksheet with the Add Sheet button
 

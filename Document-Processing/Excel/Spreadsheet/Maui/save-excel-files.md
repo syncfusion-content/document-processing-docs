@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Save Excel Files in .NET MAUI Spreadsheet | Syncfusion
-description: Learn how to save workbooks from the ribbon or code, supported formats, and limitations.
+description: Learn how to save Excel workbooks in the .NET MAUI Spreadsheet using ribbon commands and code, including supported file formats and limitations.
 platform: document-processing
 control: Spreadsheet
 documentation: ug

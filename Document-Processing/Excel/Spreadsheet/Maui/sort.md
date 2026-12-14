@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: Sorting in .NET MAUI Spreadsheet | Syncfusion
 description: Learn how to sort worksheet data from the Sort & Filter menu of the Syncfusion .NET MAUI Spreadsheet ribbon and from the cell context menu.
@@ -17,7 +17,7 @@ Sorting arranges the rows of a data range in ascending or descending order of on
 2. Select the **Home** tab in the ribbon.
 3. In the **Editing** group, select **Sort & Filter**. The ScreenTip reads "Sort the selection, apply a filter, or clear the current filter."
 
-   ![Sort & Filter menu in the Editing group of the Home tab](./images/maui-spreadsheet-sort.png)
+   ![Sort menu in the Editing group of the Home tab](./images/maui-spreadsheet-sort.png)
 
 4. Select a sort command.
 

@@ -301,7 +301,7 @@ if (!result.Succeeded)
 
 ## Supported Excel versions for opening files in .NET MAUI Spreadsheet
 
-This page lists the workbook formats that the [.NET MAUI Spreadsheet](https://www.syncfusion.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) can open, the Excel versions that create those formats, and the known limitations.
+This page lists the workbook formats that the [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) can open, the Excel versions that create those formats, and the known limitations.
 
 ### Supported workbook formats
 

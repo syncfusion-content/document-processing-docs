@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: Filtering in .NET MAUI Spreadsheet | Syncfusion
 description: Learn how to apply and clear filters from the Sort & Filter menu of the Syncfusion .NET MAUI Spreadsheet ribbon and from the cell context menu.
@@ -17,7 +17,7 @@ Filtering shows only the rows of a data range that meet a condition, and hides t
 2. Select the **Home** tab in the ribbon.
 3. In the **Editing** group, select **Sort & Filter**.
 
-   ![Sort & Filter menu in the Editing group of the Home tab](./images/maui-spreadsheet-sort-filter.png)
+   ![Filter menu in the Editing group of the Home tab](./images/maui-spreadsheet-sort-filter.png)
 
 4. Select **Filter**. A filter button appears in each column header cell of the data range.
 
