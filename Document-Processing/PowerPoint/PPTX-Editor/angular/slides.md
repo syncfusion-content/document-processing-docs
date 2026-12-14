@@ -10,16 +10,16 @@ domainurl: ##DomainURL##
 
 # Slides in Angular PPTX Editor
 
-The Angular PPTX Editor lets users add slides to a presentation while they edit it. Each new slide uses one of nine predefined layouts, so users can start with a title, a list of content, a comparison, or a blank page. This page explains how to add a slide from the **Insert** tab, describes each slide layout, and shows how to add a slide from code with the `newSlide` method.
+The Angular PPTX Editor allows users to add slides using nine predefined layouts, including title, content, comparison, and blank layouts. This section explains how to insert slides through the Insert tab, explore the available layouts, and add slides programmatically using the newSlide method.
 
 ## Insert a New Slide
 
-A new slide is added after the current slide. The editor makes the new slide the current slide, so the user can start editing it at once.
+A new slide is inserted after the currently selected slide and automatically becomes the active slide, allowing users to start editing immediately.
 
-Use either of the following ways to add a slide:
+You can add a slide using either of the following options:
 
-* Select **New Slide** in the **Slides** group on the **Home** or **Insert** tab. This adds a slide that uses the **Title Slide** layout.
-* Open the drop-down arrow next to **New Slide** and select a layout from the gallery. The editor adds a slide with that layout.
+* **New Slide** - Click **New Slide** in the **Slides** group on the **Home** or **Insert** tab to add a slide with the default **Title Slide** layout.
+* **Choose a Layout** - Click the dropdown arrow next to **New Slide** and select a layout from the gallery to insert a slide with the selected layout.
 
 ## Slide Layouts
 
@@ -39,7 +39,7 @@ The layout gallery lists nine layouts in the order PowerPoint shows them. Each l
 
 ## Insert a Slide Using the newSlide Method
 
-Call the `newSlide` method on the editor component to add a slide from code. The method adds the slide after the current slide. Pass a layout identifier from the table above to choose the layout. If you call the method without an argument, the editor adds a **Title Slide** layout slide.
+Use the `newSlide` method to add a slide after the currently selected slide. Specify a layout identifier from the table above to select a layout. If no argument is provided, the editor adds a slide using the default **Title Slide** layout.
 
 The following example adds a slide with the default layout and a slide with the **Title and Content** layout.
 
