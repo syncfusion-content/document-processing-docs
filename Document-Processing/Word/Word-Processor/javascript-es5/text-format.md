@@ -238,7 +238,7 @@ var documenteditor = new ej.documenteditor.DocumentEditor({
     }
 });
 ```
-> This feature is not supported inside table cells.
+> The `capitalizeFirstLetterOfSentences` setting does not capitalize the first letter of sentences inside table cells.
 
 ## Online Demo
 
