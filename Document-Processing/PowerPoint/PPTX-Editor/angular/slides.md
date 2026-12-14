@@ -83,30 +83,41 @@ N> Use a valid slide layout identifier from the **Slide Layouts** table with the
 
 Slide reordering lets users drag slides to change their order in the presentation. Set the `enableSlideDragAndDrop` property to `true` to allow reordering, or to `false` to keep the slide order fixed. The default value enables reordering.
 
-The following example adds a button that turns slide reordering on and off.
+The following example adds buttons that turn slide reordering on and off.
 
 {% tabs %}
 {% highlight ts tabtitle="app.ts" %}
 import { Component } from '@angular/core';
-import { PptxEditorComponent, ToolbarService } from '@syncfusion/ej2-angular-pptxeditor';
+import { PptxEditorComponent, ToolbarService, ThumbnailViewService, EditorService } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   templateUrl: './app.html',
   imports: [PptxEditorComponent],
-  providers: [ToolbarService]
+  providers: [ToolbarService, ThumbnailViewService, EditorService]
 })
 export class AppComponent {
   enableSlideDragAndDrop: boolean = true;
 
-  toggleSlideDragAndDrop(): void {
-    this.enableSlideDragAndDrop = !this.enableSlideDragAndDrop;
+  enableDragAndDrop(): void {
+    this.enableSlideDragAndDrop = true;
+  }
+
+  disableDragAndDrop(): void {
+    this.enableSlideDragAndDrop = false;
   }
 }
 {% endhighlight %}
 {% highlight html tabtitle="app.html" %}
-<button (click)="toggleSlideDragAndDrop()">Toggle Slide Reordering</button>
+<button (click)="enableDragAndDrop()">
+  Enable Slide Reordering
+</button>
+
+<button (click)="disableDragAndDrop()">
+  Disable Slide Reordering
+</button>
+
 <ejs-pptxeditor documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" [enableSlideDragAndDrop]="enableSlideDragAndDrop"></ejs-pptxeditor>
 {% endhighlight %}
 {% highlight css tabtitle="styles.css" %}
