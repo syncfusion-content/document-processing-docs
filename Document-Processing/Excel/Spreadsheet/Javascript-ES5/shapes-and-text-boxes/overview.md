@@ -48,7 +48,6 @@ The `type` property of a shape takes the API type names in the following tables.
 | Heptagon | `Heptagon` |
 | Octagon | `Octagon` |
 | Decagon | `Decagon` |
-| Dodecagon | `Dodecagon` |
 | Frame | `Frame` |
 | Half Frame | `HalfFrame` |
 | Pie | `Pie` |
