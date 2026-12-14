@@ -42,62 +42,37 @@ Before you can use WebMCP locally, enable the feature flag and install the brows
 
 ### Step 2: Import and Inject the Modules
 
-Import and inject the needed modules into your DOCX Editor:
+Import and inject the needed modules into your DOCX Editor and WebMCP:
 
 ```ts
-import { 
-    DocumentEditorContainerModule, 
-    DocumentEditorContainerComponent, 
-    ToolbarService, 
-    RibbonService 
-} from '@syncfusion/ej2-angular-documenteditor'; 
+import {
+    DocumentEditorContainerModule,
+    DocumentEditorContainerComponent,
+    ToolbarService,
+    RibbonService
+} from '@syncfusion/ej2-angular-documenteditor';
+
+import { WebMcp, DocumentEditorWebMcp } from '@syncfusion/ej2-webmcp';
+WebMcp.Inject(DocumentEditorWebMcp);
 ```
 
 ### Step 3: Enable WebMCP
 
-Set the `enableWebMcp` property to `true` in your DocumentEditorContainer configuration:
+To enable WebMCP functionality, register the Document Editor instance using the `WebMcp.register` method:
 
 ```ts
-template: `
-<!-- Use the following service URL only for demo purposes -->
-<ejs-documenteditorcontainer        
-        #document_editor
-        id="container"
-        serviceUrl="https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/"
-        height="590px"
-        style="width:100%;display:block"
-        [enableToolbar]="true"
-        [toolbarMode]="'Ribbon'" 
-        [enableWebMcp]="true">
-    </ejs-documenteditorcontainer>
-`
+@ViewChild('container')
+  public container!: DocumentEditorContainerComponent;
+
+  public ngAfterViewInit(): void {
+    setTimeout(() => {
+        if (this.container?.documentEditor) {
+            WebMcp.register(this.container.documentEditor, { name: 'container' });
+        }
+    });
+  }
 ```
-
-### Step 4: Register Tools
-
-Set the `webMcpSettings` property to register the available tools in the control level:
-
-```ts
-template: `
-<!-- Use the following service URL only for demo purposes -->
-<ejs-documenteditorcontainer        
-        #document_editor
-        id="container"
-        serviceUrl="https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/"
-        height="590px"
-        style="width:100%;display:block"
-        [enableToolbar]="true"
-        [toolbarMode]="'Ribbon'" 
-        [enableWebMcp]="true"
-        [webMcpSettings]="webMcpSettings">
-    </ejs-documenteditorcontainer>
-`
-...
-...
-public webMcpSettings: any = { name: 'container' };
-```
-
-### Step 5: Test Your Setup
+### Step 4: Test Your Setup
 
 **Test with Your Local Setup**
 - Run the application locally and open it in a Chromium-based browser.
@@ -124,70 +99,40 @@ Find every occurrence of "Syncfusion" and replace it with "Syncfusion Inc."
 
 ## Tool Reference
 
-WebMCP tools are organized by category. The tables below provide an overview of all available tools. For complete input/output schemas, call `getWebMcpTools()` programmatically.
+WebMCP tools are organized by category. The tables below provide an overview of all available tools.
 
 ### Document Information Tools
 
 | Tool Name | Type | Condition | Description |
 |-----------|------|-----------|-------------|
-| getDocumentBookmarks | Read | Always | Returns all bookmark names available in the current document. |
-| pageCount | Read | Always | Returns the total number of pages in the document. |
-| getSelectionText | Read | Always | Retrieves the plain text content of the current selection. |
-| getSelectionSfdt | Read | Always | Retrieves the selected content as formatted SFDT. |
-
+| getBookmarks | Read | Always | Returns the names of all bookmarks in the DocumentEditor document. |
+| getPageCount | Read | Always | Returns the number of pages in the DocumentEditor document. |
 
 ### Search & Navigation Tools
 
 | Tool Name | Type | Condition | Description |
 |-----------|------|-----------|-------------|
-| find | Read | Always | Finds the next occurrence of specified text in the document. |
-| findAll | Read | Always | Finds all occurrences of specified text throughout the document. |
-| selectBookmark | Write | Always | Navigates to and selects an existing bookmark. |
-| goToPage | Write | Always | Navigates to a specified page in the document. |
-| select | Write | Always | Selects content between specified document positions or coordinates. |
-| selectAll | Write | Always | Selects all content in the document. |
-| selectCurrentWord | Write | Always | Selects the word at the current cursor position. |
-| selectParagraph | Write | Always | Selects the current paragraph. |
-
+| find | Read | Always | Selects the next occurrence of a text in the DocumentEditor, from the current selection. |
+| findAll | Read | Always | Finds and highlights every occurrence of a text in the DocumentEditor; returns the match count and the start and end positions of each match, without document text. |
+| selectBookmark | Write | Always | Selects the content of a named bookmark in the DocumentEditor. |
+| goToPage | Write | Always | Moves the DocumentEditor cursor to the start of a 1-based page number. |
+| select | Write | Always | Selects the DocumentEditor content between two hierarchical positions such as "0;0;1" (section;block;offset). |
+| selectAll | Write | Always | Selects all content of the DocumentEditor document. |
+| selectCurrentWord | Write | Always | Selects the word at the cursor in the DocumentEditor. |
+| selectParagraph | Write | Always | Selects the paragraph at the cursor in the DocumentEditor. |
 
 ### Content Editing Tools
 
 | Tool Name | Type | Condition | Description |
 |-----------|------|-----------|-------------|
-| insertText | Write | Always | Inserts plain text at the current cursor or selection position. |
-| paste | Write | Always | Pastes formatted SFDT content while preserving document structure and formatting. |
-| replaceAll | Write | Always | Replaces all occurrences of specified text with new content. |
-| insertBookmark | Write | Always | Creates a bookmark at the current cursor position for navigation. |
-| insertField | Write | Always | Inserts dynamic fields such as merge fields, or page numbers. |
-| insertImage | Write | Always | Inserts an image with optional sizing and alternate text. |
-| insertHyperlink | Write | Always | Inserts a hyperlink with optional display text and screen tip. |
-
+| insertText | Write | Always | Inserts plain text at the DocumentEditor cursor, replacing the selection. |
 
 ### Formatting Tools
 
 | Tool Name | Type | Condition | Description |
 |-----------|------|-----------|-------------|
-| formatCharacter | Write | Always | Applies character formatting such as font, size, color, bold, italic, and highlighting. |
-| formatParagraph | Write | Always | Applies paragraph formatting such as alignment, indentation, and spacing. |
-
-
-### Protection & Permissions Tools
-
-| Tool Name | Type | Condition | Description |
-|-----------|------|-----------|-------------|
-| enforceProtection | Write | Always | Protects the document and restricts editing with a password. |
-| stopProtection | Write | Always | Removes document protection and restores editing access. |
-| insertEditingRegion | Write | Always | Creates an editable region for specific users in a protected document. |
-
-
-### Document Management Tools
-
-| Tool Name | Type | Condition | Description |
-|-----------|------|-----------|-------------|
-| saveDocument | Write | Always | Saves or exports the current document in DOCX, DOTX, TXT, or SFDT format. |
-| configureDocumentEditorSettings | Write | Always | Configures editor appearance and behavior settings such as ruler, bookmarks, navigation pane, and fonts. |
-| print | Write | Always | Opens the print dialog for the current document. |
-
+| formatCharacter | Write | Always | Applies character formatting (bold, italic, underline, font, colors, caps) to the selection in the DocumentEditor. |
+| formatParagraph | Write | Always | Applies paragraph formatting (alignment, indents, spacing) to the selected paragraphs in the DocumentEditor. |
 
 ## Code Examples
 
@@ -196,12 +141,17 @@ WebMCP tools are organized by category. The tables below provide an overview of 
 Set up a DOCX Editor with WebMCP enabled and register tools on creation.
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, ViewChild, AfterViewInit } from '@angular/core';
+
 import {
     DocumentEditorContainerModule,
+    DocumentEditorContainerComponent,
     ToolbarService,
     RibbonService
 } from '@syncfusion/ej2-angular-documenteditor';
+
+import { WebMcp, DocumentEditorWebMcp } from '@syncfusion/ej2-webmcp';
+WebMcp.Inject(DocumentEditorWebMcp);
 
 @Component({
     selector: 'app-root',
@@ -210,179 +160,35 @@ import {
     template: `
     <!-- Use the following service URL only for demo purposes -->
     <ejs-documenteditorcontainer
+        #container
         serviceUrl="https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/"
         height="590px"
         style="width:100%;display:block"
         [enableToolbar]="true"
-        [toolbarMode]="'Ribbon'" 
-        [enableWebMcp]="true"
-        [webMcpSettings]="webMcpSettings">
+        [toolbarMode]="'Ribbon'">
     </ejs-documenteditorcontainer>
 `,
     providers: [ToolbarService, RibbonService]
 })
-export class App {
-    public webMcpSettings: any = {
-        name: 'container'
-    };
+
+export class App implements AfterViewInit {
+
+  @ViewChild('container')
+  public container!: DocumentEditorContainerComponent;
+
+  public ngAfterViewInit(): void {
+    setTimeout(() => {
+        if (this.container?.documentEditor) {
+            this.container.documentEditor.documentName = 'WebMCP Tool Demo';
+            WebMcp.register(this.container.documentEditor, { name: 'container' });
+        }
+        document.title = 'WebMCP Tool Demo - DocumentEditorContainer';
+    });
+  }
 }
 ```
 N> [View Sample in GitHub](https://github.com/SyncfusionExamples/Angular-DOCX-Editor-Examples/tree/master/webmcp/getting-started).
 
-### Selective Tool Registration
-
-Register only the essential tools required for the application to minimize system exposure and enhance security.
-
-```ts
-import { Component, ViewChild } from '@angular/core';
-import {
-    DocumentEditorContainerModule,
-    ToolbarService,
-    RibbonService,
-} from '@syncfusion/ej2-angular-documenteditor';
-
-@Component({
-    selector: 'app-root',
-    standalone: true,
-    imports: [DocumentEditorContainerModule],
-    template: `
-    <!-- Use the following service URL only for demo purposes -->
-    <ejs-documenteditorcontainer        
-        #document_editor
-        id="container"
-        serviceUrl="https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/"
-        height="590px"
-        style="width:100%;display:block"
-        [enableToolbar]="true"
-        [toolbarMode]="'Ribbon'" 
-        [enableWebMcp]="true"
-        [webMcpSettings]="webMcpSettings">
-    </ejs-documenteditorcontainer>
-`,
-    providers: [ToolbarService, RibbonService]
-})
-export class App { @ViewChild('document_editor')
-    public webMcpSettings: any = {
-        name: 'container',
-        tools: [ 'getDocumentBookmarks', 'getSelectionText', 'find', 'findAll', 'goToPage' ] //Register only with needed tools
-    };
-}
-```
-N> [View Sample in GitHub](https://github.com/SyncfusionExamples/Angular-DOCX-Editor-Examples/tree/master/webmcp/selective-tools-registration).
-
-### Multi-Instance Setup
-
-Shows how to use different prefixes for multiple DOCX Editor instances on the same page.
-
-```ts
-import { Component } from '@angular/core';
-import {
-    DocumentEditorContainerModule,
-    ToolbarService,
-    RibbonService
-} from '@syncfusion/ej2-angular-documenteditor';
-
-@Component({
-    selector: 'app-root',
-    standalone: true,
-    imports: [DocumentEditorContainerModule],
-    template: `
-    <!-- Use the following service URLs only for demo purposes -->
-    <div style="display:flex; width:100%; gap:10px;">
-
-        <ejs-documenteditorcontainer
-            serviceUrl="https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/"
-            height="590px"
-            width="50%"
-            [enableToolbar]="true"
-            [toolbarMode]="'Ribbon'"
-            [enableWebMcp]="true"
-            [webMcpSettings]="webMcpSettings1">
-        </ejs-documenteditorcontainer>
-
-        <ejs-documenteditorcontainer
-            serviceUrl="https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/"
-            height="590px"
-            width="50%"
-            [enableToolbar]="true"
-            [toolbarMode]="'Ribbon'"
-            [enableWebMcp]="true"
-            [webMcpSettings]="webMcpSettings2">
-        </ejs-documenteditorcontainer>
-
-    </div>
-    `,
-    providers: [ToolbarService, RibbonService]
-})
-export class App {
-
-    public webMcpSettings1 = {
-        name: 'documentEditor1'
-    };
-
-    public webMcpSettings2 = {
-        name: 'documentEditor2'
-    };
-}
-```
-N> [View Sample in GitHub](https://github.com/SyncfusionExamples/Angular-DOCX-Editor-Examples/tree/master/webmcp/multi-instance).
-
-### Auditing and Restrictions
-
-Demonstrates the use of the beforeWebMcpToolExecute event to log tool activity and block restricted operations.
-
-```ts
-import { Component } from '@angular/core';
-import {
-    DocumentEditorContainerModule,
-    ToolbarService,
-    RibbonService,
-    WebMcpToolExecuteEventArgs
-} from '@syncfusion/ej2-angular-documenteditor';
-
-@Component({
-    selector: 'app-root',
-    standalone: true,
-    imports: [DocumentEditorContainerModule],
-    template: `
-    <!-- Use the following service URL only for demo purposes -->
-    <ejs-documenteditorcontainer
-        serviceUrl="https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/"
-        height="590px"
-        style="width:100%;display:block"
-        [enableToolbar]="true"
-        [toolbarMode]="'Ribbon'"
-        [enableWebMcp]="true"
-        [webMcpSettings]="webMcpSettings"
-        (beforeWebMcpToolExecute)="beforeWebMcpToolExecute($event)">
-    </ejs-documenteditorcontainer>
-`,
-    providers: [ToolbarService, RibbonService]
-})
-export class App {
-    public webMcpSettings: any = {
-        name: 'container'
-    };
-
-    public beforeWebMcpToolExecute(args: WebMcpToolExecuteEventArgs): void {
-        const { toolName, toolArgs } = args;
-
-        // Audit all WebMCP tool invocations
-        console.log(`[WebMCP] Executing: ${toolName}`, toolArgs);
-
-        const commandName = toolName?.includes('_')
-            ? toolName.substring(toolName.indexOf('_') + 1)
-            : toolName;
-
-        // Restrict a specific tool
-        if (commandName === 'saveDocument') {
-            args.cancel = true;
-            args.cancellationResponse = 'The saveDocument operation has been restricted.';
-        }
-    }
-}
-```
-N> [View Sample in GitHub](https://github.com/SyncfusionExamples/Angular-DOCX-Editor-Examples/tree/master/webmcp/auditing-and-restrictions).
 
 ## Troubleshooting FAQs
 
@@ -398,11 +204,10 @@ N> [View Sample in GitHub](https://github.com/SyncfusionExamples/Angular-DOCX-Ed
 
 ### Why aren't my registered tools displayed in the extension?
 
-1. Verify `enableWebMcp: true` in your DocumentEditorContainer config
-2. Confirm `public webMcpSettings: any = { name: 'container' };` is bind to register the available tools
-3. Open DevTools (F12) → Console, check for errors
-4. Try refreshing the page and opening the extension again
-5. Verify the tool prefix is correct (check console logs)
+1. Verify that WebMCP is enabled in the `DocumentEditorContainer` configuration using `WebMcp.register(container.documentEditor, { name: 'container' });` to make the available tools accessible
+2. Open DevTools (F12) → Console, check for errors
+3. Try refreshing the page and opening the extension again
+4. Verify the tool prefix is correct (check console logs)
 
 
 ### Why don't registered tools execute?
