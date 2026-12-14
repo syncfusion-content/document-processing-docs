@@ -39,6 +39,8 @@ private async void OnSelectAllClicked(object? sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
+![Select All](images\select-all.png)
+
 ## Get the selected text
 
 Use the `GetSelectedTextAsync` method to get the text of the current selection. The method returns an empty string when nothing is selected.
@@ -152,3 +154,27 @@ bool inTable = context.IsInTable;
 
 {% endhighlight %}
 {% endtabs %}
+
+
+- |-
+      {
+          "@context": "https://schema.org",
+          "@graph": [
+              {
+                  "@type": "ImageObject",
+                  "url": "https://ftinternal.syncfusion.com/featuretour/maui/images/docx-editor/maui-documenteditor-banner.webp",
+                  "contentUrl": "https://ftinternal.syncfusion.com/featuretour/maui/images/docx-editor/maui-documenteditor-banner.webp",
+                  "name": "Syncfusion .NET MAUI Document Editor banner image",
+                  "encodingFormat": "image/webp", 
+                  "width": 3840,
+                  "height": 800,
+                  "inLanguage": "en",
+                  "license": "https://www.syncfusion.com/copyright",
+                  "acquireLicensePage": "https://www.syncfusion.com/company/contact-us",
+                  "creditText": "Syncfusion Inc.",
+                  "creator": { "@type": "Organization", "name": "Syncfusion" },
+                  "copyrightNotice": "© Syncfusion Inc. All Rights Reserved",
+                  "representativeOfPage": true
+              }
+          ]
+      }
