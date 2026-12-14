@@ -3,7 +3,7 @@ layout: post
 title: Shapes in Syncfusion ASP.NET Core PPTX Editor Control | Syncfusion
 description: Learn how to insert shapes and text boxes, move and resize them, and see supported shape types in the Syncfusion ASP.NET Core PPTX Editor.
 platform: document-processing
-control: Index
+control: Shapes
 documentation: ug
 ---
 

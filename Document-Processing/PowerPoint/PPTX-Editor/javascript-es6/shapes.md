@@ -2,7 +2,7 @@
 layout: post
 title: Shapes in Syncfusion TypeScript PPTX Editor Control | Syncfusion
 description: Learn how to insert shapes and text boxes, move and resize them, and see supported shape types in the Syncfusion TypeScript PPTX Editor.
-control: Index
+control: Shapes
 platform: document-processing
 documentation: ug
 domainurl: ##DomainURL##
