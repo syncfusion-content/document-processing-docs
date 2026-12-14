@@ -21,8 +21,6 @@ Before you start, make sure the following are available on your machine:
 - The .NET MAUI workload for the platforms you plan to run on.
 - [Visual Studio 2022 or later](https://visualstudio.microsoft.com/downloads/) with the **.NET Multi-platform App UI development** workload, or another IDE that supports .NET MAUI.
 
-For platform-specific setup, see [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation).
-
 ## Supported platforms
 
 The Spreadsheet package targets the following frameworks and minimum operating system versions.
