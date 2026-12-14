@@ -49,7 +49,7 @@ export class AppComponent {
 
 1. Open the **Insert** tab on the ribbon.
 2. In the **Text** group, select **Table**. A grid of cells opens.
-3. Move the pointer over the grid. The heading above the grid shows the number of columns and rows that are highlighted, such as `6x4 Table`. The first number is the number of columns, and the second number is the number of rows. For example, `6x4 Table` creates a table with 6 columns and 4 rows.
+3. Move the pointer over the grid. The heading above the grid shows the number of columns and rows that are highlighted, such as `6x4 Table`.
 4. Select the cell in the grid that matches the table size you need. The editor inserts a table of that size on the current slide.
 
 The grid offers up to 10 columns and 8 rows. To insert a larger table, use the `insertTable` method described above.
