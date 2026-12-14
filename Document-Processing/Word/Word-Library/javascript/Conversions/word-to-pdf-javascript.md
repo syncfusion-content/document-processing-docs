@@ -49,6 +49,9 @@ Step 2: Create `index.html` in `my-app` with the following code. The script runs
     <button id="convertButton">Convert to PDF</button>
 
     <script>
+        // Register the Syncfusion license key (required for commercial usage)
+        ej.base.registerLicense('YOUR_LICENSE_KEY');
+
         var docxRenderer = new ej.docxrenderer.DocxRenderer();
         var FontManager = ej.fileutils.FontManager;
         var Save = ej.fileutils.Save;
@@ -113,8 +116,19 @@ Step 2: Create `index.html` in `my-app` with the following code. The script runs
 {% endhighlight %}
 {% endtabs %}
 
+## License Registration
+
+If your project requires a Syncfusion license, call `ej.base.registerLicense` before you create the renderer. The `ej2.min.js` bundle exposes `registerLicense` in the `ej.base` namespace.
+
+```javascript
+ej.base.registerLicense('YOUR_LICENSE_KEY');
+```
+
+Replace `YOUR_LICENSE_KEY` with the key from your Syncfusion account. For more information, see the [Syncfusion licensing documentation](https://help.syncfusion.com/document-processing/licensing/overview).
+
 ## Code Explanation
 
+- `ej.base.registerLicense(key)` registers the license key at page start.
 - `new ej.docxrenderer.DocxRenderer()` creates the renderer.
 - `FontManager.registerFonts(fonts)` registers the fonts that the renderer uses to measure text and embed glyphs in the PDF. Unregistered fonts are replaced, which can change the page layout.
 - The click handler of `convertButton` reads the file selected in `file-upload` and starts the conversion.
@@ -140,9 +154,11 @@ Step 4: Open `http://localhost:3000`, choose a Word document, and click **Conver
 |---|---|---|
 | `ej.docxrenderer is undefined` | The CDN script is missing or blocked | Confirm the `ej2.min.js` URL is reachable |
 | The PDF text uses different fonts | The fonts were not loaded | Check the console for `Font fetch failed` messages |
+| License warning in the page | The license key is missing or invalid | Confirm the key passed to `registerLicense` is correct for your Syncfusion account |
 | Font downloads fail | The page is opened from disk | Serve the folder over `http://` |
 | Nothing happens after clicking the button | No file is selected, or an element ID does not match | Select a file, and confirm the IDs are `file-upload` and `convertButton` |
 
 ## See Also
 
 - [JavaScript Word Library documentation](https://help.syncfusion.com/document-processing/word/word-library/javascript/overview)
+- [Syncfusion licensing documentation](https://help.syncfusion.com/document-processing/licensing/overview)
