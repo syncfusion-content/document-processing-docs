@@ -12,10 +12,10 @@ domainurl: ##DomainURL##
 
 The Angular PPTX Editor supports opening, viewing, editing, printing, and exporting PowerPoint presentations in the following formats:
 
-- **PPTX** - PowerPoint Presentation
-- **PPTM** - PowerPoint Macro-Enabled Presentation
-- **POTX** - PowerPoint Template
-- **POTM** - PowerPoint Macro-Enabled Template
+- **PPTX**
+- **PPTM**
+- **POTX**
+- **POTM**
 
 You can open files in any of these supported formats and perform presentation editing operations. The editor also allows you to print presentations and export them in any of the supported formats. For example, you can open a `.pptx` file and export it as `.pptx`, `.pptm`, `.potx`, or `.potm` based on your requirements.
 
