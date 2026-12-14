@@ -147,3 +147,19 @@ bool isNumbered = context.IsNumbered;
 
 {% endhighlight %}
 {% endtabs %}
+
+
+## Continue or restart numbering
+
+Use the `ContinueNumberingAsync` method to continue the numbering of the previous list in the numbered list at the selection. Use the `RestartNumberingAsync` method to restart the numbering from the beginning.
+
+{% tabs %}
+{% highlight C# %}
+
+using Syncfusion.Maui.DocumentEditor;
+
+await documentEditor.ContinueNumberingAsync();
+await documentEditor.RestartNumberingAsync();
+
+{% endhighlight %}
+{% endtabs %}

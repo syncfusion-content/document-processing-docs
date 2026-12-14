@@ -82,3 +82,26 @@ redoButton.IsEnabled = documentEditor.CanRedo;
 {% endtabs %}
 
 N> `CanUndo` and `CanRedo` are read-only bindable properties. They are updated by the editor as edits are made, undone, and redone, so they can be used in data bindings.
+
+## Batch edit
+
+Use the `BeginBatchEditAsync` and `EndBatchEditAsync` methods so that the document is not laid out after each edit. Call `EndBatchEditAsync` after the edits, for example in a `finally` block.
+
+{% tabs %}
+{% highlight C# %}
+
+using Syncfusion.Maui.DocumentEditor;
+
+await documentEditor.BeginBatchEditAsync();
+try
+{
+    await documentEditor.InsertTextAsync("Hello");
+    await documentEditor.InsertPageBreakAsync();
+}
+finally
+{
+    await documentEditor.EndBatchEditAsync();
+}
+
+{% endhighlight %}
+{% endtabs %}

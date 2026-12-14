@@ -99,3 +99,29 @@ private async void OnPasteTextClicked(object? sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
+
+## Local paste
+
+The `EnableLocalPaste` property (default `true`) controls whether content copied in the editor is pasted from the editor's own clipboard.
+
+{% tabs %}
+{% highlight XAML hl_lines="2" %}
+
+<editor:SfDocumentEditor x:Name="documentEditor"
+                         EnableLocalPaste="False" />
+
+{% endhighlight %}
+
+{% highlight C# %}
+
+using Syncfusion.Maui.DocumentEditor;
+
+SfDocumentEditor documentEditor = new SfDocumentEditor
+{
+    EnableLocalPaste = false
+};
+
+this.Content = documentEditor ;
+
+{% endhighlight %}
+{% endtabs %}

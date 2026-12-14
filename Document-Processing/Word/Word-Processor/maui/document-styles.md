@@ -66,3 +66,30 @@ await documentEditor.ClearFormattingAsync();
 
 {% endhighlight %}
 {% endtabs %}
+
+
+## Get style names
+
+Use the `GetStyleNamesAsync` method to get only the names of the styles. Pass a `StyleType` (`Paragraph`, `Character`, or `Table`) to filter the names; the default returns all styles.
+
+{% tabs %}
+{% highlight XAML %}
+
+<Grid RowDefinitions="0.9*, 0.1*">
+    <editor:SfDocumentEditor x:Name="documentEditor" />
+    <Button Text="Get Style Names" Grid.Row="1" Clicked="OnGetStyleNamesClicked" />
+</Grid>
+
+{% endhighlight %}
+
+{% highlight C# %}
+
+using Syncfusion.Maui.DocumentEditor;
+
+private async void OnGetStyleNamesClicked(object? sender, EventArgs e)
+{
+    IReadOnlyList<string> paragraphStyles = await documentEditor.GetStyleNamesAsync(StyleType.Paragraph);
+}
+
+{% endhighlight %}
+{% endtabs %}

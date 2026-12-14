@@ -155,26 +155,52 @@ bool inTable = context.IsInTable;
 {% endhighlight %}
 {% endtabs %}
 
+## Insert bookmark
 
-- |-
-      {
-          "@context": "https://schema.org",
-          "@graph": [
-              {
-                  "@type": "ImageObject",
-                  "url": "https://ftinternal.syncfusion.com/featuretour/maui/images/docx-editor/maui-documenteditor-banner.webp",
-                  "contentUrl": "https://ftinternal.syncfusion.com/featuretour/maui/images/docx-editor/maui-documenteditor-banner.webp",
-                  "name": "Syncfusion .NET MAUI Document Editor banner image",
-                  "encodingFormat": "image/webp", 
-                  "width": 3840,
-                  "height": 800,
-                  "inLanguage": "en",
-                  "license": "https://www.syncfusion.com/copyright",
-                  "acquireLicensePage": "https://www.syncfusion.com/company/contact-us",
-                  "creditText": "Syncfusion Inc.",
-                  "creator": { "@type": "Organization", "name": "Syncfusion" },
-                  "copyrightNotice": "© Syncfusion Inc. All Rights Reserved",
-                  "representativeOfPage": true
-              }
-          ]
-      }
+Use the `InsertBookmarkAsync` method to insert a bookmark with the specified name at the current selection.
+
+{% tabs %}
+{% highlight XAML %}
+
+<Grid RowDefinitions="0.9*, 0.1*">
+    <editor:SfDocumentEditor x:Name="documentEditor" />
+    <Button Text="Insert Bookmark" Grid.Row="1" Clicked="OnInsertBookmarkClicked" />
+</Grid>
+
+{% endhighlight %}
+{% highlight C# %}
+
+using Syncfusion.Maui.DocumentEditor;
+
+private async void OnInsertBookmarkClicked(object? sender, EventArgs e)
+{
+    await documentEditor.InsertBookmarkAsync("Summary");
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+## Delete bookmark
+
+Use the `DeleteBookmarkAsync` method to delete an existing bookmark by its name.
+
+{% tabs %}
+{% highlight XAML %}
+
+<Grid RowDefinitions="0.9*, 0.1*">
+    <editor:SfDocumentEditor x:Name="documentEditor" />
+    <Button Text="Delete Bookmark" Grid.Row="1" Clicked="OnDeleteBookmarkClicked" />
+</Grid>
+
+{% endhighlight %}
+{% highlight C# %}
+
+using Syncfusion.Maui.DocumentEditor;
+
+private async void OnDeleteBookmarkClicked(object? sender, EventArgs e)
+{
+    await documentEditor.DeleteBookmarkAsync("Summary");
+}
+
+{% endhighlight %}
+{% endtabs %}
