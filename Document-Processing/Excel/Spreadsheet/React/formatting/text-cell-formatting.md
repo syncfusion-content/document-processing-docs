@@ -44,7 +44,7 @@ Aligns text horizontally from left to right within the cell. Set it with the [`t
 | **left** | Aligns text to the left edge of the cell. |
 | **center** | Aligns text to the centre of the cell. |
 | **right** | Aligns text to the right edge of the cell. |
-| **justify** | Distributes wrapped text evenly between the left and right edges of the cell for improved readability. Wrap text is turned on automatically for justified cells. |
+| **justify** | Distributes text evenly between the left and right edges of the cell for improved readability. |
 
 ### Vertical text alignment
 

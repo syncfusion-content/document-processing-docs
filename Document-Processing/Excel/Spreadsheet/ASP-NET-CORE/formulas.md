@@ -87,9 +87,9 @@ The following code example shows how to use `computeExpression` method in the sp
 
 After running the sample, verify that the formula or expression is evaluated and returns the expected result.
 
-## Formula guidance
+## Formula suggestions
 
-Formula guidance helps you find and enter formulas in two ways. The **Insert Function** dialog lets you browse functions by category, read their syntax, and insert one into a cell. **Formula guidance** suggests functions as you type, shows the syntax of the function you are entering, and highlights the argument you are editing.
+Formula suggestions help you find and enter formulas in two ways. The **Insert Function** dialog lets you browse functions by category, read their syntax, and insert one into a cell. While you type, formula suggestions list matching functions, show the syntax of the function you are entering, and highlight the argument you are editing.
 
 ### Insert Function dialog
 
@@ -103,11 +103,9 @@ Use any of these methods:
 * Select the cell, open the **Formulas** tab in the ribbon, then click **Insert Function**.
 * Select the cell, then press **Shift+F3**.
 
-The dialog does not open when the active cell is locked on a protected sheet or is read-only. The Spreadsheet shows an alert instead.
-
 #### Find a function by category
 
-The dialog does not have a keyword search. Find a function by its category:
+Find a function by its category:
 
 1. In the **Pick a category** dropdown, select a category, such as **Math & Trig**.
 2. The function list shows only the functions in that category, in alphabetical order.
@@ -126,7 +124,9 @@ Insert the selected function with either method:
 
 The active cell receives `=FUNCTIONNAME(`, and the formula bar shows the same text. Type the arguments, then press **Enter**.
 
-#### Example: insert SUM into cell F12
+![Insert Function Dialog](./images/insert-function.png)
+
+#### Example: Insert SUM into cell F12
 
 | Step | Action | Result |
 |------|--------|--------|
@@ -137,9 +137,11 @@ The active cell receives `=FUNCTIONNAME(`, and the formula bar shows the same te
 | 5 | Click **OK**. | The formula bar shows `=SUM(`. |
 | 6 | Type `F1:F11)` and press **Enter**. | F12 shows the sum of F1 to F11. |
 
-### Formula guidance while typing
+![Insert Function Demo](./images/insert-function-demo.gif)
 
-Formula guidance works while you type a formula. It has three parts: function suggestions, the syntax popup, and argument highlighting.
+### Formula suggestions while typing
+
+Formula suggestions work while you type a formula. It has three parts: function suggestions, the syntax popup, and argument highlighting.
 
 #### Function suggestions
 
@@ -150,6 +152,8 @@ Formula guidance works while you type a formula. It has three parts: function su
 
 A bare `=` does not show the list. Type at least one letter of the function name first.
 
+![Formula Suggestion](./images/formula-suggestion.png)
+
 #### Syntax popup
 
 When you type an opening parenthesis after a function name, a popup shows the syntax of that function. The popup stays open while you enter the arguments.
@@ -157,6 +161,8 @@ When you type an opening parenthesis after a function name, a popup shows the sy
 #### Argument highlighting
 
 In the syntax popup, the argument you are currently entering is highlighted. To move to the next argument, type the list separator (a comma). The highlight moves to the next argument.
+
+![Syntax and Argument Highlighting](./images/formula-argument-highlight.png)
 
 #### Formula entry example
 
@@ -166,6 +172,8 @@ In the syntax popup, the argument you are currently entering is highlighted. To 
 | `=SUM(` | The syntax popup shows **SUM(number1, [number2], …)**, with **number1** highlighted. |
 | `=SUM(F1:F5,` | The highlight moves to **number2**. |
 | `=SUM(F1:F5,F6:F11)` | Press **Enter**. The cell shows the total of F1:F5 and F6:F11. |
+
+![Formula Suggestion and Syntax Demo](./images/formula-suggestion-demo.gif)
 
 ## Formula bar
 

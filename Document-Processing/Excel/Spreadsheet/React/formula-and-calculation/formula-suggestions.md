@@ -1,15 +1,15 @@
 ---
 layout: post
-title: Insert Function and Formula Guidance in Spreadsheet | Syncfusion
-description: Learn how to insert functions with the Insert Function dialog and how formula guidance suggests functions, shows syntax and highlights arguments in the Syncfusion Spreadsheet component.
+title: Insert Function and Formula Suggestions in Spreadsheet | Syncfusion
+description: Learn how to insert functions with the Insert Function dialog and how formula suggestions list functions, show syntax and highlight arguments in the Syncfusion Spreadsheet component.
 control: Formulas
 platform: document-processing
 documentation: ug
 ---
 
-# Insert Function and Formula Guidance in Spreadsheet
+# Insert Function and Formula Suggestions in Spreadsheet
 
-The Spreadsheet component helps you find and enter formulas in two ways. The **Insert Function** dialog lets you browse functions by category, read their description and syntax, and insert one into a cell. **Formula Guidance** suggests functions as you type, shows the syntax of the function you are entering, and highlights the argument you are currently editing.
+The Spreadsheet component helps you find and enter formulas in two ways. The **Insert Function** dialog lets you browse functions by category, read their description and syntax, and insert one into a cell. **Formula Suggestions** list functions as you type, show the syntax of the function you are entering, and highlight the argument you are currently editing.
 
 ## Insert Function dialog
 
@@ -23,11 +23,9 @@ Use any of these methods:
 * Select the cell, open the **Formulas** tab in the ribbon, then click **Insert Function**.
 * Select the cell, then press **Shift+F3**.
 
-The dialog does not open when the active cell is locked on a protected sheet or is read-only. The Spreadsheet shows an alert instead.
-
 ### Find a function by category
 
-The dialog does not have a keyword search. Find a function by its category:
+Find a function by its category:
 
 1. In the **Pick a category** dropdown, select a category, such as **Math & Trig**.
 2. The function list shows only the functions in that category, in alphabetical order.
@@ -48,7 +46,7 @@ The active cell receives **=FUNCTIONNAME(**, and the formula bar shows the same 
 
 ![Insert Function Dialog](../images/insert-function.png)
 
-### Step-by-step: insert SUM into cell B7
+### Step-by-step: Insert SUM into cell F12
 
 | Step | Action | Result |
 |------|--------|--------|
@@ -63,9 +61,9 @@ The image demo shows how to insert a formula using the Insert Function dialog bo
 
 ![Insert Function Demo](../images/insert-function-demo.gif)
 
-## Formula Guidance
+## Formula Suggestions
 
-Formula Guidance works while you type a formula. It has three parts: function suggestions, the syntax popup, and argument highlighting.
+Formula Suggestions work while you type a formula. They have three parts: function suggestions, the syntax popup, and argument highlighting.
 
 ### Function suggestions
 
@@ -97,6 +95,6 @@ In the syntax popup, the argument you are currently entering is highlighted. To 
 | **=SUM(F1:F5,** | The highlight moves to **number2**. |
 | **=SUM(F1:F5,F6:F11)** | Press **Enter**. The cell shows the total of **F1:F5** and **F6:F11.** |
 
-The demo below shows how Formula Guidance helps users create formulas efficiently through function suggestions, syntax hints, and active argument highlighting during formula entry.
+The demo below shows how Formula Suggestions help users create formulas efficiently through function suggestions, syntax hints, and active argument highlighting during formula entry.
 
 ![Formula Suggestion and Syntax Demo](../images/formula-suggestion-demo.gif)
