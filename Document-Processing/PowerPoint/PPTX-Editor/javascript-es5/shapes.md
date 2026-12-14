@@ -1,3 +1,13 @@
+---
+layout: post
+title: Shapes in Syncfusion JavaScript PPTX Editor Control | Syncfusion
+description: Learn how to insert shapes and text boxes, move and resize them, and see supported shape types in the Syncfusion JavaScript PPTX Editor.
+control: Index
+platform: document-processing
+documentation: ug
+domainurl: ##DomainURL##
+---
+
 # Shapes in JavaScript ES5 PPTX Editor
 
 The JavaScript ES5 PPTX Editor allows users to add and edit shapes within presentation slides. Shapes can be used to highlight information, create diagrams, organize content, and improve slide design. The editor currently supports inserting text boxes, repositioning shapes on a slide, and resizing them to fit presentation requirements. This page explains how to insert a text box and manage its position and size using the editor interface.
