@@ -62,7 +62,7 @@ A text box holds text on a slide. The editor places it on the current slide and 
 Text boxes are added from the **Insert** tab. You can also start text box placement from code with the `insertTextBox` method, as shown below.
 
 {% tabs %}
-{% highlight js tabtitle="app.ts %}
+{% highlight js tabtitle="app.ts" %}
 
 import { PptxEditor, Editor } from '@syncfusion/ej2-pptxeditor';
 PptxEditor.Inject(Editor);
@@ -99,7 +99,7 @@ document.getElementById('insert-text-box')!.addEventListener('click', () => {
 2. In the **Text** group, select **Text Box**. The editor arms placement for the next press on the slide.
 3. On the slide, do one of the following:
   * Press and drag to draw a text box of the size you need.
-  * Click once to place a text box with a default size.
+  * ClickOnce to place a text box with a default size.
 4. Type the text. The caret is already inside the new text box.
 5. Select outside the text box to finish editing.
 

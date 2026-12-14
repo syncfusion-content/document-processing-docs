@@ -31,7 +31,7 @@ To insert a text box, go to the **Insert** tab and select **Text Box**. Click on
 2. In the **Text** group, select **Text Box**. The editor arms placement for the next press on the slide.
 3. On the slide, do one of the following:
   * Press and drag to draw a text box of the size you need.
-  * Click once to place a text box with a default size.
+  * ClickOnce to place a text box with a default size.
 4. Type the text. The caret is already inside the new text box.
 5. Select outside the text box to finish editing.
 
