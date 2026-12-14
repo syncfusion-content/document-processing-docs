@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Shape Text Editing and Formatting in React Spreadsheet | Syncfusion
+title: Shape Text Formatting in React Spreadsheet | Syncfusion
 description: Learn how to add, edit, and format text and rich text inside shapes in the Syncfusion React Spreadsheet component.
 control: Spreadsheet
 platform: document-processing

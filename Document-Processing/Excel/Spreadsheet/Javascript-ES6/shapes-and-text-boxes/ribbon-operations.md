@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Shape Ribbon Operations in TypeScript Spreadsheet | Syncfusion
-description: Learn how to insert shapes and use the Shape Format ribbon tab in the Syncfusion TypeScript Spreadsheet component, and how to insert shapes with the insertShape method.
+description: Learn how to use the Shape Format ribbon tab in the Syncfusion TypeScript Spreadsheet.
 control: Spreadsheet
 platform: document-processing
 documentation: ug

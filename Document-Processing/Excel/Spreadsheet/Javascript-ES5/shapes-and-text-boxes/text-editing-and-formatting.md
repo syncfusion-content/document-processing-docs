@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Shape Text Editing and Formatting in JavaScript Spreadsheet | Syncfusion
+title: Shape Text Formatting in JavaScript Spreadsheet | Syncfusion
 description: Learn how to add, edit, and format text and rich text inside shapes in the Syncfusion JavaScript Spreadsheet component.
 control: Spreadsheet
 platform: document-processing

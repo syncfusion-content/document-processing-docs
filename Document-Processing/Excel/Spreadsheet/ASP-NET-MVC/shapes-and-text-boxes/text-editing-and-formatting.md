@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Shape Text Editing and Formatting in ASP.NET MVC Spreadsheet | Syncfusion
+title: Shape Text Formatting in ASP.NET MVC Spreadsheet | Syncfusion
 description: Learn how to add, edit, and format text and rich text inside shapes in the Syncfusion ASP.NET MVC Spreadsheet control.
 platform: document-processing
 control: Spreadsheet
