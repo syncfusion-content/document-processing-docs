@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Comments in .NET MAUI Document Editor | Syncfusion®
-description: Learn about adding, replying to, resolving, deleting, and navigating comments, and handling comment events, in the Syncfusion® .NET MAUI Document Editor control.
+description: Learn how to add, reply to, resolve, delete, and navigate comments, and handle comment events in the Syncfusion® .NET MAUI Document Editor control.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug

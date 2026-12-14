@@ -15,7 +15,7 @@ N> Call the hyperlink methods after the `EditorReady` event is raised.
 
 ## Insert a hyperlink
 
-Use the `InsertHyperlinkAsync` method to insert a hyperlink at the cursor position. The method accepts the target of the hyperlink and the text to display. If the display text is `null`, the URL is shown. The method throws an `ArgumentException` if the URL is `null`, empty, or white space.
+Use the `InsertHyperlinkAsync` method to insert a hyperlink at the cursor position. The method accepts the target of the hyperlink and the text to display.
 
 {% tabs %}
 {% highlight XAML %}

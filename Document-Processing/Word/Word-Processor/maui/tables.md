@@ -15,7 +15,7 @@ N> The table methods run asynchronously in the editor, so call them after the `E
 
 ## Insert a table
 
-Use the `InsertTableAsync` method to insert a table with the specified number of rows and columns at the cursor position. The method throws an `ArgumentOutOfRangeException` if `rows` or `columns` is less than 1.
+Use the `InsertTableAsync` method to insert a table with the specified number of rows and columns at the cursor position.
 
 {% tabs %}
 {% highlight XAML %}

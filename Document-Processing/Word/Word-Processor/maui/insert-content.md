@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Insert Content in .NET MAUI Document Editor | Syncfusion®
-description: Learn how to insert text, fields, page numbers, table of contents, text boxes, footnotes, and endnotes, and how to open dialogs in the Syncfusion® .NET MAUI Document Editor control.
+description: Learn how to insert text, fields, page numbers, tables of contents, text boxes, footnotes, and endnotes in the Syncfusion® .NET MAUI Document Editor control.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
@@ -126,7 +126,7 @@ private async void OnInsertTocClicked(object? sender, EventArgs e)
 
 ## Footnotes, endnotes, and text boxes
 
-## Insert footnote
+### Insert footnote
 
 Use the `InsertFootnoteAsync` method to insert a footnote at the current selection in the document.
 
@@ -152,7 +152,7 @@ private async void OnInsertFootnoteClicked(object? sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-## Insert endnote
+### Insert endnote
 
 Use the `InsertEndnoteAsync` method to insert an endnote at the current selection in the document.
 
@@ -178,7 +178,7 @@ private async void OnInsertEndnoteClicked(object? sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-## Insert text box
+### Insert text box
 
 Use the `InsertTextBoxAsync` method to open the editor's dialog for inserting a text box into the document.
 

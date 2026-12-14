@@ -63,7 +63,7 @@ private void OnDocumentChanged(object? sender, EventArgs e)
 
 ## ZoomChanged
 
-The `ZoomChanged` event occurs when the zoom changes. `ZoomChangedEventArgs.NewZoomLevel` reports the zoom in percent, while the `ZoomFactor` property is a factor.
+The `ZoomChanged` event occurs when the zoom changes. `ZoomChangedEventArgs.NewZoomFactor` reports the zoom in percent, while the `ZoomFactor` property is a factor.
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
@@ -193,7 +193,7 @@ private void OnPrinting(object? sender, PrintingEventArgs e)
 
 ## BeforeAcceptRejectChanges
 
-The `BeforeAcceptRejectChanges` event occurs before tracked changes are accepted or rejected. `RevisionActionEventArgs` provides `Action` (a `RevisionAction`) and `Cancel`. Setting `Cancel` cancels changes accepted or rejected with the API. For changes accepted or rejected from the UI, the event is reported after the operation and `Cancel` is ignored. See [Track changes](track-changes.md).
+The `BeforeAcceptRejectChanges` event occurs before tracked changes are accepted or rejected. `RevisionActionEventArgs` provides `Action` (a `RevisionAction`) and `Cancel`. Setting `Cancel` cancels changes accepted or rejected with the API. For changes accepted or rejected from the UI, the event is reported after the operation and `Cancel` is ignored.
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
