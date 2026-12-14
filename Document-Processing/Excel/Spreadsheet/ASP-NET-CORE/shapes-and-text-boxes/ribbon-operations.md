@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Shape Ribbon Operations in ASP.NET Core Spreadsheet | Syncfusion
-description: Learn how to use the Shape Format ribbon tab in the Syncfusion ASP.NET Core Spreadsheet.
+description: Learn how to insert shapes and use the Shape Format ribbon tab in the Syncfusion ASP.NET Core Spreadsheet control.
 platform: document-processing
 control: Spreadsheet
 documentation: ug

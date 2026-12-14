@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Shape Ribbon Operations in JavaScript Spreadsheet | Syncfusion
-description: Learn how to use the Shape Format ribbon tab in the Syncfusion JavaScript Spreadsheet.
+description: Learn how to insert shapes and use the Shape Format ribbon tab in the Syncfusion JavaScript Spreadsheet control.
 control: Spreadsheet
 platform: document-processing
 documentation: ug
