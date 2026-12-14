@@ -161,6 +161,8 @@ private async void OnEditorReady(object sender, DocumentInitializedEventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
+![Output of MAUI DOCX Editor](images\maui-docx-editor.gif)
+
 N> Word documents (DOCX, DOTX, DOC) and RTF files are converted to the editor's format by the web service set in the `ServiceUrl` property. The default URL points to a Syncfusion-hosted service for evaluation only. For production, host your own service and set `ServiceUrl` to it. SFDT and TXT files open without a service.
 
 N> On Mac Catalyst, add the `com.apple.security.files.user-selected.read-write` and `com.apple.security.print` entitlements to `Entitlements.plist` so users can open, save, and print documents.

@@ -35,6 +35,8 @@ SfDocumentEditor documentEditor = new SfDocumentEditor
 {% endhighlight %}
 {% endtabs %}
 
+![Current User](images\current-user.png)
+
 ## Add a comment
 
 Use the `InsertCommentAsync` method to add a comment to the current selection. The author of the comment is the `CurrentUser`.
@@ -61,6 +63,8 @@ private async void OnAddCommentClicked(object? sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
+![Add Comment](images\add-comment.png)
+
 ## Show comments
 
 Use the `ShowComments` property to show or hide the comments in the review pane of the editor. The default value is `false`.Before setting the ShowComments property, ensure that at least one comment has been inserted into the document.
@@ -84,6 +88,8 @@ SfDocumentEditor documentEditor = new SfDocumentEditor
 
 {% endhighlight %}
 {% endtabs %}
+
+![Add Comment](images\show-comment.png)
 
 ## Get comments
 
@@ -115,49 +121,100 @@ foreach (CommentInfo comment in comments)
 Use the `ReplyToCommentAsync` method to reply to a comment. Pass the `Id` of the comment from `GetCommentsAsync`.
 
 {% tabs %}
+{% highlight XAML %}
+
+<Grid RowDefinitions="0.9*, 0.1*">
+    <editor:SfDocumentEditor x:Name="documentEditor" />
+    <Button Text="Reply To Comment" Grid.Row="1" Clicked="OnReplyToCommentClicked" />
+</Grid>
+
+{% endhighlight %}
 {% highlight C# %}
 
 using Syncfusion.Maui.DocumentEditor;
 
-IReadOnlyList<CommentInfo> comments = await documentEditor.GetCommentsAsync();
-if (comments.Count > 0)
+private async void OnReplyToCommentClicked(object? sender, EventArgs e)
 {
-    await documentEditor.ReplyToCommentAsync(comments[0].Id, "Done.");
+    IReadOnlyList<CommentInfo> comments = await documentEditor.GetCommentsAsync();
+    if (comments.Count > 0)
+    {
+        await documentEditor.ReplyToCommentAsync(comments[0].Id, "Done.");
+    }
 }
 
 {% endhighlight %}
 {% endtabs %}
+
+![Reply To Comment](images\reply-to-comment.png)
 
 ## Resolve or reopen a comment
 
 Use the `ResolveCommentAsync` method to resolve a comment, or to reopen it by passing `false` for the `resolve` parameter. By default, `resolve` is `true`.
 
 {% tabs %}
+{% highlight XAML %}
+
+<Grid RowDefinitions="0.9*, 0.1*">
+    <editor:SfDocumentEditor x:Name="documentEditor" />
+    <Button Text="Resolve Comment" Grid.Row="1" Clicked="OnResolveCommentClicked" />
+</Grid>
+
+{% endhighlight %}
 {% highlight C# %}
 
 using Syncfusion.Maui.DocumentEditor;
 
-string commentId = (await documentEditor.GetCommentsAsync())[0].Id;
+private async void OnResolveCommentClicked(object? sender, EventArgs e)
+{
+    string commentId = (await documentEditor.GetCommentsAsync())[0].Id;
 
-await documentEditor.ResolveCommentAsync(commentId);
-await documentEditor.ResolveCommentAsync(commentId, false);
+    await documentEditor.ResolveCommentAsync(commentId);
+}
 
 {% endhighlight %}
 {% endtabs %}
+
+![ResolveComment](images\resolve-comment.png)
 
 ## Delete comments
 
 Use the `DeleteCommentAsync` method to delete a comment by its `Id`, and the `DeleteAllCommentsAsync` method to delete all comments in the document.
 
 {% tabs %}
+{% highlight XAML %}
+
+<Grid RowDefinitions="0.9*, 0.1*">
+    <editor:SfDocumentEditor x:Name="documentEditor" />
+    <Button Text="Delete Comment" Grid.Row="1" Clicked="OnDeleteCommentClicked" />
+</Grid>
+
+{% endhighlight %}
 {% highlight C# %}
 
 using Syncfusion.Maui.DocumentEditor;
 
-string commentId = (await documentEditor.GetCommentsAsync())[0].Id;
-await documentEditor.DeleteCommentAsync(commentId);
+private async void OnDeleteCommentClicked(object? sender, EventArgs e)
+{
+    string commentId = (await documentEditor.GetCommentsAsync())[0].Id;
+    await documentEditor.DeleteCommentAsync(commentId);
+}
 
-await documentEditor.DeleteAllCommentsAsync();
+{% endhighlight %}
+{% endtabs %}
+
+## Delete all comments
+
+Use the `DeleteAllCommentsAsync` method to delete all comments in the document.
+
+{% tabs %}
+{% highlight C# %}
+
+using Syncfusion.Maui.DocumentEditor;
+
+private async void OnDeleteCommentClicked(object? sender, EventArgs e)
+{
+    await documentEditor.DeleteAllCommentsAsync();
+}
 
 {% endhighlight %}
 {% endtabs %}
