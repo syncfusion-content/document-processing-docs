@@ -77,4 +77,4 @@ export class AppComponent {
 {% endhighlight %}
 {% endtabs %}
 
-N> Pass any identifier from the **Slide Layouts** table to `newSlide`, for example `'twoObj'` for **Two Content**. An identifier that is not in the table does not add a slide.
+N> Use a valid slide layout identifier from the **Slide Layouts** table with the `newSlide` method. For example, `newSlide('twoObj')` adds a **Two Content** slide. Invalid identifiers will not add a slide.
