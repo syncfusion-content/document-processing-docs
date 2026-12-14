@@ -18,6 +18,11 @@ function App() {
         let multiplier = Math.pow(10, digit);
         return Math.floor(value * multiplier) / multiplier;
     }
+    // Asynchronous custom function to calculate spend status compared to the previous year.
+    const spendStatusHandler = (currentYear, lastYear) =>
+        new Promise((resolve) => {
+            setTimeout(() => resolve(currentYear <= lastYear ? 'Cost Reduced' : 'Cost Increased'), 2000);
+        });
     React.useEffect(() => {
         let spreadsheet = spreadsheetRef.current;
         if (spreadsheet) {
@@ -32,6 +37,8 @@ function App() {
             spreadsheet.updateCell({ formula: '=PERCENTAGE(C12,D12)' }, 'E12');
             // Calculate round down for average values using custom added formula in F12 cell.
             spreadsheet.updateCell({ formula: '=ROUNDDOWN(F11,1)' }, 'F12');
+            // Calculate spend status using Annual Spend (C12) and Last Year Spend (D12).
+            spreadsheet.updateCell({ formula: '=SPENDSTATUS(C12,D12)' }, 'D17');
         }
     }, []);
 
