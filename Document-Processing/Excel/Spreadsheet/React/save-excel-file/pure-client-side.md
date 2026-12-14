@@ -115,12 +115,13 @@ spreadsheetRef.current.save({
 });
 ```
 
-* All visible worksheets are exported. Hidden and very hidden sheets are skipped.
-* `orientation` sets the page orientation: `Portrait` (default) or `Landscape`.
-* `fitSheetOnOnePage` scales each sheet to fit on a single page when set to **true**.
-* Gridlines and charts are rendered in the PDF. Row and column headings are not rendered.
-* To get the PDF as blob data instead of downloading it, set `needBlobData` to **true** in the `beforeSave` event and read the blob in the `saveComplete` event.
-* Custom fonts are not embedded, and some chart and conditional formatting features may not render exactly as they appear in the Spreadsheet.
+* **No server required**: PDF export runs completely on the client side without requiring a `saveUrl` or server-side service.
+* **Visible worksheets**: All visible worksheets are exported to PDF; hidden and very hidden worksheets are skipped.
+* **Preserved workbook elements**: Cell formatting (fonts, colors, borders, fills, number formats, alignments), merged cells, images, shapes, comments, rich text, hyperlinks, and conditional formatting are preserved in the exported PDF.
+* **Page orientation**: Use `pdfLayoutSettings.orientation` to set the page orientation to `Portrait` (default) or `Landscape`.
+* **Fit to one page**: Set `pdfLayoutSettings.fitSheetOnOnePage` to **true** to scale each worksheet onto a single PDF page.
+* **Gridlines, charts, and headings**: Worksheet gridlines and charts are rendered in the PDF (`includeGridlines: true`, `renderCharts: true`), while row and column headings are turned off by default (`renderHeadings: false`).
+* **Blob output**: To get the PDF as a Blob instead of downloading it, set `needBlobData` to **true** in `beforeSave` and read the Blob in `saveComplete`.
 
 ## Considerations
 
