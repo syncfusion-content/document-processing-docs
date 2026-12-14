@@ -197,7 +197,7 @@ When this option is enabled, capitalization is applied automatically when the us
 
 The following example enables automatic capitalization of the first letter of sentences.
 
-```razor
+```typescript
 @Html.EJS().DocumentEditorContainer("container").EnableToolbar(true).DocumentEditorSettings("settings").Render()
 <script>
     var settings = { autoCorrectOptions: { capitalizeFirstLetterOfSentences: true } };
