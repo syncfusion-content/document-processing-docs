@@ -141,7 +141,7 @@ The active cell receives `=FUNCTIONNAME(`, and the formula bar shows the same te
 
 ### Formula suggestions while typing
 
-Formula suggestions work while you type a formula. It has three parts: function suggestions, the syntax popup, and argument highlighting.
+Formula suggestions work while you type a formula. They have three parts: function suggestions, the syntax popup, and argument highlighting.
 
 #### Function suggestions
 
@@ -149,8 +149,6 @@ Formula suggestions work while you type a formula. It has three parts: function 
 2. A list of functions whose names start with the typed text appears. For example, `=SU` lists SUM, SUMIF, and other matching functions.
 3. Select a function with the mouse, or with the arrow keys and **Enter**.
 4. The formula editor receives `=FUNCTIONNAME(`, so you can type the arguments.
-
-A bare `=` does not show the list. Type at least one letter of the function name first.
 
 ![Formula Suggestion](./images/formula-suggestion.png)
 
