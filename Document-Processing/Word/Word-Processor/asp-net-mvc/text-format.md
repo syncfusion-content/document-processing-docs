@@ -203,7 +203,7 @@ The following example enables automatic capitalization of the first letter of se
     var settings = { autoCorrectOptions: { capitalizeFirstLetterOfSentences: true } };
 </script>
 ```
-> This feature is not supported inside table cells.
+> The `capitalizeFirstLetterOfSentences` setting does not capitalize the first letter of sentences inside table cells.
 
 ## Online demo
 
