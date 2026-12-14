@@ -16,7 +16,7 @@ Insert a shape from the **Insert** tab or from code. Use the `insertShape` metho
 {% highlight vue tabtitle="Composition API (~/src/App.vue)" %}
 <template>
   <div id="app">
-    <button @click="insertShape">Insert shape</button>
+    <button @click="insertShape">Insert Rectangle</button>
     <PptxEditorComponent
       ref="pptxEditor"
       id="pptxEditor"
@@ -46,7 +46,7 @@ const insertShape = () => {
 {% highlight vue tabtitle="Options API (~/src/App.vue)" %}
 <template>
   <div id="app">
-    <button @click="insertShape">Insert shape</button>
+    <button @click="insertShape">Insert Rectangle</button>
     <ejs-pptxeditor ref="pptxEditor" id="pptxEditor" :enableEditor="true">
     </ejs-pptxeditor>
   </div>
@@ -168,7 +168,7 @@ A move is one undo step. Undoing the move returns the shape to its previous posi
 
 ## Resizing the Shape
 
-Resizing changes the width and height of a selected shape. The editor shows eight resize handles around a selected shape: four at the corners and four at the middle of each side.
+Resizing changes the width and height of a selected shape. The editor shows resize handles around the selected shape, with the number and position of handles depends upon on the shape type.
 
 1. Select the shape.
 2. Press the pointer on a resize handle and drag it. Drag a corner handle to change the width and height together, or a side handle to change one dimension.

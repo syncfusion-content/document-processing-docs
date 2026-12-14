@@ -27,13 +27,13 @@ import { PptxEditorComponent, EditorService } from '@syncfusion/ej2-angular-pptx
 export class AppComponent {
   @ViewChild('pptxeditor') editor!: PptxEditorComponent;
 
-  addTextBox(): void {
-    this.editor.insertTextBox();
+  addShape(): void {
+    this.editor.insertShape('rect');
   }
 }
-s{% endhighlight %}
+{% endhighlight %}
 {% highlight html tabtitle="app.html" %}
-<button (click)="addTextBox()">Insert Text Box</button>
+<button (click)="addShape()">Insert Rectangle</button>
 <ejs-pptxeditor #pptxeditor></ejs-pptxeditor>
 {% endhighlight %}
 {% highlight css tabtitle="styles.css" %}
@@ -101,7 +101,7 @@ A move is one undo step. Undoing the move returns the shape to its previous posi
 
 ## Resizing the Shape
 
-Resizing changes the width and height of a selected shape. The editor shows eight resize handles around a selected shape: four at the corners and four at the middle of each side.
+Resizing changes the width and height of a selected shape. The editor shows resize handles around the selected shape, with the number and position of handles depends upon on the shape type.
 
 1. Select the shape.
 2. Press the pointer on a resize handle and drag it. Drag a corner handle to change the width and height together, or a side handle to change one dimension.
