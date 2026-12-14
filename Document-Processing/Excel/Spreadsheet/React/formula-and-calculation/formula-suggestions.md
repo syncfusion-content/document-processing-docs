@@ -72,8 +72,6 @@ Formula Suggestions work while you type a formula. They have three parts: functi
 3. Select a function with the mouse, or with the arrow keys and **Enter**.
 4. The formula editor receives **=FUNCTIONNAME(**, so you can type the arguments.
 
-A bare **=** does not show the list. Type at least one letter of the function name first.
-
 ![Formula Suggestion](../images/formula-suggestion.png)
 
 ### Syntax popup
