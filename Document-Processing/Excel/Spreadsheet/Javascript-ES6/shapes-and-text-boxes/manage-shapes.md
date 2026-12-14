@@ -68,7 +68,7 @@ For more information, see [Undo and Redo](../undo-redo). Changes made with the `
 You can add shapes in two ways:
 
 * Set the `shapes` collection of a sheet. The shapes are rendered when the sheet loads.
-* Call the [insertShape](https://ej2.syncfusion.com/documentation/api/spreadsheet/index-default#insertshape) method. See [Shape Ribbon Operations](./shape-ribbon-operations#insert-a-shape-programmatically).
+* Call the [insertShape](https://ej2.syncfusion.com/documentation/api/spreadsheet/index-default#insertshape) method. See [Shape Ribbon Operations](./ribbon-operations#insert-a-shape-programmatically).
 
 Use the [deleteShape](https://ej2.syncfusion.com/documentation/api/spreadsheet/index-default#deleteshape) method to delete a shape.
 
@@ -104,6 +104,6 @@ Shapes are opened and saved as part of an Excel file with server-side processing
 Shapes are stored in the `shapes` collection of each sheet (`SheetModel.shapes`), so the JSON from `saveAsJson` includes them and `openFromJson` restores them. Set `ignoreShape` to `true` in the options of either method to leave shapes out.
 
 ## See Also
-* [Shape Ribbon Operations](./shape-ribbon-operations)
+* [Shape Ribbon Operations](./ribbon-operations)
 * [Context menu](../context-menu)
 * [Keyboard shortcuts](../keyboard-shortcuts)

@@ -141,5 +141,5 @@ The following example is a regional sales report. A Rounded Rectangle highlights
 
 ## See Also
 * [Format Shape Pane](./format-shape-pane)
-* [Shape Text Editing and Formatting](./shape-text-editing-and-formatting)
+* [Shape Text Editing and Formatting](./text-editing-and-formatting)
 * [Manage Shapes](./manage-shapes)

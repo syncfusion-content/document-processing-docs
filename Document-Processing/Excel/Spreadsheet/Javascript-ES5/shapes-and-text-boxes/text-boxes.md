@@ -42,7 +42,7 @@ To edit existing text, click the Text Box again. To select part of the text, dra
 
 ## Format a Text Box
 
-* **Text and rich text**: Text formatting works as it does in other shapes. See [Shape Text Editing and Formatting](./shape-text-editing-and-formatting).
+* **Text and rich text**: Text formatting works as it does in other shapes. See [Shape Text Editing and Formatting](./text-editing-and-formatting).
 * **Background**: Select the Text Box, and then use **Shape Fill** in the **Shape Format** tab, or **Fill** in the [Format Shape pane](./format-shape-pane#fill).
 * **Outline**: Use **Shape Outline** in the **Shape Format** tab, or **Line** in the [Format Shape pane](./format-shape-pane#line).
 
@@ -81,6 +81,6 @@ Use [insertShape](https://ej2.syncfusion.com/javascript/documentation/api/spread
 * Corner resizing is not available.
 
 ## See Also
-* [Shape Text Editing and Formatting](./shape-text-editing-and-formatting)
+* [Shape Text Editing and Formatting](./text-editing-and-formatting)
 * [Format Shape Pane](./format-shape-pane)
 * [Manage Shapes](./manage-shapes)

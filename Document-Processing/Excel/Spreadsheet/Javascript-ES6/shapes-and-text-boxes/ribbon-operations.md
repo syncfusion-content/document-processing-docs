@@ -1,13 +1,13 @@
 ---
 layout: post
-title: Shape Ribbon Operations in JavaScript Spreadsheet | Syncfusion
-description: Learn how to insert shapes and use the Shape Format ribbon tab in the Syncfusion JavaScript Spreadsheet component, and how to insert shapes with the insertShape method.
+title: Shape Ribbon Operations in TypeScript Spreadsheet | Syncfusion
+description: Learn how to insert shapes and use the Shape Format ribbon tab in the Syncfusion TypeScript Spreadsheet component, and how to insert shapes with the insertShape method.
 control: Spreadsheet
 platform: document-processing
 documentation: ug
 ---
 
-# Shape Ribbon Operations in JavaScript Spreadsheet
+# Shape Ribbon Operations in TypeScript Spreadsheet
 
 ## Insert Shapes
 
@@ -21,7 +21,7 @@ To insert a shape:
 
 If you click without dragging, the shape is inserted at a default size of 200 by 200 pixels. A new shape has a solid blue fill and a 2-pixel black outline.
 
-![Inserting a shape in JavaScript Spreadsheet](../images/spreadsheet-insert-shape.gif)
+![Inserting a shape in TypeScript Spreadsheet](../images/spreadsheet-insert-shape.gif)
 
 ## Shapes Dropdown
 
@@ -49,7 +49,7 @@ The **Shape Format** tab appears in the ribbon when you select a shape. It is hi
 | **Shape Outline** | Sets the outline color. |
 | **Shape Format** | Opens the [Format Shape pane](./format-shape-pane). |
 
-![Shape Format tab in JavaScript Spreadsheet](../images/spreadsheet-shape-format-tab.png)
+![Shape Format tab in TypeScript Spreadsheet](../images/spreadsheet-shape-format-tab.png)
 
 ## Change Shape
 
@@ -61,7 +61,7 @@ To change the type of a shape:
 
 The shape keeps its position, size, text, and style. The Text Box type is not listed in the dropdown, so you cannot change a shape into a Text Box.
 
-![Changing a shape in JavaScript Spreadsheet](../images/spreadsheet-change-shape.gif)
+![Changing a shape in TypeScript Spreadsheet](../images/spreadsheet-change-shape.gif)
 
 ## Shape Styles
 
@@ -77,7 +77,7 @@ A style sets the fill, outline, and text color of the selected shape in one step
 * **Solid with Border**: A solid fill with an outline and white text.
 * **Without Border**: A solid fill with no outline and white text.
 
-![Shape style options in JavaScript Spreadsheet](../images/spreadsheet-shape-style-option.gif)
+![Shape style options in TypeScript Spreadsheet](../images/spreadsheet-shape-style-option.gif)
 
 ## Shape Fill
 
@@ -101,7 +101,7 @@ The ribbon changes only the outline color. To change the width or the dash type,
 
 ## Insert a Shape Programmatically
 
-Use the [insertShape](https://ej2.syncfusion.com/javascript/documentation/api/spreadsheet/index-default#insertshape) method to insert shapes into the active sheet.
+Use the [insertShape](https://ej2.syncfusion.com/documentation/api/spreadsheet/index-default#insertshape) method to insert shapes into the active sheet.
 
 | Parameter | Type | Description |
 |-----|------|----|
@@ -133,17 +133,17 @@ You can also define shapes in the sheet model. Store the shape models in a varia
 The following example is a regional sales report. A Rounded Rectangle highlights the top region and is defined in the sheet model with a cell name address. A Star marks the Q4 result and is added with `insertShape` by using an index address.
 
 {% tabs %}
-{% highlight js tabtitle="index.js" %}
-{% include code-snippet/spreadsheet/javascript-es5/shapes-insert-cs1/index.js %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/spreadsheet/javascript-es6/shapes-insert-cs1/index.ts %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/spreadsheet/javascript-es5/shapes-insert-cs1/index.html %}
+{% include code-snippet/spreadsheet/javascript-es6/shapes-insert-cs1/index.html %}
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "/document-processing/code-snippet/spreadsheet/javascript-es5/shapes-insert-cs1" %}
+{% previewsample "/document-processing/code-snippet/spreadsheet/javascript-es6/shapes-insert-cs1" %}
 
 ## See Also
 * [Format Shape Pane](./format-shape-pane)
-* [Shape Text Editing and Formatting](./shape-text-editing-and-formatting)
+* [Shape Text Editing and Formatting](./text-editing-and-formatting)
 * [Manage Shapes](./manage-shapes)

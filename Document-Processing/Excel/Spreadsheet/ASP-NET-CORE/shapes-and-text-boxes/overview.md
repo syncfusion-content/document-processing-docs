@@ -140,9 +140,9 @@ By default, shapes are enabled in the Spreadsheet through the `allowShape` prope
 
 The following pages describe how to work with shapes:
 
-- **[Shape Ribbon Operations](./shape-ribbon-operations)**: Insert shapes, and use the **Shape Format** tab to change the shape type, style, fill, and outline.
+- **[Shape Ribbon Operations](./ribbon-operations)**: Insert shapes, and use the **Shape Format** tab to change the shape type, style, fill, and outline.
 - **[Format Shape Pane](./format-shape-pane)**: Set fill, line, and text options in the side pane, and format shapes in code.
-- **[Shape Text Editing and Formatting](./shape-text-editing-and-formatting)**: Add, edit, and format text inside a shape, including rich text.
+- **[Shape Text Editing and Formatting](./text-editing-and-formatting)**: Add, edit, and format text inside a shape, including rich text.
 - **[Text Boxes](./text-boxes)**: Insert and format Text Boxes.
 - **[Manage Shapes](./manage-shapes)**: Select, move, resize, delete, copy, and save shapes.
 

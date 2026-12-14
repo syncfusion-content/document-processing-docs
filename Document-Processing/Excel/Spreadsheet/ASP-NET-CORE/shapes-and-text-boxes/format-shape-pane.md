@@ -56,7 +56,7 @@ The available dash types are:
 
 ## Text Options
 
-Use **Text Options** to change how the text of the shape looks. The settings apply to all the text in the shape. To format only part of the text, see [Shape Text Editing and Formatting](./shape-text-editing-and-formatting#format-selected-text).
+Use **Text Options** to change how the text of the shape looks. The settings apply to all the text in the shape. To format only part of the text, see [Shape Text Editing and Formatting](./text-editing-and-formatting#format-selected-text).
 
 ![Format Shape pane text options in ASP.NET Core Spreadsheet](../images/spreadsheet-shape-panel-text.gif)
 
@@ -124,9 +124,9 @@ The following code inserts a Hexagon with a fill color, a dashed outline, and fo
 </script>
 ```
 
-For complete samples that use `style`, see [Shape Ribbon Operations](./shape-ribbon-operations#insert-a-shape-programmatically) and [Manage Shapes](./manage-shapes#insert-and-delete-shapes-programmatically).
+For complete samples that use `style`, see [Shape Ribbon Operations](./ribbon-operations#insert-a-shape-programmatically) and [Manage Shapes](./manage-shapes#insert-and-delete-shapes-programmatically).
 
 ## See Also
-* [Shape Ribbon Operations](./shape-ribbon-operations)
-* [Shape Text Editing and Formatting](./shape-text-editing-and-formatting)
+* [Shape Ribbon Operations](./ribbon-operations)
+* [Shape Text Editing and Formatting](./text-editing-and-formatting)
 * [Text Boxes](./text-boxes)

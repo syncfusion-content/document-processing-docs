@@ -65,7 +65,7 @@ For more information, see [Undo and Redo](../undo-redo). Changes made with the `
 
 ## Insert and Delete Shapes Programmatically
 
-Call the `insertShape` method in client-side script, for example in the `created` event, to add shapes. See [Shape Ribbon Operations](./shape-ribbon-operations#insert-a-shape-programmatically).
+Call the `insertShape` method in client-side script, for example in the `created` event, to add shapes. See [Shape Ribbon Operations](./ribbon-operations#insert-a-shape-programmatically).
 
 Use the `deleteShape` method to delete a shape.
 
@@ -99,6 +99,6 @@ Shapes are opened and saved as part of an Excel file with server-side processing
 Shapes are stored in the `shapes` collection of each sheet (`SheetModel.shapes`), so the JSON from `saveAsJson` includes them and `openFromJson` restores them. Set `ignoreShape` to `true` in the options of either method to leave shapes out.
 
 ## See Also
-* [Shape Ribbon Operations](./shape-ribbon-operations)
+* [Shape Ribbon Operations](./ribbon-operations)
 * [Context menu](../context-menu)
 * [Keyboard shortcuts](../keyboard-shortcuts)
