@@ -78,7 +78,7 @@ private async void OnGetRevisionsClicked(object? sender, EventArgs e)
 
 Use the `AcceptChangeAsync` method with `RevisionInfo.Index` to accept a specific tracked change. Retrieve the revisions again after modifying the document because revision indices may change.
 
-The `BeforeAcceptRejectChanges` event is raised first and can cancel the operation (see [Events](events.md)).
+The `BeforeAcceptRejectChanges` event is raised first and can cancel the operation .
 
 {% tabs %}
 {% highlight XAML %}
@@ -111,7 +111,7 @@ private async void OnAcceptChangeClicked(object? sender, EventArgs e)
 
 Use the `RejectChangeAsync` method with `RevisionInfo.Index` to reject a specific tracked change.
 
-The `BeforeAcceptRejectChanges` event is raised first and can cancel the operation (see [Events](events.md)).
+The `BeforeAcceptRejectChanges` event is raised first and can cancel the operation.
 
 {% tabs %}
 {% highlight XAML %}

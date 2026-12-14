@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Form Fields and Editing Regions in .NET MAUI Document Editor | Syncfusion®
-description: Learn how to read form fields and work with editable regions and the restrict editing pane in the Syncfusion® .NET MAUI Document Editor control.
+description: Learn how to use form fields and editing regions to create and manage editable content in the Syncfusion® .NET MAUI Document Editor control.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug

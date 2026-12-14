@@ -247,7 +247,7 @@ this.Content = documentEditor;
 
 ## Print the document
 
-Use the `PrintAsync` method to print the document with the system print dialog. The `Printing` event is raised before printing and can be canceled (see [Events](events.md)).
+Use the `PrintAsync` method to print the document with the system print dialog. The `Printing` event is raised before printing and can be canceled.
 
 {% tabs %}
 {% highlight XAML %}
