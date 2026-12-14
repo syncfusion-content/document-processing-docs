@@ -20,6 +20,14 @@ The font family box shows the typeface of the selected text. Open the list to pi
 
 The font size box shows the size of the selected text. Choose a value from the list or type one to make headings larger or footnotes smaller.
 
+## Increase Font Size
+
+The **A** button with an up arrow makes the selected text one step larger each time you select it. Use it to make a heading stand out without typing a new size. The keyboard shortcut is Ctrl+Shift+>.
+
+## Decrease Font Size
+
+The **A** button with a down arrow makes the selected text one step smaller each time you select it. Use it to fit a long line on the slide or to make a note less prominent. The keyboard shortcut is Ctrl+Shift+<.
+
 ## Bold
 
 The **B** button makes the selected text thicker. Use it to draw attention to key words, such as a warning or a main point. Select the button again to remove bold.
@@ -39,11 +47,3 @@ The **S** button draws a line through the selected text. Use it to show that an 
 ## Font Color
 
 The **A** button sets the colour of the selected text. Use it to highlight important words or to match the colours of your slide design. Choose a colour from the palette to apply it.
-
-## Increase Font Size
-
-The **A** button with an up arrow makes the selected text one step larger each time you select it. Use it to make a heading stand out without typing a new size. The keyboard shortcut is Ctrl+Shift+>.
-
-## Decrease Font Size
-
-The **A** button with a down arrow makes the selected text one step smaller each time you select it. Use it to fit a long line on the slide or to make a note less prominent. The keyboard shortcut is Ctrl+Shift+<.
