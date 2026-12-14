@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Text Format in Angular PPTX Editor | Syncfusion
-description: Learn how to change the font family, font size, emphasis, and colour of slide text in the Angular PPTX Editor from the Font group on the Home tab.
+description: Learn how to change the font family, font size, emphasis, and color of slide text in the Angular PPTX Editor from the Font group on the Home tab.
 control: Text Format
 platform: document-processing
 documentation: ug
@@ -10,7 +10,7 @@ domainurl: ##DomainURL##
 
 # Text Format in Angular PPTX Editor
 
-The Font group on the **Home** tab lets users change the look of the text on a slide. Users can choose the font and its size, add emphasis such as bold or italic, and change the text colour. Select the text first, then apply a format from the ribbon.
+The Font group on the **Home** tab lets users change the look of the text on a slide. Users can choose the font and its size, add emphasis such as bold or italic, and change the text color. Select the text, then apply a format from the ribbon.
 
 ## Font Family
 
@@ -46,4 +46,4 @@ The **S** button draws a line through the selected text. Use it to show that an 
 
 ## Font Color
 
-The **A** button sets the colour of the selected text. Use it to highlight important words or to match the colours of your slide design. Choose a colour from the palette to apply it.
+The **A** button with color dropdown sets the color of the selected text. Use it to highlight important words or to match the colors of your slide design. Choose a color from the palette to apply it.

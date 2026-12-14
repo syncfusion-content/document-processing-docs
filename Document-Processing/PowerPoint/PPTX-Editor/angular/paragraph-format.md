@@ -10,7 +10,7 @@ domainurl: ##DomainURL##
 
 # Paragraph Format in Angular PPTX Editor
 
-The Paragraph group on the **Home** tab lets users arrange the paragraphs in a text box or placeholder. Users can turn text into bulleted or numbered lists, move paragraphs in and out, and align them on the slide. Select the paragraphs first, then apply a format from the ribbon.
+The Paragraph group on the **Home** tab lets users arrange the paragraphs in a text box or placeholder. Users can turn text into bulleted or numbered lists, move paragraphs in and out, and align them on the slide. Select the paragraphs, then apply a format from the ribbon.
 
 ## Bullets
 
