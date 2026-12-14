@@ -156,6 +156,7 @@ const FONT_FILES = [
 
 async function fontToBase64(fontPath) {
   try {
+    // Fetch the font file and convert its contents to base64 for registration.
     const response = await fetch(fontPath);
     if (!response.ok) {
       console.warn('Font fetch failed:', fontPath, response.status);

@@ -33,6 +33,7 @@ var FONT_FILES = [
 ];
 
 function fontToBase64(fontPath) {
+  // Fetch the font file and convert its contents to base64 for registration.
   return fetch(fontPath).then(function (response) {
     if (!response.ok) {
       console.warn('Font fetch failed:', fontPath, response.status);
