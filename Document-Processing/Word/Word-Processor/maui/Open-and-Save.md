@@ -19,7 +19,6 @@ The `DocumentFormat` enumeration specifies the file format of a document. It sup
  * `Docx` – Word document (.docx).
  * `Dotx` – Word template (.dotx).
  * `Txt` – Plain text (.txt).
- * `Rtf` – Rich Text Format (.rtf).
 
 N> All documents are opened and saved on the device, so no network connection is required.
 
@@ -127,8 +126,6 @@ await stream.CopyToAsync(file);
 {% endhighlight %}
 {% endtabs %}
 
-N> The `SaveAsync` method does not raise the `DocumentSaving` and `DocumentSaved` events and does not mark the document as saved. Saving as `Rtf` throws a `NotSupportedException`.
-
 ## Document events
 
 The Document Editor raises the following events when documents are opened and saved:
@@ -136,8 +133,6 @@ The Document Editor raises the following events when documents are opened and sa
  * `DocumentOpening` – Occurs before a document is opened. `DocumentLoadingEventArgs` provides `Format` and `SourcePath`. Set `Cancel` to `true` to stop the document from opening.
  * `DocumentOpened` – Occurs after a document is opened or a new document is created. `DocumentLoadedEventArgs` provides `Format`, `SourcePath`, and `IsSuccess`.
  * `DocumentOpenFailed` – Occurs when opening a document fails. `DocumentOpenFailedEventArgs` provides `Format`, `SourcePath`, and `Error`.
- * `DocumentSaving` – Occurs before a document is saved with `SaveDocumentAsync` or `SaveAsDocumentAsync`. `DocumentSavingEventArgs` provides `Format` and `DestinationPath`. Set `Cancel` to `true` to stop the save.
- * `DocumentSaved` – Occurs after a document is saved with `SaveDocumentAsync` or `SaveAsDocumentAsync`. `DocumentSavedEventArgs` provides `Format`, `DestinationPath`, and `IsSuccess`.
 
 {% tabs %}
 {% highlight XAML hl_lines="2 3 4 5 6" %}
@@ -145,9 +140,7 @@ The Document Editor raises the following events when documents are opened and sa
 <editor:SfDocumentEditor x:Name="documentEditor"
                          DocumentOpening="OnDocumentOpening"
                          DocumentOpened="OnDocumentOpened"
-                         DocumentOpenFailed="OnDocumentOpenFailed"
-                         DocumentSaving="OnDocumentSaving"
-                         DocumentSaved="OnDocumentSaved" />
+                         DocumentOpenFailed="OnDocumentOpenFailed" />
 
 {% endhighlight %}
 
@@ -159,8 +152,6 @@ using System.Diagnostics;
 documentEditor.DocumentOpening += OnDocumentOpening;
 documentEditor.DocumentOpened += OnDocumentOpened;
 documentEditor.DocumentOpenFailed += OnDocumentOpenFailed;
-documentEditor.DocumentSaving += OnDocumentSaving;
-documentEditor.DocumentSaved += OnDocumentSaved;
 
 private void OnDocumentOpening(object? sender, DocumentLoadingEventArgs e)
 {
@@ -176,17 +167,6 @@ private void OnDocumentOpened(object? sender, DocumentLoadedEventArgs e)
 private void OnDocumentOpenFailed(object? sender, DocumentOpenFailedEventArgs e)
 {
     Debug.WriteLine($"Could not open {e.SourcePath}: {e.Error.Message}");
-}
-
-private void OnDocumentSaving(object? sender, DocumentSavingEventArgs e)
-{
-    // Stop the document from being saved as plain text.
-    e.Cancel = e.Format == DocumentFormat.Txt;
-}
-
-private void OnDocumentSaved(object? sender, DocumentSavedEventArgs e)
-{
-    Debug.WriteLine($"Saved to {e.DestinationPath}");
 }
 
 {% endhighlight %}

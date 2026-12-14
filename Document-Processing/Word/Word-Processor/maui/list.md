@@ -40,23 +40,53 @@ private async void OnBulletsClicked(object? sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
+![Apply Bullets](images\apply-bullets.png)
+
 ## Apply a numbered list
 
 Use the `ApplyNumberingAsync` method to apply a numbered list to the selected paragraphs. The method accepts a number format, in which `%1` stands for the number, and a `ListLevelPattern`. By default, the format is `"%1."` and the pattern is `ListLevelPattern.Number`. 
+
+{% tabs %}
+{% highlight XAML %}
+
+<Grid RowDefinitions="0.9*, 0.1*">
+    <editor:SfDocumentEditor x:Name="documentEditor" />
+    <Button Text="Numbering" Grid.Row="1" Clicked="OnApplyNumberingClicked" />
+</Grid>
+
+{% endhighlight %}
+{% highlight C# %}
+
+using Syncfusion.Maui.DocumentEditor;
+
+private async void OnBulletsClicked(object? sender, EventArgs e)
+{
+    // 1. 2. 3.
+    await documentEditor.ApplyNumberingAsync();
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+![Apply Numbering](images\apply-numbering.png)
+
+Use the ApplyNumberingAsync method with a custom number format and ListLevelPattern to apply a specific numbering style to the selected paragraphs. The following example applies lowercase alphabetical numbering (a), b), c)).
 
 {% tabs %}
 {% highlight C# %}
 
 using Syncfusion.Maui.DocumentEditor;
 
-// 1. 2. 3.
-await documentEditor.ApplyNumberingAsync();
-
-// a) b) c)
-await documentEditor.ApplyNumberingAsync("%1)", ListLevelPattern.LowLetter);
+private async void OnBulletsClicked(object? sender, EventArgs e)
+{
+    // a) b) c)
+    await documentEditor.ApplyNumberingAsync("%1)", ListLevelPattern.LowLetter);
+}
 
 {% endhighlight %}
 {% endtabs %}
+
+![Apply List Level Pattern](images\apply-list-level.png)
 
 The `ListLevelPattern` enum supports the following values:
 

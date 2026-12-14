@@ -46,6 +46,8 @@ private async void OnInsertImageClicked(object? sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
+![Insert Image](images\insert-image.gif)
+
 ## Set image size, alternative text, and text wrapping
 
 Use the `ImageInsertOptions` class to configure the image being inserted. It provides the following properties:
@@ -94,6 +96,8 @@ SfDocumentEditor documentEditor = new SfDocumentEditor
 
 {% endhighlight %}
 {% endtabs %}
+
+![Enable Image Resizer](images\enable-image-resizer.png)
 
 ## Check whether an image is selected
 
