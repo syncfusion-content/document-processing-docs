@@ -27,9 +27,9 @@ keywords: Word, SDK, Automation, API, convert
 
 {% doccard text="Text Conversion" link="/document-processing/word/conversions/text-conversions" icon="/document-processing/word/conversions/images/Text conversion.svg" %}
 
-{% doccard text="Word to ODT" link="/document-processing/word/conversions/word-to-odt-conversion" icon="/document-processing/word/conversions/images/Word to ODT.svg" %}
+{% doccard text="Word to ODT" link="/document-processing/word/conversions/odt-conversion" icon="/document-processing/word/conversions/images/Word to ODT.svg" %}
 
-{% doccard text="Word to EPUB" link="/document-processing/word/conversions/word-to-epub-conversion" icon="/document-processing/word/conversions/images/Word to EPUB.svg" %}
+{% doccard text="Word to EPUB" link="/document-processing/word/conversions/epub-conversion" icon="/document-processing/word/conversions/images/Word to EPUB.svg" %}
 
 {% doccard text="Word File Format Conversions" link="/document-processing/word/conversions/word-file-formats-conversions" icon="/document-processing/word/conversions/images/Conversions.svg" %}
 

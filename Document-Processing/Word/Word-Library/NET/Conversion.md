@@ -66,7 +66,7 @@ Essential<sup>&reg;</sup> DocIO supports converting Word documents to images usi
 
 ## HTML conversion
 
-Essential<sup>&reg;</sup> DocIO supports converting an HTML file into a Word document and vice versa. It supports only HTML files that validate against either the XHTML 1.0 Strict or XHTML 1.0 Transitional schema. 
+Essential<sup>&reg;</sup> DocIO supports converting an HTML and MHTML files into a Word document and vice versa. It supports only HTML files that validate against either the XHTML 1.0 Strict or XHTML 1.0 Transitional schema. 
 
 For further information, kindly refer [here](https://help.syncfusion.com/document-processing/word/conversions/html-conversions).
 
@@ -117,11 +117,11 @@ Essential<sup>&reg;</sup> DocIO supports converting Word documents to text files
 
 ## Word to ODT
 
-Essential<sup>&reg;</sup> DocIO supports converting Word documents to ODT. For further information, kindly refer [here](https://help.syncfusion.com/document-processing/word/conversions/word-to-odt-conversion).
+Essential<sup>&reg;</sup> DocIO supports converting Word documents to ODT and vice versa. For further information, kindly refer [here](https://help.syncfusion.com/document-processing/word/conversions/odt-conversion).
 
 ## Word to EPUB
 
-Essential<sup>&reg;</sup> DocIO supports converting Word documents to EPUB v2.0. This feature is supported only on Windows Forms, UWP, WPF, ASP.NET Web, and MVC platforms. For further information, kindly refer [here](https://help.syncfusion.com/document-processing/word/conversions/word-to-epub-conversion).
+Essential<sup>&reg;</sup> DocIO supports converting Word documents to EPUB v2.0 and vice versa. This feature is supported only on Windows Forms, UWP, WPF, ASP.NET Web, and MVC platforms. For further information, kindly refer [here](https://help.syncfusion.com/document-processing/word/conversions/epub-conversion).
 
 ## Microsoft Word File Format Conversions
 
