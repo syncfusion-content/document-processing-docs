@@ -62,36 +62,6 @@ The JavaScript Word Library is useful for:
 * Updating existing Word files programmatically.
 * Building reusable document-processing features in enterprise applications.
 
-## Document processing capabilities
-
-The library supports common Word document tasks such as:
-
-* Creating, opening, editing, and saving documents. See [Loading and saving](/document-processing/word/word-library/javascript/loading-and-saving-document).
-* Formatting text, [paragraphs](/document-processing/word/word-library/javascript/working-with-paragraph), and [lists](/document-processing/word/word-library/javascript/working-with-lists).
-* Setting page layout, [headers, footers, page numbers, and borders](/document-processing/word/word-library/javascript/working-with-sections).
-* Building [tables](/document-processing/word/word-library/javascript/working-with-tables) with merged cells, repeating header rows, styles, and nested tables.
-* Inserting and managing [images](/document-processing/word/word-library/javascript/working-with-images), [shapes](/document-processing/word/word-library/javascript/working-with-shapes), [charts](/document-processing/word/word-library/javascript/working-with-charts), and [OLE objects](/document-processing/word/word-library/javascript/working-with-ole-objects).
-* Adding [hyperlinks](/document-processing/word/word-library/javascript/working-with-hyperlinks), [bookmarks](/document-processing/word/word-library/javascript/working-with-bookmarks), [fields](/document-processing/word/word-library/javascript/working-with-fields), [footnotes and endnotes](/document-processing/word/word-library/javascript/working-with-footnotes-and-endnotes), and [watermarks](/document-processing/word/word-library/javascript/working-with-watermark).
-* Working with [form fields](/document-processing/word/word-library/javascript/working-with-form-fields) and [content controls](/document-processing/word/word-library/javascript/working-with-content-controls).
-* Adding [comments](/document-processing/word/word-library/javascript/working-with-comments) and managing [track changes](/document-processing/word/word-library/javascript/accepting-or-rejecting-track-changes).
-* Writing [mathematical equations](/document-processing/word/word-library/javascript/working-with-mathematical-equation) and [LaTeX](/document-processing/word/word-library/javascript/working-with-latex) content.
-* Filling documents with data through [mail merge](/document-processing/word/word-library/javascript/mail-merge/simple-mail-merge).
-* Securing documents with [encryption and editing restrictions](/document-processing/word/word-library/javascript/working-with-security).
-* [Converting](/document-processing/word/word-library/javascript/conversion) between Word formats, importing HTML, and [exporting to PDF](/document-processing/word/word-library/javascript/conversions/overview).
-
-See [Supported file formats](/document-processing/word/word-library/javascript/support-file-formats) for the full list of source and destination formats.
-
-## Compatibility
-
-The JavaScript Word Library is designed to work with Microsoft Word documents and preserves the document structure needed for reliable round-trip processing.
-
-Supported Word document scenarios include:
-
-* Creating new DOCX documents
-* Opening existing DOCX documents
-* Modifying and saving Word documents
-* Working with documents that contain mixed content and formatting
-
 ## Licensing
 
 A valid Syncfusion license is required to use the JavaScript Word Library in commercial applications. A free community license is available for individuals and small businesses; trial licenses are available for evaluation.
