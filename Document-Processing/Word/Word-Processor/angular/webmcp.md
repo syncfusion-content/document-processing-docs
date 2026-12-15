@@ -54,10 +54,6 @@ import {
 
 import { WebMcp, DocumentEditorWebMcp } from '@syncfusion/ej2-webmcp';
 WebMcp.Inject(DocumentEditorWebMcp);
-// Tools that change or export the document need user approval on browser WebMCP; without onApprove they are hidden.
-WebMcp.configure({
-  onApprove: (request) => window.confirm(`Allow the AI to run "${request.tool}"?`)
-});
 ```
 
 ### Step 3: Enable WebMCP
@@ -65,6 +61,12 @@ WebMcp.configure({
 To enable WebMCP functionality, register the Document Editor instance using the `WebMcp.register` method:
 
 ```ts
+// Tools that change or export the document need user approval on browser WebMCP; without onApprove they are hidden.
+WebMcp.configure({
+  onApprove: (request) => window.confirm(`Allow the AI to run "${request.tool}"?`)
+});
+...
+...
 @ViewChild('container')
   public container!: DocumentEditorContainerComponent;
 
