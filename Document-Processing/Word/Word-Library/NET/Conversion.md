@@ -117,11 +117,11 @@ Essential<sup>&reg;</sup> DocIO supports converting Word documents to text files
 
 ## Word to ODT
 
-Essential<sup>&reg;</sup> DocIO supports converting Word documents to ODT and vice versa. For further information, kindly refer [here](https://help.syncfusion.com/document-processing/word/conversions/odt-conversions).
+Essential<sup>&reg;</sup> DocIO supports converting Word documents to ODT and vice versa. For further information, kindly refer [here](/document-processing/word/conversions/odt-conversions).
 
 ## Word to EPUB
 
-Essential<sup>&reg;</sup> DocIO supports converting Word documents to EPUB v2.0 and vice versa. This feature is supported only on Windows Forms, UWP, WPF, ASP.NET Web, and MVC platforms. For further information, kindly refer [here](https://help.syncfusion.com/document-processing/word/conversions/epub-conversions).
+Essential<sup>&reg;</sup> DocIO supports converting Word documents to EPUB v2.0 and vice versa. This feature is supported only on Windows Forms, UWP, WPF, ASP.NET Web, and MVC platforms. For further information, kindly refer [here](/document-processing/word/conversions/epub-conversions).
 
 ## Microsoft Word File Format Conversions
 
