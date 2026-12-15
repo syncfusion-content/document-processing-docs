@@ -48,10 +48,6 @@ Import and inject the needed modules into your DOCX Editor and WebMCP:
 import { DocumentEditorContainerComponent, Ribbon } from '@syncfusion/ej2-react-documenteditor';
 import { WebMcp, DocumentEditorWebMcp } from '@syncfusion/ej2-webmcp';
 WebMcp.Inject(DocumentEditorWebMcp);
-// Tools that change or export the document need user approval on browser WebMCP; without onApprove they are hidden.
-WebMcp.configure({
-  onApprove: (request) => window.confirm(`Allow the AI to run "${request.tool}"?`)
-});
 ```
 
 ### Step 3: Enable WebMCP
@@ -59,6 +55,10 @@ WebMcp.configure({
 To enable WebMCP functionality, register the Document Editor instance using the `WebMcp.register` method.
 
 ```ts
+// Tools that change or export the document need user approval on browser WebMCP; without onApprove they are hidden.
+WebMcp.configure({
+  onApprove: (request) => window.confirm(`Allow the AI to run "${request.tool}"?`)
+});
 React.useEffect(() => {
     if(container){
         WebMcp.register(container.documentEditor, { name: 'container', allowRawDataRead: true, enabledTools: DocumentEditorWebMcp.catalog(container.documentEditor).map(t => t.name) });
