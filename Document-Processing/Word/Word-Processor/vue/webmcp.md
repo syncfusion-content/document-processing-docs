@@ -42,59 +42,33 @@ Before you can use WebMCP locally, enable the feature flag and install the brows
 
 ### Step 2: Import and Inject the Modules
 
-Import and inject the needed modules into your DOCX Editor:
+Import and inject the needed modules into your DOCX Editor and WebMCP:
 
 ```ts
-import { 
-    DocumentEditorContainerComponent as EjsDocumenteditorcontainer, 
-    Toolbar, 
-    Ribbon 
+import {
+  DocumentEditorContainerComponent as EjsDocumenteditorcontainer,
+  Toolbar,
+  Ribbon
 } from '@syncfusion/ej2-vue-documenteditor';
-...
-provide('DocumentEditorContainer', [Toolbar, Ribbon]);
+import { WebMcp, DocumentEditorWebMcp } from '@syncfusion/ej2-webmcp';
+WebMcp.Inject(DocumentEditorWebMcp);
 ```
 
 ### Step 3: Enable WebMCP
 
-Set the `enableWebMcp` property to `true` in your DocumentEditorContainer configuration:
+To enable WebMCP functionality, register the Document Editor instance using the `WebMcp.register` method:
 
 ```ts
-    <ejs-documenteditorcontainer
-      ref="container"
-      :serviceUrl="serviceUrl"
-      :height="height"
-      :width="width"
-      :enableToolbar="true"
-      toolbarMode="Ribbon"
-      :enableWebMcp="true">
-    </ejs-documenteditorcontainer>
+// Tools that change or export the document need user approval on browser WebMCP; without onApprove they are hidden.
+WebMcp.configure({
+  onApprove: (request) => window.confirm(`Allow the AI to run "${request.tool}"?`)
+});
+...
+...
+WebMcp.register(documentEditorContainer.documentEditor, { name: 'container', allowRawDataRead: true, enabledTools: DocumentEditorWebMcp.catalog(documentEditorContainer.documentEditor).map(t => t.name) });
 ```
 
-### Step 4: Register Tools
-
-Set the `webMcpSettings` property to register the available tools in the control level:
-
-```ts
-<template> 
-<div id="app"> 
-<ejs-documenteditorcontainer
-      ref="container"
-      :serviceUrl="serviceUrl"
-      :height="height"
-      :width="width"
-      :enableToolbar="true"
-      toolbarMode="Ribbon"
-      :enableWebMcp="true"
-      :webMcpSettings="webMcpSettings">
-    </ejs-documenteditorcontainer>
-</div>
-</template>
-<script setup>
-const webMcpSettings = { name: 'container' };
-</script>
-```
-
-### Step 5: Test Your Setup
+### Step 4: Test Your Setup
 
 **Test with Your Local Setup**
 - Run the application locally and open it in a Chromium-based browser.
@@ -127,10 +101,10 @@ WebMCP tools are organized by category. The tables below provide an overview of 
 
 | Tool Name | Type | Condition | Description |
 |-----------|------|-----------|-------------|
-| getDocumentBookmarks | Read | Always | Returns all bookmark names available in the current document. |
-| pageCount | Read | Always | Returns the total number of pages in the document. |
-| getSelectionText | Read | Always | Retrieves the plain text content of the current selection. |
-| getSelectionSfdt | Read | Always | Retrieves the selected content as formatted SFDT. |
+| getBookmarks | Read | Always | Returns all bookmark names available in the current document. |
+| getPageCount | Read | Always | Returns the total number of pages in the document. |
+| getSelectedText | Read | Always | Retrieves the plain text content of the current selection. |
+| getSelectedContent | Read | Always | Retrieves the selected content as formatted SFDT. |
 
 
 ### Search & Navigation Tools
@@ -201,9 +175,7 @@ Set up a DOCX Editor with WebMCP enabled and register tools on creation.
       :height="height"
       :width="width"
       :enableToolbar="true"
-      :enableWebMcp="true"
       toolbarMode="Ribbon"
-      :webMcpSettings="webMcpSettings"
       :created="created">
     </ejs-documenteditorcontainer>
   </div>
@@ -216,24 +188,30 @@ import {
   Toolbar,
   Ribbon
 } from '@syncfusion/ej2-vue-documenteditor';
-
+import { WebMcp, DocumentEditorWebMcp } from '@syncfusion/ej2-webmcp';
+WebMcp.Inject(DocumentEditorWebMcp);
+// Tools that change or export the document need user approval on browser WebMCP; without onApprove they are hidden.
+WebMcp.configure({
+  onApprove: (request) => window.confirm(`Allow the AI to run "${request.tool}"?`)
+});
 const container = ref(null);
-// Use the following service URL only for demo purposes
-const serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
 
-const height = '100%';
+const serviceUrl =
+  'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
+
+const height = '590px';
 const width = '100%';
-
-const webMcpSettings = {
-  name: 'container'
-};
 
 provide('DocumentEditorContainer', [Toolbar, Ribbon]);
 
 const created = () => {
   const documentEditorContainer = container.value.ej2Instances;
+
+  WebMcp.register(documentEditorContainer.documentEditor, { name: 'container', allowRawDataRead: true, enabledTools: DocumentEditorWebMcp.catalog(documentEditorContainer.documentEditor).map(t => t.name) });
+
   // Set document name
   documentEditorContainer.documentEditor.documentName = 'WebMCP Tool Demo';
+
   // Update document title
   document.title = 'WebMCP Tool Demo - DocumentEditorContainer';
 };
@@ -246,180 +224,6 @@ const created = () => {
 ```
 
 N> [View Sample in GitHub](https://github.com/SyncfusionExamples/Vue-DOCX-Editor-Examples/tree/master/webmcp/getting-started).
-
-### Selective Tool Registration
-
-Register only the essential tools required for the application to minimize system exposure and enhance security.
-
-```ts
-<template>
-  <div id="app">
-    <ejs-documenteditorcontainer
-      ref="container"
-      :serviceUrl="serviceUrl"
-      :height="height"
-      :width="width"
-      :enableToolbar="true"
-      :enableWebMcp="true"
-      toolbarMode="Ribbon"
-      :webMcpSettings="webMcpSettings">
-    </ejs-documenteditorcontainer>
-  </div>
-</template>
-
-<script setup>
-import { provide, ref } from 'vue';
-import {
-  DocumentEditorContainerComponent as EjsDocumenteditorcontainer,
-  Toolbar,
-  Ribbon
-} from '@syncfusion/ej2-vue-documenteditor';
-
-const container = ref(null);
-// Use the following service URL only for demo purposes
-const serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
-
-const height = '100%';
-const width = '100%';
-
-const webMcpSettings = {
-  name: 'container',
-  tools: ['getDocumentBookmarks', 'getSelectionText', 'find', 'findAll', 'goToPage'] // Register only the needed tools
-};
-
-provide('DocumentEditorContainer', [Toolbar, Ribbon]);
-</script>
-<style>
-@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/document-editor/index.css";
-@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/document-editor-container/index.css";
-</style>
-```
-N> [View Sample in GitHub](https://github.com/SyncfusionExamples/Vue-DOCX-Editor-Examples/tree/master/webmcp/selective-tools-registration).
-
-### Multi-Instance Setup
-
-Shows how to use different prefixes for multiple DOCX Editor instances on the same page.
-
-```ts
-<template>
-  <div id="app" style="display:flex; width:100%; gap:10px;">
-    <ejs-documenteditorcontainer
-      ref="container1"
-      :serviceUrl="serviceUrl"
-      height="590px"
-      width="50%"
-      :enableToolbar="true"
-      :enableWebMcp="true"
-      toolbarMode="Ribbon"
-      :webMcpSettings="webMcpSettings1">
-    </ejs-documenteditorcontainer>
-
-    <ejs-documenteditorcontainer
-      ref="container2"
-      :serviceUrl="serviceUrl"
-      height="590px"
-      width="50%"
-      :enableToolbar="true"
-      :enableWebMcp="true"
-      toolbarMode="Ribbon"
-      :webMcpSettings="webMcpSettings2">
-    </ejs-documenteditorcontainer>
-  </div>
-</template>
-
-<script setup>
-import { provide, ref } from 'vue';
-import {
-  DocumentEditorContainerComponent as EjsDocumenteditorcontainer,
-  Toolbar,
-  Ribbon
-} from '@syncfusion/ej2-vue-documenteditor';
-
-// Use the following service URL only for demo purposes
-const serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
-
-const webMcpSettings1 = {
-  name: 'documentEditor1'
-};
-
-const webMcpSettings2 = {
-  name: 'documentEditor2'
-};
-
-provide('DocumentEditorContainer', [Toolbar, Ribbon]);
-</script>
-<style>
-@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/document-editor/index.css";
-@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/document-editor-container/index.css";
-</style>
-```
-N> [View Sample in GitHub](https://github.com/SyncfusionExamples/Vue-DOCX-Editor-Examples/tree/master/webmcp/multi-instance).
-
-### Auditing and Restrictions
-
-Demonstrates the use of the beforeWebMcpToolExecute event to log tool activity and block restricted operations.
-
-```ts
-<template>
-  <div id="app">
-    <ejs-documenteditorcontainer
-      ref="container"
-      :serviceUrl="serviceUrl"
-      :height="height"
-      :width="width"
-      :enableToolbar="true"
-      :enableWebMcp="true"
-      toolbarMode="Ribbon"
-      :webMcpSettings="webMcpSettings"
-      :beforeWebMcpToolExecute="beforeWebMcpToolExecute">
-    </ejs-documenteditorcontainer>
-  </div>
-</template>
-
-<script setup>
-import { provide, ref } from 'vue';
-import {
-  DocumentEditorContainerComponent as EjsDocumenteditorcontainer,
-  Toolbar,
-  Ribbon
-} from '@syncfusion/ej2-vue-documenteditor';
-
-const container = ref(null);
-// Use the following service URL only for demo purposes
-const serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
-
-const height = '100%';
-const width = '100%';
-
-const webMcpSettings = {
-  name: 'container'
-};
-
-const beforeWebMcpToolExecute = (args) => {
-  const { toolName, toolArgs } = args;
-
-  // Audit all WebMCP tool invocations
-  console.log(`[WebMCP] Executing: ${toolName}`, toolArgs);
-
-  const commandName = toolName?.includes('_')
-    ? toolName.substring(toolName.indexOf('_') + 1)
-    : toolName;
-
-  // Restrict a specific tool
-  if (commandName === 'saveDocument') {
-    args.cancel = true;
-    args.cancellationResponse = 'The saveDocument operation has been restricted.';
-  }
-};
-
-provide('DocumentEditorContainer', [Toolbar, Ribbon]);
-</script>
-<style>
-@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/document-editor/index.css";
-@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/document-editor-container/index.css";
-</style>
-```
-N> [View Sample in GitHub](https://github.com/SyncfusionExamples/Vue-DOCX-Editor-Examples/tree/master/webmcp/auditing-and-restrictions).
 
 ## Troubleshooting FAQs
 
@@ -435,11 +239,10 @@ N> [View Sample in GitHub](https://github.com/SyncfusionExamples/Vue-DOCX-Editor
 
 ### Why aren't my registered tools displayed in the extension?
 
-1. Verify `enableWebMcp: true` in your DocumentEditorContainer config
-2. Confirm `webMcpSettings: {{name:'container'}}` is added to register the available tools
-3. Open DevTools (F12) → Console, check for errors
-4. Try refreshing the page and opening the extension again
-5. Verify the tool prefix is correct (check console logs)
+1. Verify that WebMCP is enabled in the `DocumentEditorContainer` configuration using `WebMcp.register(documentEditorContainer.documentEditor, { name: 'container', allowRawDataRead: true, enabledTools: DocumentEditorWebMcp.catalog(documentEditorContainer.documentEditor).map(t => t.name) });` to make the available tools accessible
+2. Open DevTools (F12) → Console, check for errors
+3. Try refreshing the page and opening the extension again
+4. Verify the tool prefix is correct (check console logs)
 
 
 ### Why don't registered tools execute?
@@ -457,7 +260,7 @@ N> [View Sample in GitHub](https://github.com/SyncfusionExamples/Vue-DOCX-Editor
 
 1. WebMCP requires HTTPS in production or localhost for development
 2. If using cross-origin tools, both sites must be HTTPS
-3. Test locally using `localhost:4200` or similar
+3. Test locally using `localhost:5173` or similar
 
 
 ## See Also
