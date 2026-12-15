@@ -40,10 +40,6 @@ FileStream fileStreamPath = new FileStream("Template.docx", FileMode.Open, FileA
 //Loads an existing Word document through constructor of WordDocument class
 using (WordDocument document = new WordDocument(fileStreamPath, FormatType.Docx))
 {
-    //Exports the fonts used in the document
-    document.SaveOptions.EPubExportFont = true;
-    //Exports header and footer
-    document.SaveOptions.HtmlExportHeadersFooters = true;
     //Saves the Word document as EPUB to MemoryStream
     MemoryStream stream = new MemoryStream();
     document.Save(stream, FormatType.EPub);
