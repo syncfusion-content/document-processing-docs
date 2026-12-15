@@ -241,7 +241,7 @@ N> [View Sample in GitHub](https://github.com/SyncfusionExamples/Angular-DOCX-Ed
 
 ### Why aren't my registered tools displayed in the extension?
 
-1. Verify that WebMCP is enabled in the `DocumentEditorContainer` configuration using `WebMcp.register(container.documentEditor, { name: 'container' });` to make the available tools accessible
+1. Verify that WebMCP is enabled in the `DocumentEditorContainer` configuration using `WebMcp.register(container.documentEditor, { name: 'container', allowRawDataRead: true, enabledTools: DocumentEditorWebMcp.catalog(container.documentEditor).map(t => t.name) });` to make the available tools accessible
 2. Open DevTools (F12) → Console, check for errors
 3. Try refreshing the page and opening the extension again
 4. Verify the tool prefix is correct (check console logs)
