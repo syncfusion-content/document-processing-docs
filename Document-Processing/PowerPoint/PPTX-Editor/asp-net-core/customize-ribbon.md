@@ -21,7 +21,7 @@ N> Inject the `Editor` module to enable the editing-related ribbon items.
 The following code shows how to enable the ribbon in the PPTX Editor.
 
 {% tabs %}
-{% highlight html tabtitle="index.html" %}
+{% highlight cshtml tabtitle="index.cshtml" %}
 
 <ejs-pptxeditor id="pptxeditor" enableToolbar="true"></ejs-pptxeditor>
 <script>
@@ -41,7 +41,7 @@ The PPTX Editor provides two ribbon layouts:
 The following code shows how to configure the Classic ribbon layout.
 
 {% tabs %}
-{% highlight html tabtitle="index.html" %}
+{% highlight cshtml tabtitle="index.cshtml" %}
 
 <ejs-pptxeditor id="pptxeditor" enableToolbar="true" ribbonLayout="Classic"></ejs-pptxeditor>
 <script>
@@ -106,7 +106,7 @@ pptxEditor.enableRibbonTab(ej.pptxeditor.RibbonTabId.SlideShow);
 `addRibbonTab` inserts a `RibbonTabInfo` tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab. Invoke the method from a button click handler or any custom action after the PPTX Editor instance is available.
 
 {% tabs %}
-{% highlight html tabtitle="index.html" %}
+{% highlight cshtml tabtitle="index.cshtml" %}
 
 <ejs-pptxeditor id="pptxeditor" enableToolbar="true"></ejs-pptxeditor>
 <script>
@@ -182,7 +182,7 @@ pptxEditor.enableRibbonGroup(ej.pptxeditor.RibbonGroupId.Clipboard);
 The PPTX Editor provides the `addRibbonGroup` API to add a custom ribbon group to a tab. Specify an existing group ID as the third argument to insert the group before it. If not provided, the group is appended to the end of the tab.
 
 {% tabs %}
-{% highlight html tabtitle="index.html" %}
+{% highlight cshtml tabtitle="index.cshtml" %}
 
 <ejs-pptxeditor id="pptxeditor" enableToolbar="true"></ejs-pptxeditor>
 <script>
@@ -261,7 +261,7 @@ Disabling a ribbon item does not change the matching editor property. `disableRi
 The PPTX Editor provides the `addRibbonItem` API, which allows you to add a custom ribbon item to a group using a `RibbonItemInfo` configuration. You can specify an existing item ID as the third argument to insert the new item before that item. If the third argument is not provided, the item is added to the end of the group. The new item is added to the group's first collection.
 
 {% tabs %}
-{% highlight html tabtitle="index.html" %}
+{% highlight cshtml tabtitle="index.cshtml" %}
 
 <ejs-pptxeditor id="pptxeditor" enableToolbar="true"></ejs-pptxeditor>
 <script>
@@ -296,7 +296,7 @@ Custom items added with this method are buttons. The built-in ribbon uses combo 
 The ribbon is rendered only when the `Toolbar` module is injected and `enableToolbar` is `true`. Set `enableToolbar` to `false` and call `dataBind()` to remove it. Set it back to `true` to show it again.
 
 {% tabs %}
-{% highlight html tabtitle="index.html" %}
+{% highlight cshtml tabtitle="index.cshtml" %}
 
 <button id="disable-ribbon">Disable ribbon</button>
 <button id="enable-ribbon">Enable ribbon</button>
