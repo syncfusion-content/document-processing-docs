@@ -29,7 +29,7 @@ N> Slides are rendered using HTML, CSS, and SVG. PowerPoint slide transitions an
 The following example injects the `SlideShow` module and starts the presentation from the first slide after the presentation is created.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 
 import * as React from 'react';
 import { useEffect } from 'react';
@@ -65,7 +65,7 @@ createRoot(document.getElementById('sample')).render(<App />);
 **From Current Slide** starts the presentation at the slide that is currently selected in the editor.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 
 import * as React from 'react';
 import { useEffect } from 'react';
@@ -112,7 +112,7 @@ Presenter View provides the following information and controls:
 * Jump-to-slide navigation
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 
 import * as React from 'react';
 import { useEffect } from 'react';
@@ -153,7 +153,7 @@ The **Present** dropdown in the Slide Show toolbar provides the same three optio
 The following example demonstrates how to disable the slide show. [enableSlideShow](https://ej2.syncfusion.com/react/documentation/api/pptxeditor/index-default#enableslideshow) controls whether Slide Show is available. The default value is `true`, so Slide Show works when the `SlideShow` module is injected. Set [enableSlideShow](https://ej2.syncfusion.com/react/documentation/api/pptxeditor/index-default#enableslideshow) to `false` to disable it. Slide Show actions then have no effect.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 
 import * as React from 'react';
 import { useEffect } from 'react';

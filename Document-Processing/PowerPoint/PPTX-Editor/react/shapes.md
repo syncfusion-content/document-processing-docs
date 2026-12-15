@@ -12,6 +12,8 @@ domainurl: ##DomainURL##
 
 The React PPTX Editor allows users to add and edit shapes within presentation slides. Shapes can be used to highlight information, create diagrams, organize content, and improve slide design. The editor currently supports inserting text boxes, repositioning shapes on a slide, and resizing them to fit presentation requirements. This page explains how to insert a text box and manage its position and size using the editor interface.
 
+N> Inject the `Editor` module to insert a text box or shape and to position and resize it.
+
 ## Supported Shapes
 
 The PPTX Editor supports Lines, Rectangles, Basic Shapes, Block Arrows, Equation Shapes, Flowchart Shapes, and Stars and Banners. Users can insert these shapes, reposition them on slides, resize them, and customize their content and appearance within the editor.
@@ -23,7 +25,7 @@ The PPTX Editor supports Lines, Rectangles, Basic Shapes, Block Arrows, Equation
 Insert a shape from the **Insert** tab or from code. Use the `insertShape` method with a preset id, such as `rect` for a rectangle. The editor then waits for the next press on the slide: a drag draws the shape at that size, and a click places a shape with a default size.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 import * as React from 'react';
 import { PptxEditorComponent, Editor } from '@syncfusion/ej2-react-pptxeditor';
 
@@ -58,7 +60,7 @@ A text box holds text on a slide. The editor places it on the current slide and 
 Text boxes are added from the **Insert** tab. You can also start text box placement from code with the `insertTextBox` method, as shown below.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 import * as React from 'react';
 import { PptxEditorComponent, Editor } from '@syncfusion/ej2-react-pptxeditor';
 

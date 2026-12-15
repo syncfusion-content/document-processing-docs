@@ -81,7 +81,7 @@ Replace `YOUR_LICENSE_KEY` with the key from your Syncfusion account. If the lic
 
 ## Create a PowerPoint Presentation Document
 
-Replace the contents of `App.jsx` with the following code. The file imports the Presentation classes as named exports from `@syncfusion/ej2-pptx` and creates a PowerPoint presentation.
+Replace the contents of `App.jsx` with the following code. The file imports the Presentation classes as named exports from `@syncfusion/ej2-pptx` and creates a PowerPoint presentation. 
 
 {% tabs %}
 {% highlight js tabtitle="app.jsx" %}

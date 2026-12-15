@@ -21,7 +21,7 @@ N> The PPTX Editor prints slide content only. Speaker notes are not included in 
 The following example injects the `Print` module, loads a presentation from `documentPath`, and prints it.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
@@ -58,7 +58,7 @@ You can also print from the File menu. When the `Print` module is injected and `
 Set `enablePrint` to `false` to hide the print workflow. The File menu **Print** item is disabled, and calling `print()` does nothing.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
@@ -95,7 +95,7 @@ export default App;
 You can print the presentation by passing a window instance. This is useful in hosts such as Electron, where a window instance is already available. Refer to the following example.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';

@@ -14,6 +14,8 @@ The ASP.NET MVC PPTX Editor allows users to insert and edit tables in presentati
 
 This section explains how to insert tables through the editor ribbon, and how to add and edit text within table cells.
 
+N> Inject the `Editor` module to insert a table and edit table contents.
+
 ## Insert Table Using the UI
 
 1. Open the **Insert** tab on the ribbon.
