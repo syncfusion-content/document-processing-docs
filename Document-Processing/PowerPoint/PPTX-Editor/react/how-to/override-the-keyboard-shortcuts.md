@@ -16,7 +16,7 @@ documentation: ug
 The following code shows how to prevent the `Ctrl + C` keyboard shortcut for copying selected content in the PPTX Editor.
 
 {% tabs %}
-{% highlight js tabtitle="App.jsx" %}
+{% highlight js tabtitle="index.jsx" %}
 import * as ReactDOM from 'react-dom';
 import * as React from 'react';
 import { PptxEditorComponent, Inject, Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow } from '@syncfusion/ej2-react-pptxeditor';
@@ -42,7 +42,7 @@ function App() {
 export default App;
 ReactDOM.render(<App />, document.getElementById('root'));
 {% endhighlight %}
-{% highlight ts tabtitle="App.tsx" %}
+{% highlight ts tabtitle="index.tsx" %}
 import * as ReactDOM from 'react-dom';
 import * as React from 'react';
 import { PptxEditorComponent, Inject, Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, type PptxEditorKeyDownEventArgs } from '@syncfusion/ej2-react-pptxeditor';
@@ -98,7 +98,7 @@ You can override or define a new keyboard shortcut behavior instead of preventin
 For example, the `F5` keyboard shortcut starts the slide show from the beginning by default, and there is no behavior for `Ctrl + Enter`. The following code demonstrates how to override the `F5` shortcut to start the slide show from the current slide and define `Ctrl + Enter` to start the slide show from the beginning.
 
 {% tabs %}
-{% highlight js tabtitle="App.jsx" %}
+{% highlight js tabtitle="index.jsx" %}
 import * as ReactDOM from 'react-dom';
 import * as React from 'react';
 import { PptxEditorComponent, Inject, Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow } from '@syncfusion/ej2-react-pptxeditor';
@@ -131,7 +131,7 @@ function App() {
 export default App;
 ReactDOM.render(<App />, document.getElementById('root'));
 {% endhighlight %}
-{% highlight ts tabtitle="App.tsx" %}
+{% highlight ts tabtitle="index.tsx" %}
 import * as ReactDOM from 'react-dom';
 import * as React from 'react';
 import { PptxEditorComponent, Inject, Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, type PptxEditorKeyDownEventArgs } from '@syncfusion/ej2-react-pptxeditor';
