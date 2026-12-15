@@ -47,7 +47,9 @@ container.documentEditor.editor.paste();
 
 The DOCX Editor provides a Paste option in the context menu. Right-click in the DOCX Editor and select **Paste** to insert content from the clipboard at the cursor.
 
-N> Firefox and Safari do not support pasting from the context menu. If Paste does not insert content in these browsers, use the keyboard shortcuts instead:
+N> Firefox and Safari do not support pasting from the context menu.
+
+If the Paste option does not insert content in the browsers due to above limtiations, use the following keyboard shortcuts instead:
 
 * Cut: Ctrl + X
 * Copy: Ctrl + C
