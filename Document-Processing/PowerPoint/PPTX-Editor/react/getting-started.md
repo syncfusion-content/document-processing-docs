@@ -98,7 +98,7 @@ import {
 function App() {
   return (
     <div className='control-section'>
-      <PptxEditorComponent id='container' documentPath='https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'>
+      <PptxEditorComponent id='container' documentPath='https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'>
         <Inject services={[Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, Editor]} />
       </PptxEditorComponent>
     </div>

@@ -38,18 +38,12 @@ The following code shows how to configure the Classic ribbon layout.
 
 ```
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).RibbonLayout("Classic").Render()
-<script>
-    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
-</script>
 ```
 
 The following code shows how to configure the Simplified ribbon layout.
 
 ```
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).RibbonLayout("Simplified").Render()
-<script>
-    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
-</script>
 ```
 
 ## Tab customization
@@ -101,8 +95,6 @@ pptxEditor.enableRibbonTab(ej.pptxeditor.RibbonTabId.SlideShow);
 ```
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).Render()
 <script>
-    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
-
     setTimeout(function () {
         var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
         var ribbonTab = {
@@ -173,8 +165,6 @@ The PPTX Editor provides the `addRibbonGroup` API to add a custom ribbon group t
 ```
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).Render()
 <script>
-    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
-
     setTimeout(function () {
         var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
         var ribbonGroup = {
@@ -248,8 +238,6 @@ The PPTX Editor provides the `addRibbonItem` API, which allows you to add a cust
 ```
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).Render()
 <script>
-    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
-
     setTimeout(function () {
         var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
         var ribbonItem = {

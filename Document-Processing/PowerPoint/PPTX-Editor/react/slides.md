@@ -67,7 +67,7 @@ function App() {
     <div className='control-section'>
       <button id='newSlide' onClick={addDefaultSlide}>New Slide</button>
       <button id='addTitleAndContentSlide' onClick={addTitleAndContentSlide}>Add Title and Content Slide</button>
-      <PptxEditorComponent ref={pptxEditorRef} id='container' documentPath='https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx' />
+      <PptxEditorComponent ref={pptxEditorRef} id='container' documentPath='https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx' />
     </div>
   );
 }
@@ -116,7 +116,7 @@ function App() {
       </button>
       <PptxEditorComponent
         id='container'
-        documentPath='https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+        documentPath='https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
         enableSlideDragAndDrop={enableSlideDragAndDrop}
       />
     </div>

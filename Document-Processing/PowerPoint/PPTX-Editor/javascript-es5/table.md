@@ -44,7 +44,7 @@ Insert a table from the **Insert** tab or from code. Use the `insertTable` metho
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
 
 var pptxeditor = new ej.pptxeditor.PptxEditor({
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
 

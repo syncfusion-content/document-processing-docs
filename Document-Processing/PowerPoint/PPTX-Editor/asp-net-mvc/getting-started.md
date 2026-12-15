@@ -82,7 +82,7 @@ Add the PPTX Editor control to the `~/Views/Home/Index.cshtml` page.
 
 {% tabs %}
 {% highlight razor tabtitle="Index.cshtml" %}
-@Html.EJS().PptxEditor("pptxeditor").DocumentPath("https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx").Render()
+@Html.EJS().PptxEditor("pptxeditor").DocumentPath("https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx").Render()
 {% endhighlight %}
 {% endtabs %}
 

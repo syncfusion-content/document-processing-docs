@@ -149,7 +149,7 @@ Add the ASP.NET Core PptxEditor control in the **~/Pages/Index.cshtml** file.
 @model IndexModel
 
 <ejs-pptxeditor id="pptxeditor"
-                documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+                documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
 </ejs-pptxeditor>
 
 @section Scripts {

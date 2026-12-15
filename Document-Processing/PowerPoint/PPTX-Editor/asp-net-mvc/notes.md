@@ -32,7 +32,7 @@ The following example demonstrates how to show and hide the Notes pane:
 <button id="showNotes" onclick="showNotes()">Show Notes</button>
 <button id="hideNotes" onclick="hideNotes()">Hide Notes</button>
 
-@Html.EJS().PptxEditor("pptxeditor").DocumentPath("https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx").Render()
+@Html.EJS().PptxEditor("pptxeditor").DocumentPath("https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx").Render()
 
 <script>
     function showNotes() {

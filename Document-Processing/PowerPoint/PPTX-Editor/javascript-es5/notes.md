@@ -39,7 +39,7 @@ ej.pptxeditor.PptxEditor.Inject(
 );
 
 var editor = new ej.pptxeditor.PptxEditor({
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
 });
 editor.appendTo('#pptxEditor');
 
