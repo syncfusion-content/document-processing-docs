@@ -54,6 +54,10 @@ import {
 
 import { WebMcp, DocumentEditorWebMcp } from '@syncfusion/ej2-webmcp';
 WebMcp.Inject(DocumentEditorWebMcp);
+// Tools that change or export the document need user approval on browser WebMCP; without onApprove they are hidden.
+WebMcp.configure({
+  onApprove: (request) => window.confirm(`Allow the AI to run "${request.tool}"?`)
+});
 ```
 
 ### Step 3: Enable WebMCP
@@ -67,7 +71,7 @@ To enable WebMCP functionality, register the Document Editor instance using the 
   public ngAfterViewInit(): void {
     setTimeout(() => {
         if (this.container?.documentEditor) {
-            WebMcp.register(this.container.documentEditor, { name: 'container' });
+            WebMcp.register(this.container.documentEditor, { name: 'container', allowRawDataRead: true, enabledTools: DocumentEditorWebMcp.catalog(this.container.documentEditor).map(t => t.name) });
         }
     });
   }
@@ -105,34 +109,63 @@ WebMCP tools are organized by category. The tables below provide an overview of 
 
 | Tool Name | Type | Condition | Description |
 |-----------|------|-----------|-------------|
-| getBookmarks | Read | Always | Returns the names of all bookmarks in the DocumentEditor document. |
-| getPageCount | Read | Always | Returns the number of pages in the DocumentEditor document. |
+| getBookmarks | Read | Always | Returns all bookmark names available in the current document. |
+| getPageCount | Read | Always | Returns the total number of pages in the document. |
+| getSelectedText | Read | Always | Retrieves the plain text content of the current selection. |
+| getSelectedContent | Read | Always | Retrieves the selected content as formatted SFDT. |
+
 
 ### Search & Navigation Tools
 
 | Tool Name | Type | Condition | Description |
 |-----------|------|-----------|-------------|
-| find | Read | Always | Selects the next occurrence of a text in the DocumentEditor, from the current selection. |
-| findAll | Read | Always | Finds and highlights every occurrence of a text in the DocumentEditor; returns the match count and the start and end positions of each match, without document text. |
-| selectBookmark | Write | Always | Selects the content of a named bookmark in the DocumentEditor. |
-| goToPage | Write | Always | Moves the DocumentEditor cursor to the start of a 1-based page number. |
-| select | Write | Always | Selects the DocumentEditor content between two hierarchical positions such as "0;0;1" (section;block;offset). |
-| selectAll | Write | Always | Selects all content of the DocumentEditor document. |
-| selectCurrentWord | Write | Always | Selects the word at the cursor in the DocumentEditor. |
-| selectParagraph | Write | Always | Selects the paragraph at the cursor in the DocumentEditor. |
+| find | Read | Always | Finds the next occurrence of specified text in the document. |
+| findAll | Read | Always | Finds all occurrences of specified text throughout the document. |
+| selectBookmark | Write | Always | Navigates to and selects an existing bookmark. |
+| goToPage | Write | Always | Navigates to a specified page in the document. |
+| select | Write | Always | Selects content between specified document positions or coordinates. |
+| selectAll | Write | Always | Selects all content in the document. |
+| selectCurrentWord | Write | Always | Selects the word at the current cursor position. |
+| selectParagraph | Write | Always | Selects the current paragraph. |
+
 
 ### Content Editing Tools
 
 | Tool Name | Type | Condition | Description |
 |-----------|------|-----------|-------------|
-| insertText | Write | Always | Inserts plain text at the DocumentEditor cursor, replacing the selection. |
+| insertText | Write | Always | Inserts plain text at the current cursor or selection position. |
+| paste | Write | Always | Pastes formatted SFDT content while preserving document structure and formatting. |
+| replaceAll | Write | Always | Replaces all occurrences of specified text with new content. |
+| insertBookmark | Write | Always | Creates a bookmark at the current cursor position for navigation. |
+| insertField | Write | Always | Inserts dynamic fields such as merge fields, or page numbers. |
+| insertImage | Write | Always | Inserts an image with optional sizing and alternate text. |
+| insertHyperlink | Write | Always | Inserts a hyperlink with optional display text and screen tip. |
+
 
 ### Formatting Tools
 
 | Tool Name | Type | Condition | Description |
 |-----------|------|-----------|-------------|
-| formatCharacter | Write | Always | Applies character formatting (bold, italic, underline, font, colors, caps) to the selection in the DocumentEditor. |
-| formatParagraph | Write | Always | Applies paragraph formatting (alignment, indents, spacing) to the selected paragraphs in the DocumentEditor. |
+| formatCharacter | Write | Always | Applies character formatting such as font, size, color, bold, italic, and highlighting. |
+| formatParagraph | Write | Always | Applies paragraph formatting such as alignment, indentation, and spacing. |
+
+
+### Protection & Permissions Tools
+
+| Tool Name | Type | Condition | Description |
+|-----------|------|-----------|-------------|
+| enforceProtection | Write | Always | Protects the document and restricts editing with a password. |
+| stopProtection | Write | Always | Removes document protection and restores editing access. |
+| insertEditingRegion | Write | Always | Creates an editable region for specific users in a protected document. |
+
+
+### Document Management Tools
+
+| Tool Name | Type | Condition | Description |
+|-----------|------|-----------|-------------|
+| saveDocument | Write | Always | Saves or exports the current document in DOCX, DOTX, TXT, or SFDT format. |
+| configureDocumentEditorSettings | Write | Always | Configures editor appearance and behavior settings such as ruler, bookmarks, navigation pane, and fonts. |
+| print | Write | Always | Opens the print dialog for the current document. |
 
 ## Code Examples
 
@@ -152,6 +185,10 @@ import {
 
 import { WebMcp, DocumentEditorWebMcp } from '@syncfusion/ej2-webmcp';
 WebMcp.Inject(DocumentEditorWebMcp);
+// Tools that change or export the document need user approval on browser WebMCP; without onApprove they are hidden.
+WebMcp.configure({
+  onApprove: (request) => window.confirm(`Allow the AI to run "${request.tool}"?`)
+});
 
 @Component({
     selector: 'app-root',
@@ -171,7 +208,7 @@ WebMcp.Inject(DocumentEditorWebMcp);
     providers: [ToolbarService, RibbonService]
 })
 
-export class App implements AfterViewInit {
+export class AppComponent implements AfterViewInit {
 
   @ViewChild('container')
   public container!: DocumentEditorContainerComponent;
@@ -180,7 +217,7 @@ export class App implements AfterViewInit {
     setTimeout(() => {
         if (this.container?.documentEditor) {
             this.container.documentEditor.documentName = 'WebMCP Tool Demo';
-            WebMcp.register(this.container.documentEditor, { name: 'container' });
+            WebMcp.register(this.container.documentEditor, { name: 'container', allowRawDataRead: true, enabledTools: DocumentEditorWebMcp.catalog(this.container.documentEditor).map(t => t.name) });
         }
         document.title = 'WebMCP Tool Demo - DocumentEditorContainer';
     });
