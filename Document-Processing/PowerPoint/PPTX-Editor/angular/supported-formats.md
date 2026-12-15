@@ -3,7 +3,7 @@ layout: post
 title: Supported File Formats in Angular PPTX Editor | Syncfusion
 description: Learn about the supported file formats in the Angular PPTX Editor, including the file types available for opening, editing, and saving presentations.
 platform: document-processing
-control: Supported File Formats
+control: Supported File Formats 
 documentation: ug
 domainurl: ##DomainURL##
 ---
