@@ -21,6 +21,17 @@ N> Inject the `Editor` module to insert a table and edit table contents.
 Insert a table from the **Insert** tab or from code. Use the `insertTable` method with the number of rows and columns. The editor places the table on the current slide.
 
 {% tabs %}
+{% highlight js tabtitle="index.js" %}
+ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.Editor);
+
+var pptxeditor = new ej.pptxeditor.PptxEditor({
+});
+pptxeditor.appendTo('#pptx-editor');
+
+document.getElementById('insertTable').addEventListener('click', function () {
+    pptxeditor.insertTable(3, 4);
+});
+{% endhighlight %}
 {% highlight html tabtitle="index.html" %}
 <!DOCTYPE html>
 <html lang="en">
@@ -31,7 +42,7 @@ Insert a table from the **Insert** tab or from code. Use the `insertTable` metho
     <meta name="description" content="Tables in JavaScript PPTX Editor">
     <meta name="author" content="Syncfusion">
     <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
-    <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
+    <script src="./ej2.min.js"></script>
 </head>
 <body>
     <button id="insertTable">Insert Table</button>
@@ -39,18 +50,6 @@ Insert a table from the **Insert** tab or from code. Use the `insertTable` metho
     <script src="index.js" type="text/javascript"></script>
 </body>
 </html>
-{% endhighlight %}
-{% highlight js tabtitle="index.js" %}
-ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
-
-var pptxeditor = new ej.pptxeditor.PptxEditor({
-    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
-});
-pptxeditor.appendTo('#pptx-editor');
-
-document.getElementById('insertTable').addEventListener('click', function () {
-    pptxeditor.insertTable(3, 4);
-});
 {% endhighlight %}
 {% endtabs %}
 

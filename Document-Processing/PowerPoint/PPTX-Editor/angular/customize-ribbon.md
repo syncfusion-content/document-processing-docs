@@ -26,15 +26,11 @@ To enable the ribbon, provide `ToolbarService` and add the dependent component s
 
 The following code shows how to enable the ribbon in the PPTX Editor.
 
-```
-/**
- * Add the following code in the app.html file.
- */
+{% tabs %}
+{% highlight html tabtitle="app.html" %}
 <ejs-pptxeditor #pptxeditor id="pptx-editor" [enableToolbar]="true"></ejs-pptxeditor>
-
-/**
- * Add the following code in the app.ts file.
- */
+{% endhighlight %}
+{% highlight ts tabtitle="app.ts" %}
 import { Component, ViewEncapsulation } from '@angular/core';
 import { PptxEditorModule, ToolbarService } from '@syncfusion/ej2-angular-pptxeditor';
 
@@ -48,7 +44,8 @@ import { PptxEditorModule, ToolbarService } from '@syncfusion/ej2-angular-pptxed
 })
 export class AppComponent {
 }
-```
+{% endhighlight %}
+{% endtabs %}
 
 ## Ribbon layouts
 
@@ -59,15 +56,11 @@ The PPTX Editor provides two ribbon layouts:
 
 The following code shows how to configure the Classic ribbon layout.
 
-```
-/**
- * Add the following code in the app.html file.
- */
+{% tabs %}
+{% highlight html tabtitle="app.html" %}
 <ejs-pptxeditor #pptxeditor id="pptx-editor" [enableToolbar]="true" ribbonLayout="Classic"></ejs-pptxeditor>
-
-/**
- * Add the following code in the app.ts file.
- */
+{% endhighlight %}
+{% highlight ts tabtitle="app.ts" %}
 import { Component, ViewEncapsulation } from '@angular/core';
 import { PptxEditorModule, ToolbarService } from '@syncfusion/ej2-angular-pptxeditor';
 
@@ -81,7 +74,8 @@ import { PptxEditorModule, ToolbarService } from '@syncfusion/ej2-angular-pptxed
 })
 export class AppComponent {
 }
-```
+{% endhighlight %}
+{% endtabs %}
 
 You can also switch the layout after the component is created:
 
@@ -136,15 +130,11 @@ this.pptxEditor.enableRibbonTab(RibbonTabId.SlideShow);
 
 `addRibbonTab` inserts a `RibbonTabInfo` tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab. Invoke the method from a button click handler or any custom action after the PPTX Editor instance is available.
 
-```
-/**
- * Add the following code in the app.html file.
- */
+{% tabs %}
+{% highlight html tabtitle="app.html" %}
 <ejs-pptxeditor #pptxeditor id="pptx-editor" [enableToolbar]="true"></ejs-pptxeditor>
-
-/**
- * Add the following code in the app.ts file.
- */
+{% endhighlight %}
+{% highlight ts tabtitle="app.ts" %}
 import { AfterViewInit, Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import { PptxEditorComponent, PptxEditorModule, RibbonTabId, RibbonTabInfo, ToolbarService } from '@syncfusion/ej2-angular-pptxeditor';
 
@@ -190,7 +180,8 @@ export class AppComponent implements AfterViewInit {
         }, 100);
     }
 }
-```
+{% endhighlight %}
+{% endtabs %}
 
 Set `visible` to `false` on the tab to add it hidden. Call `showRibbonTab` with the same `id` to show it later.
 
@@ -228,15 +219,11 @@ this.pptxEditor.enableRibbonGroup(RibbonGroupId.Clipboard);
 
 The PPTX Editor provides the `addRibbonGroup` API to add a custom ribbon group to a tab. Specify an existing group ID as the third argument to insert the group before it. If not provided, the group is appended to the end of the tab.
 
-```
-/**
- * Add the following code in the app.html file.
- */
+{% tabs %}
+{% highlight html tabtitle="app.html" %}
 <ejs-pptxeditor #pptxeditor id="pptx-editor" [enableToolbar]="true"></ejs-pptxeditor>
-
-/**
- * Add the following code in the app.ts file.
- */
+{% endhighlight %}
+{% highlight ts tabtitle="app.ts" %}
 import { AfterViewInit, Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import { PptxEditorComponent, PptxEditorModule, RibbonGroupId, RibbonGroupInfo, RibbonTabId, ToolbarService } from '@syncfusion/ej2-angular-pptxeditor';
 
@@ -276,7 +263,8 @@ export class AppComponent implements AfterViewInit {
         }, 100);
     }
 }
-```
+{% endhighlight %}
+{% endtabs %}
 
 ## Item customization
 
@@ -322,15 +310,11 @@ Disabling a ribbon item does not change the matching editor property. `disableRi
 
 The PPTX Editor provides the `addRibbonItem` API, which allows you to add a custom ribbon item to a group using a `RibbonItemInfo` configuration. You can specify an existing item ID as the third argument to insert the new item before that item. If the third argument is not provided, the item is added to the end of the group. The new item is added to the group's first collection.
 
-```
-/**
- * Add the following code in the app.html file.
- */
+{% tabs %}
+{% highlight html tabtitle="app.html" %}
 <ejs-pptxeditor #pptxeditor id="pptx-editor" [enableToolbar]="true"></ejs-pptxeditor>
-
-/**
- * Add the following code in the app.ts file.
- */
+{% endhighlight %}
+{% highlight ts tabtitle="app.ts" %}
 import { AfterViewInit, Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import { PptxEditorComponent, PptxEditorModule, RibbonGroupId, RibbonItemId, RibbonItemInfo, ToolbarService } from '@syncfusion/ej2-angular-pptxeditor';
 
@@ -365,7 +349,8 @@ export class AppComponent implements AfterViewInit {
         }, 100);
     }
 }
-```
+{% endhighlight %}
+{% endtabs %}
 
 Custom items added with this method are buttons. The built-in ribbon uses combo boxes and drop-downs for font and zoom, but those item types are not part of `RibbonItemInfo`.
 
@@ -373,17 +358,13 @@ Custom items added with this method are buttons. The built-in ribbon uses combo 
 
 The ribbon is rendered only when `ToolbarService` is provided and `enableToolbar` is `true`. Set `enableToolbar` to `false` and call `dataBind()` to remove it. Set it back to `true` to show it again.
 
-```
-/**
- * Add the following code in the app.html file.
- */
+{% tabs %}
+{% highlight html tabtitle="app.html" %}
 <button (click)="disableRibbon()">Disable ribbon</button>
 <button (click)="enableRibbon()">Enable ribbon</button>
 <ejs-pptxeditor #pptxeditor id="pptx-editor" [enableToolbar]="true"></ejs-pptxeditor>
-
-/**
- * Add the following code in the app.ts file.
- */
+{% endhighlight %}
+{% highlight ts tabtitle="app.ts" %}
 import { Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import { PptxEditorComponent, PptxEditorModule, ToolbarService } from '@syncfusion/ej2-angular-pptxeditor';
 
@@ -409,6 +390,7 @@ export class AppComponent {
         this.pptxEditor.dataBind();
     }
 }
-```
+{% endhighlight %}
+{% endtabs %}
 
 While `enableToolbar` is `false`, the ribbon customization methods do nothing. Call them again after the ribbon is enabled.

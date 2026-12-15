@@ -23,9 +23,9 @@ Insert a table from the **Insert** tab or from code. Use the `insertTable` metho
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
 import { useRef } from 'react';
-import { PptxEditorComponent, Toolbar } from '@syncfusion/ej2-react-pptxeditor';
+import { PptxEditorComponent, Toolbar, Editor } from '@syncfusion/ej2-react-pptxeditor';
 
-PptxEditorComponent.Inject(Toolbar);
+PptxEditorComponent.Inject(Toolbar, Editor);
 
 function App() {
   const pptxEditorRef = useRef<PptxEditorComponent>(null);

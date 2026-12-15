@@ -63,11 +63,10 @@ The following example adds buttons that turn slide reordering on and off.
                 documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
 </ejs-pptxeditor>
 
-Scripts {
-
     <script>
         ej.pptxeditor.PptxEditor.Inject(
-            ej.pptxeditor.ThumbnailView
+            ej.pptxeditor.ThumbnailView,
+            ej.pptxeditor.Editor
         );
 
         function getPptxEditor() {
@@ -82,8 +81,6 @@ Scripts {
             getPptxEditor().enableSlideDragAndDrop = false;
         }
     </script>
-
-}
 
 {% endhighlight %}
 {% highlight c# tabtitle="HomeController.cs" %}

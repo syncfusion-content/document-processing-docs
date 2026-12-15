@@ -21,6 +21,20 @@ N> Inject the `Editor` module to insert a table and edit table contents.
 Insert a table from the **Insert** tab or from code. Use the `insertTable` method with the number of rows and columns. The editor places the table on the current slide.
 
 {% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+import { PptxEditor, Editor } from '@syncfusion/ej2-pptxeditor';
+
+PptxEditor.Inject(Editor);
+
+let pptxEditor: PptxEditor = new PptxEditor({
+    enableEditor: true
+});
+pptxEditor.appendTo('#pptxEditor');
+
+document.getElementById('insertTable')!.addEventListener('click', (): void => {
+    pptxEditor.insertTable(3, 4);
+});
+{% endhighlight %}
 {% highlight html tabtitle="index.html" %}
 <!DOCTYPE html>
 <html lang="en">
@@ -37,25 +51,9 @@ Insert a table from the **Insert** tab or from code. Use the `insertTable` metho
 <body>
     <button id="insertTable">Insert Table</button>
     <div id="pptxEditor"></div>
-    <script type="module" src="index.ts"></script>
 </body>
 
 </html>
-{% endhighlight %}
-{% highlight ts tabtitle="index.ts" %}
-import { PptxEditor, Editor } from '@syncfusion/ej2-pptxeditor';
-
-PptxEditor.Inject(Editor);
-
-let pptxEditor: PptxEditor = new PptxEditor({
-    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
-    enableEditor: true
-});
-pptxEditor.appendTo('#pptxEditor');
-
-document.getElementById('insertTable')!.addEventListener('click', (): void => {
-    pptxEditor.insertTable(3, 4);
-});
 {% endhighlight %}
 {% highlight css tabtitle="CSS" %}
 @import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
