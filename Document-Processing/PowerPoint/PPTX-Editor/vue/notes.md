@@ -33,7 +33,7 @@ The following example demonstrates how to show and hide the Notes pane:
   <div class="control-section">
     <button id="showNotes" @click="showNotes">Show Notes</button>
     <button id="hideNotes" @click="hideNotes">Hide Notes</button>
-    <ejs-pptxeditor ref="editor" id="container" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+    <ejs-pptxeditor ref="editor" id="container" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
     </ejs-pptxeditor>
   </div>
 </template>
@@ -70,7 +70,7 @@ const hideNotes = () => {
   <div class="control-section">
     <button id="showNotes" @click="showNotes">Show Notes</button>
     <button id="hideNotes" @click="hideNotes">Hide Notes</button>
-    <ejs-pptxeditor ref="editor" id="container" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+    <ejs-pptxeditor ref="editor" id="container" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
     </ejs-pptxeditor>
   </div>
 </template>

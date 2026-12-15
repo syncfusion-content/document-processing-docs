@@ -20,7 +20,7 @@ The following code shows how to prevent the `Ctrl + C` keyboard shortcut for cop
 <template>
     <div>
         <ejs-pptxeditor ref="pptxEditor" style="width: 100%; display: block;"
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"
+            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
             v-bind:keyDown='onKeyDown'></ejs-pptxeditor>
     </div>
 </template>
@@ -52,7 +52,7 @@ const onKeyDown = function (args) {
 <template>
     <div>
         <ejs-pptxeditor ref="pptxEditor" style="width: 100%; display: block;"
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"
+            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
             v-bind:keyDown='onKeyDown'></ejs-pptxeditor>
     </div>
 </template>
@@ -99,7 +99,7 @@ For example, the `F5` keyboard shortcut starts the slide show from the beginning
 <template>
     <div>
         <ejs-pptxeditor ref="pptxEditor" style="width: 100%; display: block;"
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"
+            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
             :enableSlideShow='true' v-bind:keyDown='onKeyDown'></ejs-pptxeditor>
     </div>
 </template>
@@ -137,7 +137,7 @@ const onKeyDown = function (args) {
 <template>
     <div>
         <ejs-pptxeditor ref="pptxEditor" style="width: 100%; display: block;"
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"
+            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
             :enableSlideShow='true' v-bind:keyDown='onKeyDown'></ejs-pptxeditor>
     </div>
 </template>

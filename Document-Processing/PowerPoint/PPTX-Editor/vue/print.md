@@ -43,7 +43,7 @@ import { PptxEditorComponent as EjsPptxeditor, Print } from '@syncfusion/ej2-vue
 
 const pptxeditor = ref(null);
 
-const documentPath ='https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx';
+const documentPath ='https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx';
 
 // Inject the Print module
 provide('pptxeditor', [Print]);
@@ -84,7 +84,7 @@ export default {
 
     data() {
         return {
-            documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+            documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
         };
     },
 
@@ -138,7 +138,7 @@ import { PptxEditorComponent as EjsPptxeditor, Print } from "@syncfusion/ej2-vue
 const pptxeditor = ref(null);
 
 const documentPath =
-    "https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx";
+    "https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx";
 
 // Inject Print module
 provide("pptxeditor", [Print]);
@@ -183,7 +183,7 @@ export default {
 
     data() {
         return {
-            documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+            documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
         };
     },
 
@@ -235,7 +235,7 @@ import { PptxEditorComponent as EjsPptxeditor, Print } from "@syncfusion/ej2-vue
 const pptxeditor = ref(null);
 
 const documentPath =
-    "https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx";
+    "https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx";
 
 // Inject Print module
 provide("pptxeditor", [Print]);
@@ -287,7 +287,7 @@ export default {
 
     data() {
         return {
-            documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+            documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
         };
     },
 

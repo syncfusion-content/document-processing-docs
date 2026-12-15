@@ -112,7 +112,7 @@ Import and register the PPTX Editor component in the `<script>` section of `src/
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
 <template>
   <div id="app">
-    <ejs-pptxeditor id="container" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+    <ejs-pptxeditor id="container" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
     </ejs-pptxeditor>
   </div>
 </template>
@@ -142,7 +142,7 @@ provide('pptxeditor', [Toolbar, ThumbnailView, Magnification, Navigation, Print,
 
 <template>
   <div id="app">
-    <ejs-pptxeditor id="container" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+    <ejs-pptxeditor id="container" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
     </ejs-pptxeditor>
   </div>
 </template>

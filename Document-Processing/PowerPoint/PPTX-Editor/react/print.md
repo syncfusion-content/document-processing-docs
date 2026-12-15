@@ -40,7 +40,7 @@ function App() {
           <PptxEditorComponent
             id="pptx-editor"
             ref={(scope: PptxEditorComponent) => { editor = scope; }}
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"
+            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
             enablePrint={true}
            />
         </div>
@@ -79,7 +79,7 @@ function App() {
          <PptxEditorComponent
             id="pptx-editor"
             ref={(scope: PptxEditorComponent) => { editor = scope; }}
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"
+            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
             enablePrint={false}
         />
       </div>
@@ -117,7 +117,7 @@ function App() {
             <PptxEditorComponent
                 id="pptx-editor"
                 ref={(scope: PptxEditorComponent) => { editor = scope; }}
-                    documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"
+                    documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
                 enablePrint={true}
             />
         </div>

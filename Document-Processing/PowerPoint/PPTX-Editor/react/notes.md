@@ -56,7 +56,7 @@ function App() {
     <div className='control-section'>
       <button id='showNotes' onClick={showNotes}>Show Notes</button>
       <button id='hideNotes' onClick={hideNotes}>Hide Notes</button>
-      <PptxEditorComponent ref={pptxEditorRef} id='container' documentPath='https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'>
+      <PptxEditorComponent ref={pptxEditorRef} id='container' documentPath='https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'>
         <Inject services={[Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow]} />
       </PptxEditorComponent>
     </div>
