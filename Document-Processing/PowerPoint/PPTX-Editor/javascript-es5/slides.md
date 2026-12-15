@@ -70,7 +70,7 @@ The following example adds a slide with the default layout and a slide with the 
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
 
 var pptxeditor = new ej.pptxeditor.PptxEditor({
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
 
@@ -117,7 +117,7 @@ The following example adds buttons that turn slide reordering on and off.
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.ThumbnailView);
 
 var pptxeditor = new ej.pptxeditor.PptxEditor({
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx',
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
     enableSlideDragAndDrop: true
 });
 pptxeditor.appendTo('#pptx-editor');
