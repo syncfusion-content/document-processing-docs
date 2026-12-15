@@ -9,7 +9,7 @@ documentation: ug
 
 # Getting Started with ASP.NET Core PPTX Editor
 
-This article provides step-by-step instructions for building an ASP.NET Core application with the Syncfusion<sup style="font-size:70%">&reg;</sup> PPTX Editor using Razor Pages and Tag Helpers in [Visual Studio](https://visualstudio.microsoft.com/vs/) and [Visual Studio Code](https://code.visualstudio.com/). The PPTX Editor enables you to view and print PowerPoint presentations in web applications.
+This article provides step-by-step instructions for building an ASP.NET Core application with the Syncfusion<sup style="font-size:70%">&reg;</sup> PPTX Editor using Razor Pages and Tag Helpers in [Visual Studio](https://visualstudio.microsoft.com/vs/) and [Visual Studio Code](https://code.visualstudio.com/). The PPTX Editor enables you to create, edit, view and print PowerPoint presentations in web applications.
 
 ## Prerequisites
 
@@ -149,12 +149,12 @@ Add the ASP.NET Core PptxEditor control in the **~/Pages/Index.cshtml** file.
 @model IndexModel
 
 <ejs-pptxeditor id="pptxeditor"
-                documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+                documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
 </ejs-pptxeditor>
 
 @section Scripts {
     <script>
-        ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.ThumbnailView, ej.pptxeditor.Magnification, ej.pptxeditor.Navigation, ej.pptxeditor.Print, ej.pptxeditor.SlideShow);
+        ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.ThumbnailView, ej.pptxeditor.Magnification, ej.pptxeditor.Navigation, ej.pptxeditor.Print, ej.pptxeditor.SlideShow, ej.pptxeditor.Editor);
     </script>
 }
 

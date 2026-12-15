@@ -44,6 +44,8 @@ this.Content = documentEditor;
 {% endhighlight %}
 {% endtabs %}
 
+![Layout Type as Pages](images\layout-pages.png)
+
 ### Web Layout
 
 Set the `LayoutType` property to `Continuous` to display the document as one continuous page.
@@ -67,6 +69,8 @@ this.Content = documentEditor;
 
 {% endhighlight %}
 {% endtabs %}
+
+![Layout Type as Continuous](images\layout-continuous.png)
 
 ## Switch the layout at runtime
 

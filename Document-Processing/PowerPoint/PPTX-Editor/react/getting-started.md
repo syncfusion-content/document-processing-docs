@@ -10,7 +10,7 @@ domainurl: ##DomainURL##
 
 # Getting Started with React PPTX Editor
 
-React PPTX Editor enables you to view and print PowerPoint presentations in web applications. This section guides you through the steps to get started and create a PPTX Editor in a React application.
+React PPTX Editor enables you to create, edit, view and print PowerPoint presentations in web applications. This section guides you through the steps to get started and create a PPTX Editor in a React application.
 
 ## Prerequisites
 
@@ -91,14 +91,15 @@ import {
   Navigation,
   Print,
   SlideShow,
+  Editor,
   Inject
 } from '@syncfusion/ej2-react-pptxeditor';
 
 function App() {
   return (
     <div className='control-section'>
-      <PptxEditorComponent id='container' documentPath='https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'>
-        <Inject services={[Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow]} />
+      <PptxEditorComponent id='container' documentPath='https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'>
+        <Inject services={[Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, Editor]} />
       </PptxEditorComponent>
     </div>
   );

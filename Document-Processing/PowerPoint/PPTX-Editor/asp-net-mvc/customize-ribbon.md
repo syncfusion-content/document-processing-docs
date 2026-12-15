@@ -14,6 +14,8 @@ The ASP.NET MVC PPTX Editor provides a Ribbon interface similar to Microsoft Pow
 
 The ribbon is available when the `Toolbar` module is injected and `enableToolbar` is `true`. By default, `enableToolbar` is `true` and `ribbonLayout` is `Simplified`.
 
+N> Inject the `Editor` module to enable the editing-related ribbon items.
+
 ## Enable the ribbon
 
 The following code shows how to enable the ribbon in the PPTX Editor.
@@ -36,18 +38,12 @@ The following code shows how to configure the Classic ribbon layout.
 
 ```
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).RibbonLayout("Classic").Render()
-<script>
-    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
-</script>
 ```
 
 The following code shows how to configure the Simplified ribbon layout.
 
 ```
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).RibbonLayout("Simplified").Render()
-<script>
-    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
-</script>
 ```
 
 ## Tab customization
@@ -99,8 +95,6 @@ pptxEditor.enableRibbonTab(ej.pptxeditor.RibbonTabId.SlideShow);
 ```
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).Render()
 <script>
-    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
-
     setTimeout(function () {
         var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
         var ribbonTab = {
@@ -171,8 +165,6 @@ The PPTX Editor provides the `addRibbonGroup` API to add a custom ribbon group t
 ```
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).Render()
 <script>
-    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
-
     setTimeout(function () {
         var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
         var ribbonGroup = {
@@ -246,8 +238,6 @@ The PPTX Editor provides the `addRibbonItem` API, which allows you to add a cust
 ```
 @Html.EJS().PptxEditor("pptxeditor").EnableToolbar(true).Render()
 <script>
-    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
-
     setTimeout(function () {
         var pptxEditor = document.getElementById('pptxeditor').ej2_instances[0];
         var ribbonItem = {
