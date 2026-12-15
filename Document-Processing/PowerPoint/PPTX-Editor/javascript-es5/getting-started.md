@@ -107,7 +107,6 @@ Add a container element in the `index.html` file and initialize the PPTX Editor 
 <body>
     <!-- Element that renders the PPTX Editor -->
     <div id='pptxEditor'></div>
-    <script src="./ej2.min.js"></script>
     <script src="index.js" type="text/javascript"></script>
 </body>
 </html>

@@ -81,7 +81,6 @@ document.getElementById('addTitleAndContentSlide')!.addEventListener('click', ()
     <button id="addDefaultSlide">New Slide</button>
     <button id="addTitleAndContentSlide">Add Title and Content Slide</button>
     <div id="pptxEditor"></div>
-    <script type="module" src="index.ts"></script>
 </body>
 
 </html>
@@ -136,7 +135,6 @@ document.getElementById('disableDragAndDrop')!.addEventListener('click', (): voi
     <button id="enableDragAndDrop">Enable Slide Reordering</button>
     <button id="disableDragAndDrop">Disable Slide Reordering</button>
     <div id="pptxEditor"></div>
-    <script type="module" src="index.ts"></script>
 </body>
 
 </html>

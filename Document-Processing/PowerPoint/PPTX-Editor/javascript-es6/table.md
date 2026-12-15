@@ -51,7 +51,6 @@ document.getElementById('insertTable')!.addEventListener('click', (): void => {
 <body>
     <button id="insertTable">Insert Table</button>
     <div id="pptxEditor"></div>
-    <script type="module" src="index.ts"></script>
 </body>
 
 </html>

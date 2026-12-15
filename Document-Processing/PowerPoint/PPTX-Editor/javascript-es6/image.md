@@ -49,7 +49,6 @@ const file: File | undefined = input.files?.[0] ?? undefined;
   style="position: fixed; left: -110em" />
 <button id="insertPicture">Insert picture</button>
 <div id="pptxEditor"></div>
-<script type="module" src="index.ts"></script>
 {% endhighlight %}
 {% endtabs %}
 

@@ -56,7 +56,6 @@ window.addEventListener('load', function () {
     <meta name="author" content="Syncfusion">
     <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
     <script src="./ej2.min.js"></script>
-    <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
 </head>
 <body>
     <div id="pptx-editor"></div>
@@ -99,7 +98,6 @@ window.addEventListener('load', function () {
     <meta name="author" content="Syncfusion">
     <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
     <script src="./ej2.min.js"></script>
-    <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
 </head>
 <body>
     <div id="pptx-editor"></div>
@@ -153,7 +151,6 @@ window.addEventListener('load', function () {
     <meta name="author" content="Syncfusion">
     <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
     <script src="./ej2.min.js"></script>
-    <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
 </head>
 <body>
     <div id="pptx-editor"></div>
@@ -197,7 +194,6 @@ pptxeditor.appendTo('#pptx-editor');
     <meta name="author" content="Syncfusion">
     <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
     <script src="./ej2.min.js"></script>
-    <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
 </head>
 <body>
     <div id="pptx-editor"></div>
