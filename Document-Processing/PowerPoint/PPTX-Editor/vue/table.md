@@ -30,20 +30,19 @@ Insert a table from the **Insert** tab or from code. Use the `insertTable` metho
         </div>
         <ejs-pptxeditor
             ref="pptxeditor"
-            style="width: 100%;"
-            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
+            style="width: 100%;">
         </ejs-pptxeditor>
     </div>
 </template>
 
 <script setup>
 import { provide, ref } from "vue";
-import { PptxEditorComponent as EjsPptxeditor, Toolbar } from "@syncfusion/ej2-vue-pptxeditor";
+import { PptxEditorComponent as EjsPptxeditor, Toolbar, Editor } from "@syncfusion/ej2-vue-pptxeditor";
 
 const pptxeditor = ref(null);
 
-// Inject the Toolbar module
-provide("pptxeditor", [Toolbar]);
+// Inject the Toolbar and Editor modules
+provide("pptxeditor", [Toolbar, Editor]);
 
 // Insert a table with 3 rows and 4 columns
 const addTable = () => {
@@ -65,14 +64,13 @@ const addTable = () => {
         </div>
         <ejs-pptxeditor
             ref="pptxeditor"
-            style="width: 100%;"
-            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
+            style="width: 100%;">
         </ejs-pptxeditor>
     </div>
 </template>
 
 <script>
-import { PptxEditorComponent, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
+import { PptxEditorComponent, Toolbar, Editor } from '@syncfusion/ej2-vue-pptxeditor';
 
 export default {
     name: "App",
@@ -82,7 +80,7 @@ export default {
     },
 
     provide: {
-        pptxeditor: [Toolbar]
+        pptxeditor: [Toolbar, Editor]
     },
 
     methods: {

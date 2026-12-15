@@ -51,7 +51,7 @@ document.getElementById('print').addEventListener('click', function () {
     <meta name="description" content="Print in JavaScript PPTX Editor">
     <meta name="author" content="Syncfusion">
     <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
-    <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
+    <script src="./ej2.min.js"></script>
 </head>
 <body>
     <button id="print">Print</button>
@@ -100,7 +100,7 @@ document.getElementById('print').addEventListener('click', function () {
     <meta name="description" content="Print in JavaScript PPTX Editor">
     <meta name="author" content="Syncfusion">
     <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
-    <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
+    <script src="./ej2.min.js"></script>
 </head>
 <body>
     <button id="print">Print</button>
@@ -147,7 +147,7 @@ document.getElementById('print').addEventListener('click', function () {
     <meta name="description" content="Print in JavaScript PPTX Editor">
     <meta name="author" content="Syncfusion">
     <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
-    <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
+    <script src="./ej2.min.js"></script>
 </head>
 <body>
     <button id="print">Print</button>

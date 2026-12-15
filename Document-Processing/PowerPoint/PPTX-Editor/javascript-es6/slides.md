@@ -46,6 +46,24 @@ Use the `newSlide` method to add a slide after the currently selected slide. Spe
 The following example adds a slide with the default layout and a slide with the **Title and Content** layout.
 
 {% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+import { PptxEditor, Toolbar, ThumbnailView, Editor } from '@syncfusion/ej2-pptxeditor';
+
+PptxEditor.Inject(Toolbar, ThumbnailView, Editor);
+
+let pptxEditor: PptxEditor = new PptxEditor({
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
+});
+pptxEditor.appendTo('#pptxEditor');
+
+document.getElementById('addDefaultSlide')!.addEventListener('click', (): void => {
+    pptxEditor.newSlide();
+});
+
+document.getElementById('addTitleAndContentSlide')!.addEventListener('click', (): void => {
+    pptxEditor.newSlide('obj');
+});
+{% endhighlight %}
 {% highlight html tabtitle="index.html" %}
 <!DOCTYPE html>
 <html lang="en">
@@ -63,28 +81,9 @@ The following example adds a slide with the default layout and a slide with the 
     <button id="addDefaultSlide">New Slide</button>
     <button id="addTitleAndContentSlide">Add Title and Content Slide</button>
     <div id="pptxEditor"></div>
-    <script type="module" src="index.ts"></script>
 </body>
 
 </html>
-{% endhighlight %}
-{% highlight ts tabtitle="index.ts" %}
-import { PptxEditor, Toolbar } from '@syncfusion/ej2-pptxeditor';
-
-PptxEditor.Inject(Toolbar);
-
-let pptxEditor: PptxEditor = new PptxEditor({
-    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
-});
-pptxEditor.appendTo('#pptxEditor');
-
-document.getElementById('addDefaultSlide')!.addEventListener('click', (): void => {
-    pptxEditor.newSlide();
-});
-
-document.getElementById('addTitleAndContentSlide')!.addEventListener('click', (): void => {
-    pptxEditor.newSlide('obj');
-});
 {% endhighlight %}
 {% highlight css tabtitle="CSS" %}
 @import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
@@ -100,28 +99,6 @@ Slide reordering lets users drag slides to change their order in the presentatio
 The following example adds buttons that turn slide reordering on and off.
 
 {% tabs %}
-{% highlight html tabtitle="index.html" %}
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <title>Slides in TypeScript PPTX Editor</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Slides in TypeScript PPTX Editor" />
-    <meta name="author" content="Syncfusion" />
-    <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet" />
-</head>
-
-<body>
-    <button id="enableDragAndDrop">Enable Slide Reordering</button>
-    <button id="disableDragAndDrop">Disable Slide Reordering</button>
-    <div id="pptxEditor"></div>
-    <script type="module" src="index.ts"></script>
-</body>
-
-</html>
-{% endhighlight %}
 {% highlight ts tabtitle="index.ts" %}
 import { PptxEditor, Toolbar, ThumbnailView, Editor } from '@syncfusion/ej2-pptxeditor';
 
@@ -140,6 +117,27 @@ document.getElementById('enableDragAndDrop')!.addEventListener('click', (): void
 document.getElementById('disableDragAndDrop')!.addEventListener('click', (): void => {
     pptxEditor.enableSlideDragAndDrop = false;
 });
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Slides in TypeScript PPTX Editor</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Slides in TypeScript PPTX Editor" />
+    <meta name="author" content="Syncfusion" />
+    <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet" />
+</head>
+
+<body>
+    <button id="enableDragAndDrop">Enable Slide Reordering</button>
+    <button id="disableDragAndDrop">Disable Slide Reordering</button>
+    <div id="pptxEditor"></div>
+</body>
+
+</html>
 {% endhighlight %}
 {% highlight css tabtitle="CSS" %}
 @import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";

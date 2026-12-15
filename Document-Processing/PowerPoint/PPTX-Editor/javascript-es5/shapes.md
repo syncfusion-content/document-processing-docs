@@ -64,6 +64,15 @@ A text box holds text on a slide. The editor places it on the current slide and 
 Text boxes are added from the **Insert** tab. You can also start text box placement from code with the `insertTextBox` method, as shown below.
 
 {% tabs %}
+{% highlight js tabtitle="index.js" %}
+
+    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
+    var editor = new ej.pptxeditor.PptxEditor({id: 'editor'});
+    function addTextBox() {
+        editor.insertTextBox();
+    }
+editor.appendTo('#container');  
+{% endhighlight %}
 {% highlight html tabtitle="index.html" %}
 
 <!doctype html>
@@ -81,15 +90,6 @@ Text boxes are added from the **Insert** tab. You can also start text box placem
     <script src="./index.js"></script>
 </body>
 </html>
-{% endhighlight %}
-{% highlight js tabtitle="index.js" %}
-
-    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
-    var editor = new ej.pptxeditor.PptxEditor({id: 'editor'});
-    function addTextBox() {
-        editor.insertTextBox();
-    }
-editor.appendTo('#container');  
 {% endhighlight %}
 {% endtabs %}
 
