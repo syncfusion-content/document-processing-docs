@@ -17,7 +17,7 @@ This guide explains how to integrate the <a href="https://help.syncfusion.com/do
 
 Watch the following video to learn how to create an Excel workbook in a React application using the JavaScript Excel Library.
 
-<a href="https://www.youtube.com/watch?v=6NZ47XB235M" target="_blank" rel="noopener noreferrer">Create an Excel Workbook in a React App Using the JavaScript Excel Library</a>
+<a href="https://www.youtube.com/watch?v=6NZ47XB235M" target="_blank" rel="noopener noreferrer" aria-label="Video tutorial: Create an Excel workbook in a React app using the JavaScript Excel Library">Create an Excel Workbook in a React App Using the JavaScript Excel Library</a>
 
 ## Prerequisites
 
