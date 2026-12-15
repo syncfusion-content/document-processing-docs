@@ -42,45 +42,40 @@ Before you can use WebMCP locally, enable the feature flag and install the brows
 
 ### Step 2: Inject the WebMCP Module
 
-Import and inject the `WebMcpToolExecuteEventArgs` module into your DOCX Editor:
+Import and inject the `WebMcpToolExecuteEventArgs` module into your DOCX Editor and WebMCP:
 
 ```typescript
-import { DocumentEditorContainer, Toolbar, Ribbon, WebMcpDocumentEditor } from '@syncfusion/ej2-documenteditor';
+import {
+    DocumentEditorContainer,
+    Ribbon
+} from '@syncfusion/ej2-documenteditor';
+import { WebMcp, DocumentEditorWebMcp } from '@syncfusion/ej2-webmcp';
 
-// Inject required modules
-DocumentEditorContainer.Inject(Toolbar, Ribbon, WebMcpDocumentEditor);
+WebMcp.Inject(DocumentEditorWebMcp);
+DocumentEditorContainer.Inject(Ribbon);
 ```
 
 ### Step 3: Enable WebMCP
 
-Set the `enableWebMcp` property to `true` in your DocumentEditorContainer configuration:
+To enable WebMCP functionality, register the Document Editor instance using the `WebMcp.register` method:
 
 ```typescript
-let container: DocumentEditorContainer = new DocumentEditorContainer({
+// Tools that change or export the document need user approval on browser WebMCP; without onApprove they are hidden.
+WebMcp.configure({
+  onApprove: (request) => window.confirm(`Allow the AI to run "${request.tool}"?`)
+});
+const container: DocumentEditorContainer = new DocumentEditorContainer({
+    serviceUrl: 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/',
     height: '590px',
-    enableWebMcp: true,
-    toolbarMode: 'Ribbon'
+    enableToolbar: true,
+    toolbarMode: 'Ribbon',
+    created: () => {
+        WebMcp.register(container.documentEditor, { name: 'container', allowRawDataRead: true, enabledTools: DocumentEditorWebMcp.catalog(container.documentEditor).map(t => t.name) });
+    }
 });
 ```
 
-### Step 4: Register Tools
-
-Set the `webMcpSettings` property to register the available tools in the control level:
-
-```typescript
-// Initialize DocumentEditorContainer with WebMCP enabled
-let webMcpSettings: any = {
-        name: 'container'
-    };
-let container: DocumentEditorContainer = new DocumentEditorContainer({
-    height: '590px',
-    enableWebMcp: true,
-    webMcpSettings: webMcpSettings,
-    toolbarMode: 'Ribbon'
-});
-```
-
-### Step 5: Test Your Setup
+### Step 4: Test Your Setup
 
 **Test with Your Local Setup**
 - Run the application locally and open it in a Chromium-based browser.
@@ -113,10 +108,10 @@ WebMCP tools are organized by category. The tables below provide an overview of 
 
 | Tool Name | Type | Condition | Description |
 |-----------|------|-----------|-------------|
-| getDocumentBookmarks | Read | Always | Returns all bookmark names available in the current document. |
-| pageCount | Read | Always | Returns the total number of pages in the document. |
-| getSelectionText | Read | Always | Retrieves the plain text content of the current selection. |
-| getSelectionSfdt | Read | Always | Retrieves the selected content as formatted SFDT. |
+| getBookmarks | Read | Always | Returns all bookmark names available in the current document. |
+| getPageCount | Read | Always | Returns the total number of pages in the document. |
+| getSelectedText | Read | Always | Retrieves the plain text content of the current selection. |
+| getSelectedContent | Read | Always | Retrieves the selected content as formatted SFDT. |
 
 
 ### Search & Navigation Tools
@@ -179,142 +174,37 @@ WebMCP tools are organized by category. The tables below provide an overview of 
 Set up a DOCX Editor with WebMCP enabled and register tools on creation.
 
 ```typescript
-import { DocumentEditorContainer, Toolbar, Ribbon, WebMcpDocumentEditor } from '@syncfusion/ej2-documenteditor';
+import {
+    DocumentEditorContainer,
+    Ribbon
+} from '@syncfusion/ej2-documenteditor';
+import { WebMcp, DocumentEditorWebMcp } from '@syncfusion/ej2-webmcp';
 
-// Inject required modules
-DocumentEditorContainer.Inject(Toolbar, Ribbon, WebMcpDocumentEditor);
+WebMcp.Inject(DocumentEditorWebMcp);
+DocumentEditorContainer.Inject(Ribbon);
 
-// Initialize DocumentEditorContainer with WebMCP enabled
-let webMcpSettings: any = {
-        name: 'container'
-    };
-
-let container: DocumentEditorContainer = new DocumentEditorContainer({
-    height: '590px',
-    enableWebMcp: true,
-    webMcpSettings: webMcpSettings, // Enable WebMCP tools
-    toolbarMode: 'Ribbon'
+// Tools that change or export the document need user approval on browser WebMCP; without onApprove they are hidden.
+WebMcp.configure({
+  onApprove: (request) => window.confirm(`Allow the AI to run "${request.tool}"?`)
 });
 
-// Use the following service URL only for demo purposes
-container.serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
+const container: DocumentEditorContainer = new DocumentEditorContainer({
+    serviceUrl: 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/',
+    height: '590px',
+    enableToolbar: true,
+    toolbarMode: 'Ribbon',
+    created: () => {
+        container.documentEditor.documentName = 'WebMCP Tool Demo';
+        WebMcp.register(container.documentEditor, { name: 'container', allowRawDataRead: true, enabledTools: DocumentEditorWebMcp.catalog(container.documentEditor).map(t => t.name) });
+    }
+});
 
-// Append to container element
-container.appendTo('#container');
+container.appendTo('#DocumentEditor');
 
-// Update document title
 document.title = 'WebMCP Tool Demo - DocumentEditorContainer';
 ```
 
 N> [View Sample in GitHub](https://github.com/SyncfusionExamples/JavaScript-ES6-DOCX-Editor-Examples/tree/master/webmcp/getting-started).
-
-### Selective Tool Registration
-
-Register only the essential tools required for the application to minimize system exposure and enhance security.
-
-```typescript
-import { DocumentEditorContainer, Toolbar, Ribbon, WebMcpDocumentEditor } from '@syncfusion/ej2-documenteditor';
-
-// Inject required modules
-DocumentEditorContainer.Inject(Toolbar, Ribbon, WebMcpDocumentEditor);
-
-// Initialize DocumentEditorContainer with WebMCP enabled
-let webMcpSettings: any = {
-    name: 'container',
-    tools: ['getDocumentBookmarks', 'getSelectionText', 'find', 'findAll', 'goToPage'] // Register only the needed tools
-};
-
-let container: DocumentEditorContainer = new DocumentEditorContainer({
-    height: '590px',
-    enableWebMcp: true,
-    webMcpSettings: webMcpSettings, // Enable WebMCP tools
-    toolbarMode: 'Ribbon'
-});
-
-// Use the following service URL only for demo purposes
-container.serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
-
-// Append to container element
-container.appendTo('#container');
-```
-N> [View Sample in GitHub](https://github.com/SyncfusionExamples/JavaScript-ES6-DOCX-Editor-Examples/tree/master/webmcp/selective-tools-registration).
-
-### Multi-Instance Setup
-
-Shows how to use different prefixes for multiple DOCX Editor instances on the same page.
-
-```typescript
-import { DocumentEditorContainer, Toolbar, Ribbon, WebMcpDocumentEditor } from '@syncfusion/ej2-documenteditor';
-
-// Inject required modules
-DocumentEditorContainer.Inject(Toolbar, Ribbon, WebMcpDocumentEditor);
-
-// Use the following service URL only for demo purposes
-const serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
-
-const container1: DocumentEditorContainer = new DocumentEditorContainer({
-    height: '590px',
-    width: '50%',
-    enableWebMcp: true,
-    toolbarMode: 'Ribbon',
-    webMcpSettings: { name: 'documentEditor1' }
-});
-container1.serviceUrl = serviceUrl;
-container1.appendTo('#container1');
-
-const container2: DocumentEditorContainer = new DocumentEditorContainer({
-    height: '590px',
-    width: '50%',
-    enableWebMcp: true,
-    toolbarMode: 'Ribbon',
-    webMcpSettings: { name: 'documentEditor2' }
-});
-container2.serviceUrl = serviceUrl;
-container2.appendTo('#container2');
-```
-N> [View Sample in GitHub](https://github.com/SyncfusionExamples/JavaScript-ES6-DOCX-Editor-Examples/tree/master/webmcp/multi-instance).
-
-### Auditing and Restrictions
-
-Demonstrates the use of the beforeWebMcpToolExecute event to log tool activity and block restricted operations.
-
-```typescript
-import { DocumentEditorContainer, Toolbar, Ribbon, WebMcpDocumentEditor } from '@syncfusion/ej2-documenteditor';
-
-// Inject required modules
-DocumentEditorContainer.Inject(Toolbar, Ribbon, WebMcpDocumentEditor);
-
-let container: DocumentEditorContainer = new DocumentEditorContainer({
-    height: '590px',
-    enableWebMcp: true,
-    toolbarMode: 'Ribbon',
-    webMcpSettings: { name: 'container' },
-    beforeWebMcpToolExecute: (args: any) => {
-        const { toolName, toolArgs } = args;
-
-        // Audit all WebMCP tool invocations
-        console.log(`[WebMCP] Executing: ${toolName}`, toolArgs);
-
-        const commandName = toolName?.includes('_')
-            ? toolName.substring(toolName.indexOf('_') + 1)
-            : toolName;
-
-        // Restrict a specific tool
-        if (commandName === 'saveDocument') {
-            args.cancel = true;
-            args.cancellationResponse = 'The saveDocument operation has been restricted.';
-        }
-    }
-});
-
-// Use the following service URL only for demo purposes
-container.serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
-
-// Append to container element
-container.appendTo('#container');
-```
-N> [View Sample in GitHub](https://github.com/SyncfusionExamples/JavaScript-ES6-DOCX-Editor-Examples/tree/master/webmcp/auditing-and-restrictions).
-
 
 ## Troubleshooting FAQs
 
@@ -330,11 +220,10 @@ N> [View Sample in GitHub](https://github.com/SyncfusionExamples/JavaScript-ES6-
 
 ### Why aren't my registered tools displayed in the extension?
 
-1. Verify `enableWebMcp: true` in your DocumentEditorContainer config
-2. Confirm `webMcpSettings: {name:'container'}` is added to register the available tools
-3. Open DevTools (F12) → Console, check for errors
-4. Try refreshing the page and opening the extension again
-5. Verify the tool prefix is correct (check console logs)
+1. Verify that WebMCP is enabled in the `DocumentEditorContainer` configuration using `WebMcp.register(container.documentEditor, { name: 'container', allowRawDataRead: true, enabledTools: DocumentEditorWebMcp.catalog(container.documentEditor).map(t => t.name) });` to make the available tools accessible
+2. Open DevTools (F12) → Console, check for errors
+3. Try refreshing the page and opening the extension again
+4. Verify the tool prefix is correct (check console logs)
 
 
 ### Why don't registered tools execute?
