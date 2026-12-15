@@ -14,6 +14,8 @@ The Angular PPTX Editor provides a Ribbon interface similar to Microsoft PowerPo
 
 The ribbon is available when the `ToolbarService` is provided and `enableToolbar` is `true`. By default, `enableToolbar` is `true` and `ribbonLayout` is `Simplified`.
 
+N> Inject the `EditorService` module to enable the editing-related ribbon items.
+
 ## Enable the ribbon
 
 To enable the ribbon, provide `ToolbarService` and add the dependent component styles from the **../node_modules/@syncfusion** package folder. Add the style references in [src/styles.css] using the following code.

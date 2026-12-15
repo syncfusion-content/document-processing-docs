@@ -27,7 +27,7 @@ ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Print);
 
 var pptxeditor = new ej.pptxeditor.PptxEditor({
     enablePrint: true,
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
 
@@ -76,7 +76,7 @@ ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Print);
 
 var pptxeditor = new ej.pptxeditor.PptxEditor({
     enablePrint: false,
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
 
@@ -123,7 +123,7 @@ ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Print);
 
 var pptxeditor = new ej.pptxeditor.PptxEditor({
     enablePrint: true,
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
 

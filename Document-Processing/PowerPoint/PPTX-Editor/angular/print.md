@@ -40,7 +40,7 @@ import {
             id="pptx-editor"
             style="display:block"
             [enablePrint]="true"
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
         </ejs-pptxeditor>
     </div>`,
     encapsulation: ViewEncapsulation.None,
@@ -95,7 +95,7 @@ import {
             id="pptx-editor"
             style="display:block"
             [enablePrint]="false"
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
         </ejs-pptxeditor>
     </div>`,
     encapsulation: ViewEncapsulation.None,
@@ -148,7 +148,7 @@ import {
             id="pptx-editor"
             style="display:block"
             [enablePrint]="true"
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
         </ejs-pptxeditor>
     </div>`,
     encapsulation: ViewEncapsulation.None,
