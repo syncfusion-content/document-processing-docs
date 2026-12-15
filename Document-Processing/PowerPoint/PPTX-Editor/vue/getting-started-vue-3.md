@@ -126,10 +126,11 @@ import {
   Magnification,
   Navigation,
   Print,
-  SlideShow
+  SlideShow,
+  Editor
 } from '@syncfusion/ej2-vue-pptxeditor';
 
-provide('pptxeditor', [Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow]);
+provide('pptxeditor', [Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, Editor]);
 </script>
 
 <style>
@@ -154,7 +155,8 @@ import {
   Magnification,
   Navigation,
   Print,
-  SlideShow
+  SlideShow,
+  Editor
 } from '@syncfusion/ej2-vue-pptxeditor';
 
 export default {
@@ -163,7 +165,7 @@ export default {
     'ejs-pptxeditor': PptxEditorComponent
   },
   provide: {
-    'pptxeditor': [Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow]
+    'pptxeditor': [Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, Editor]
   },
 }
 </script>

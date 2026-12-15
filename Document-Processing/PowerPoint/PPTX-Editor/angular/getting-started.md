@@ -10,7 +10,7 @@ domainurl: ##DomainURL##
 
 # Getting Started with Angular PPTX Editor
 
-Angular PPTX Editor enables you to view and print PowerPoint presentations in web applications. This section guides you through the steps to get started and create a PPTX Editor in an Angular application.
+Angular PPTX Editor enables you to create, edit, view and print PowerPoint presentations in web applications. This section guides you through the steps to get started and create a PPTX Editor in an Angular application.
 
 ## Prerequisites
 
@@ -118,7 +118,7 @@ Modify `src/app/app.ts` to render the PPTX Editor component by adding the Angula
 import { Component, ViewEncapsulation } from '@angular/core';
 import {
     PptxEditorComponent, MagnificationService, NavigationService,
-    PrintService, SlideShowService, ThumbnailViewService, ToolbarService
+    PrintService, SlideShowService, EditorService, ThumbnailViewService, ToolbarService
 } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
@@ -131,7 +131,7 @@ import {
     styleUrl: './app.css',
     standalone: true,
     imports: [PptxEditorComponent],
-    providers: [ToolbarService, ThumbnailViewService, MagnificationService, NavigationService, PrintService, SlideShowService]
+    providers: [ToolbarService, ThumbnailViewService, MagnificationService, NavigationService, PrintService, SlideShowService, EditorService]
 })
 
 export class App { }

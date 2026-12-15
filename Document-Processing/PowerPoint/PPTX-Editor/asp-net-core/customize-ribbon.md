@@ -14,6 +14,8 @@ The ASP.NET Core PPTX Editor provides a Ribbon interface similar to Microsoft Po
 
 The ribbon is available when the `Toolbar` module is injected and `enableToolbar` is `true`. By default, `enableToolbar` is `true` and `ribbonLayout` is `Simplified`.
 
+N> Inject the `Editor` module to enable the editing-related ribbon items.
+
 ## Enable the ribbon
 
 The following code shows how to enable the ribbon in the PPTX Editor.
