@@ -28,7 +28,6 @@ It is a non-UI component that provides a full-fledged PowerPoint presentation in
 * Ability to [set and remove write protection](https://help.syncfusion.com/document-processing/powerpoint/powerpoint-library/net/security#write-protection) of PowerPoint presentation.
 * Ability to access the [Built-in](https://help.syncfusion.com/document-processing/powerpoint/powerpoint-library/net/working-with-powerpoint-presentation#working-with-powerpoint-presentation-properties) and [Custom](https://help.syncfusion.com/document-processing/powerpoint/powerpoint-library/net/working-with-powerpoint-presentation#custom-document-properties) document properties.
 * Ability to [create](https://help.syncfusion.com/document-processing/powerpoint/powerpoint-library/net/working-with-sections#creating-a-section) and [modify](https://help.syncfusion.com/document-processing/powerpoint/powerpoint-library/net/working-with-sections) sections in PowerPoint presentation.
-* Ability to [find and replace](https://help.syncfusion.com/document-processing/powerpoint/powerpoint-library/net/working-with-find-and-replace#find-and-replace-in-powerpoint-presentation) and [find and highlight](https://help.syncfusion.com/document-processing/powerpoint/powerpoint-library/net/working-with-find-and-replace#find-and-highlight-in-powerpoint-presentation) text in PowerPoint presentation.
 
 ## Compatible Microsoft PowerPoint Versions
 
