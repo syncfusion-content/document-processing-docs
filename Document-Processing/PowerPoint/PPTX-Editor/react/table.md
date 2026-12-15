@@ -21,7 +21,7 @@ N> Inject the `Editor` module to insert a table and edit table contents.
 Insert a table from the **Insert** tab or from code. Use the `insertTable` method with the number of rows and columns. The editor places the table on the current slide.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 import { useRef } from 'react';
 import { PptxEditorComponent, Toolbar } from '@syncfusion/ej2-react-pptxeditor';
 

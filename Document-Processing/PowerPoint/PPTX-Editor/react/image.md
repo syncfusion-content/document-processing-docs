@@ -19,7 +19,7 @@ You can insert an image from your local device onto the current slide. When inse
 The following example demonstrates how to open a file picker and insert an image using the `insertPictureFile()` method.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 import * as React from 'react';
 import {
   PptxEditorComponent,
