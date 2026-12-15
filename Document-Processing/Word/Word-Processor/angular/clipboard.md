@@ -49,7 +49,7 @@ The DOCX Editor provides a Paste option in the context menu. Right-click in the 
 
 N> Firefox and Safari do not support pasting from the context menu. 
 
-If the Paste option does not insert content in the browsers due to above limtiations, use the following keyboard shortcuts instead:
+If the Paste option does not insert content in the browsers due to above limitations, use the following keyboard shortcuts instead:
 
 * Cut: Ctrl + X
 * Copy: Ctrl + C
