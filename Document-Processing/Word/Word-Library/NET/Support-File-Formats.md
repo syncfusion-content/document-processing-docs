@@ -40,7 +40,7 @@ The following table describes the supported file formats and their conversions i
 {{'[DOTM](https://help.syncfusion.com/document-processing/word/conversions/word-file-formats-conversions#macros-docm-dotm)'| markdownify }}
 </th>
 <th>
-{{'[ODT](https://help.syncfusion.com/document-processing/word/conversions/word-to-odt-conversion)'| markdownify }}
+{{'[ODT](https://help.syncfusion.com/document-processing/word/conversions/odt-conversion)'| markdownify }}
 </th>
 <th>
 {{'[RTF](https://help.syncfusion.com/document-processing/word/conversions/rtf-conversions)'| markdownify }}
@@ -267,7 +267,7 @@ The following table describes the supported file formats and their conversions i
 </tr>
 </table>
 
-N> 1. Importing the ODT format is not supported; however, you can save an existing document as ODT using DocIO.
+N> 1. Importing the ODT format is supported. You can also save an existing document as ODT using DocIO.
 N> 2. Exporting to the Word Processing 2003 XML format is not supported. However, you can import Word Processing 2003 XML documents and export them to other supported file formats.
 
 ## See Also
