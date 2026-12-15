@@ -72,58 +72,12 @@ Understanding how WebMCP processes your request helps you write better prompts a
 
 When you invoke a WebMCP tool, the following happens behind the scenes:
 
-1. **Tool Discovery** — Retrieve available tool schemas via `getWebMcpTools()`
-2. **Tool Registration** — Register tools on `document.modelContext` with unique prefixes
-3. **Tool Invocation** — AI Agent calls tool via `document.modelContext`
+1. **Tool Discovery** — Retrieve available tool schemas
+2. **Tool Registration** — Register tools with unique prefixes
+3. **Tool Invocation** — AI Agent calls available tools
 4. **Adapter Routing** — WebMcpAdapter strips prefix and fires `beforeWebMcpToolExecute` event
 5. **Confirmation & Execution** — Write tools are confirmed through `beforeWebMcpToolExecute`, while read tools execute immediately
 6. **Response Formatting** — Returns structured response with success or error
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│  1. Tool Discovery                                              │
-│     document.getWebMcpTools(toolNames?)                      │
-│     → Returns available tool schemas, optionally filtered       │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│  2. Tool Registration                                           │
-│     document.registerWebMcpTools(prefix, tools, exposedTo)   │
-│     → Registers tools on document.modelContext                  │
-│     → Prefixes each tool name (e.g., sales_getCellData)         │
-│     → Binds execute callbacks                                   │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│  3. Tool Invocation                                             │
-│     AI Agent calls tool via document.modelContext               │
-│     → Sends tool name and input parameters                      │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│  4. Adapter Routing                                             │
-│     WebMcpAdapter.executeHandler() routes the call              │
-│     → Strips prefix from tool name                              │
-│     → Fires beforeWebMcpToolExecute event                       │
-│     → Dispatches to appropriate handler                         │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│  5. Confirmation & Execution                                   │
-│     For Write Tools:                                            │
-│     → Shows user confirmation dialog by default                 │
-│     → Executes via CommandExecutor (undo/redo support)          │
-│     For Read Tools:                                             │
-│     → Executes immediately                                      │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│  6. Response Formatting                                         │
-│     Returns structured WebMcpToolResponse                       │
-│     → Success: { content: [{ type: 'text', text: JSON }] }      │
-│     → Error: { error: 'Error message' }                         │
-└─────────────────────────────────────────────────────────────────┘
-```
 
 ## Common Use Cases
 
@@ -148,12 +102,12 @@ WebMCP tools are organized into seven categories and provide 27 document editing
 
 | Category | Tools | Example |
 |----------|-------|---------|
-| **Document Management** | saveDocument, print, pageCount, goToPage, configureDocumentEditorSettings | Save documents, access page information, print, and configure editor behavior |
+| **Document Management** | saveDocument, print, getPageCount, goToPage | Save documents, access page information, print, and configure editor behavior |
 | **Content Editing** | insertText, paste, insertField, insertImage, insertHyperlink | Add and modify document content, images, fields, and links |
 | **Formatting** | formatCharacter, formatParagraph | Apply text styling and paragraph formatting |
-| **Search & Data Manipulation** | find, findAll, replaceAll, getSelectionText, getSelectionSfdt | Search, replace, and retrieve document content |
+| **Search & Data Manipulation** | find, findAll, replaceAll, getSelectedText, getSelectedContent | Search, replace, and retrieve document content |
 | **Navigation & Selection** | select, selectAll, selectCurrentWord, selectParagraph, selectBookmark | Navigate and select specific content within the document |
-| **Bookmarks & Document Structure** | insertBookmark, getDocumentBookmarks | Create and manage document bookmarks for quick navigation |
+| **Bookmarks & Document Structure** | insertBookmark, getBookmarks | Create and manage document bookmarks for quick navigation |
 | **Protection & Controlled Editing** | enforceProtection, stopProtection, insertEditingRegion | Restrict editing and define editable regions for authorized users |
 
 ## Writing Effective Prompts
