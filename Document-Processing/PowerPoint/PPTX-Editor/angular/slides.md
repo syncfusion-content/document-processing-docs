@@ -48,7 +48,7 @@ The following example adds a slide with the default layout and a slide with the 
 {% tabs %}
 {% highlight ts tabtitle="app.ts" %}
 import { Component, ViewChild } from '@angular/core';
-import { PptxEditorComponent, ToolbarService, ThumbnailViewService, EditorService } from '@syncfusion/ej2-angular-pptxeditor';
+import { PptxEditorComponent, ThumbnailViewService, EditorService } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
   selector: 'app-root',
@@ -90,7 +90,7 @@ The following example adds buttons that turn slide reordering on and off.
 {% tabs %}
 {% highlight ts tabtitle="app.ts" %}
 import { Component } from '@angular/core';
-import { PptxEditorComponent, ToolbarService, ThumbnailViewService, EditorService } from '@syncfusion/ej2-angular-pptxeditor';
+import { PptxEditorComponent, ThumbnailViewService, EditorService } from '@syncfusion/ej2-angular-pptxeditor';
 
 @Component({
   selector: 'app-root',
