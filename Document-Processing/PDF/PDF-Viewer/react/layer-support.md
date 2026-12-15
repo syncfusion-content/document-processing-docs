@@ -286,6 +286,10 @@ const addAnnotationToLayer = (): void => {
   if (!viewer) {
     return;
   }
+  const selectedLayer = viewer.layerViewModule.layerCollection[0];
+  if (!selectedLayer) {
+    return;
+  }
 
   viewer.annotation.addAnnotation('FreeText', {
     offset: { x: 120, y: 120 },
@@ -293,7 +297,7 @@ const addAnnotationToLayer = (): void => {
     height: 40,
     defaultText: 'Layer Note',
     pageNumber: 1,
-    layerName: 'Review Notes'
+    layer: selectedLayer
   });
 };
 ```

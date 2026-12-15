@@ -22,7 +22,7 @@ To turn layer support off, set `EnableLayerView(false)`.
 
 {% tabs %}
 {% highlight cshtml tabtitle="Standalone" %}
-@Html.EJS().PdfViewer("pdfviewer").DocumentPath("/layered-document.pdf").ResourceUrl("https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib").EnableLayerView(true).Render()
+@Html.EJS().PdfViewer("pdfviewer").DocumentPath(pdfPath).ResourceUrl("https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib").EnableLayerView(true).Render()
 {% endhighlight %}
 {% endtabs %}
 
@@ -124,13 +124,17 @@ New annotations can be assigned to an existing layer so that toggling the layer 
 ```js
 function addAnnotationToLayer() {
   var viewer = document.getElementById('pdfviewer').ej2_instances[0];
+  const selectedLayer = viewer.layerViewModule.layerCollection[0];
+  if (!selectedLayer) {
+    return;
+  }
   viewer.annotation.addAnnotation('FreeText', {
     offset: { x: 120, y: 120 },
     width: 180,
     height: 40,
     defaultText: 'Layer Note',
     pageNumber: 1,
-    layerName: 'Review Notes'
+    layer: selectedLayer
   });
 }
 ```
@@ -151,7 +155,7 @@ The viewer raises events before and after layer actions so you can validate, log
 | `layerPropertyChanged` | Fired after a layer's properties are updated. | No |
 
 ```cshtml
-@Html.EJS().PdfViewer("pdfviewer").DocumentPath("/layered-document.pdf").ResourceUrl("https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib").EnableLayerView(true).LayerVisibilityChanging("onLayerVisibilityChanging").LayerVisibilityChanged("onLayerVisibilityChanged").LayerAdded("onLayerAdded").LayerRemoved("onLayerRemoved").LayerMoved("onLayerMoved").LayerPropertyChanged("onLayerPropertyChanged").Render()
+@Html.EJS().PdfViewer("pdfviewer").DocumentPath(pdfPath).ResourceUrl("https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib").EnableLayerView(true).LayerVisibilityChanging("onLayerVisibilityChanging").LayerVisibilityChanged("onLayerVisibilityChanged").LayerAdded("onLayerAdded").LayerRemoved("onLayerRemoved").LayerMoved("onLayerMoved").LayerPropertyChanged("onLayerPropertyChanged").Render()
 
 <script>
   function onLayerVisibilityChanging(args) {
@@ -230,4 +234,4 @@ The viewer raises events before and after layer actions so you can validate, log
 |---|---|---|
 | `LayerViewTool` | `ToolbarItem` | Identifies the layer view toolbar item that opens the layer panel. |
 
-N> [View Sample in GitHub](https://github.com/SyncfusionExamples/mvc-pdf-viewer-examples/pull/88).
+N> [View Sample in GitHub](https://github.com/SyncfusionExamples/mvc-pdf-viewer-examples/tree/master/PDF%20Layers).

@@ -162,13 +162,17 @@ New annotations can be assigned to an existing layer so that toggling the layer 
 
 ```ts
 function addAnnotationToLayer(): void {
+  const selectedLayer = viewer.layerViewModule.layerCollection[0];
+  if (!selectedLayer) {
+    return;
+  }
   viewer.annotation.addAnnotation('FreeText', {
     offset: { x: 120, y: 120 },
     width: 180,
     height: 40,
     defaultText: 'Layer Note',
     pageNumber: 1,
-    layerName: 'Review Notes'
+    layer: selectedLayer
   });
 }
 ```

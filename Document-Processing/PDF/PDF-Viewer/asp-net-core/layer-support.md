@@ -18,14 +18,14 @@ Layers (also called optional content groups, or OCGs) let a PDF hold content tha
 
 Layer support is enabled by default. The `enableLayerView` property defaults to `true`. When a layered PDF is loaded, a layer icon appears in the left navigation pane next to the bookmark and thumbnail icons.
 
-To turn layer support off, set `enable-layer-view="false"`.
+To turn layer support off, set `enableLayerView="false"`.
 
 {% tabs %}
 {% highlight cshtml tabtitle="Standalone" %}
 <ejs-pdfviewer id="pdfviewer"
-               documentPath="/layered-document.pdf"
+               documentPath="@documentPath"
                resourceUrl="https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib"
-               enable-layer-view="true"
+               enableLayerView="true"
                style="height:640px">
 </ejs-pdfviewer>
 {% endhighlight %}
@@ -129,13 +129,18 @@ New annotations can be assigned to an existing layer so that toggling the layer 
 ```js
 function addAnnotationToLayer() {
   var viewer = document.getElementById('pdfviewer').ej2_instances[0];
+  const selectedLayer = viewer.layerViewModule.layerCollection[0];
+  if (!selectedLayer) {
+    return;
+  }
+
   viewer.annotation.addAnnotation('FreeText', {
     offset: { x: 120, y: 120 },
     width: 180,
     height: 40,
     defaultText: 'Layer Note',
     pageNumber: 1,
-    layerName: 'Review Notes'
+    layer: selectedLayer 
   });
 }
 ```
@@ -159,7 +164,7 @@ The viewer raises events before and after layer actions so you can validate, log
 <ejs-pdfviewer id="pdfviewer"
                documentPath="/layered-document.pdf"
                resourceUrl="https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib"
-               enable-layer-view="true"
+               enableLayerView="true"
                layerVisibilityChanging="onLayerVisibilityChanging"
                layerVisibilityChanged="onLayerVisibilityChanged"
                layerAdded="onLayerAdded"
@@ -246,4 +251,4 @@ The viewer raises events before and after layer actions so you can validate, log
 |---|---|---|
 | `LayerViewTool` | `ToolbarItem` | Identifies the layer view toolbar item that opens the layer panel. |
 
-N> [View Sample in GitHub](https://github.com/SyncfusionExamples/asp-core-pdf-viewer-examples/pull/75).
+N> [View Sample in GitHub](https://github.com/SyncfusionExamples/asp-core-pdf-viewer-examples/tree/master/PDF%20Layers).
