@@ -242,7 +242,7 @@ let documenteditor: DocumentEditor = new DocumentEditor({
     }
 });
 ```
-> The `capitalizeFirstLetterOfSentences` setting does not capitalize the first letter of sentences inside table cells.
+N> The `capitalizeFirstLetterOfSentences` setting does not capitalize the first letter of sentences inside table cells.
 
 ## Online demo
 
