@@ -23,6 +23,11 @@ The following are the key features of the [JavaScript PowerPoint Library](https:
 * Add and edit charts in PowerPoint presentation.
 * Add, edit and remove [tables](working-with-tables) in PowerPoint presentation.
 * Add, edit, replace and remove the [images](working-with-images) in a PowerPoint Presentation.
+* Ability to [encrypt](security#encrypting-with-password) and [decrypt](security#decrypting-the-powerpoint-presentation) PowerPoint presentation.
+* Ability to [set and remove write protection](security#write-protection) of PowerPoint presentation.
+* Ability to access the [Built-in](working-with-powerpoint-presentation#built-in-document-properties) and [Custom](working-with-powerpoint-presentation#custom-document-properties) document properties.
+* Ability to [create](working-with-sections#creating-a-section) and [modify](working-with-sections) sections in PowerPoint presentation.
+* Ability to [find and replace](working-with-find-and-replace#find-and-replace-in-powerpoint-presentation) and [find and highlight](working-with-find-and-replace#find-and-highlight-in-powerpoint-presentation) text in PowerPoint presentation.
 
 ## Supported environments
 
