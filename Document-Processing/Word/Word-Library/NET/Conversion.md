@@ -1,6 +1,6 @@
 ---
 title: Word document conversion in .NET Word | Syncfusion
-description: This section illustrates how to create and manage hyperlinks in Word documents using the Syncfusion .NET Word library
+description: Learn how to convert Word documents to PDF, image, HTML, Markdown, RTF, text, ODT, and EPUB formats using the Syncfusion .NET Word library
 platform: document-processing
 control: DocIO
 documentation: UG
