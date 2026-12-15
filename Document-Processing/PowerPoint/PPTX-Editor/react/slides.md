@@ -12,6 +12,8 @@ domainurl: ##DomainURL##
 
 The React PPTX Editor allows users to add slides using nine predefined layouts, including title, content, comparison, and blank layouts. This section explains how to insert slides through the Insert tab, explore the available layouts, and add slides programmatically using the newSlide method.
 
+N> Inject the `Editor` module to insert a new slide and reorder slides.
+
 ## Insert a New Slide
 
 A new slide is inserted after the currently selected slide and automatically becomes the active slide, allowing users to start editing immediately.
@@ -44,7 +46,7 @@ Use the `newSlide` method to add a slide after the currently selected slide. Spe
 The following example adds a slide with the default layout and a slide with the **Title and Content** layout.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 import { useRef } from 'react';
 import { PptxEditorComponent, Toolbar } from '@syncfusion/ej2-react-pptxeditor';
 
@@ -65,7 +67,7 @@ function App() {
     <div className='control-section'>
       <button id='newSlide' onClick={addDefaultSlide}>New Slide</button>
       <button id='addTitleAndContentSlide' onClick={addTitleAndContentSlide}>Add Title and Content Slide</button>
-      <PptxEditorComponent ref={pptxEditorRef} id='container' documentPath='https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx' />
+      <PptxEditorComponent ref={pptxEditorRef} id='container' documentPath='https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx' />
     </div>
   );
 }
@@ -87,7 +89,7 @@ Slide reordering lets users drag slides to change their order in the presentatio
 The following example adds buttons that turn slide reordering on and off.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 import { useState } from 'react';
 import { PptxEditorComponent, Toolbar, ThumbnailView } from '@syncfusion/ej2-react-pptxeditor';
 
@@ -114,7 +116,7 @@ function App() {
       </button>
       <PptxEditorComponent
         id='container'
-        documentPath='https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+        documentPath='https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
         enableSlideDragAndDrop={enableSlideDragAndDrop}
       />
     </div>

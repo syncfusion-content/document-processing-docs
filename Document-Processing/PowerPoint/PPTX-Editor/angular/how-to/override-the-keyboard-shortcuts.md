@@ -26,7 +26,7 @@ import {
 
 @Component({
     selector: 'app-container',
-    template: `<ejs-pptxeditor #pptx_editor style="width:100%;display:block" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx" (keyDown)="onKeyDown($event)"></ejs-pptxeditor>`,
+    template: `<ejs-pptxeditor #pptx_editor style="width:100%;display:block" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" (keyDown)="onKeyDown($event)"></ejs-pptxeditor>`,
     encapsulation: ViewEncapsulation.None,
     standalone: true,
     imports: [PptxEditorComponent],
@@ -73,7 +73,7 @@ import {
 
 @Component({
     selector: 'app-container',
-    template: `<ejs-pptxeditor #pptx_editor style="width:100%;display:block" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx" [enableSlideShow]=true (keyDown)="onKeyDown($event)"></ejs-pptxeditor>`,
+    template: `<ejs-pptxeditor #pptx_editor style="width:100%;display:block" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" [enableSlideShow]=true (keyDown)="onKeyDown($event)"></ejs-pptxeditor>`,
     encapsulation: ViewEncapsulation.None,
     standalone: true,
     imports: [PptxEditorComponent],

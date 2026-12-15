@@ -13,6 +13,12 @@ The <a href="https://help.syncfusion.com/document-processing/excel/excel-library
 
 This guide explains how to integrate the <a href="https://help.syncfusion.com/document-processing/excel/excel-library/javascript/overview" aria-label="JavaScript Excel Library overview documentation on staging">JavaScript Excel Library</a> into a React application that runs in the browser. The generated workbook is downloaded directly from the browser; no server-side Excel processing is required.
 
+## Video tutorial
+
+Watch the following video to learn how to create an Excel workbook in a React application using the JavaScript Excel Library.
+
+<a href="https://www.youtube.com/watch?v=6NZ47XB235M" target="_blank" rel="noopener noreferrer" aria-label="Video tutorial: Create an Excel workbook in a React app using the JavaScript Excel Library">Create an Excel Workbook in a React App Using the JavaScript Excel Library</a>
+
 ## Prerequisites
 
 Before you begin, make sure you have the following installed:

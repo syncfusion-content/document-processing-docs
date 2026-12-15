@@ -19,7 +19,6 @@ The `DocumentFormat` enumeration specifies the file format of a document. It sup
  * `Docx` – Word document (.docx).
  * `Dotx` – Word template (.dotx).
  * `Txt` – Plain text (.txt).
- * `Rtf` – Rich Text Format (.rtf).
 
 N> All documents are opened and saved on the device, so no network connection is required.
 
@@ -109,25 +108,22 @@ bool saved = await documentEditor.SaveAsDocumentAsync();
 
 N> The save picker offers the DOCX, DOTX, SFDT, and TXT file types.
 
-### Save to a stream
+### Save the current file
 
-Use the `SaveAsync` method with a `DocumentFormat` to get the document as a stream without showing the save picker, for example to upload it or store it in your own location.
+Use the `SaveDocumentAsync` method to save the document to the file it was opened from or last saved to. If the document has no writable destination, such as a new document, the save picker is shown. It returns `true` when the document is saved and `false` when the save is canceled. Use the `IsDirty` property to check whether the document has unsaved changes.
 
 {% tabs %}
-{% highlight C# hl_lines="3" %}
+{% highlight C# %}
 
 using Syncfusion.Maui.DocumentEditor;
 
-using Stream stream = await documentEditor.SaveAsync(DocumentFormat.Docx);
-
-string path = Path.Combine(FileSystem.AppDataDirectory, "Document.docx");
-using FileStream file = File.Create(path);
-await stream.CopyToAsync(file);
+if (documentEditor.IsDirty)
+{
+    bool saved = await documentEditor.SaveDocumentAsync();
+}
 
 {% endhighlight %}
 {% endtabs %}
-
-N> The `SaveAsync` method does not raise the `DocumentSaving` and `DocumentSaved` events and does not mark the document as saved. Saving as `Rtf` throws a `NotSupportedException`.
 
 ## Document events
 
@@ -136,8 +132,6 @@ The Document Editor raises the following events when documents are opened and sa
  * `DocumentOpening` – Occurs before a document is opened. `DocumentLoadingEventArgs` provides `Format` and `SourcePath`. Set `Cancel` to `true` to stop the document from opening.
  * `DocumentOpened` – Occurs after a document is opened or a new document is created. `DocumentLoadedEventArgs` provides `Format`, `SourcePath`, and `IsSuccess`.
  * `DocumentOpenFailed` – Occurs when opening a document fails. `DocumentOpenFailedEventArgs` provides `Format`, `SourcePath`, and `Error`.
- * `DocumentSaving` – Occurs before a document is saved with `SaveDocumentAsync` or `SaveAsDocumentAsync`. `DocumentSavingEventArgs` provides `Format` and `DestinationPath`. Set `Cancel` to `true` to stop the save.
- * `DocumentSaved` – Occurs after a document is saved with `SaveDocumentAsync` or `SaveAsDocumentAsync`. `DocumentSavedEventArgs` provides `Format`, `DestinationPath`, and `IsSuccess`.
 
 {% tabs %}
 {% highlight XAML hl_lines="2 3 4 5 6" %}
@@ -145,9 +139,7 @@ The Document Editor raises the following events when documents are opened and sa
 <editor:SfDocumentEditor x:Name="documentEditor"
                          DocumentOpening="OnDocumentOpening"
                          DocumentOpened="OnDocumentOpened"
-                         DocumentOpenFailed="OnDocumentOpenFailed"
-                         DocumentSaving="OnDocumentSaving"
-                         DocumentSaved="OnDocumentSaved" />
+                         DocumentOpenFailed="OnDocumentOpenFailed" />
 
 {% endhighlight %}
 
@@ -159,8 +151,6 @@ using System.Diagnostics;
 documentEditor.DocumentOpening += OnDocumentOpening;
 documentEditor.DocumentOpened += OnDocumentOpened;
 documentEditor.DocumentOpenFailed += OnDocumentOpenFailed;
-documentEditor.DocumentSaving += OnDocumentSaving;
-documentEditor.DocumentSaved += OnDocumentSaved;
 
 private void OnDocumentOpening(object? sender, DocumentLoadingEventArgs e)
 {
@@ -178,15 +168,105 @@ private void OnDocumentOpenFailed(object? sender, DocumentOpenFailedEventArgs e)
     Debug.WriteLine($"Could not open {e.SourcePath}: {e.Error.Message}");
 }
 
-private void OnDocumentSaving(object? sender, DocumentSavingEventArgs e)
+{% endhighlight %}
+{% endtabs %}
+
+## Document name and unsaved changes
+
+The `DocumentName` property holds the name of the document. It is used as the default file name when saving and is updated with the name of each opened document unless the app sets it.
+
+{% tabs %}
+{% highlight XAML hl_lines="2" %}
+
+<editor:SfDocumentEditor x:Name="documentEditor"
+                         DocumentName="Report" />
+
+{% endhighlight %}
+
+{% highlight C# %}
+
+using Syncfusion.Maui.DocumentEditor;
+
+SfDocumentEditor documentEditor = new SfDocumentEditor();
+documentEditor.DocumentName = "Report" ;
+this.Content = documentEditor;
+
+{% endhighlight %}
+{% endtabs %}
+
+## Unsaved changes
+
+Use the read-only `IsDirty` property to determine whether the document contains unsaved changes.
+
+{% tabs %}
+{% highlight XAML hl_lines="2" %}
+
+<Grid RowDefinitions="0.9*, 0.1*">
+    <editor:SfDocumentEditor x:Name="documentEditor" />
+    <Button Text="Check Unsaved Changes" Grid.Row="1" Clicked="OnCheckUnsavedChangesClicked" />
+</Grid>
+
+{% endhighlight %}
+
+{% highlight C# %}
+
+using Syncfusion.Maui.DocumentEditor;
+
+private async void OnCheckUnsavedChangesClicked(object? sender, EventArgs e)
 {
-    // Stop the document from being saved as plain text.
-    e.Cancel = e.Format == DocumentFormat.Txt;
+    bool hasUnsavedChanges = documentEditor.IsDirty;
 }
 
-private void OnDocumentSaved(object? sender, DocumentSavedEventArgs e)
+{% endhighlight %}
+{% endtabs %}
+
+## Read-only mode
+
+Set the `IsReadOnly` property to `true` to prevent the user from editing the document.
+
+{% tabs %}
+{% highlight XAML hl_lines="2" %}
+
+<editor:SfDocumentEditor x:Name="documentEditor"
+                         IsReadOnly="True" />
+
+{% endhighlight %}
+
+{% highlight C# %}
+
+using Syncfusion.Maui.DocumentEditor;
+
+SfDocumentEditor documentEditor = new SfDocumentEditor();
+documentEditor.IsReadOnly = true;
+this.Content = documentEditor;
+
+{% endhighlight %}
+{% endtabs %}
+
+![IsRead Only](images\IsRead-Only.png)
+
+## Print the document
+
+Use the `PrintAsync` method to print the document with the system print dialog. The `Printing` event is raised before printing and can be canceled.
+
+{% tabs %}
+{% highlight XAML %}
+
+<Grid RowDefinitions="0.9*, 0.1*">
+    <editor:SfDocumentEditor x:Name="documentEditor" />
+    <Button Text="Print Document"
+            Grid.Row="1"
+            Clicked="OnPrintDocumentClicked" />
+</Grid>
+
+{% endhighlight %}
+{% highlight C# %}
+
+using Syncfusion.Maui.DocumentEditor;
+
+private async void OnPrintDocumentClicked(object? sender, EventArgs e)
 {
-    Debug.WriteLine($"Saved to {e.DestinationPath}");
+    await documentEditor.PrintAsync();
 }
 
 {% endhighlight %}

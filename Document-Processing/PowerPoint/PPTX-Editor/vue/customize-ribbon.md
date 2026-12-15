@@ -14,6 +14,8 @@ The Vue PPTX Editor provides a Ribbon interface similar to Microsoft PowerPoint.
 
 The ribbon is available when the `Toolbar` module is provided and `enableToolbar` is `true`. By default, `enableToolbar` is `true` and `ribbonLayout` is `Simplified`.
 
+N> Inject the `Editor` module to enable the editing-related ribbon items.
+
 ## Enable the ribbon
 
 To enable the ribbon, provide the `Toolbar` module and add the dependent component styles from the **../node_modules/@syncfusion** package folder. Add the style references in **src/App.css**.

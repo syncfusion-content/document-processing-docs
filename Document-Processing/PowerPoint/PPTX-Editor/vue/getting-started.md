@@ -10,7 +10,7 @@ domainurl: ##DomainURL##
 
 # Getting Started with Vue PPTX Editor (Vue 2)
 
-Vue PPTX Editor enables you to view and print PowerPoint presentations in web applications. This section guides you through the steps to get started and create a PPTX Editor in a Vue application.
+Vue PPTX Editor enables you to create, edit, view and print PowerPoint presentations in web applications. This section guides you through the steps to get started and create a PPTX Editor in a Vue application.
 
 ## Prerequisites
 
@@ -91,7 +91,7 @@ Modify the `src/App.vue` file to render the PPTX Editor. Add the PPTX Editor com
 
 <template>
   <div id="app">
-    <ejs-pptxeditor ref="editor" id="container" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+    <ejs-pptxeditor ref="editor" id="container" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
     </ejs-pptxeditor>
   </div>
 </template>
@@ -104,7 +104,8 @@ import {
   Magnification,
   Navigation,
   Print,
-  SlideShow
+  SlideShow,
+  Editor
 } from '@syncfusion/ej2-vue-pptxeditor';
 
 export default {
@@ -113,7 +114,7 @@ export default {
     'ejs-pptxeditor': PptxEditorComponent
   },
   provide: {
-    pptxeditor: [Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow]
+    pptxeditor: [Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, Editor]
   }
 };
 </script>

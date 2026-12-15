@@ -112,7 +112,7 @@ Import and register the PPTX Editor component in the `<script>` section of `src/
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
 <template>
   <div id="app">
-    <ejs-pptxeditor id="container" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+    <ejs-pptxeditor id="container" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
     </ejs-pptxeditor>
   </div>
 </template>
@@ -126,10 +126,11 @@ import {
   Magnification,
   Navigation,
   Print,
-  SlideShow
+  SlideShow,
+  Editor
 } from '@syncfusion/ej2-vue-pptxeditor';
 
-provide('pptxeditor', [Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow]);
+provide('pptxeditor', [Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, Editor]);
 </script>
 
 <style>
@@ -141,7 +142,7 @@ provide('pptxeditor', [Toolbar, ThumbnailView, Magnification, Navigation, Print,
 
 <template>
   <div id="app">
-    <ejs-pptxeditor id="container" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+    <ejs-pptxeditor id="container" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
     </ejs-pptxeditor>
   </div>
 </template>
@@ -154,7 +155,8 @@ import {
   Magnification,
   Navigation,
   Print,
-  SlideShow
+  SlideShow,
+  Editor
 } from '@syncfusion/ej2-vue-pptxeditor';
 
 export default {
@@ -163,7 +165,7 @@ export default {
     'ejs-pptxeditor': PptxEditorComponent
   },
   provide: {
-    'pptxeditor': [Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow]
+    'pptxeditor': [Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, Editor]
   },
 }
 </script>

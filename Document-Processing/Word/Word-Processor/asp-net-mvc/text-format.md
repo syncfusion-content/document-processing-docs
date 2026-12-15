@@ -183,6 +183,28 @@ documenteditor.selection.characterFormat.bidi = true;
 {% endhighlight %}
 {% endtabs %}
 
+## Capitalize first letter of sentences
+
+The `autoCorrectOptions.capitalizeFirstLetterOfSentences` property automatically converts the first letter of a new sentence to uppercase while typing, helping users maintain proper sentence capitalization.
+
+A new sentence is identified at:
+
+* The beginning of a paragraph.
+* The beginning of a new line after pressing Enter.
+* After a sentence-ending delimiter (`.`, `?`, or `!`) followed by a space.
+
+When this option is enabled, capitalization is applied automatically when the user types a space, enters a supported delimiter, or presses Enter.
+
+The following example enables automatic capitalization of the first letter of sentences.
+
+```typescript
+@Html.EJS().DocumentEditorContainer("container").EnableToolbar(true).DocumentEditorSettings("settings").Render()
+<script>
+    var settings = { autoCorrectOptions: { capitalizeFirstLetterOfSentences: true } };
+</script>
+```
+N> The `capitalizeFirstLetterOfSentences` setting does not capitalize the first letter of sentences inside table cells.
+
 ## Online demo
 
 Explore how to apply text formatting in Word documents using the ASP.NET MVC DOCX Editor in this [live demo](https://document.syncfusion.com/demos/docx-editor/asp-net-mvc/documenteditor/characterformatting#/tailwind3).

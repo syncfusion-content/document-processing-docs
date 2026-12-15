@@ -33,7 +33,7 @@ The following example demonstrates how to show and hide the Notes pane:
 <button id="hideNotes" onclick="hideNotes()">Hide Notes</button>
 
 <ejs-pptxeditor id="pptxeditor"
-                documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+                documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
 </ejs-pptxeditor>
 
 @section Scripts {

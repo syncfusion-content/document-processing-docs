@@ -12,6 +12,8 @@ domainurl: ##DomainURL##
 
 The JavaScript PPTX Editor allows users to add slides using nine predefined layouts, including title, content, comparison, and blank layouts. This section explains how to insert slides through the Insert tab, explore the available layouts, and add slides programmatically using the newSlide method.
 
+N> Inject the `Editor` module to insert a new slide and reorder slides.
+
 ## Insert a New Slide
 
 A new slide is inserted after the currently selected slide and automatically becomes the active slide, allowing users to start editing immediately.
@@ -68,7 +70,7 @@ The following example adds a slide with the default layout and a slide with the 
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
 
 var pptxeditor = new ej.pptxeditor.PptxEditor({
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
 
@@ -115,7 +117,7 @@ The following example adds buttons that turn slide reordering on and off.
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.ThumbnailView);
 
 var pptxeditor = new ej.pptxeditor.PptxEditor({
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx',
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
     enableSlideDragAndDrop: true
 });
 pptxeditor.appendTo('#pptx-editor');

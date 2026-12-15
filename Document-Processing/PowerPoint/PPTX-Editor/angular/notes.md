@@ -40,7 +40,7 @@ import {
     template: `<div class="content-wrapper">
         <button id="showNotes" (click)="showNotes()">Show Notes</button>
         <button id="hideNotes" (click)="hideNotes()">Hide Notes</button>
-        <ejs-pptxeditor #pptxEditor id="container" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+        <ejs-pptxeditor #pptxEditor id="container" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
         </ejs-pptxeditor>
     </div>`,
     encapsulation: ViewEncapsulation.None,
