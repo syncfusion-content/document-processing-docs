@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Layer Support in JavaScript PDF Viewer | Syncfusion
-description: Learn how to view, toggle, edit, and manage PDF optional content layers in the JavaScript (ES5) PDF Viewer, including layer panel, context menu, and programmatic APIs.
+description: Learn how to view, toggle, edit, and manage PDF optional content layers in the ES5 PDF Viewer, including layer panel, context menu, and programmatic APIs.
 platform: document-processing
 control: PDF Viewer
 documentation: ug

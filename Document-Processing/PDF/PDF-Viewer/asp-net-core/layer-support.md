@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Layer Support in ASP.NET Core PDF Viewer | Syncfusion
-description: Learn how to view, toggle, edit, and manage PDF optional content layers in the ASP.NET Core PDF Viewer, including layer panel, context menu, and programmatic APIs.
+description: Learn how to view, toggle, edit, and manage PDF optional content layers in the ASP.NET Core PDF Viewer, including layer panel and programmatic APIs.
 platform: document-processing
 control: PDF Viewer
 documentation: ug
