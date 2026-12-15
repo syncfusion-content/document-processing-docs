@@ -10,7 +10,7 @@ domainurl: ##DomainURL##
 
 # Getting Started with JavaScript PPTX Editor
 
-JavaScript PPTX Editor enables you to view and print PowerPoint presentations in web applications. This section guides you through the steps to get started and create a PPTX Editor in a JavaScript (ES5) application.
+JavaScript PPTX Editor enables you to create, edit, view and print PowerPoint presentations in web applications. This section guides you through the steps to get started and create a PPTX Editor in a JavaScript (ES5) application.
 
 ## Prerequisites
 
@@ -165,7 +165,8 @@ ej.pptxeditor.PptxEditor.Inject(
     ej.pptxeditor.Magnification,
     ej.pptxeditor.Navigation,
     ej.pptxeditor.Print,
-    ej.pptxeditor.SlideShow
+    ej.pptxeditor.SlideShow,
+    ej.pptxeditor.Editor
 );
 
 // Initialize PPTX Editor component

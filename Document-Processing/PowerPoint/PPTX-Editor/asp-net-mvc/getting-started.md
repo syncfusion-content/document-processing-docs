@@ -9,7 +9,7 @@ documentation: ug
 
 # Getting Started with ASP.NET MVC PPTX Editor
 
-Syncfusion<sup style="font-size:70%">&reg;</sup> ASP.NET MVC PPTX Editor enables you to view and print PowerPoint presentations in web applications.
+Syncfusion<sup style="font-size:70%">&reg;</sup> ASP.NET MVC PPTX Editor enables you to create, edit, view and print PowerPoint presentations in web applications.
 This section explains how to add and configure the Syncfusion ASP.NET MVC PPTX Editor control in an ASP.NET MVC application.
 
 ## Prerequisites

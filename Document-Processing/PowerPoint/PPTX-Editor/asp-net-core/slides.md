@@ -12,6 +12,8 @@ domainurl: ##DomainURL##
 
 The ASP.NET Core PPTX Editor allows users to add slides using nine predefined layouts, including title, content, comparison, and blank layouts. This section explains how to insert slides through the Insert tab and explore the available layouts.
 
+N> Inject the `Editor` module to insert a new slide and reorder slides.
+
 ## Insert a New Slide
 
 A new slide is inserted after the currently selected slide and automatically becomes the active slide, allowing users to start editing immediately.

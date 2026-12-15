@@ -14,6 +14,8 @@ The JavaScript PPTX Editor allows users to insert and edit tables in presentatio
 
 This section explains how to insert tables programmatically or through the editor ribbon, and how to add and edit text within table cells.
 
+N> Inject the `Editor` module to insert a table and edit table contents.
+
 ## Insert Table
 
 Insert a table from the **Insert** tab or from code. Use the `insertTable` method with the number of rows and columns. The editor places the table on the current slide.
