@@ -23,7 +23,7 @@ The PPTX Editor supports Lines, Rectangles, Basic Shapes, Block Arrows, Equation
 Insert a shape from the **Insert** tab or from code. Use the `insertShape` method with a preset id, such as `rect` for a rectangle. The editor then waits for the next press on the slide: a drag draws the shape at that size, and a click places a shape with a default size.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 import * as React from 'react';
 import { PptxEditorComponent, Editor } from '@syncfusion/ej2-react-pptxeditor';
 
@@ -58,7 +58,7 @@ A text box holds text on a slide. The editor places it on the current slide and 
 Text boxes are added from the **Insert** tab. You can also start text box placement from code with the `insertTextBox` method, as shown below.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 import * as React from 'react';
 import { PptxEditorComponent, Editor } from '@syncfusion/ej2-react-pptxeditor';
 

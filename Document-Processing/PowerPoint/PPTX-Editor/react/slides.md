@@ -44,7 +44,7 @@ Use the `newSlide` method to add a slide after the currently selected slide. Spe
 The following example adds a slide with the default layout and a slide with the **Title and Content** layout.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 import { useRef } from 'react';
 import { PptxEditorComponent, Toolbar } from '@syncfusion/ej2-react-pptxeditor';
 
@@ -87,7 +87,7 @@ Slide reordering lets users drag slides to change their order in the presentatio
 The following example adds buttons that turn slide reordering on and off.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 import { useState } from 'react';
 import { PptxEditorComponent, Toolbar, ThumbnailView } from '@syncfusion/ej2-react-pptxeditor';
 
