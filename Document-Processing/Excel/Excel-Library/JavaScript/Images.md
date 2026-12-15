@@ -195,3 +195,33 @@ await workbook.save('RemoveAnImage.xlsx');
 {% endtabs %}
 
 N> Drawing package parts for pictures are written when you save the workbook. Do not pass a public content-type enum as a second argument; format is sniffed from the image bytes.
+
+## Picture in Cell
+
+A picture can be placed inside a cell instead of floating over the sheet. The picture then belongs to the cell: it is sized to the cell by Excel and moves with it when rows or columns are resized, sorted, or filtered. Set `placeInCell` to `true` on an image returned by `addImage`; the image's `row` and `column` select the host cell.
+
+{% tabs %}
+{% highlight javascript tabtitle="JavaScript" %}
+import { readFile } from 'node:fs/promises';
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+const imageBytes = await readFile('./logo.png');
+const picture = sheet.addImage(imageBytes, 2, 3, 96, 96);
+
+// Alt text is saved with the picture
+picture.description = 'Company logo';
+
+// C2 now hosts the picture
+picture.placeInCell = true;
+
+// Save the workbook.
+await workbook.save('PictureInCell.xlsx');
+{% endhighlight %}
+{% endtabs %}
+
+Set `placeInCell` back to `false` to clear the host cell.
+
+N> A picture placed in a cell is sized by Excel to fit the cell, so `width` and `height` are not saved. `top` and `left` cannot be set on a placed picture; use `row` and `column`. Two placed pictures cannot share one cell, and the picture is dropped when the host cell value is overwritten.

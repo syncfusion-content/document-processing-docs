@@ -28,6 +28,7 @@ The [.NET Word Library](https://www.syncfusion.com/document-sdk/net-word-library
 * Support for preserving revision marks of [tracked changes](https://help.syncfusion.com/document-processing/word/conversions/word-to-pdf/net/word-to-pdf-settings#track-changes-in-word-to-pdf-conversion) in the converted PDF. 
 * Option to toggle between preserving or excluding [comments](https://help.syncfusion.com/document-processing/word/conversions/word-to-pdf/net/word-to-pdf-settings#comments-in-word-to-pdf-conversion) during Word to PDF conversions. 
 * Option to [show warnings for any unsupported elements](https://help.syncfusion.com/document-processing/word/conversions/word-to-pdf/net/word-to-pdf#show-warning-for-unsupported-elements) during conversion. 
+* Support for preserving [digital signature](https://help.syncfusion.com/document-processing/word/word-library/net/working-with-digital-signature) in the converted PDF. 
 
 ## Assemblies and NuGet packages required
 

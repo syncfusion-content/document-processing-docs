@@ -1,0 +1,33 @@
+<ejs-spreadsheet id="spreadsheet" created="created">
+    <e-spreadsheet-sheets>
+        <e-spreadsheet-sheet name="Invoice">
+            <e-spreadsheet-ranges>
+                <e-spreadsheet-range dataSource="ViewBag.DefaultData"></e-spreadsheet-range>
+            </e-spreadsheet-ranges>
+            <e-spreadsheet-columns>
+                <e-spreadsheet-column width="200"></e-spreadsheet-column>
+                <e-spreadsheet-column width="80"></e-spreadsheet-column>
+                <e-spreadsheet-column width="100"></e-spreadsheet-column>
+                <e-spreadsheet-column width="110"></e-spreadsheet-column>
+            </e-spreadsheet-columns>
+        </e-spreadsheet-sheet>
+    </e-spreadsheet-sheets>
+</ejs-spreadsheet>
+
+<script>
+    function created() {
+        this.cellFormat({ backgroundColor: '#1F4E79', color: '#FFFFFF', fontWeight: 'bold' }, 'A1:D1');
+        this.numberFormat('$#,##0.00', 'C2:D5');
+
+        // Add a payment note next to the invoice lines.
+        this.insertShape([{
+            type: 'TextBox',
+            isTextBox: true,
+            address: 'F2',
+            width: 260,
+            height: 110,
+            text: 'Payment terms\nNet 30 days from the invoice date.\nA 2% discount applies if paid within 10 days.',
+            style: { backgroundColor: '#FFF8E1', outline: '1px solid #F2B84B', color: '#3E2F00', fontSize: '11pt' }
+        }]);
+    }
+</script>

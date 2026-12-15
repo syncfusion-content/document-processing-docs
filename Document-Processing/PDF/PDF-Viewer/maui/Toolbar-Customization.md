@@ -175,12 +175,12 @@ if (topToolbar != null)
 
 ### Remove a toolbar item by name
 
-Use the [GetByName](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.ToolbarItemCollection.html#Syncfusion_Maui_PdfViewer_ToolbarItemCollection_GetByName_System_String) method to access a specific item and then call [Remove](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.ToolbarItemCollection.html#Syncfusion_Maui_PdfViewer_ToolbarItemCollection_Remove_Syncfusion_Maui_PdfViewer_ToolbarItem) to remove it. The following example removes the `Outline` item from the `PrimaryToolbar`.
+Use the [GetByName](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.ToolbarItemCollection.html#Syncfusion_Maui_PdfViewer_ToolbarItemCollection_GetByName_System_String) method to access a specific item and then call [Remove](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.ToolbarItemCollection.html#Syncfusion_Maui_PdfViewer_ToolbarItemCollection_Remove_Syncfusion_Maui_PdfViewer_ToolbarItem) to remove it. On Windows and macOS (Mac Catalyst), the `Search` item is in the `PrimaryToolbar`. The following example removes it from that toolbar.
 
 {% tabs %}
 {% highlight C# %}
-// Access the Outline item in PrimaryToolbar and remove it.
-var item = pdfViewer.Toolbars?.GetByName("PrimaryToolbar")?.Items?.GetByName("Outline");
+// Access the Search item in PrimaryToolbar and remove it.
+var item = pdfViewer.Toolbars?.GetByName("PrimaryToolbar")?.Items?.GetByName("Search");
 if (item != null)
 {
     pdfViewer.Toolbars?.GetByName("PrimaryToolbar")?.Items?.Remove(item);
@@ -259,6 +259,24 @@ for (int i = 0; i < pdfViewer?.Toolbars?.Count; i++)
 {% endtabs %}
 
 N> You can identify items that appear in multiple toolbars by checking the availability column in [Mobile toolbar item names](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar#mobile-toolbar-item-names) and [Desktop toolbar item names](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar#desktop-toolbar-item-names).
+
+## Customize Organize Pages toolbars
+
+The Organize Pages view has its own toolbars, named `PageOrganizerCommandToolbar` and `PageOrganizerFooterToolbar` on desktop, and `PageOrganizerMobileCommandToolbar` and `PageOrganizerMobileOperationsToolbar` on mobile. Use the same `GetByName` method to access their items. The following example hides the **Delete** button in the desktop command toolbar.
+
+{% tabs %}
+{% highlight C# %}
+ToolbarItem? deleteItem = PdfViewer.Toolbars?
+    .GetByName("PageOrganizerCommandToolbar")?
+    .Items?
+    .GetByName("Delete");
+
+if (deleteItem != null)
+    deleteItem.IsVisible = false;
+{% endhighlight %}
+{% endtabs %}
+
+N> Hiding an item removes its button from the toolbar. To keep the button visible but unavailable, disable the operation with `PageOrganizerSettings`. For the full list of Organize Pages item names, see [Toolbar](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar#organize-pages-toolbar-item-names).
 
 ## See Also
 - [Toolbar](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar)

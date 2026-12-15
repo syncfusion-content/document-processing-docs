@@ -101,6 +101,7 @@ Comments and replies can be deleted through the context menu available under Mor
 - [Stamps](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/stamps)
 - [Sticky Notes](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/sticky-notes)
 - [Free Text](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/free-text)
+- [Free Text Callout](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/free-text-callout)
 - [Text Markups](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/text-markups)
 - [Signature](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/signature)
 - [Toolbar](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar)

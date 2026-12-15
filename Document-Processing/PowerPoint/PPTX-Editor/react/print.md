@@ -21,7 +21,7 @@ N> The PPTX Editor prints slide content only. Speaker notes are not included in 
 The following example injects the `Print` module, loads a presentation from `documentPath`, and prints it.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
@@ -40,7 +40,7 @@ function App() {
           <PptxEditorComponent
             id="pptx-editor"
             ref={(scope: PptxEditorComponent) => { editor = scope; }}
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"
+            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
             enablePrint={true}
            />
         </div>
@@ -58,7 +58,7 @@ You can also print from the File menu. When the `Print` module is injected and `
 Set `enablePrint` to `false` to hide the print workflow. The File menu **Print** item is disabled, and calling `print()` does nothing.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
@@ -79,7 +79,7 @@ function App() {
          <PptxEditorComponent
             id="pptx-editor"
             ref={(scope: PptxEditorComponent) => { editor = scope; }}
-            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"
+            documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
             enablePrint={false}
         />
       </div>
@@ -95,7 +95,7 @@ export default App;
 You can print the presentation by passing a window instance. This is useful in hosts such as Electron, where a window instance is already available. Refer to the following example.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
@@ -117,7 +117,7 @@ function App() {
             <PptxEditorComponent
                 id="pptx-editor"
                 ref={(scope: PptxEditorComponent) => { editor = scope; }}
-                    documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"
+                    documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"
                 enablePrint={true}
             />
         </div>

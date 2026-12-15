@@ -27,7 +27,7 @@ ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Print);
 
 var pptxeditor = new ej.pptxeditor.PptxEditor({
     enablePrint: true,
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
 
@@ -51,7 +51,7 @@ document.getElementById('print').addEventListener('click', function () {
     <meta name="description" content="Print in JavaScript PPTX Editor">
     <meta name="author" content="Syncfusion">
     <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
-    <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
+    <script src="./ej2.min.js"></script>
 </head>
 <body>
     <button id="print">Print</button>
@@ -76,7 +76,7 @@ ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Print);
 
 var pptxeditor = new ej.pptxeditor.PptxEditor({
     enablePrint: false,
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
 
@@ -100,7 +100,7 @@ document.getElementById('print').addEventListener('click', function () {
     <meta name="description" content="Print in JavaScript PPTX Editor">
     <meta name="author" content="Syncfusion">
     <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
-    <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
+    <script src="./ej2.min.js"></script>
 </head>
 <body>
     <button id="print">Print</button>
@@ -123,7 +123,7 @@ ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Print);
 
 var pptxeditor = new ej.pptxeditor.PptxEditor({
     enablePrint: true,
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
 
@@ -147,7 +147,7 @@ document.getElementById('print').addEventListener('click', function () {
     <meta name="description" content="Print in JavaScript PPTX Editor">
     <meta name="author" content="Syncfusion">
     <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
-    <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
+    <script src="./ej2.min.js"></script>
 </head>
 <body>
     <button id="print">Print</button>

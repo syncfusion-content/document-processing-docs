@@ -32,10 +32,8 @@ The following example injects the `Print` module, loads a presentation from `doc
 
 <ejs-pptxeditor id="pptxeditor"
                 enablePrint="true"
-                documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+                documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
 </ejs-pptxeditor>
-
-Scripts {
 
     <script>
         ej.pptxeditor.PptxEditor.Inject(
@@ -49,8 +47,6 @@ Scripts {
             pptxeditor.print();
         }
     </script>
-
-}
 
 {% endhighlight %}
 {% highlight c# tabtitle="HomeController.cs" %}
@@ -81,10 +77,8 @@ Set `enablePrint` to `false` to hide the print workflow. The File menu **Print**
 
 <ejs-pptxeditor id="pptxeditor"
                 enablePrint="false"
-                documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx">
+                documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
 </ejs-pptxeditor>
-
-Scripts {
 
     <script>
         ej.pptxeditor.PptxEditor.Inject(
@@ -98,8 +92,6 @@ Scripts {
             pptxeditor.print();
         }
     </script>
-
-}
 
 {% endhighlight %}
 {% highlight c# tabtitle="HomeController.cs" %}
@@ -120,7 +112,7 @@ You can print the presentation by passing a window instance. This is useful in h
 {% highlight cshtml tabtitle="CSHTML" %}
 
 <ejs-button id="print" content="Print"></ejs-button>
-<ejs-pptxeditor id="container" enablePrint="true" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"></ejs-pptxeditor>
+<ejs-pptxeditor id="container" enablePrint="true" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"></ejs-pptxeditor>
 
 <script>
     var pptxeditor;

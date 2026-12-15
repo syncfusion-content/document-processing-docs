@@ -1,0 +1,42 @@
+@Html.EJS().Spreadsheet("spreadsheet").Created("created").Sheets(sheet =>
+{
+    sheet.Name("Regional Sales").Ranges(ranges =>
+    {
+        ranges.DataSource((IEnumerable<object>)ViewBag.DefaultData).Add();
+    }).Columns(column =>
+    {
+        column.Width(120).Add();
+        column.Width(100).Add();
+        column.Width(100).Add();
+        column.Width(100).Add();
+        column.Width(100).Add();
+    }).Add();
+}).Render()
+
+<script>
+    function created() {
+        // Format the header row and the sales values.
+        this.cellFormat({ backgroundColor: '#1F4E79', color: '#FFFFFF', fontWeight: 'bold', textAlign: 'center' }, 'A1:E1');
+        this.numberFormat('$#,##0', 'B2:E6');
+
+        // Highlight the best region with a shape and mark the Q4 result with another shape.
+        this.insertShape([
+            {
+                type: 'RoundRect',
+                address: 'G2',
+                width: 240,
+                height: 90,
+                text: 'Top region: West\n$1.42M annual sales',
+                style: { backgroundColor: '#1F4E79', outline: '2px solid #12324F', color: '#FFFFFF', fontSize: '14pt', fontWeight: 'bold' }
+            },
+            {
+                type: 'Star5',
+                address: [7, 6], // Cell G8 (zero-based row 7, column 6)
+                width: 120,
+                height: 120,
+                text: 'Q4 target met',
+                style: { backgroundColor: '#FFC000', outline: '2px solid #BF8F00', color: '#1F1F1F', fontSize: '10pt', fontWeight: 'bold' }
+            }
+        ]);
+    }
+</script>

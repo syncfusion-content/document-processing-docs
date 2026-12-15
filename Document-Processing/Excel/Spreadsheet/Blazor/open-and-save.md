@@ -508,6 +508,9 @@ N> The **FileID** is the unique identifier for a Google Drive file. For example,
 The Spreadsheet component supports opening the following file formats:
 * Microsoft Excel Workbook (.xlsx)
 * Microsoft Excel 97-2003 (.xls)
+* Comma Separated Values (.csv)
+* Microsoft Excel Macro-Enabled Workbook (.xlsm)
+* Microsoft Excel Binary Workbook (.xlsb)
 
 ## Save
 The Spreadsheet component allows you to save data, styles, formatting, and other content as an Excel file. This functionality ensures that all modifications are preserved in a compatible format.

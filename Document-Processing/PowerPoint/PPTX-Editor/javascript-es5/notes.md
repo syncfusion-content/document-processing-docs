@@ -39,7 +39,7 @@ ej.pptxeditor.PptxEditor.Inject(
 );
 
 var editor = new ej.pptxeditor.PptxEditor({
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
 });
 editor.appendTo('#pptxEditor');
 
@@ -65,6 +65,7 @@ document.getElementById('hideNotes').addEventListener('click', function () {
     <button id="showNotes">Show Notes</button>
     <button id="hideNotes">Hide Notes</button>
     <div id="pptxEditor"></div>
+    <script src="./ej2.min.js"></script>
     <script src="index.js" type="text/javascript"></script>
 </body>
 </html>

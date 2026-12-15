@@ -263,3 +263,46 @@ await workbook.save('ClearAFormula.xlsx');
 {% endtabs %}
 
 N> By default, assigning a new formula clears the cached calculated value so Excel recalculates when the file is opened.
+
+## Formula calculation
+
+Loading and saving never evaluate formulas. To compute results, call a calculate method explicitly. Each result is stored as the cell's cached value, the formula is kept, and calculation errors such as `#DIV/0!` or `#NAME?` (unsupported function) become error values instead of throwing.
+
+* `workbook.calculateAllValues()` calculates every formula cell in every worksheet.
+* `worksheet.calculate()` calculates the formula cells of one worksheet.
+* `worksheet.range(address).calculate()` calculates the formula cells in a range.
+* `cell.calculatedValue` evaluates a single cell without storing the result.
+
+{% tabs %}
+{% highlight javascript tabtitle="JavaScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+sheet.cell('A1').number = 10;
+sheet.cell('A2').number = 20;
+sheet.cell('B1').formula = 'A1*2';
+sheet.cell('B2').formula = 'SUM(A1:A2)';
+
+// Calculate every formula in the workbook
+workbook.calculateAllValues();
+
+const doubled = sheet.cell('B1').value; // 20
+const total = sheet.cell('B2').formulaNumberValue; // 30
+
+// Evaluate without storing the result
+const preview = sheet.cell('B1').calculatedValue;
+
+// Calculate one sheet or one range
+sheet.calculate();
+sheet.range('B1:B2').calculate();
+
+// Save the workbook.
+await workbook.save('FormulaCalculation.xlsx');
+{% endhighlight %}
+{% endtabs %}
+
+Use `formulaStringValue`, `formulaNumberValue`, `formulaBoolValue`, and `formulaErrorValue` to read a cached result by type; each returns `null` when the result is not of that type. Call `enableSheetCalculations()` and `disableSheetCalculations()` to turn the calculation engine on or off. The calculate methods enable it when needed.
+
+N> Cross-sheet references and workbook-level defined names are resolved; sheet-scoped names are not. Shared, array, and data-table formulas and formulas that reference external workbooks keep their cached value.
