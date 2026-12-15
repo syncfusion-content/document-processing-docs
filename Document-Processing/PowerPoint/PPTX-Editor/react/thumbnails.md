@@ -21,7 +21,7 @@ The [thumbnailPanelVisible](https://ej2.syncfusion.com/react/documentation/api/p
 You can also toggle the thumbnail pane using the Thumbnails option in the View tab. This option is available when ToolbarService is injected and [enableToolbar](https://ej2.syncfusion.com/react/documentation/api/pptxeditor/index-default#enabletoolbar) is set to `true`.
 
 {% tabs %}
-{% highlight js tabtitle="App.jsx" %}
+{% highlight js tabtitle="index.jsx" %}
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import { PptxEditorComponent, Inject, ThumbnailView, Toolbar } from '@syncfusion/ej2-react-pptxeditor';
@@ -46,7 +46,7 @@ export default Default;
 const root = createRoot(document.getElementById('sample'));
 root.render(<Default />);
 {% endhighlight %}
-{% highlight ts tabtitle="App.tsx" %}
+{% highlight ts tabtitle="index.tsx" %}
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import { PptxEditorComponent, Inject, ThumbnailView, Toolbar } from '@syncfusion/ej2-react-pptxeditor';
@@ -103,7 +103,7 @@ Users can also resize the thumbnail pane using the resize handle on the pane edg
 The thumbnail pane displays a vertically scrollable list of slide previews when the slides exceed the available space. The scrollbar is built into the thumbnail list and cannot be enabled or disabled separately. Increasing the pane width enlarges the slide previews, while the preview height automatically maintains the slide's aspect ratio.
 
 {% tabs %}
-{% highlight js tabtitle="App.jsx" %}
+{% highlight js tabtitle="index.jsx" %}
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import { PptxEditorComponent, Inject, ThumbnailView } from '@syncfusion/ej2-react-pptxeditor';
@@ -127,7 +127,7 @@ export default Default;
 const root = createRoot(document.getElementById('sample'));
 root.render(<Default />);
 {% endhighlight %}
-{% highlight ts tabtitle="App.tsx" %}
+{% highlight ts tabtitle="index.tsx" %}
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import { PptxEditorComponent, Inject, ThumbnailView } from '@syncfusion/ej2-react-pptxeditor';

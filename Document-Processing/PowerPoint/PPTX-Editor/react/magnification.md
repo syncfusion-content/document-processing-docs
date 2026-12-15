@@ -44,7 +44,7 @@ The following code shows how to enable magnification and zooming operations from
 {% endtabs %}
 
 {% tabs %}
-{% highlight js tabtitle="App.jsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 import * as React from 'react';
 import { PptxEditorComponent, Inject, Magnification } from '@syncfusion/ej2-react-pptxeditor';
 
@@ -82,7 +82,7 @@ export default App;
 The following code fits the slide to the window from the editor instance.
 
 {% tabs %}
-{% highlight js tabtitle="App.jsx" %}
+{% highlight ts tabtitle="App.tsx" %}
 import * as React from 'react';
 import { PptxEditorComponent, Inject, Magnification } from '@syncfusion/ej2-react-pptxeditor';
 
