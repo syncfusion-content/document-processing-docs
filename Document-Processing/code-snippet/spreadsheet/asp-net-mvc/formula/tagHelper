@@ -55,6 +55,14 @@
                             <e-spreadsheet-cell index="3" formula="=MAX(B3:B11)" format="$#,##0"></e-spreadsheet-cell>
                         </e-spreadsheet-cells>
                     </e-spreadsheet-row>
+                    <e-spreadsheet-row>
+                        <e-spreadsheet-cells>
+                            <e-spreadsheet-cell index="1" value="Spend Status" colSpan="2">
+                                <e-spreadsheet-cellstyle fontWeight="Bold" textAlign="Right"></e-spreadsheet-cellstyle>
+                            </e-spreadsheet-cell>
+                            <e-spreadsheet-cell index="3" formula="=SPENDSTATUS(C12,D12)"></e-spreadsheet-cell>
+                        </e-spreadsheet-cells>
+                    </e-spreadsheet-row>
                 </e-spreadsheet-rows>
                 <e-spreadsheet-columns>
                     <e-spreadsheet-column width="150"></e-spreadsheet-column>
@@ -79,10 +87,14 @@
             this.addCustomFunction(calculatePercentage, 'PERCENTAGE');
             // Adding custom function for calculating round down for the value.
             this.addCustomFunction(roundDownHandler, 'ROUNDDOWN');
+            // Adding custom function for calculating the spend status compared to the previous year.
+            this.addCustomFunction(spendStatusHandler, 'SPENDSTATUS');
             // Calculate percentage using custom added formula in E12 cell.
             this.updateCell({ formula: '=PERCENTAGE(C12,D12)' }, 'E12');
             // Calculate round down for average values using custom added formula in F12 cell.
             this.updateCell({ formula: '=ROUNDDOWN(F11,1)' }, 'F12');
+            // Calculate spend status using Annual Spend (C12) and Last Year Spend (D12).
+            this.updateCell({ formula: '=SPENDSTATUS(C12,D12)' }, 'D17');
         }
 
         // Custom function to calculate percentage between two cell values.
@@ -94,5 +106,10 @@
         function roundDownHandler(value, digit) {
             var multiplier = Math.pow(10, digit);
             return Math.floor(value * multiplier) / multiplier;
+        }
+
+        // Asynchronous custom function to calculate spend status compared to the previous year.
+        function spendStatusHandler(currentYear, lastYear) {
+            return new Promise(resolve => { setTimeout(() => resolve(currentYear <= lastYear ? 'Cost Reduced' : 'Cost Increased'), 2000); });
         }
     </script>

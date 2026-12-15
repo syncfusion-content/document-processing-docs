@@ -37,6 +37,11 @@
             cell.Index(1).Value("Max Spend").ColSpan(2).Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold, TextAlign= TextAlign.Right }).Add();
             cell.Formula("=MAX(B3:B11)").Index(3).Format("$#,##0").Add();
         }).Add();
+        row.Cells(cell =>
+        {
+            cell.Index(1).Value("Spend Status").ColSpan(2).Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold, TextAlign= TextAlign.Right }).Add();
+            cell.Formula("=SPENDSTATUS(C12,D12)").Index(3).Add();
+        }).Add();
     }).Columns(column =>
     {
         column.Width(150).Add();
@@ -59,10 +64,14 @@
         this.addCustomFunction(calculatePercentage, 'PERCENTAGE');
         // Adding custom function for calculating round down for the value.
         this.addCustomFunction(roundDownHandler, 'ROUNDDOWN');
+        // Adding custom function for calculating the spend status compared to the previous year.
+        this.addCustomFunction(spendStatusHandler, 'SPENDSTATUS');
         // Calculate percentage using custom added formula in E12 cell.
         this.updateCell({ formula: '=PERCENTAGE(C12,D12)' }, 'E12');
         // Calculate round down for average values using custom added formula in F12 cell.
         this.updateCell({ formula: '=ROUNDDOWN(F11,1)' }, 'F12');
+        // Calculate spend status using Annual Spend (C12) and Last Year Spend (D12).
+        this.updateCell({ formula: '=SPENDSTATUS(C12,D12)' }, 'D17');
     }
 
     // Custom function to calculate percentage between two cell values.
@@ -74,6 +83,11 @@
     function roundDownHandler(value, digit) {
         var multiplier = Math.pow(10, digit);
         return Math.floor(value * multiplier) / multiplier;
+    }
+
+    // Asynchronous custom function to calculate spend status compared to the previous year.
+    function spendStatusHandler(currentYear, lastYear) {
+        return new Promise(resolve => { setTimeout(() => resolve(currentYear <= lastYear ? 'Cost Reduced' : 'Cost Increased'), 2000); });
     }
 
 </script>

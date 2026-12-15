@@ -1,0 +1,95 @@
+---
+layout: post
+title: Slides in ASP.NET Core PPTX Editor | Syncfusion
+description: Learn how to add slides, choose a layout, and turn slide reordering on or off in the ASP.NET Core PPTX Editor.
+control: Slides
+platform: document-processing
+documentation: ug
+domainurl: ##DomainURL##
+---
+
+# Slides in ASP.NET Core PPTX Editor
+
+The ASP.NET Core PPTX Editor allows users to add slides using nine predefined layouts, including title, content, comparison, and blank layouts. This section explains how to insert slides through the Insert tab and explore the available layouts.
+
+## Insert a New Slide
+
+A new slide is inserted after the currently selected slide and automatically becomes the active slide, allowing users to start editing immediately.
+
+You can add a slide using either of the following options:
+
+* **New Slide** - Click **New Slide** in the **Slides** group on the **Home** or **Insert** tab to add a slide with the default **Title Slide** layout.
+* **Choose a Layout** - Click the dropdown arrow next to **New Slide** and select a layout from the gallery to insert a slide with the selected layout.
+
+## Slide Layouts
+
+The layout gallery lists nine layouts in the order PowerPoint shows them. Each layout has a preview icon and a name.
+
+| Layout | Identifier | Description |
+|---|---|---|
+| Title Slide | `title` | An opening slide with a title and a subtitle. This is the default layout. |
+| Title and Content | `obj` | A title with one content area for a bulleted list, text, or other content. |
+| Section Header | `secHead` | A title and a text area that introduce a new section of the presentation. |
+| Two Content | `twoObj` | A title with two content areas placed side by side. |
+| Comparison | `twoTxTwoObj` | A title, two headings, and two content areas for comparing two items. |
+| Title Only | `titleOnly` | A title with the rest of the slide free for shapes, tables, or images. |
+| Blank | `blank` | An empty slide with no placeholders. |
+| Content with Caption | `objTx` | A short caption beside a larger content area. |
+| Picture with Caption | `picTx` | A picture area with a caption beside it. |
+
+## Enable or Disable Slide Reordering
+
+Slide reordering lets users drag slides to change their order in the presentation. Set the `enableSlideDragAndDrop` property to `true` to allow reordering, or to `false` to keep the slide order fixed. The default value enables reordering.
+
+The following example adds buttons that turn slide reordering on and off.
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+
+@page
+@model IndexModel
+
+<button onclick="enableDragAndDrop()">
+    Enable Slide Reordering
+</button>
+
+<button onclick="disableDragAndDrop()">
+    Disable Slide Reordering
+</button>
+
+<ejs-pptxeditor id="pptxeditor"
+                documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
+</ejs-pptxeditor>
+
+Scripts {
+
+    <script>
+        ej.pptxeditor.PptxEditor.Inject(
+            ej.pptxeditor.ThumbnailView
+        );
+
+        function getPptxEditor() {
+            return document.getElementById('pptxeditor').ej2_instances[0];
+        }
+
+        function enableDragAndDrop() {
+            getPptxEditor().enableSlideDragAndDrop = true;
+        }
+
+        function disableDragAndDrop() {
+            getPptxEditor().enableSlideDragAndDrop = false;
+        }
+    </script>
+
+}
+
+{% endhighlight %}
+{% highlight c# tabtitle="HomeController.cs" %}
+
+public IActionResult Index()
+{
+    return View();
+}
+
+{% endhighlight %}
+{% endtabs %}
