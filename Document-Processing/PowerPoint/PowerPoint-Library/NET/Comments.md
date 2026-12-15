@@ -175,6 +175,8 @@ pptxDoc.Close()
 
 {% endtabs %}
 
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PowerPoint-Examples/tree/master/Comments/Adding-a-comment-to-a-slide-item).
+
 ## Adding a comment to selected text
 A modern comment on a shape can refer to a part of the text in the shape. Set the `TextSelectionStart` and `TextSelectionLength` properties of the comment.
 
@@ -246,6 +248,8 @@ pptxDoc.Close()
 {% endhighlight %}
 
 {% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PowerPoint-Examples/tree/master/Comments/Adding-a-comment-to-selected-text).
 
 ## Replying to a comment
 The reply `Add` overload creates a child comment linked to the parent `IComment` provided as the last argument. Use it to add threaded replies to an existing comment. The signature is:
@@ -457,6 +461,8 @@ Dim item As ISlideItem = slide.Comments(0).SlideItem
 
 {% endtabs %}
 
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PowerPoint-Examples/tree/master/Comments/Reading-the-slide-item-of-a-comment).
+
 ## Modifying the comment
 The `Text`, `AuthorName`, `Initials`, `DateTime`, `Left`, and `Top` properties of an `IComment` can be read and changed.
 
@@ -624,6 +630,8 @@ pptxDoc.Close()
 
 {% endtabs %}
 
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PowerPoint-Examples/tree/master/Comments/Resolving-a-comment).
+
 ## Deleting the comment
 
 Deleting a comment will remove all its replies from the PowerPoint slide. You can also delete a specific reply from a comment thread. You can delete a comment by specifying its reference (`Remove(IComment)`) or by specifying its index (`RemoveAt(int)`). To delete every comment of a slide, use `Clear()`.
@@ -775,6 +783,8 @@ pptxDoc.Close()
 {% endhighlight %}
 
 {% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PowerPoint-Examples/tree/master/Comments/Deleting-all-comments).
 
 ## Online Demo
 
