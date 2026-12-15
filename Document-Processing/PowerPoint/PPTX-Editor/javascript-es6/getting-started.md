@@ -10,7 +10,7 @@ domainurl: ##DomainURL##
 
 # Getting Started with TypeScript PPTX Editor
 
-TypeScript PPTX Editor enables you to view and print PowerPoint presentations in web applications. This section guides you through the steps to get started and create a PPTX Editor in a TypeScript application.
+TypeScript PPTX Editor enables you to create, edit, view and print PowerPoint presentations in web applications. This section guides you through the steps to get started and create a PPTX Editor in a TypeScript application.
 
 ## Prerequisites
 
@@ -126,10 +126,11 @@ import {
   Magnification,
   Navigation,
   Print,
-  SlideShow
+  SlideShow,
+  Editor
 } from '@syncfusion/ej2-pptxeditor';
 
-PptxEditor.Inject(Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow);
+PptxEditor.Inject(Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, Editor);
 
 let editor: PptxEditor = new PptxEditor({
   documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'

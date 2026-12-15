@@ -44,7 +44,7 @@ The following code shows how to enable magnification and zooming operations from
 {% endtabs %}
 
 {% tabs %}
-{% highlight jsx tabtitle="JSX" %}
+{% highlight ts tabtitle="App.tsx" %}
 import * as React from 'react';
 import { PptxEditorComponent, Inject, Magnification } from '@syncfusion/ej2-react-pptxeditor';
 
@@ -82,7 +82,7 @@ export default App;
 The following code fits the slide to the window from the editor instance.
 
 {% tabs %}
-{% highlight jsx tabtitle="JSX" %}
+{% highlight ts tabtitle="App.tsx" %}
 import * as React from 'react';
 import { PptxEditorComponent, Inject, Magnification } from '@syncfusion/ej2-react-pptxeditor';
 
@@ -120,7 +120,7 @@ The **View** tab **Zoom** group provides:
 The [zoomChange](https://ej2.syncfusion.com/react/documentation/api/pptxeditor/index-default#zoomchange) event is raised after the effective zoom percentage changes. `zoomType` is `percentage` for [setZoom](https://ej2.syncfusion.com/react/documentation/api/pptxeditor/index-default#setzoom), [zoomIn](https://ej2.syncfusion.com/react/documentation/api/pptxeditor/index-default#zoomin), [zoomOut](https://ej2.syncfusion.com/react/documentation/api/pptxeditor/index-default#zoomout), and [zoomTo100](https://ej2.syncfusion.com/react/documentation/api/pptxeditor/index-default#zoomto100), and `fit` for a fit layout.
 
 {% tabs %}
-{% highlight jsx tabtitle="JSX" %}
+{% highlight ts tabtitle="App.tsx" %}
 import * as React from 'react';
 import { PptxEditorComponent, Inject, Magnification } from '@syncfusion/ej2-react-pptxeditor';
 
@@ -146,7 +146,7 @@ export default App;
 Zoom APIs and the status-bar zoom controls are active only when the `Magnification` module is provided and [enableMagnification](https://ej2.syncfusion.com/react/documentation/api/pptxeditor/index-default#enablemagnification) is `true`. Set [enableMagnification](https://ej2.syncfusion.com/react/documentation/api/pptxeditor/index-default#enablemagnification) to `false` to make disable zooming. The status-bar fit button, zoom step buttons, and zoom slider stay visible but are disabled.
 
 {% tabs %}
-{% highlight jsx tabtitle="JSX" %}
+{% highlight ts tabtitle="App.tsx" %}
 import * as React from 'react';
 import { useRef } from 'react';
 import { PptxEditorComponent, Inject, Magnification, Toolbar } from '@syncfusion/ej2-react-pptxeditor';
