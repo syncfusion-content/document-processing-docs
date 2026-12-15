@@ -50,6 +50,17 @@ Number formats can be applied through the UI using the following method:
 
 ![Blazor Spreadsheet showing Number Format Dropdown in Ribbon](./images/number-format-ribbon.gif)
 
+### Applying Custom Number Formats via UI
+
+Formats that are not in the built-in list can be entered or chosen in the **Custom Number Formats** dialog.
+
+* Select a cell or range.
+* On the **Home** tab, open the **Number Format** dropdown and choose **Custom**.
+* The dialog shows the active cell's current format. Type a format code, or click an item in the **Type** list to copy it into the text box.
+* Click **Apply** or press **Enter**. The dialog closes and the selection shows the new format. Cell values and formulas are not changed, and one undo reverts the change.
+
+N> **Apply** stays disabled while the text box is empty. An invalid format code (for example an unbalanced quote or bracket, or more than four sections) shows "The number format is not valid." and keeps the dialog open. Format codes are limited to 255 characters. Applied formats that are not in the list are added to the end of the list the next time the dialog opens, and the Number Format dropdown shows **Custom** for them.
+
 ### Applying Number Formats Programmatically
 
 Number formats can be applied programmatically to the current selection or a specified range using the [NumberFormatAsync()](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_NumberFormatAsync_System_String_System_String_) method. This method accepts a format string and an optional cell address.
