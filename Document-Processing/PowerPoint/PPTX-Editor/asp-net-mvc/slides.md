@@ -53,7 +53,7 @@ The following example adds buttons that turn slide reordering on and off.
 @Html.EJS().PptxEditor("pptxeditor").DocumentPath("https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx").EnableSlideDragAndDrop(true).Render()
 
 <script>
-    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.ThumbnailView);
+    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.ThumbnailView, ej.pptxeditor.Editor);
 
     function getPptxEditor() {
         return document.getElementById('pptxeditor').ej2_instances[0];

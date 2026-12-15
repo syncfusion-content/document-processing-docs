@@ -55,6 +55,7 @@ window.addEventListener('load', function () {
     <meta name="description" content="Slide Show in JavaScript PPTX Editor">
     <meta name="author" content="Syncfusion">
     <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
+    <script src="./ej2.min.js"></script>
     <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
 </head>
 <body>
@@ -97,6 +98,7 @@ window.addEventListener('load', function () {
     <meta name="description" content="Slide Show in JavaScript PPTX Editor">
     <meta name="author" content="Syncfusion">
     <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
+    <script src="./ej2.min.js"></script>
     <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
 </head>
 <body>
@@ -150,6 +152,7 @@ window.addEventListener('load', function () {
     <meta name="description" content="Slide Show in JavaScript PPTX Editor">
     <meta name="author" content="Syncfusion">
     <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
+    <script src="./ej2.min.js"></script>
     <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
 </head>
 <body>
@@ -193,6 +196,7 @@ pptxeditor.appendTo('#pptx-editor');
     <meta name="description" content="Slide Show in JavaScript PPTX Editor">
     <meta name="author" content="Syncfusion">
     <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
+    <script src="./ej2.min.js"></script>
     <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
 </head>
 <body>

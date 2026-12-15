@@ -46,28 +46,8 @@ Use the `newSlide` method to add a slide after the currently selected slide. Spe
 The following example adds a slide with the default layout and a slide with the **Title and Content** layout.
 
 {% tabs %}
-{% highlight html tabtitle="index.html" %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <title>Slides in JavaScript PPTX Editor</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Slides in JavaScript PPTX Editor">
-    <meta name="author" content="Syncfusion">
-    <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
-    <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
-</head>
-<body>
-    <button id="newSlide">New Slide</button>
-    <button id="newTitleAndContentSlide">Add Title and Content Slide</button>
-    <div id="pptx-editor"></div>
-    <script src="index.js" type="text/javascript"></script>
-</body>
-</html>
-{% endhighlight %}
 {% highlight js tabtitle="index.js" %}
-ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
+ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.ThumbnailView, ej.pptxeditor.Editor);
 
 var pptxeditor = new ej.pptxeditor.PptxEditor({
     documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
@@ -82,6 +62,27 @@ document.getElementById('newTitleAndContentSlide').addEventListener('click', fun
     pptxeditor.newSlide('obj');
 });
 {% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Slides in JavaScript PPTX Editor</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Slides in JavaScript PPTX Editor">
+    <meta name="author" content="Syncfusion">
+    <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
+    <script src="./ej2.min.js"></script>
+    <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
+</head>
+<body>
+    <button id="newSlide">New Slide</button>
+    <button id="newTitleAndContentSlide">Add Title and Content Slide</button>
+    <div id="pptx-editor"></div>
+    <script src="index.js" type="text/javascript"></script>
+</body>
+</html>
+{% endhighlight %}
 {% endtabs %}
 
 N> Use a valid slide layout identifier from the **Slide Layouts** table with the `newSlide` method. For example, `newSlide('twoObj')` adds a **Two Content** slide. Invalid identifiers will not add a slide.
@@ -93,28 +94,8 @@ Slide reordering lets users drag slides to change their order in the presentatio
 The following example adds buttons that turn slide reordering on and off.
 
 {% tabs %}
-{% highlight html tabtitle="index.html" %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <title>Slides in JavaScript PPTX Editor</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Slides in JavaScript PPTX Editor">
-    <meta name="author" content="Syncfusion">
-    <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
-    <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
-</head>
-<body>
-    <button id="enableSlideReordering">Enable Slide Reordering</button>
-    <button id="disableSlideReordering">Disable Slide Reordering</button>
-    <div id="pptx-editor"></div>
-    <script src="index.js" type="text/javascript"></script>
-</body>
-</html>
-{% endhighlight %}
 {% highlight js tabtitle="index.js" %}
-ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.ThumbnailView);
+ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.ThumbnailView, ej.pptxeditor.Editor);
 
 var pptxeditor = new ej.pptxeditor.PptxEditor({
     documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
@@ -129,5 +110,26 @@ document.getElementById('enableSlideReordering').addEventListener('click', funct
 document.getElementById('disableSlideReordering').addEventListener('click', function () {
     pptxeditor.enableSlideDragAndDrop = false;
 });
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Slides in JavaScript PPTX Editor</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Slides in JavaScript PPTX Editor">
+    <meta name="author" content="Syncfusion">
+    <link href="https://cdn.syncfusion.com/ej2/ej2-pptxeditor/styles/material3.css" rel="stylesheet">
+    <script src="./ej2.min.js"></script>
+    <script src="https://cdn.syncfusion.com/ej2/dist/ej2.min.js" type="text/javascript"></script>
+</head>
+<body>
+    <button id="enableSlideReordering">Enable Slide Reordering</button>
+    <button id="disableSlideReordering">Disable Slide Reordering</button>
+    <div id="pptx-editor"></div>
+    <script src="index.js" type="text/javascript"></script>
+</body>
+</html>
 {% endhighlight %}
 {% endtabs %}

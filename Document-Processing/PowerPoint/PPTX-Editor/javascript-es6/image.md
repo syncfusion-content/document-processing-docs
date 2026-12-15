@@ -55,6 +55,6 @@ const file: File | undefined = input.files?.[0] ?? undefined;
 
 ## Image Restrictions
 
-	• Inserting images directly from a URL is not supported in the current release.
+* Inserting images directly from a URL is not supported in the current release.
 
 N>  Image editing features are available only when the `Editor` module is injected and `enableEditor` is set to `true`.

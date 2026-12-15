@@ -46,6 +46,24 @@ Use the `newSlide` method to add a slide after the currently selected slide. Spe
 The following example adds a slide with the default layout and a slide with the **Title and Content** layout.
 
 {% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+import { PptxEditor, Toolbar, ThumbnailView, Editor } from '@syncfusion/ej2-pptxeditor';
+
+PptxEditor.Inject(Toolbar, ThumbnailView, Editor);
+
+let pptxEditor: PptxEditor = new PptxEditor({
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
+});
+pptxEditor.appendTo('#pptxEditor');
+
+document.getElementById('addDefaultSlide')!.addEventListener('click', (): void => {
+    pptxEditor.newSlide();
+});
+
+document.getElementById('addTitleAndContentSlide')!.addEventListener('click', (): void => {
+    pptxEditor.newSlide('obj');
+});
+{% endhighlight %}
 {% highlight html tabtitle="index.html" %}
 <!DOCTYPE html>
 <html lang="en">
@@ -68,24 +86,6 @@ The following example adds a slide with the default layout and a slide with the 
 
 </html>
 {% endhighlight %}
-{% highlight ts tabtitle="index.ts" %}
-import { PptxEditor, Toolbar } from '@syncfusion/ej2-pptxeditor';
-
-PptxEditor.Inject(Toolbar);
-
-let pptxEditor: PptxEditor = new PptxEditor({
-    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
-});
-pptxEditor.appendTo('#pptxEditor');
-
-document.getElementById('addDefaultSlide')!.addEventListener('click', (): void => {
-    pptxEditor.newSlide();
-});
-
-document.getElementById('addTitleAndContentSlide')!.addEventListener('click', (): void => {
-    pptxEditor.newSlide('obj');
-});
-{% endhighlight %}
 {% highlight css tabtitle="CSS" %}
 @import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 {% endhighlight %}
@@ -100,6 +100,25 @@ Slide reordering lets users drag slides to change their order in the presentatio
 The following example adds buttons that turn slide reordering on and off.
 
 {% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+import { PptxEditor, Toolbar, ThumbnailView, Editor } from '@syncfusion/ej2-pptxeditor';
+
+PptxEditor.Inject(Toolbar, ThumbnailView, Editor);
+
+let pptxEditor: PptxEditor = new PptxEditor({
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
+    enableSlideDragAndDrop: true
+});
+pptxEditor.appendTo('#pptxEditor');
+
+document.getElementById('enableDragAndDrop')!.addEventListener('click', (): void => {
+    pptxEditor.enableSlideDragAndDrop = true;
+});
+
+document.getElementById('disableDragAndDrop')!.addEventListener('click', (): void => {
+    pptxEditor.enableSlideDragAndDrop = false;
+});
+{% endhighlight %}
 {% highlight html tabtitle="index.html" %}
 <!DOCTYPE html>
 <html lang="en">
@@ -121,25 +140,6 @@ The following example adds buttons that turn slide reordering on and off.
 </body>
 
 </html>
-{% endhighlight %}
-{% highlight ts tabtitle="index.ts" %}
-import { PptxEditor, Toolbar, ThumbnailView, Editor } from '@syncfusion/ej2-pptxeditor';
-
-PptxEditor.Inject(Toolbar, ThumbnailView, Editor);
-
-let pptxEditor: PptxEditor = new PptxEditor({
-    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
-    enableSlideDragAndDrop: true
-});
-pptxEditor.appendTo('#pptxEditor');
-
-document.getElementById('enableDragAndDrop')!.addEventListener('click', (): void => {
-    pptxEditor.enableSlideDragAndDrop = true;
-});
-
-document.getElementById('disableDragAndDrop')!.addEventListener('click', (): void => {
-    pptxEditor.enableSlideDragAndDrop = false;
-});
 {% endhighlight %}
 {% highlight css tabtitle="CSS" %}
 @import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
