@@ -20,13 +20,16 @@ N> Inject the `Editor` module to enable the editing-related ribbon items.
 
 To enable the ribbon, inject the `Toolbar` module and add the dependent component styles from the **../node_modules/@syncfusion** package folder. Add the style references in **src/App.css**.
 
-```
+{% tabs %}
+{% highlight css tabtitle="styles.css" %}
 @import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
-```
+{% endhighlight %}
+{% endtabs %}
 
 The following code shows how to enable the ribbon in the PPTX Editor.
 
-```
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
 import { createRoot } from 'react-dom/client';
 import * as React from 'react';
 import { PptxEditorComponent, Toolbar } from '@syncfusion/ej2-react-pptxeditor';
@@ -49,7 +52,8 @@ export default Default;
 
 const root = createRoot(document.getElementById('sample'));
 root.render(<Default />);
-```
+{% endhighlight %}
+{% endtabs %}
 
 ## Ribbon layouts
 
@@ -60,7 +64,8 @@ The PPTX Editor provides two ribbon layouts:
 
 The following code shows how to configure the Classic ribbon layout.
 
-```
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
 import { createRoot } from 'react-dom/client';
 import * as React from 'react';
 import { PptxEditorComponent, Toolbar } from '@syncfusion/ej2-react-pptxeditor';
@@ -84,14 +89,17 @@ export default Default;
 
 const root = createRoot(document.getElementById('sample'));
 root.render(<Default />);
-```
+{% endhighlight %}
+{% endtabs %}
 
 You can also switch the layout after the component is created:
 
-```
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
 pptxEditor.current.ribbonLayout = 'Simplified';
 pptxEditor.current.dataBind();
-```
+{% endhighlight %}
+{% endtabs %}
 
 ## Tab customization
 
@@ -115,7 +123,8 @@ The PPTX Editor provides the `showRibbonTab` and `hideRibbonTab` APIs to control
 
 The following code example demonstrates how to show or hide an existing ribbon tab using a built-in RibbonTabId or a custom tab ID.
 
-```
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
 import { RibbonTabId } from '@syncfusion/ej2-react-pptxeditor';
 
 // Show the View tab.
@@ -126,20 +135,24 @@ pptxEditor.current.hideRibbonTab(RibbonTabId.View);
 
 // Hide a custom tab by its id.
 pptxEditor.current.hideRibbonTab('custom_tab');
-```
+{% endhighlight %}
+{% endtabs %}
 
 `disableRibbonTab` keeps the tab header visible but not selectable. `enableRibbonTab` makes it selectable again.
 
-```
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
 pptxEditor.current.disableRibbonTab(RibbonTabId.SlideShow);
 pptxEditor.current.enableRibbonTab(RibbonTabId.SlideShow);
-```
+{% endhighlight %}
+{% endtabs %}
 
 ### Add a tab
 
 `addRibbonTab` inserts a `RibbonTabInfo` tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab. Invoke the method from a button click handler or any custom action after the PPTX Editor instance is available.
 
-```
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
 import { createRoot } from 'react-dom/client';
 import * as React from 'react';
 import { PptxEditorComponent, Toolbar, RibbonTabId } from '@syncfusion/ej2-react-pptxeditor';
@@ -197,7 +210,8 @@ export default Default;
 
 const root = createRoot(document.getElementById('sample'));
 root.render(<Default />);
-```
+{% endhighlight %}
+{% endtabs %}
 
 Set `visible` to `false` on the tab to add it hidden. Call `showRibbonTab` with the same `id` to show it later.
 
@@ -211,7 +225,8 @@ The PPTX Editor provides the `showRibbonGroup` and `hideRibbonGroup` APIs to sho
 
 The following code example demonstrates how to show or hide a built-in or custom ribbon group:
 
-```
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
 import { RibbonGroupId } from '@syncfusion/ej2-react-pptxeditor';
 
 // Show the Home Font group.
@@ -222,20 +237,24 @@ pptxEditor.current.hideRibbonGroup(RibbonGroupId.Font);
 
 // Hide a custom group by its id.
 pptxEditor.current.hideRibbonGroup('custom_group');
-```
+{% endhighlight %}
+{% endtabs %}
 
 `disableRibbonGroup` and `enableRibbonGroup` leave the group visible and change whether its commands can be used.
 
-```
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
 pptxEditor.current.disableRibbonGroup(RibbonGroupId.Clipboard);
 pptxEditor.current.enableRibbonGroup(RibbonGroupId.Clipboard);
-```
+{% endhighlight %}
+{% endtabs %}
 
 ### Add a group
 
 The PPTX Editor provides the `addRibbonGroup` API to add a custom ribbon group to a tab. Specify an existing group ID as the third argument to insert the group before it. If not provided, the group is appended to the end of the tab.
 
-```
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
 import { createRoot } from 'react-dom/client';
 import * as React from 'react';
 import { PptxEditorComponent, Toolbar, RibbonTabId, RibbonGroupId } from '@syncfusion/ej2-react-pptxeditor';
@@ -287,7 +306,8 @@ export default Default;
 
 const root = createRoot(document.getElementById('sample'));
 root.render(<Default />);
-```
+{% endhighlight %}
+{% endtabs %}
 
 
 ## Item customization
@@ -300,7 +320,8 @@ The PPTX Editor provides the `showRibbonItem` and `hideRibbonItem` APIs to show 
 
 The following code example demonstrates how to show or hide a ribbon item:
 
-```
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
 import { RibbonItemId } from '@syncfusion/ej2-react-pptxeditor';
 
 // Show Copy.
@@ -311,11 +332,13 @@ pptxEditor.current.hideRibbonItem(RibbonItemId.Copy);
 
 // Hide a custom item by its id.
 pptxEditor.current.hideRibbonItem('custom_item');
-```
+{% endhighlight %}
+{% endtabs %}
 
 ### Enable or disable an item
 
-```
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
 import { RibbonItemId } from '@syncfusion/ej2-react-pptxeditor';
 
 // Enable Copy.
@@ -326,7 +349,8 @@ pptxEditor.current.disableRibbonItem(RibbonItemId.Copy);
 
 // Disable a custom item by its id.
 pptxEditor.current.disableRibbonItem('custom_item');
-```
+{% endhighlight %}
+{% endtabs %}
 
 Disabling a ribbon item does not change the matching editor property. `disableRibbonItem(RibbonItemId.Download)` disables the Export menu item. Setting `enableDownload` to `false` is the editor-level gate, and the editor reapplies it to Export when that property changes.
 
@@ -334,7 +358,8 @@ Disabling a ribbon item does not change the matching editor property. `disableRi
 
 The PPTX Editor provides the `addRibbonItem` API, which allows you to add a custom ribbon item to a group using a `RibbonItemInfo` configuration. You can specify an existing item ID as the third argument to insert the new item before that item. If the third argument is not provided, the item is added to the end of the group. The new item is added to the group's first collection.
 
-```
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
 import { createRoot } from 'react-dom/client';
 import * as React from 'react';
 import { PptxEditorComponent, Toolbar, RibbonGroupId, RibbonItemId } from '@syncfusion/ej2-react-pptxeditor';
@@ -381,7 +406,8 @@ export default Default;
 
 const root = createRoot(document.getElementById('sample'));
 root.render(<Default />);
-```
+{% endhighlight %}
+{% endtabs %}
 
 Custom items added with this method are buttons. The built-in ribbon uses combo boxes and drop-downs for font and zoom, but those item types are not part of `RibbonItemInfo`.
 
@@ -389,7 +415,8 @@ Custom items added with this method are buttons. The built-in ribbon uses combo 
 
 The ribbon is rendered only when the `Toolbar` module is injected and `enableToolbar` is `true`. Set `enableToolbar` to `false` and call `dataBind()` to remove it. Set it back to `true` to show it again.
 
-```
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
 import { createRoot } from 'react-dom/client';
 import * as React from 'react';
 import { PptxEditorComponent, Toolbar } from '@syncfusion/ej2-react-pptxeditor';
@@ -428,7 +455,8 @@ export default Default;
 
 const root = createRoot(document.getElementById('sample'));
 root.render(<Default />);
-```
+{% endhighlight %}
+{% endtabs %}
 
 While `enableToolbar` is `false`, the ribbon customization methods do nothing. Call them again after the ribbon is enabled.
 

@@ -48,9 +48,9 @@ The following example adds a slide with the default layout and a slide with the 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
 import { useRef } from 'react';
-import { PptxEditorComponent, Toolbar } from '@syncfusion/ej2-react-pptxeditor';
+import { PptxEditorComponent, Toolbar, ThumbnailView, Editor } from '@syncfusion/ej2-react-pptxeditor';
 
-PptxEditorComponent.Inject(Toolbar);
+PptxEditorComponent.Inject(Toolbar, ThumbnailView, Editor);
 
 function App() {
   const pptxEditorRef = useRef<PptxEditorComponent>(null);
@@ -91,9 +91,9 @@ The following example adds buttons that turn slide reordering on and off.
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
 import { useState } from 'react';
-import { PptxEditorComponent, Toolbar, ThumbnailView } from '@syncfusion/ej2-react-pptxeditor';
+import { PptxEditorComponent, Toolbar, ThumbnailView, Editor } from '@syncfusion/ej2-react-pptxeditor';
 
-PptxEditorComponent.Inject(Toolbar, ThumbnailView);
+PptxEditorComponent.Inject(Toolbar, ThumbnailView, Editor);
 
 function App() {
   const [enableSlideDragAndDrop, setEnableSlideDragAndDrop] = useState<boolean>(true);
