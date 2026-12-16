@@ -35,8 +35,6 @@ The following example injects the `Print` module, loads a presentation from `doc
                 documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
 </ejs-pptxeditor>
 
-Scripts {
-
     <script>
         ej.pptxeditor.PptxEditor.Inject(
             ej.pptxeditor.Print
@@ -49,8 +47,6 @@ Scripts {
             pptxeditor.print();
         }
     </script>
-
-}
 
 {% endhighlight %}
 {% highlight c# tabtitle="HomeController.cs" %}
@@ -84,8 +80,6 @@ Set `enablePrint` to `false` to hide the print workflow. The File menu **Print**
                 documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
 </ejs-pptxeditor>
 
-Scripts {
-
     <script>
         ej.pptxeditor.PptxEditor.Inject(
             ej.pptxeditor.Print
@@ -98,8 +92,6 @@ Scripts {
             pptxeditor.print();
         }
     </script>
-
-}
 
 {% endhighlight %}
 {% highlight c# tabtitle="HomeController.cs" %}

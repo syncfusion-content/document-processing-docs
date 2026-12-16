@@ -15,6 +15,12 @@ The JavaScript Word Library is used to create, read, and edit Word documents.
 
 This guide explains how to integrate the JavaScript Word Library into an Angular application that runs in the browser. The generated Word document is downloaded directly from the browser; no server-side rendering is involved.
 
+## Video Tutorial
+
+Watch the following video to learn how to create a Word document in an Angular application using the JavaScript Word Library.
+
+{% youtube "https://www.youtube.com/watch?v=BvkdolAKjcg" %}
+
 ## Prerequisites
 
 Before you begin, make sure you have the following installed:

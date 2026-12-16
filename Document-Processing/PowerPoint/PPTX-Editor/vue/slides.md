@@ -64,12 +64,12 @@ The following example adds a slide with the default layout and a slide with the 
 
 <script setup>
 import { provide, ref } from "vue";
-import { PptxEditorComponent as EjsPptxeditor, Toolbar } from "@syncfusion/ej2-vue-pptxeditor";
+import { PptxEditorComponent as EjsPptxeditor, Toolbar, ThumbnailView, Editor } from "@syncfusion/ej2-vue-pptxeditor";
 
 const pptxeditor = ref(null);
 
-// Inject the Toolbar module
-provide("pptxeditor", [Toolbar]);
+// Inject the Toolbar, ThumbnailView and Editor modules
+provide("pptxeditor", [Toolbar, ThumbnailView, Editor]);
 
 const addDefaultSlide = () => {
     pptxeditor.value.newSlide();
@@ -102,7 +102,7 @@ const addTitleAndContentSlide = () => {
 </template>
 
 <script>
-import { PptxEditorComponent, Toolbar } from '@syncfusion/ej2-vue-pptxeditor';
+import { PptxEditorComponent, Toolbar, ThumbnailView, Editor } from '@syncfusion/ej2-vue-pptxeditor';
 
 export default {
     name: "App",
@@ -112,7 +112,7 @@ export default {
     },
 
     provide: {
-        pptxeditor: [Toolbar]
+        pptxeditor: [Toolbar, ThumbnailView, Editor]
     },
 
     methods: {
@@ -162,12 +162,12 @@ The following example adds buttons that turn slide reordering on and off.
 
 <script setup>
 import { provide, ref } from "vue";
-import { PptxEditorComponent as EjsPptxeditor, Toolbar, ThumbnailView } from "@syncfusion/ej2-vue-pptxeditor";
+import { PptxEditorComponent as EjsPptxeditor, Toolbar, ThumbnailView, Editor } from "@syncfusion/ej2-vue-pptxeditor";
 
 const enableSlideDragAndDrop = ref(true);
 
-// Inject the Toolbar and ThumbnailView modules
-provide("pptxeditor", [Toolbar, ThumbnailView]);
+// Inject the Toolbar, ThumbnailView and Editor modules
+provide("pptxeditor", [Toolbar, ThumbnailView, Editor]);
 
 const enableDragAndDrop = () => {
     enableSlideDragAndDrop.value = true;
@@ -201,7 +201,7 @@ const disableDragAndDrop = () => {
 </template>
 
 <script>
-import { PptxEditorComponent, Toolbar, ThumbnailView } from '@syncfusion/ej2-vue-pptxeditor';
+import { PptxEditorComponent, Toolbar, ThumbnailView, Editor } from '@syncfusion/ej2-vue-pptxeditor';
 
 export default {
     name: "App",
@@ -217,7 +217,7 @@ export default {
     },
 
     provide: {
-        pptxeditor: [Toolbar, ThumbnailView]
+        pptxeditor: [Toolbar, ThumbnailView, Editor]
     },
 
     methods: {
