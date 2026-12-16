@@ -114,13 +114,13 @@ internal static FormatType GetFormatType(string format)
 
 ## Opening DOCX and HTML in client side
 
-DOCX documents can be opened on the client side, so the conversion runs in the browser without a web service call. Enable this behavior using the `useClientSideWordImport` property in the Document Editor settings.
+DOCX documents can be opened on the client side, so the conversion runs in the browser without a web service call. Enable this behavior using the `useClientSideImport` property in the Document Editor settings.
 
 ```cshtml
 @Html.EJS().DocumentEditorContainer("container").Height("590px").DocumentEditorSettings("settings").Render()
 
 <script>
-    var settings = { useClientSideWordImport: true };
+    var settings = { useClientSideImport: true };
 </script>
 ```
 
