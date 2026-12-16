@@ -17,7 +17,6 @@ The following code example shows how to execute group mail merge with an image f
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
 import { WordDocument, MailMergeDataTable } from '@syncfusion/ej2-docx';
-import { readFileSync } from 'node:fs';
 
 let document = WordDocument.open(data);
 // Gets employee details
@@ -26,7 +25,7 @@ const employeeList: Employee[] = getEmployees();
 const dataTable = new MailMergeDataTable('Employees', employeeList);
 // Uses the mail merge events handler for image fields
 document.mailMerge.mergeImageField = (sender, args) => {
-    args.imageStream = readFileSync(`./MailMerge/Group/${args.fieldValue}`);
+    args.imageStream = imageBytes;
 };
 // Performs the mail merge
 document.mailMerge.executeGroup(dataTable);
