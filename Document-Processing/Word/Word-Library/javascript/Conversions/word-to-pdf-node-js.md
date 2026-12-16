@@ -48,6 +48,16 @@ npm install @syncfusion/ej2-docx-renderer express --save
 - `@syncfusion/ej2` provides the `dist/ej2.min.js` browser bundle that exposes `ej.docxrenderer` and `ej.fileutils`.
 - `express` serves the page and the bundle.
 
+## License Registration
+
+If your project requires a Syncfusion license, add the following line in the page script, before you create the renderer. The page in the "Create the Page" section includes this call.
+
+```javascript
+ej.base.registerLicense('YOUR_LICENSE_KEY');
+```
+
+Replace `YOUR_LICENSE_KEY` with the key from your Syncfusion account. For more information, see the [Syncfusion licensing documentation](https://help.syncfusion.com/document-processing/licensing/overview).
+
 ## Create the Server
 
 Create `server.js` in the project root. It serves the `public` folder and exposes the Syncfusion bundle at `/vendor/ej2.min.js`.
@@ -92,6 +102,9 @@ Create `public/index.html` with the following code. It loads the bundle from the
     <button id="convertButton">Convert to PDF</button>
 
     <script>
+        // Register the Syncfusion license key (required for commercial usage)
+        ej.base.registerLicense('YOUR_LICENSE_KEY');
+
         var docxRenderer = new ej.docxrenderer.DocxRenderer();
         var FontManager = ej.fileutils.FontManager;
         var Save = ej.fileutils.Save;
@@ -154,16 +167,6 @@ Create `public/index.html` with the following code. It loads the bundle from the
 {% endtabs %}
 
 N> The TypeScript guide lists the complete set of font files. See [Convert Word to PDF in a TypeScript app](/document-processing/word/word-library/javascript/conversions/word-to-pdf-typescript).
-
-## License Registration
-
-If your project requires a Syncfusion license, add the following line in the page script, before you create the renderer:
-
-```javascript
-ej.base.registerLicense('YOUR_LICENSE_KEY');
-```
-
-Replace `YOUR_LICENSE_KEY` with the key from your Syncfusion account. For more information, see the [Syncfusion licensing documentation](https://help.syncfusion.com/document-processing/licensing/overview).
 
 ## Run the Application
 
