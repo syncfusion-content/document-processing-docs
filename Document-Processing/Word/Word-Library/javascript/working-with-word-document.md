@@ -28,66 +28,72 @@ N> Refer to the appropriate tabs in the code snippets section: **TypeScript** fo
 
 ## Remove paragraph with style
 
-The following example iterates through the document and removes every paragraph that uses a particular style. The traversal walks each section body, the odd header, and the odd footer. It passes table cells and block content controls to the same traversal.
+The following example shows how to iterate through the document and remove any paragraph that uses a particular style. The traversal walks every section, the section body, the odd header, and the odd footer, and forwards table cells and block content controls to the same traversal.
 
-The following code example opens the document and starts the traversal.
+The following code example shows how to iterate through the Word document and remove the paragraph with a particular style.
 
 {% tabs %}
-{% highlight typescript tabtitle="TypeScript" %}
-import { WordDocument } from '@syncfusion/ej2-docx';
 
-// Opens an existing Word document.
+{% highlight typescript tabtitle="TypeScript" %}
+import { WordDocument, BlockContentControl, Body, Paragraph, Table } from '@syncfusion/ej2-docx';
+
+// Open an existing Word document
 let document = WordDocument.open(data);
 
-// Processes the body contents of each section.
+// Process the body contents for each section in the Word document
 for (let section of document.sections) {
-  // Iterates the main body of the section.
+  // Walks the main body of the section
   iterateTextBody(section.body);
 
-  // Iterates the odd header and odd footer when present.
+  // Walks the text body of the odd header and odd footer when present
   let hf = section.headersFooters;
   if (hf.oddHeader) iterateTextBody(hf.oddHeader);
   if (hf.oddFooter) iterateTextBody(hf.oddFooter);
 }
 
-// Saves the Word document.
+// Save the resulting document
 document.save('Result.docx');
 {% endhighlight %}
+
 {% highlight javascript tabtitle="JavaScript" %}
-// Opens an existing Word document.
+// Open an existing Word document
 let document = ej.docx.WordDocument.open(data);
 
-// Processes the body contents of each section.
+// Process the body contents for each section in the Word document
 for (let section of document.sections) {
-  // Iterates the main body of the section.
+  // Walks the main body of the section
   iterateTextBody(section.body);
 
-  // Iterates the odd header and odd footer when present.
+  // Walks the text body of the odd header and odd footer when present
   let hf = section.headersFooters;
   if (hf.oddHeader) iterateTextBody(hf.oddHeader);
   if (hf.oddFooter) iterateTextBody(hf.oddFooter);
 }
 
-// Saves the Word document.
+// Save the resulting document
 document.save('Result.docx');
 {% endhighlight %}
+
 {% endtabs %}
 
-The following code example shows the `iterateTextBody` method. It walks a text body (section body, header, footer, table cell, or block content control) and removes the paragraphs that use the `Heading1` style.
+The following code example provides supporting methods for the above code.
 
 {% tabs %}
+
 {% highlight typescript tabtitle="TypeScript" %}
 import { BlockContentControl, Body, Paragraph, Table } from '@syncfusion/ej2-docx';
 
-// Iterates through the body items in the specified body.
+// Walks a text body (section body, header, footer, table cell, or block content control)
+// and dispatches each item to the appropriate handler.
 function iterateTextBody(body: Body) {
-  // Iterates in reverse order so that removing an item keeps the loop safe.
+  // Iterate in reverse so removing items while iterating stays safe
   for (let i = body.items.count - 1; i >= 0; i--) {
     let item = body.items[i];
 
-    // Processes paragraph items.
+    // A text body has three kinds of block-level children:
+    // paragraph, table, and block content control.
     if (item instanceof Paragraph) {
-      // Removes paragraphs with the Heading1 style.
+      // Checks for a particular style id and removes the paragraph from the DOM
       if (item.styleId === 'Heading1') {
         body.items.removeAt(i);
         continue;
@@ -96,30 +102,33 @@ function iterateTextBody(body: Body) {
       continue;
     }
 
-    // Processes table items.
     if (item instanceof Table) {
+      // A table is a collection of rows and cells
       iterateTable(item);
       continue;
     }
 
-    // Processes block content controls recursively.
     if (item instanceof BlockContentControl) {
-      iterateTextBody(item.body);
+      // Recurse into the body of the block content control
+      iterateTextBody((item as BlockContentControl).body);
       continue;
     }
   }
 }
 {% endhighlight %}
+
 {% highlight javascript tabtitle="JavaScript" %}
-// Iterates through the body items in the specified body.
+// Walks a text body (section body, header, footer, table cell, or block content control)
+// and dispatches each item to the appropriate handler.
 function iterateTextBody(body) {
-  // Iterates in reverse order so that removing an item keeps the loop safe.
+  // Iterate in reverse so removing items while iterating stays safe
   for (let i = body.items.count - 1; i >= 0; i--) {
     let item = body.items[i];
 
-    // Processes paragraph items.
+    // A text body has three kinds of block-level children:
+    // paragraph, table, and block content control.
     if (item instanceof ej.docx.Paragraph) {
-      // Removes paragraphs with the Heading1 style.
+      // Checks for a particular style id and removes the paragraph from the DOM
       if (item.styleId === 'Heading1') {
         body.items.removeAt(i);
         continue;
@@ -128,80 +137,91 @@ function iterateTextBody(body) {
       continue;
     }
 
-    // Processes table items.
     if (item instanceof ej.docx.Table) {
+      // A table is a collection of rows and cells
       iterateTable(item);
       continue;
     }
 
-    // Processes block content controls recursively.
     if (item instanceof ej.docx.BlockContentControl) {
+      // Recurse into the body of the block content control
       iterateTextBody(item.body);
       continue;
     }
   }
 }
 {% endhighlight %}
+
 {% endtabs %}
 
-The following code example shows the `iterateTable` method. A table cell is also a text body, so it reuses `iterateTextBody`.
+The following code example provides supporting methods for the above code.
 
 {% tabs %}
-{% highlight typescript tabtitle="TypeScript" %}
-import { Table } from '@syncfusion/ej2-docx';
 
-// Iterates through the rows and cells of a table.
+{% highlight typescript tabtitle="TypeScript" %}
+import { Body, Table } from '@syncfusion/ej2-docx';
+
+// Iterates the row and cell collection of a table
 function iterateTable(table: Table) {
   for (let row of table.rows) {
     for (let cell of row.cells) {
+      // A table cell is also a text body; reuse the body iteration
       iterateTextBody(cell);
     }
   }
 }
 {% endhighlight %}
+
 {% highlight javascript tabtitle="JavaScript" %}
-// Iterates through the rows and cells of a table.
+// Iterates the row and cell collection of a table
 function iterateTable(table) {
   for (let row of table.rows) {
     for (let cell of row.cells) {
+      // A table cell is also a text body; reuse the body iteration
       iterateTextBody(cell);
     }
   }
 }
 {% endhighlight %}
+
 {% endtabs %}
 
-The following code example shows the `iterateParagraph` method. It reads the paragraph items and replaces the text of matching text ranges.
+The following code example provides supporting methods for the above code.
 
 {% tabs %}
+
 {% highlight typescript tabtitle="TypeScript" %}
 import { ParagraphItemCollection, TextRange } from '@syncfusion/ej2-docx';
 
-// Iterates through the paragraph items.
+// Iterates the paragraph items
 function iterateParagraph(paraItems: ParagraphItemCollection) {
   for (let child of paraItems) {
     if (child instanceof TextRange) {
-      // Modifies the text of a text range.
+      // Modify or read text in a text range
       if (child.text === 'Andrew') {
         child.text = 'Fuller';
       }
+      continue;
     }
   }
 }
 {% endhighlight %}
+
 {% highlight javascript tabtitle="JavaScript" %}
-// Iterates through the paragraph items.
+// Iterates the paragraph items
 function iterateParagraph(paraItems) {
   for (let child of paraItems) {
     if (child instanceof ej.docx.TextRange) {
-      // Modifies the text of a text range.
+      // Modify or read text in a text range
       if (child.text === 'Andrew') {
         child.text = 'Fuller';
       }
+      continue;
     }
   }
 }
 {% endhighlight %}
+
 {% endtabs %}
 
 
