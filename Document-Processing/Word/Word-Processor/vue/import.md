@@ -226,7 +226,7 @@ To know about server-side action, please refer to this [page](./web-services-ove
 
 ## Opening DOCX and HTML in client side
 
-DOCX documents can be opened on the client side, so the conversion runs in the browser without a web service call. Enable this behavior using the `useClientSideWordImport` property in the Document Editor settings.
+DOCX documents can be opened on the client side, so the conversion runs in the browser without a web service call. Enable this behavior using the `useClientSideImport` property in the Document Editor settings.
 
 ```vue
 <template>
@@ -237,7 +237,7 @@ DOCX documents can be opened on the client side, so the conversion runs in the b
 export default {
   data() {
     return {
-      settings: { useClientSideWordImport: true }
+      settings: { useClientSideImport: true }
     };
   }
 };
