@@ -180,7 +180,6 @@ N> EPUB to Word conversion is supported only in Windows Forms, UWP, WPF, ASP.NET
 <thead> 
 <tr>
 <th>Document Element</th>
-<th>Attribute</th>
 <th>Support Status</th>
 <th>Notes</th>
 </tr>
@@ -188,8 +187,6 @@ N> EPUB to Word conversion is supported only in Windows Forms, UWP, WPF, ASP.NET
 <tr>
 <td>
 Paragraph<br/><br/></td>
-<td>
-<br/><br/></td>
 <td>
 Yes<br/><br/></td>
 <td>
@@ -199,8 +196,6 @@ Yes<br/><br/></td>
 <td>
 Table<br/><br/></td>
 <td>
-<br/><br/></td>
-<td>
 Yes<br/><br/></td>
 <td>
 -<br/><br/></td>
@@ -208,8 +203,6 @@ Yes<br/><br/></td>
 <tr>
 <td>
 Inline Content control<br/><br/></td>
-<td>
-<br/><br/></td>
 <td>
 Partial<br/><br/></td>
 <td>
@@ -219,8 +212,6 @@ Not supported. Contents inside it are preserved.<br/><br/></td>
 <td>
 BlockContent control<br/><br/></td>
 <td>
-<br/><br/></td>
-<td>
 Partial<br/><br/></td>
 <td>
 Not supported. Contents inside it are preserved.<br/><br/></td>
@@ -228,8 +219,6 @@ Not supported. Contents inside it are preserved.<br/><br/></td>
 <tr>
 <td>
 AlternateChunk<br/><br/></td>
-<td>
-<br/><br/></td>
 <td>
 No<br/><br/></td>
 <td>
@@ -239,8 +228,6 @@ No<br/><br/></td>
 <td>
 Header Footer<br/><br/></td>
 <td>
-<br/><br/></td>
-<td>
 Yes<br/><br/></td>
 <td>
 Not supported in EPUB output.<br/><br/></td>
@@ -248,8 +235,6 @@ Not supported in EPUB output.<br/><br/></td>
 <tr>
 <td>
 Textrange<br/><br/></td>
-<td>
-<br/><br/></td>
 <td>
 Yes<br/><br/></td>
 <td>
@@ -259,8 +244,6 @@ Yes<br/><br/></td>
 <td>
 Picture<br/><br/></td>
 <td>
-<br/><br/></td>
-<td>
 Yes<br/><br/></td>
 <td>
 -<br/><br/></td>
@@ -268,8 +251,6 @@ Yes<br/><br/></td>
 <tr>
 <td>
 Field<br/><br/></td>
-<td>
-<br/><br/></td>
 <td>
 Partial<br/><br/></td>
 <td>
@@ -279,8 +260,6 @@ Cross reference fields are preserved as hyperlink bookmarks in EPUB output. Othe
 <td>
 CheckBox<br/><br/></td>
 <td>
-<br/><br/></td>
-<td>
 Partial<br/><br/></td>
 <td>
 Preserved as symbol.<br/><br/></td>
@@ -288,8 +267,6 @@ Preserved as symbol.<br/><br/></td>
 <tr>
 <td>
 Bookmark<br/><br/></td>
-<td>
-<br/><br/></td>
 <td>
 Yes<br/><br/></td>
 <td>
@@ -299,8 +276,6 @@ Yes<br/><br/></td>
 <td>
 Shape<br/><br/></td>
 <td>
-<br/><br/></td>
-<td>
 No<br/><br/></td>
 <td>
 -<br/><br/></td>
@@ -308,8 +283,6 @@ No<br/><br/></td>
 <tr>
 <td>
 Comment<br/><br/></td>
-<td>
-<br/><br/></td>
 <td>
 No<br/><br/></td>
 <td>
@@ -319,8 +292,6 @@ No<br/><br/></td>
 <td>
 Footnote/Endnote<br/><br/></td>
 <td>
-<br/><br/></td>
-<td>
 Yes<br/><br/></td>
 <td>
 -<br/><br/></td>
@@ -328,8 +299,6 @@ Yes<br/><br/></td>
 <tr>
 <td>
 TextBox<br/><br/></td>
-<td>
-<br/><br/></td>
 <td>
 Partial<br/><br/></td>
 <td>
@@ -339,8 +308,6 @@ Not supported in EPUB output. DocIO preserves it as a table.<br/><br/></td>
 <td>
 Break<br/><br/></td>
 <td>
-<br/><br/></td>
-<td>
 Yes<br/><br/></td>
 <td>
 -<br/><br/></td>
@@ -348,8 +315,6 @@ Yes<br/><br/></td>
 <tr>
 <td>
 Symbol<br/><br/></td>
-<td>
-<br/><br/></td>
 <td>
 Yes<br/><br/></td>
 <td>
@@ -359,8 +324,6 @@ Yes<br/><br/></td>
 <td>
 TOC<br/><br/></td>
 <td>
-<br/><br/></td>
-<td>
 Yes<br/><br/></td>
 <td>
 -<br/><br/></td>
@@ -368,8 +331,6 @@ Yes<br/><br/></td>
 <tr>
 <td>
 Chart<br/><br/></td>
-<td>
-<br/><br/></td>
 <td>
 No<br/><br/></td>
 <td>
@@ -379,8 +340,6 @@ No<br/><br/></td>
 <td>
 SmartArt<br/><br/></td>
 <td>
-<br/><br/></td>
-<td>
 No<br/><br/></td>
 <td>
 -<br/><br/></td>
@@ -388,8 +347,6 @@ No<br/><br/></td>
 <tr>
 <td>
 Canvas<br/><br/></td>
-<td>
-<br/><br/></td>
 <td>
 No<br/><br/></td>
 <td>
@@ -399,8 +356,6 @@ No<br/><br/></td>
 <td>
 OleObject<br/><br/></td>
 <td>
-<br/><br/></td>
-<td>
 Partial<br/><br/></td>
 <td>
 Not supported in EPUB output. The icon image is not loaded properly.<br/><br/></td>
@@ -408,8 +363,6 @@ Not supported in EPUB output. The icon image is not loaded properly.<br/><br/></
 <tr>
 <td>
 EditableRange<br/><br/></td>
-<td>
-<br/><br/></td>
 <td>
 No<br/><br/></td>
 <td>
@@ -419,8 +372,6 @@ No<br/><br/></td>
 <td>
 Math<br/><br/></td>
 <td>
-<br/><br/></td>
-<td>
 No<br/><br/></td>
 <td>
 -<br/><br/></td>
@@ -428,8 +379,6 @@ No<br/><br/></td>
 <tr>
 <td>
 Ink<br/><br/></td>
-<td>
-<br/><br/></td>
 <td>
 No<br/><br/></td>
 <td>
@@ -439,8 +388,6 @@ Preserved as image in EPUB output.<br/><br/></td>
 <td>
 Watermark<br/><br/></td>
 <td>
-<br/><br/></td>
-<td>
 No<br/><br/></td>
 <td>
 -<br/><br/></td>
@@ -448,8 +395,6 @@ No<br/><br/></td>
 <tr>
 <td>
 Hyperlink<br/><br/></td>
-<td>
-<br/><br/></td>
 <td>
 Yes<br/><br/></td>
 <td>
@@ -459,8 +404,6 @@ Yes<br/><br/></td>
 <td>
 Revisions<br/><br/></td>
 <td>
-<br/><br/></td>
-<td>
 No<br/><br/></td>
 <td>
 -<br/><br/></td>
@@ -468,8 +411,6 @@ No<br/><br/></td>
 <tr>
 <td>
 Styles<br/><br/></td>
-<td>
-<br/><br/></td>
 <td>
 Yes<br/><br/></td>
 <td>
@@ -479,8 +420,6 @@ Yes<br/><br/></td>
 <td>
 Formatting<br/><br/></td>
 <td>
-<br/><br/></td>
-<td>
 Yes<br/><br/></td>
 <td>
 -<br/><br/></td>
@@ -488,8 +427,6 @@ Yes<br/><br/></td>
 <tr>
 <td>
 List<br/><br/></td>
-<td>
-<br/><br/></td>
 <td>
 Yes<br/><br/></td>
 <td>
