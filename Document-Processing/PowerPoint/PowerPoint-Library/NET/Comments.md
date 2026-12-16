@@ -778,8 +778,7 @@ The type of comment that `Add` creates depends on the presentation:
 | Opened presentation that already has classic comments | Classic |
 
 * To get modern comments in a presentation that has classic comments, remove the classic comments from every slide first. Then add the new comments. You can use `slide.Comments.Clear()` on each slide.
-
-Adding comments to slide items, attaching comments to selected text, and setting `ModernCommentStatus` are supported only for modern comments. Attempting to use these features with classic comments throws an `InvalidOperationException`.
+* Adding comments to slide items, attaching comments to selected text, and setting `ModernCommentStatus` are supported only for modern comments. Attempting to use these features with classic comments throws an `InvalidOperationException`.
 
 ## Online Demo
 
