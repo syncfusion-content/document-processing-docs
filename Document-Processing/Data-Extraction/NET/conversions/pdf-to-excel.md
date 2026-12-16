@@ -246,9 +246,24 @@ The following table lists the PDF elements and their preservation details in the
   </thead>
   <tbody>
     <tr>
-      <td>Title, Text</td>
+      <td>Paragraph Title, Document Title</td>
       <td>Yes</td>
       <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Text</td>
+      <td>Yes</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Header</td>
+      <td>Yes (Preserved as text)</td>
+      <td>Yes (Preserved as text)</td>
+    </tr>
+    <tr>
+      <td>Footer</td>
+      <td>Yes (Preserved as text)</td>
+      <td>Yes (Preserved as text)</td>
     </tr>
     <tr>
       <td>Image</td>
@@ -271,12 +286,12 @@ The following table lists the PDF elements and their preservation details in the
       <td>No</td>
     </tr>
     <tr>
-      <td>Subscript, Superscript</td>
+      <td>Subscript and Superscript</td>
       <td>No (Preserved as plain text)</td>
       <td>No</td>
     </tr>
     <tr>
-      <td>Underline, Strikethrough</td>
+      <td>Underline and Strikethrough</td>
       <td>No</td>
       <td>No</td>
     </tr>
@@ -291,7 +306,12 @@ The following table lists the PDF elements and their preservation details in the
       <td>Yes (Preserved as images)</td>
     </tr>
     <tr>
-      <td>Code blocks, Header, Footer, Page Number</td>
+      <td>Code blocks</td>
+      <td>Yes (Preserved as text)</td>
+      <td>Yes (Preserved as text)</td>
+    </tr>
+    <tr>
+      <td>Page Number</td>
       <td>Yes (Preserved as text)</td>
       <td>Yes (Preserved as text)</td>
     </tr>
