@@ -74,6 +74,57 @@ destDocument.save('Result.docx');
 {% endhighlight %}
 {% endtabs %}
 
+## Maintain imported list style information
+
+The following code example shows how to maintain information about imported list styles in a Word document while cloning and merging multiple Word documents.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { WordDocument } from '@syncfusion/ej2-docx';
+
+// Opens the source document.
+let sourceDocument = WordDocument.open(data1);
+// Opens the destination document.
+let destinationDocument = WordDocument.open(data2);
+// Sets true to maintain the imported list style cache in the destination document.
+destinationDocument.settings.maintainImportedListCache = true;
+// Gets the last section of the destination document.
+let destinationSection = destinationDocument.sections[destinationDocument.sections.count - 1];
+// Processes the body contents of each section in the source document.
+for (let section of sourceDocument.sections) {
+  // Clones each body item and adds it to the destination section.
+  for (let bodyItem of section.body.items) {
+    destinationSection.body.items.add(bodyItem.clone());
+  }
+}
+// Sets false to exclude the imported list style cache from the destination document.
+destinationDocument.settings.maintainImportedListCache = false;
+// Saves the destination document.
+destinationDocument.save('Result.docx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+// Opens the source document.
+let sourceDocument = ej.docx.WordDocument.open(data1);
+// Opens the destination document.
+let destinationDocument = ej.docx.WordDocument.open(data2);
+// Sets true to maintain the imported list style cache in the destination document.
+destinationDocument.settings.maintainImportedListCache = true;
+// Gets the last section of the destination document.
+let destinationSection = destinationDocument.sections[destinationDocument.sections.count - 1];
+// Processes the body contents of each section in the source document.
+for (let section of sourceDocument.sections) {
+  // Clones each body item and adds it to the destination section.
+  for (let bodyItem of section.body.items) {
+    destinationSection.body.items.add(bodyItem.clone());
+  }
+}
+// Sets false to exclude the imported list style cache from the destination document.
+destinationDocument.settings.maintainImportedListCache = false;
+// Saves the destination document.
+destinationDocument.save('Result.docx');
+{% endhighlight %}
+{% endtabs %}
+
 ## Merge First Source Section into Last Section
 
 You can also merge the first section of the source document directly into the last section of the destination document by passing `true` as the third parameter to `importContent`.
