@@ -77,14 +77,13 @@ The `mergeImageField` event occurs when merging image fields. The following code
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
 import { WordDocument } from '@syncfusion/ej2-docx';
-import { readFileSync } from 'node:fs';
 
 let document = WordDocument.open(data);
 
 // Uses the mail merge event handler for image fields
 document.mailMerge.mergeImageField = (sender, args) => {
     if (args.fieldName === 'Logo') {
-        args.imageStream = imageStream;
+        args.imageStream = imageBytes;
         // Gets the picture to be merged for image merge field
         let picture = args.picture;
         // Resizes the picture

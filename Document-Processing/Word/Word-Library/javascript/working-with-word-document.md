@@ -9,6 +9,66 @@ keywords: javascript, word, iterate, sections, paragraphs, tables, content contr
 
 # Word document in JavaScript Word Library
 
+## Cloning a Word document
+
+You can create a deep copy of a Word document by using the `clone` method of the `WordDocument` class. You can open the template document once and create multiple document copies by cloning it. This improves the performance of document generation, as you do not need to open the Word document each time.
+
+N> Refer to the appropriate tabs in the code snippets section: **TypeScript** for TypeScript applications and **JavaScript** for JavaScript applications.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { WordDocument } from '@syncfusion/ej2-docx';
+
+// Opens an existing Word document.
+let document = WordDocument.open(data);
+// Creates a clone of the input template.
+let clonedDocument = document.clone();
+// Saves the cloned document.
+clonedDocument.save('ClonedDocument.docx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+// Opens an existing Word document.
+let document = ej.docx.WordDocument.open(data);
+// Creates a clone of the input template.
+let clonedDocument = document.clone();
+// Saves the cloned document.
+clonedDocument.save('ClonedDocument.docx');
+{% endhighlight %}
+{% endtabs %}
+
+You can also create a deep copy of document elements such as sections, paragraphs, tables, text, images, OLE objects, and shapes. The following code example clones each section and saves it as a separate Word document.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { WordDocument } from '@syncfusion/ej2-docx';
+
+// Opens the source document.
+let sourceDocument = WordDocument.open(data);
+// Processes each section in the Word document.
+for (let i = 0; i < sourceDocument.sections.count; i++) {
+  // Creates a new Word document to add the cloned section.
+  let destinationDocument = WordDocument.create();
+  // Clones and adds the source section to the destination document.
+  destinationDocument.sections.add(sourceDocument.sections[i].clone());
+  // Saves the document.
+  destinationDocument.save('Section_' + i + '.docx');
+}
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+// Opens the source document.
+let sourceDocument = ej.docx.WordDocument.open(data);
+// Processes each section in the Word document.
+for (let i = 0; i < sourceDocument.sections.count; i++) {
+  // Creates a new Word document to add the cloned section.
+  let destinationDocument = ej.docx.WordDocument.create();
+  // Clones and adds the source section to the destination document.
+  destinationDocument.sections.add(sourceDocument.sections[i].clone());
+  // Saves the document.
+  destinationDocument.save('Section_' + i + '.docx');
+}
+{% endhighlight %}
+{% endtabs %}
+
 ## Iterating Word document elements in JavaScript Word Library
 
 Iterating Word document elements lets you walk every section, body item, table, and paragraph item in a document. The JavaScript Word library exposes a strongly-typed object model that you can traverse recursively to read, modify, or remove content based on its type, style, or value.

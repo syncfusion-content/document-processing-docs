@@ -443,7 +443,7 @@ let responsePNG = await fetch('Image.png');
 let imageBytesPNG = new Uint8Array(await response.arrayBuffer());
 
 // Add the image to the paragraph and set the height and width
-let picture = firstParagraph.appendImage(imageBytesSVG, imageBytesPNG {
+let picture = firstParagraph.appendImage(imageBytesSVG, imageBytesPNG, {
     width: 200,
     height: 100,
 });
@@ -470,7 +470,7 @@ let responsePNG = await fetch('Image.png');
 let imageBytesPNG = new Uint8Array(await response.arrayBuffer());
 
 // Add the image to the paragraph and set the height and width
-let picture = firstParagraph.appendImage(imageBytesSVG, imageBytesPNG {
+let picture = firstParagraph.appendImage(imageBytesSVG, imageBytesPNG, {
     width: 200,
     height: 100,
 });

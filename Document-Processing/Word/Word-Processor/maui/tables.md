@@ -1,15 +1,15 @@
 ---
 layout: post
-title: Tables in .NET MAUI Document Editor | Syncfusion®
-description: Learn about inserting and editing tables, rows, columns, and cells in the Syncfusion® .NET MAUI Document Editor control.
+title: Tables in .NET MAUI DOCX Editor | Syncfusion®
+description: Learn about inserting and editing tables, rows, columns, and cells in the Syncfusion® .NET MAUI DOCX Editor control.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
 ---
 
-# Tables in .NET MAUI Document Editor
+# Tables in .NET MAUI DOCX Editor
 
-The [`.NET MAUI Document Editor`](https://www.syncfusion.com/maui-controls) supports inserting tables and editing their structure from code. The editor exposes methods to insert a table, select a part of it, add or delete rows and columns, merge cells, align cell content, and fit the table to its contents or to the page.
+The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) supports inserting tables and editing their structure from code. The editor exposes methods to insert a table, select a part of it, add or delete rows and columns, merge cells, align cell content, and fit the table to its contents or to the page.
 
 N> The table methods run asynchronously in the editor, so call them after the `EditorReady` event is raised. Methods that change an existing table (select, insert row or column, delete, merge, align, and auto-fit) require the cursor to be inside a table.
 
@@ -40,6 +40,8 @@ private async void OnInsertTableClicked(object? sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
+![Insert table](images\insert-table.png)
+
 ## Select a table region
 
 Use the `SelectTableRegionAsync` method to select the cell, row, column, or the whole table that contains the cursor. The `TableSelectionRegion` enum supports the following values:
@@ -69,6 +71,8 @@ private async void OnSelectTableRowClicked(object? sender, EventArgs e)
 
 {% endhighlight %}
 {% endtabs %}
+
+![Select row](images\select-row.png)
 
 ## Insert rows and columns
 
@@ -104,6 +108,8 @@ private async void OnInsertTableRowClicked(object? sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
+![Insert Table Row](images\insert-table-row.png)
+
 ## Insert table column
 
 Use the `InsertTableRowOrColumnAsync` method with `TableInsertionPosition.ColumnRight` to insert a new column to the right of the currently selected table column.
@@ -128,6 +134,8 @@ private async void OnInsertTableColumnClicked(object? sender, EventArgs e)
 
 {% endhighlight %}
 {% endtabs %}
+
+![Insert Table Column](images\insert-table-column.png)
 
 ## Delete a table, row, or column
 
@@ -181,6 +189,8 @@ private async void OnMergeTableCellsClicked(object? sender, EventArgs e)
 
 {% endhighlight %}
 {% endtabs %}
+
+![Merge cells](images\merge-cells.png)
 
 ## Auto-fit a table
 

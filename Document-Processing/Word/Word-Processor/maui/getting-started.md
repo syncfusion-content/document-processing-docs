@@ -1,16 +1,16 @@
 ---
 layout: post
-title: Getting Started with .NET MAUI Document Editor | Syncfusion®
-description: Learn how to get started with the Syncfusion® .NET MAUI Document Editor control. Explore setup, features, examples, and customization options.
+title: Getting Started with .NET MAUI DOCX Editor | Syncfusion®
+description: Learn how to get started with the Syncfusion® .NET MAUI DOCX Editor control. Explore setup, features, examples, and customization options.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
 keywords: .net maui document editor, maui word processor, maui docx editor, sfdocumenteditor.
 ---
 
-# Getting Started with .NET MAUI Document Editor
+# Getting Started with .NET MAUI DOCX Editor
 
-This section provides a quick overview of how to get started with the `.NET MAUI Document Editor (SfDocumentEditor)` and a walkthrough to configure the control in a real-time scenario. Follow the steps below to add the .NET MAUI Document Editor control to your project.
+This section provides a quick overview of how to get started with the `.NET MAUI DOCX Editor (SfDocumentEditor)` and a walkthrough to configure the control in a real-time scenario. Follow the steps below to add the .NET MAUI DOCX Editor control to your project.
 
 {% tabcontents %}
 {% tabcontent Visual Studio %}
@@ -28,7 +28,7 @@ Before proceeding, ensure the following are set up:
 2. Name the project and choose a location. Then click **Next**.
 3. Select the .NET framework version and click **Create**.
 
-## Step 2: Install the Syncfusion<sup>&reg;</sup> .NET MAUI Document Editor NuGet package
+## Step 2: Install the Syncfusion® .NET MAUI DOCX Editor NuGet package
 
 1. In **Solution Explorer,** right-click the project and choose **Manage NuGet Packages.**
 2. Search for `Syncfusion.Maui.DocumentEditor` and install the latest version.
@@ -52,11 +52,11 @@ Before proceeding, ensure the following are set up:
 3. Select the project location, type the project name and press **Enter**.
 4. Then choose **Create project.**
 
-## Step 2: Install the Syncfusion<sup>&reg;</sup> .NET MAUI Document Editor NuGet package
+## Step 2: Install the Syncfusion® .NET MAUI DOCX Editor NuGet package
 
 1. Press <kbd>Ctrl</kbd> + <kbd>`</kbd> (backtick) to open the integrated terminal in Visual Studio Code.
 2. Ensure you're in the project root directory where your .csproj file is located.
-3. Run the command `dotnet add package Syncfusion.Maui.DocumentEditor` to install the Syncfusion<sup>®</sup> .NET MAUI Document Editor NuGet package.
+3. Run the command `dotnet add package Syncfusion.Maui.DocumentEditor` to install the Syncfusion® .NET MAUI DOCX Editor NuGet package.
 4. To ensure all dependencies are installed, run `dotnet restore`.
 
 {% endtabcontent %}
@@ -76,7 +76,7 @@ Before proceeding, ensure the following are set up:
 2. Enter the Project Name, Solution Name, and Location.
 3. Select the .NET framework version and click Create.
 
-## Step 2: Install the Syncfusion<sup>®</sup> MAUI Document Editor NuGet package
+## Step 2: Install the Syncfusion® MAUI DOCX Editor NuGet package
 
 1. In **Solution Explorer,** right-click the project and choose **Manage NuGet Packages.**
 2. Search for `Syncfusion.Maui.DocumentEditor` and install the latest version.
@@ -103,7 +103,7 @@ builder.ConfigureSyncfusionCore();
 {% endhighlight %}
 {% endtabs %}
  
-## Step 4: Import Document Editor namespace
+## Step 4: Import DOCX Editor namespace
 
 Add the following namespace in your XAML or C#.
 {% tabs %}
@@ -119,7 +119,7 @@ using Syncfusion.Maui.DocumentEditor;
 {% endhighlight %}
 {% endtabs %}
 
-## Step 5: Add the Document Editor component
+## Step 5: Add the DOCX Editor component
 
 Initialize the `SfDocumentEditor` to create and edit documents. The control fills the available space and shows a built-in ribbon.
 
@@ -162,7 +162,5 @@ private async void OnEditorReady(object sender, DocumentInitializedEventArgs e)
 {% endtabs %}
 
 ![Output of MAUI DOCX Editor](images\maui-docx-editor.gif)
-
-N> Word documents (DOCX, DOTX, DOC) and RTF files are converted to the editor's format by the web service set in the `ServiceUrl` property. The default URL points to a Syncfusion-hosted service for evaluation only. For production, host your own service and set `ServiceUrl` to it. SFDT and TXT files open without a service.
 
 N> On Mac Catalyst, add the `com.apple.security.files.user-selected.read-write` and `com.apple.security.print` entitlements to `Entitlements.plist` so users can open, save, and print documents.
