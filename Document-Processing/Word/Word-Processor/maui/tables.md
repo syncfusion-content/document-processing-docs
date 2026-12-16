@@ -40,6 +40,8 @@ private async void OnInsertTableClicked(object? sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
+![Insert table](images\insert-table.png)
+
 ## Select a table region
 
 Use the `SelectTableRegionAsync` method to select the cell, row, column, or the whole table that contains the cursor. The `TableSelectionRegion` enum supports the following values:
@@ -69,6 +71,8 @@ private async void OnSelectTableRowClicked(object? sender, EventArgs e)
 
 {% endhighlight %}
 {% endtabs %}
+
+![Select row](images\select-row.png)
 
 ## Insert rows and columns
 
@@ -104,6 +108,8 @@ private async void OnInsertTableRowClicked(object? sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
+![Insert Table Row](images\insert-table-row.png)
+
 ## Insert table column
 
 Use the `InsertTableRowOrColumnAsync` method with `TableInsertionPosition.ColumnRight` to insert a new column to the right of the currently selected table column.
@@ -128,6 +134,8 @@ private async void OnInsertTableColumnClicked(object? sender, EventArgs e)
 
 {% endhighlight %}
 {% endtabs %}
+
+![Insert Table Column](images\insert-table-column.png)
 
 ## Delete a table, row, or column
 
@@ -181,6 +189,8 @@ private async void OnMergeTableCellsClicked(object? sender, EventArgs e)
 
 {% endhighlight %}
 {% endtabs %}
+
+![Merge cells](images\merge-cells.png)
 
 ## Auto-fit a table
 

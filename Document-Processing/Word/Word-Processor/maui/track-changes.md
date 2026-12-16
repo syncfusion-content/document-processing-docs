@@ -36,7 +36,7 @@ this.Content = documentEditor;
 {% endhighlight %}
 {% endtabs %}
 
-![Layout Type as Pages](images\track-changes.png)
+![Track changes](images\track-changes.png)
 
 ## Get the revisions
 
