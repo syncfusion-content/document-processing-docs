@@ -1,13 +1,13 @@
 ---
 layout: post
-title: Page Settings in .NET MAUI Document Editor | Syncfusion®
-description: Learn how to customize page settings, zoom, scrolling, navigation, display options, and accessibility in the Syncfusion® .NET MAUI Document Editor.
+title: Page Settings in .NET MAUI DOCX Editor | Syncfusion®
+description: Learn how to customize page settings, zoom, scrolling, navigation, display options, and accessibility in the Syncfusion® .NET MAUI DOCX Editor.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
 ---
 
-# Page Settings in .NET MAUI Document Editor
+# Page Settings in .NET MAUI DOCX Editor
 
 ## Zoom the document
 

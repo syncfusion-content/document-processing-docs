@@ -1,15 +1,15 @@
 ---
 layout: post
-title: Clipboard Actions in .NET MAUI Document Editor | Syncfusion®
-description: Learn how to cut, copy, and paste content, and control local paste behavior in the Syncfusion® .NET MAUI Document Editor control.
+title: Clipboard Actions in .NET MAUI DOCX Editor | Syncfusion®
+description: Learn how to cut, copy, and paste content, and control local paste behavior in the Syncfusion® .NET MAUI DOCX Editor control.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
 ---
 
-# Clipboard Actions in .NET MAUI Document Editor
+# Clipboard Actions in .NET MAUI DOCX Editor
 
-The [`.NET MAUI Document Editor`](https://www.syncfusion.com/maui-controls) supports clipboard actions that move selected content through the editor's clipboard. You can cut, copy, and paste content programmatically, and control how pasted content is formatted.
+The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) supports clipboard actions that move selected content through the editor's clipboard. You can cut, copy, and paste content programmatically, and control how pasted content is formatted.
 
 ## Cut content
 

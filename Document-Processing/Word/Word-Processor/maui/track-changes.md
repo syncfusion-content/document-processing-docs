@@ -1,15 +1,15 @@
 ---
 layout: post
-title: Track Changes in .NET MAUI Document Editor | Syncfusion®
-description: Learn how to track, review, accept, and reject changes in the Syncfusion® .NET MAUI Document Editor control.
+title: Track Changes in .NET MAUI DOCX Editor | Syncfusion®
+description: Learn how to track, review, accept, and reject changes in the Syncfusion® .NET MAUI DOCX Editor control.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
 ---
 
-# Track Changes in .NET MAUI Document Editor
+# Track Changes in .NET MAUI DOCX Editor
 
-The [`.NET MAUI Document Editor`](https://www.syncfusion.com/maui-controls) can track edits as revisions and lets you list, accept, or reject them.
+The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) can track edits as revisions and lets you list, accept, or reject them.
 
 ## Enable track changes
 

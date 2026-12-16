@@ -1,15 +1,15 @@
 ---
 layout: post
-title: Insert Content in .NET MAUI Document Editor | Syncfusion®
-description: Learn how to insert text, fields, page numbers, tables of contents, text boxes, footnotes, and endnotes in the Syncfusion® .NET MAUI Document Editor control.
+title: Insert Content in .NET MAUI DOCX Editor | Syncfusion®
+description: Learn how to insert text, fields, page numbers, tables of contents, text boxes, footnotes, and endnotes in the Syncfusion® .NET MAUI DOCX Editor control.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
 ---
 
-# Insert Content in .NET MAUI Document Editor
+# Insert Content in .NET MAUI DOCX Editor
 
-The [`.NET MAUI Document Editor`](https://www.syncfusion.com/maui-controls) can insert text, fields, page numbers, a table of contents, footnotes, and endnotes at the cursor. Call these methods after the `EditorReady` event is raised.
+The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) can insert text, fields, page numbers, a table of contents, footnotes, and endnotes at the cursor. Call these methods after the `EditorReady` event is raised.
 
 ## Insert text
 
