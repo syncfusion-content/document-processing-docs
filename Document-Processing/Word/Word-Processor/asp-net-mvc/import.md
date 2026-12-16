@@ -117,10 +117,15 @@ internal static FormatType GetFormatType(string format)
 DOCX documents can be opened on the client side, so the conversion runs in the browser without a web service call. Enable this behavior using the `useClientSideImport` property in the Document Editor settings.
 
 ```cshtml
-@Html.EJS().DocumentEditorContainer("container").Height("590px").DocumentEditorSettings("settings").Render()
+@Html.EJS().DocumentEditorContainer("container").ToolbarMode(Syncfusion.EJ2.DocumentEditor.ToolbarMode.Ribbon).Created("onCreated").Height("590px").Render()
 
 <script>
-    var settings = { useClientSideImport: true };
+     var container;
+     function onCreated() {
+        var documenteditorElement = document.getElementById("container");
+        container = documenteditorElement.ej2_instances[0];
+        container.documentEditorSettings.useClientSideImport = true;
+     }
 </script>
 ```
 
