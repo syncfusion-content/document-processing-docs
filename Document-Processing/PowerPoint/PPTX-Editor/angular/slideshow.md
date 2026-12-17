@@ -18,7 +18,7 @@ The Slide Show tab allows you to present the loaded presentation in full-screen 
 
 These options are also available from the Present dropdown.
 
-Slide Show functionality is available only when the `SlideShow` module is injected and [enableSlideShow](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enableslideshow) is set to `true`. The default value of [enableSlideShow](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enableslideshow) is `true`. If the module is not injected or [enableSlideShow](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enableslideshow) is set to `false`, Slide Show commands are unavailable. These commands also have no effect when no presentation is loaded.
+Slide Show functionality is available only when the `SlideShowService` module is injected and [enableSlideShow](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enableslideshow) is set to `true`. The default value of [enableSlideShow](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enableslideshow) is `true`. If the module is not injected or [enableSlideShow](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enableslideshow) is set to `false`, Slide Show commands are unavailable. These commands also have no effect when no presentation is loaded.
 
 N> Slides are rendered using HTML, CSS, and SVG. PowerPoint slide transitions and animations are currently not supported during Slide Show playback.
 
@@ -28,7 +28,7 @@ N> Slides are rendered using HTML, CSS, and SVG. PowerPoint slide transitions an
 
 ![SlideShow View](../images/SlideShowView.png)
 
-The following example injects the `SlideShow` module and starts the presentation from the first slide after the presentation is created.
+The following example injects the `SlideShowService` module and starts the presentation from the first slide after the presentation is created.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
