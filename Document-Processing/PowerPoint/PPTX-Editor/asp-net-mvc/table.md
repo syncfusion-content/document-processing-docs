@@ -24,7 +24,7 @@ Insert a table from the **Insert** tab or from code. Use the `insertTable` metho
 {% highlight cshtml tabtitle="index.cshtml" %}
 
 <button type="button" onclick="addTable()">Insert Table</button>
-@Html.EJS().PptxEditor("pptxeditor").DocumentPath("https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx").Render()
+@Html.EJS().PptxEditor("pptxeditor").Render()
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);

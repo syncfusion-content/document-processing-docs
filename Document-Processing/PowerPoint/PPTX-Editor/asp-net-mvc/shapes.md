@@ -29,7 +29,7 @@ The following example adds a button that inserts a rectangle. After you click th
 {% highlight cshtml tabtitle="index.cshtml" %}
 
 <button type="button" onclick="addRectangle()">Insert Rectangle</button>
-@Html.EJS().PptxEditor("pptxeditor").DocumentPath("https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx").Render()
+@Html.EJS().PptxEditor("pptxeditor").Render()
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);

@@ -23,17 +23,11 @@ The following example demonstrates how to open a file picker and insert an image
 
 <input type="file" id="insertImageButton" style="position: fixed; left: -110em;" accept=".jpg,.jpeg,.png,.bmp,.svg,.gif" onchange="onInsertImage(event)" />
 <button type="button" onclick="insertPicture()">Insert picture</button>
-
-<ejs-pptxeditor id="pptxeditor"
-                documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
-</ejs-pptxeditor>
+<div id="host"></div>
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
-
-    function getPptxEditor() {
-        return document.getElementById('pptxeditor').ej2_instances[0];
-    }
+    var editor = new ej.pptxeditor.PptxEditor({}, document.getElementById('host'));
 
     function insertPicture() {
         var pictureUpload = document.getElementById('insertImageButton');
@@ -46,7 +40,7 @@ The following example demonstrates how to open a file picker and insert an image
         var file = args.target.files && args.target.files[0];
         if (file) {
             // Insert the chosen image as a picture on the current slide.
-            getPptxEditor().insertPictureFile(file);
+            editor.insertPictureFile(file);
         }
     }
 </script>

@@ -23,7 +23,7 @@ The following example demonstrates how to open a file picker and insert an image
 
 <input type="file" id="insertImageButton" style="position: fixed; left: -110em;" accept=".jpg,.jpeg,.png,.bmp,.svg,.gif" onchange="onInsertImage(event)" />
 <button type="button" onclick="insertPicture()">Insert picture</button>
-@Html.EJS().PptxEditor("pptxeditor").DocumentPath("https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx").Render()
+@Html.EJS().PptxEditor("pptxeditor").Render()
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
