@@ -188,6 +188,8 @@ app.listen(PORT, () => {
 {% endhighlight %}
 {% endtabs %}
 
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PowerPoint-Examples/tree/master/Getting-started/node.js).
+
 ### Code Explanation
 
 - `Presentation.create()` — creates a new PowerPoint presentation instance.
