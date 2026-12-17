@@ -18,9 +18,8 @@ Read-only mode stops users from modifying presentation content. Text, shapes, ta
 
 To enable read-only mode, inject the `EditorService` and set the `enableEditor` property to `false`. The loaded presentation is kept, and copy and text selection continue to follow the `enableCopy` and `enableTextSelection` properties.
 
-**app.ts**
-
-```typescript
+{% tabs %}
+{% highlight ts tabtitle="app.ts" %}
 import { Component, ViewChild } from '@angular/core';
 import {
   PptxEditorComponent, EditorService, MagnificationService, NavigationService,
@@ -40,14 +39,12 @@ import {
 export class AppComponent {
   @ViewChild('pptxeditor') editor!: PptxEditorComponent;
 }
-```
-
-**app.html**
-
-```html
+{% endhighlight %}
+{% highlight html tabtitle="app.html" %}
 <div class="content-wrapper">
   <ejs-pptxeditor #pptxeditor id="pptxEditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" [enableEditor]="false"></ejs-pptxeditor>
 </div>
-```
+{% endhighlight %}
+{% endtabs %}
 
 > **Note:** `EditorService` must stay in `providers` so that the `Editor` module is injected. Without it, `enableEditor` has no effect because editing is active only when the module is present and `enableEditor` is `true`.
