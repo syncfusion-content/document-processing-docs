@@ -26,6 +26,8 @@ N> Slides are rendered using HTML, CSS, and SVG. PowerPoint slide transitions an
 
 **From Beginning** starts the presentation at the first slide.
 
+![SlideShow View](../images/SlideShowView.png)
+
 The following example injects the `SlideShow` module and starts the presentation from the first slide after the presentation is created.
 
 {% tabs %}
