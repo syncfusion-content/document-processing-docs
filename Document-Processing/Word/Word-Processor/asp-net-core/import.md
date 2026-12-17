@@ -99,6 +99,24 @@ internal static FormatType GetFormatType(string format)
 }
 ```
 
+## Opening DOCX and HTML in client side
+
+DOCX and HTML documents can be opened on the client side, so the conversion runs in the browser without a web service call. Enable this behavior using the `useClientSideImport` property in the Document Editor settings.
+
+```cshtml
+<ejs-documenteditorcontainer id="container" height="590px" created="onCreated"></ejs-documenteditorcontainer>
+
+<script>
+    var container;
+    function onCreated() {
+        var documenteditorElement = document.getElementById("container");
+        container = documenteditorElement.ej2_instances[0];
+        container.toolbarMode = 'Ribbon';
+        container.documentEditorSettings.useClientSideImport = true;
+    }
+</script>
+```
+
 ## Opening a document in asynchronous mode
 
 [ASP.NET Core DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/asp-net-core-docx-editor) (Document Editor) supports asynchronous document loading through the openAsyncSettings API, which provides options to enable asynchronous loading and configure both the initial and incremental page-loading behavior.
