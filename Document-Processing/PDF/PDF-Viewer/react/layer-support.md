@@ -89,7 +89,7 @@ Click the layer icon in the left navigation pane to open the layer panel. The pa
 
 Read the document's layers through the `layerCollection` property of the `layerViewModule` instance. The collection holds `LayerNode` items. A node is either a `Layer` or a `LayerGroup`. Cast a node to `Layer` to read its `name`, `isVisible`, `isLocked`, and `printState`.
 
-```tsx
+```ts
 import React, { useRef } from 'react';
 import {
   PdfViewerComponent,
@@ -190,7 +190,7 @@ Use the `layerViewModule` methods to add, remove, reorder, and clear layers. Eac
 
 Pass `removeGraphicalContent` as `true` to remove the content drawn on the layer along with the layer entry. Pass `false` to remove only the layer entry and keep the content.
 
-```tsx
+```ts
 import React, { useRef } from 'react';
 import {
   PdfViewerComponent,
@@ -280,7 +280,7 @@ New annotations can be assigned to an existing layer so that toggling the layer 
 
 ![Assign annotations to a layer in React PDF Viewer](images/assign-annotations-to-layer.png)
 
-```tsx
+```ts
 const addAnnotationToLayer = (): void => {
   const viewer = viewerRef.current;
   if (!viewer) {
@@ -317,7 +317,7 @@ The viewer raises events before and after layer actions so you can validate, log
 | `layerVisibilityChanged` | Fired after a layer's visibility changes. | No |
 | `layerPropertyChanged` | Fired after a layer's properties are updated. | No |
 
-```tsx
+```ts
 import React, { useRef } from 'react';
 import {
   PdfViewerComponent,
