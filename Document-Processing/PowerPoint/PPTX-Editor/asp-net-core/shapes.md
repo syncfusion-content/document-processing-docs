@@ -29,20 +29,14 @@ The following example adds a button that inserts a rectangle. After you click th
 {% highlight cshtml tabtitle="index.cshtml" %}
 
 <button type="button" onclick="addRectangle()">Insert Rectangle</button>
-
-<ejs-pptxeditor id="pptxeditor"
-                documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
-</ejs-pptxeditor>
+<div id="host"></div>
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
-
-    function getPptxEditor() {
-        return document.getElementById('pptxeditor').ej2_instances[0];
-    }
+    var editor = new ej.pptxeditor.PptxEditor({}, document.getElementById('host'));
 
     function addRectangle() {
-        getPptxEditor().insertShape('rect');
+        editor.insertShape('rect');
     }
 </script>
 

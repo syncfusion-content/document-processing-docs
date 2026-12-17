@@ -24,21 +24,15 @@ Insert a table from the **Insert** tab or from code. Use the `insertTable` metho
 {% highlight cshtml tabtitle="index.cshtml" %}
 
 <button type="button" onclick="addTable()">Insert Table</button>
-
-<ejs-pptxeditor id="pptxeditor"
-                documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
-</ejs-pptxeditor>
+<div id="host"></div>
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
-
-    function getPptxEditor() {
-        return document.getElementById('pptxeditor').ej2_instances[0];
-    }
+    var editor = new ej.pptxeditor.PptxEditor({}, document.getElementById('host'));
 
     function addTable() {
         // Insert a table with 3 rows and 4 columns.
-        getPptxEditor().insertTable(3, 4);
+        editor.insertTable(3, 4);
     }
 </script>
 
