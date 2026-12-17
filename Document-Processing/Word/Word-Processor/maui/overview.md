@@ -1,16 +1,16 @@
 ---
 layout: post
-title: About Syncfusion® .NET MAUI Document Editor Control | Syncfusion®
-description: Learn about introduction of Syncfusion® .NET MAUI Document Editor control. Explore key features, business use cases, and globalization support.
+title: About Syncfusion® .NET MAUI DOCX Editor Control | Syncfusion®
+description: Learn about introduction of Syncfusion® .NET MAUI DOCX Editor control. Explore key features, business use cases, and globalization support.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
 keywords: .net maui document editor, maui word processor, maui docx editor, sfdocumenteditor.
 ---
 
-# About Syncfusion® .NET MAUI Document Editor Control
+# About Syncfusion® .NET MAUI DOCX Editor Control
 
-The [`.NET MAUI Document Editor`]() lets users create, edit, format, review, and print Word documents inside .NET MAUI apps. It provides a familiar Word-style editing experience with a built-in ribbon on Android, iOS, Mac Catalyst, and Windows, making it ideal for contracts, reports, forms, and other document-centric workflows.
+The [`.NET MAUI DOCX Editor`]() lets users create, edit, format, review, and print Word documents inside .NET MAUI apps. It provides a familiar Word-style editing experience with a built-in ribbon on Android, iOS, Mac Catalyst, and Windows, making it ideal for contracts, reports, forms, and other document-centric workflows.
 
 ## Business use cases
 
@@ -77,7 +77,7 @@ The following table summarizes the globalization support available in this contr
 <th align="center">Keyboard navigation</th>
 </tr>
 <tr>
-<td><a href="/maui/document-editor/overview" aria-label="MAUI Document Editor control overview">Document Editor</a></td>
+<td><a href="/maui/document-editor/overview" aria-label="MAUI DOCX Editor control overview">DOCX Editor</a></td>
 <td align="center"><img src="../Images/full-support.svg" alt="full-support" width="16" /></td>
 <td align="center"><img src="../Images/no-support.svg" alt="no-support" width="16" /></td>
 <td align="center"><img src="../Images/not-applicable.svg" alt="not-applicable" width="16" /></td>
@@ -93,7 +93,7 @@ The following table summarizes the globalization support available in this contr
 
 ## See Also
 
-- [Getting Started]() shows how to begin using the Document Editor control step by step.
+- [Getting Started]() shows how to begin using the DOCX Editor control step by step.
 - [UI Kit](https://www.syncfusion.com/demos/maui#maui-ui-control) provides interactive demos and reference UI examples.
 
 ## Resources

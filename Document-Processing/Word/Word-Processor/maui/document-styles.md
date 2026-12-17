@@ -1,15 +1,15 @@
 ---
 layout: post
-title: Document Styles in .NET MAUI Document Editor | Syncfusion®
-description: Learn about getting the paragraph and character styles available in a document in the Syncfusion® .NET MAUI Document Editor control.
+title: Document Styles in .NET MAUI DOCX Editor | Syncfusion®
+description: Learn about getting the paragraph and character styles available in a document in the Syncfusion® .NET MAUI DOCX Editor control.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
 ---
 
-# Document Styles in .NET MAUI Document Editor
+# Document Styles in .NET MAUI DOCX Editor
 
-The [`.NET MAUI Document Editor`](https://www.syncfusion.com/maui-controls) lets you read the styles defined in a document, so that you can list them in your own user interface or check whether a style is available.
+The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) lets you read the styles defined in a document, so that you can list them in your own user interface or check whether a style is available.
 
 N> Call the style methods after the `EditorReady` event is raised and a document is loaded.
 
@@ -51,7 +51,7 @@ string styleName = context.StyleName;
 
 ## Format the selection directly
 
-The Document Editor also lets you apply character and paragraph formatting directly to the selection with the `ApplyCharacterFormatAsync` and `ApplyParagraphFormatAsync` methods. Members of `CharacterFormat` and `ParagraphFormat` that are `null` are left unchanged. Use the `ClearFormattingAsync` method to clear the formatting of the selection, and `GetSelectionFormatAsync` to read it.
+The DOCX Editor also lets you apply character and paragraph formatting directly to the selection with the `ApplyCharacterFormatAsync` and `ApplyParagraphFormatAsync` methods. Members of `CharacterFormat` and `ParagraphFormat` that are `null` are left unchanged. Use the `ClearFormattingAsync` method to clear the formatting of the selection, and `GetSelectionFormatAsync` to read it.
 
 {% tabs %}
 {% highlight C# %}

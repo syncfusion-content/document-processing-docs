@@ -1,15 +1,15 @@
 ---
 layout: post
-title: Events in .NET MAUI Document Editor | Syncfusion®
-description: Learn about the content, zoom, page, command, keyboard, printing, and track changes events of the Syncfusion® .NET MAUI Document Editor control.
+title: Events in .NET MAUI DOCX Editor | Syncfusion®
+description: Learn about the content, zoom, page, command, keyboard, printing, and track changes events of the Syncfusion® .NET MAUI DOCX Editor control.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
 ---
 
-# Events in .NET MAUI Document Editor
+# Events in .NET MAUI DOCX Editor
 
-The [`.NET MAUI Document Editor`](https://www.syncfusion.com/maui-controls) raises events when the content, zoom, or page changes, before a ribbon command or print runs, and when a key is pressed. The document open events are described in [Open and Save](Open-and-Save.md).
+The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) raises events when the content, zoom, or page changes, before a ribbon command or print runs, and when a key is pressed. The document open events are described in [Open and Save](Open-and-Save.md).
 
 ## ContentChanged
 
