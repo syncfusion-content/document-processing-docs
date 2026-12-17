@@ -16,7 +16,7 @@ The [Vue DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/vue-docx-editor
 
 ## Key Features
 
-* [Opens](./import) native `Syncfusion Document Text (*.sfdt)` format documents on the client side.
+* [Opens](./import) the native `Syncfusion Document Text (*.sfdt), DOCX and HTML` format documents on the client side.
 * [Saves the documents](./export) on the client side as `Syncfusion Document Text (*.sfdt)` and `Word document (*.docx)`.
 * Supports document elements like text, [image](./image), [table](./table), fields, [bookmark](./bookmark), [shapes](./shapes), [section](./section-format), [header and footer](./header-footer).
 * Supports the commonly used fields like [hyperlink](./link), page number, page count, and table of contents.
