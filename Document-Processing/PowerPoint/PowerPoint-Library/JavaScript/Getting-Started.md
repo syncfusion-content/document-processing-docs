@@ -26,7 +26,7 @@ Before you begin, make sure you have the following installed:
 
 - Node.js 18 or later.
 - npm 9 or later, or Yarn 1.22 or later.
-- React 18 or later.
+- React 18 or later. 
 - Visual Studio Code, Code Studio, or another code editor.
 - A supported browser such as the latest versions of Microsoft Edge, Google Chrome, or Mozilla Firefox.
 
