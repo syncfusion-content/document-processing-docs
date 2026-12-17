@@ -46,7 +46,7 @@ provide("pptxeditor", [Toolbar, Editor]);
 
 // Insert a table with 3 rows and 4 columns
 const addTable = () => {
-    pptxeditor.value.insertTable(3, 4);
+    pptxeditor.value.ej2Instances.insertTable(3, 4);
 };
 </script>
 
@@ -86,7 +86,7 @@ export default {
     methods: {
         addTable() {
             // Insert a table with 3 rows and 4 columns
-            this.$refs.pptxeditor.insertTable(3, 4);
+            this.$refs.pptxeditor.ej2Instances.insertTable(3, 4);
         }
     }
 }
