@@ -59,6 +59,7 @@ The following code shows how to enable magnification and zooming operations from
     <button type="button" id="zoomOutButton">Zoom out</button>
     <button type="button" id="setZoomButton">Set 150%</button>
     <div id='pptxEditor'></div>
+    <script src="./ej2.min.js"></script>
     <script src="index.js" type="text/javascript"></script>
 </body>
 </html>

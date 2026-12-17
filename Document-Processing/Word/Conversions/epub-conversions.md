@@ -17,7 +17,17 @@ Refer to the following links for the assemblies and NuGet packages required base
 * [Word to EPUB conversion assemblies](https://help.syncfusion.com/document-processing/word/word-library/net/assemblies-required)
 * [Word to EPUB conversion NuGet packages](https://help.syncfusion.com/document-processing/word/word-library/net/nuget-packages-required)
 
-> Word to EPUB conversion is supported only in Windows Forms, UWP, WPF, ASP.NET Web, and ASP.NET MVC.
+The following elements are supported in EPUB conversion.
+
+* Text and Paragraph Formatting
+* Lists
+* Tables
+* Images
+* Footnote
+* Hyperlink
+* Styles
+* Table of Contents
+* Document Properties
 
 ## Convert Word Document to EPUB
 
@@ -26,7 +36,16 @@ The following code illustrates how to convert the Word document to an EPUB file.
 {% tabs %}
 
 {% highlight c# tabtitle="C# [Cross-platform]" %}
-//DocIO supports Word to EPUB in Windows Forms, UWP, WPF, ASP.NET Web, and MVC platforms alone
+FileStream fileStreamPath = new FileStream("Template.docx", FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+//Loads an existing Word document through constructor of WordDocument class
+using (WordDocument document = new WordDocument(fileStreamPath, FormatType.Docx))
+{
+    //Saves the Word document as EPUB to MemoryStream
+    MemoryStream stream = new MemoryStream();
+    document.Save(stream, FormatType.EPub);
+    //Closes the Word document
+    document.Close();
+}
 {% endhighlight %}
 
 {% highlight c# tabtitle="C# [Windows-specific]" %}
@@ -110,20 +129,6 @@ async void Save(MemoryStream streams, string filename)
 {% endtabs %}
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/DocIO-Examples/tree/main/Word-to-EPUB-conversion/Convert-Word-to-EPUB).
-
-N> Word to EPUB conversion is supported only in Windows Forms, UWP, WPF, ASP.NET Web, and MVC platforms.
-
-The following elements are supported in Word to EPUB conversion.
-
-* Text and Paragraph Formatting
-* Lists
-* Tables
-* Images
-* Footnote
-* Hyperlink
-* Styles
-* Table of Contents
-* Document Properties
 
 ## Convert EPUB to Word Document
 

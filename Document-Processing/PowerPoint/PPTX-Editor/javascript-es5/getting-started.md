@@ -10,7 +10,7 @@ domainurl: ##DomainURL##
 
 # Getting Started with JavaScript PPTX Editor
 
-JavaScript PPTX Editor enables you to view and print PowerPoint presentations in web applications. This section guides you through the steps to get started and create a PPTX Editor in a JavaScript (ES5) application.
+JavaScript PPTX Editor enables you to create, edit, view and print PowerPoint presentations in web applications. This section guides you through the steps to get started and create a PPTX Editor in a JavaScript (ES5) application.
 
 ## Prerequisites
 
@@ -38,39 +38,19 @@ To use local scripts and styles for the PPTX Editor, follow these steps:
 
 1. Download and install the [PPTX Editor SDK](https://www.syncfusion.com/account/manage-trials/start-trials).
 2. Create a `resources` folder in your application (for example, `pptx-editor-app/resources`).
-3. From the installed SDK location, copy the required packages from the following folder into the `resources` folder:
+3. From the installed SDK location, copy the `ej2.min.js` package and required theme style file from the following samples folder into the `resources` folder:
    ```
-   <Install path>/Syncfusion/Essential Studio/PPTX Editor SDK/{{ site.releaseversion }}/Web (Essential JS 2)/JavaScript
+   <Install path>/Syncfusion/Essential Studio/PPTX Editor SDK/{{ site.releaseversion }}/Samples/JavaScript/Samples/JavaScript/dist/
    ```
-4. After copying the files, add the PPTX Editor and its dependent control style and script references at the end of the **\<head\>** section in the `index.html` file.
+4. After copying the files, add the style and script references at the end of the **\<head\>** section in the `index.html` file.
 
 {% tabs %}
 {% highlight html tabtitle="index.html" %}
-<!-- PPTX Editor dependent theme -->
-<link href="resources/ej2-base/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<link href="resources/ej2-buttons/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<link href="resources/ej2-inputs/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<link href="resources/ej2-popups/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<link href="resources/ej2-lists/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<link href="resources/ej2-navigations/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<link href="resources/ej2-splitbuttons/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<link href="resources/ej2-dropdowns/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<!-- PPTX Editor theme -->
-<link href="resources/ej2-pptxeditor/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<!-- PPTX Editor dependent scripts -->
-<script src="resources/ej2-base/dist/global/ej2-base.min.js" type="text/javascript"></script>
-<script src="resources/ej2-data/dist/global/ej2-data.min.js" type="text/javascript"></script>
-<script src="resources/ej2-buttons/dist/global/ej2-buttons.min.js" type="text/javascript"></script>
-<script src="resources/ej2-popups/dist/global/ej2-popups.min.js" type="text/javascript"></script>
-<script src="resources/ej2-splitbuttons/dist/global/ej2-splitbuttons.min.js" type="text/javascript"></script>
-<script src="resources/ej2-inputs/dist/global/ej2-inputs.min.js" type="text/javascript"></script>
-<script src="resources/ej2-lists/dist/global/ej2-lists.min.js" type="text/javascript"></script>
-<script src="resources/ej2-navigations/dist/global/ej2-navigations.min.js" type="text/javascript"></script>
-<script src="resources/ej2-dropdowns/dist/global/ej2-dropdowns.min.js" type="text/javascript"></script>
-<script src="resources/ej2-charts/dist/global/ej2-charts.min.js" type="text/javascript"></script>
-<script src="resources/ej2-office-chart/dist/global/ej2-office-chart.min.js" type="text/javascript"></script>
-<!-- PPTX Editor script -->
-<script src="resources/ej2-pptxeditor/dist/global/ej2-pptxeditor.min.js" type="text/javascript"></script>
+
+<!-- PptxEditor control theme -->
+<link href="resources/tailwind3.css" rel="stylesheet" type="text/css" />
+<!-- EJ2 controls script -->
+<script src="resources/ej2.min.js" type="text/javascript"></script>
 
 {% endhighlight %}
 {% endtabs %}
@@ -82,37 +62,17 @@ To use local scripts and styles for the PPTX Editor, follow these steps:
 Reference the scripts and styles directly from the CDN and add at the end of the **\<head\>** section in the `index.html` file.
 
 ```
-Script: https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/{PACKAGE_NAME}/dist/global/{PACKAGE_NAME}.min.js
-Style: https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/{PACKAGE_NAME}/styles/{THEME_NAME}.css
+Style: https://unpkg.com/@syncfusion/{THEME_PACKAGE_NAME}@{{ site.releaseversion }}/styles/pptxeditor/index.css
+Script: https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/dist/ej2.min.js
 ```
 
 {% tabs %}
 {% highlight html tabtitle="index.html" %}
 
-<!-- PPTX Editor dependent theme -->
-<link href="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-base/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<link href="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-buttons/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<link href="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-inputs/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<link href="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-popups/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<link href="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-lists/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<link href="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-navigations/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<link href="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-splitbuttons/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<link href="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-dropdowns/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<!-- PPTX Editor theme -->
-<link href="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-pptxeditor/styles/tailwind3.css" rel="stylesheet" type="text/css" />
-<!-- PPTX Editor dependent scripts -->
-<script src="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-base/dist/global/ej2-base.min.js" type="text/javascript"></script>
-<script src="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-buttons/dist/global/ej2-buttons.min.js" type="text/javascript"></script>
-<script src="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-popups/dist/global/ej2-popups.min.js" type="text/javascript"></script>
-<script src="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-splitbuttons/dist/global/ej2-splitbuttons.min.js" type="text/javascript"></script>
-<script src="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-inputs/dist/global/ej2-inputs.min.js" type="text/javascript"></script>
-<script src="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-lists/dist/global/ej2-lists.min.js" type="text/javascript"></script>
-<script src="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-navigations/dist/global/ej2-navigations.min.js" type="text/javascript"></script>
-<script src="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-dropdowns/dist/global/ej2-dropdowns.min.js" type="text/javascript"></script>
-<script src="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-charts/dist/global/ej2-charts.min.js" type="text/javascript"></script>
-<script src="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-office-chart/dist/global/ej2-office-chart.min.js" type="text/javascript"></script>
-<!-- PPTX Editor script -->
-<script src="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/ej2-pptxeditor/dist/global/ej2-pptxeditor.min.js" type="text/javascript"></script>
+<!-- PptxEditor control theme -->
+<link href="https://unpkg.com/@syncfusion/ej2-tailwind3-theme@{{ site.releaseversion }}/styles/pptxeditor/index.css" rel="stylesheet" />
+<!-- EJ2 controls script -->
+<script src="https://cdn.syncfusion.com/ej2/{{ site.releaseversion }}/dist/ej2.min.js" type="text/javascript"></script>
 
 {% endhighlight %}
 {% endtabs %}
@@ -140,8 +100,9 @@ Add a container element in the `index.html` file and initialize the PPTX Editor 
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
+    <meta charset="utf-8" />
     <title>Syncfusion JavaScript PPTX Editor</title>
-    <!-- Add your style references here -->
+    <!-- Add your script and style references here -->
 </head>
 <body>
     <!-- Element that renders the PPTX Editor -->
@@ -158,19 +119,10 @@ Then, render the editor and load a PowerPoint presentation using the `documentPa
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
 
-// Inject the required modules
-ej.pptxeditor.PptxEditor.Inject(
-    ej.pptxeditor.Toolbar,
-    ej.pptxeditor.ThumbnailView,
-    ej.pptxeditor.Magnification,
-    ej.pptxeditor.Navigation,
-    ej.pptxeditor.Print,
-    ej.pptxeditor.SlideShow
-);
-
 // Initialize PPTX Editor component
 var editor = new ej.pptxeditor.PptxEditor({
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
+    enableEditor: true
 });
 
 // Render the PPTX Editor

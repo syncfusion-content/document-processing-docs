@@ -1,19 +1,19 @@
 ---
 layout: post
-title: Layout Types in .NET MAUI Document Editor | Syncfusion®
-description: Learn about the Print Layout and Web Layout types in Syncfusion® .NET MAUI Document Editor control and how to switch between them.
+title: Layout Types in .NET MAUI DOCX Editor | Syncfusion®
+description: Learn about the Print Layout and Web Layout types in Syncfusion® .NET MAUI DOCX Editor control and how to switch between them.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
 ---
 
-# Layout Types in .NET MAUI Document Editor
+# Layout Types in .NET MAUI DOCX Editor
 
-The `.NET MAUI Document Editor` displays documents in two layouts, Print Layout and Web Layout, so users can view a document as printed pages or as one continuous page.
+The `.NET MAUI DOCX Editor` displays documents in two layouts, Print Layout and Web Layout, so users can view a document as printed pages or as one continuous page.
 
 ## Change the layout type
 
-Use the `LayoutType` property to choose how the document is displayed in the Document Editor. By default, the `LayoutType` property is set to `Pages`.
+Use the `LayoutType` property to choose how the document is displayed in the DOCX Editor. By default, the `LayoutType` property is set to `Pages`.
 
 The `LayoutType` property supports the following values:
 
@@ -44,6 +44,8 @@ this.Content = documentEditor;
 {% endhighlight %}
 {% endtabs %}
 
+![Layout Type as Pages](images\layout-pages.png)
+
 ### Web Layout
 
 Set the `LayoutType` property to `Continuous` to display the document as one continuous page.
@@ -67,6 +69,8 @@ this.Content = documentEditor;
 
 {% endhighlight %}
 {% endtabs %}
+
+![Layout Type as Continuous](images\layout-continuous.png)
 
 ## Switch the layout at runtime
 

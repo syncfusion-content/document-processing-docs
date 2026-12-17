@@ -8,6 +8,22 @@ documentation: UG
 
 # About Syncfusion® JavaScript PowerPoint Library
 
+{% doccards %}
+
+{% doccard text="Node.js" link="/document-processing/powerpoint/powerpoint-library/javascript/create-powerpoint-document-node-js" icon="/document-processing/powerpoint/powerpoint-library/javascript/images/Node.svg" %}
+
+{% doccard text="JavaScript" link="/document-processing/powerpoint/powerpoint-library/javascript/create-powerpoint-document-javascript" icon="/document-processing/powerpoint/powerpoint-library/javascript/images/Javascript.svg" %}
+
+{% doccard text="TypeScript" link="/document-processing/powerpoint/powerpoint-library/javascript/create-powerpoint-document-typescript" icon="/document-processing/powerpoint/powerpoint-library/javascript/images/TypeScript.svg" %}
+
+{% doccard text="Angular" link="/document-processing/powerpoint/powerpoint-library/javascript/create-powerpoint-document-angular" icon="/document-processing/powerpoint/powerpoint-library/javascript/images/Angular.svg" %}
+
+{% doccard text="React" link="/document-processing/powerpoint/powerpoint-library/javascript/getting-started" icon="/document-processing/powerpoint/powerpoint-library/javascript/images/React.svg" %}
+
+{% doccard text="Vue" link="/document-processing/powerpoint/powerpoint-library/javascript/create-powerpoint-document-vue" icon="/document-processing/powerpoint/powerpoint-library/javascript/images/Vue.svg" %}
+
+{% enddoccards %}
+
 The [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library) is a lightweight, high-performance non-UI library written natively in JavaScript for creating, reading, and editing Microsoft PowerPoint presentations in both Node.js and browser environments. It enables developers to integrate robust PowerPoint functionality into their applications without any dependency on Microsoft Office or Microsoft Office COM libraries.
 
 The [JavaScript PowerPoint Library](https://www.syncfusion.com/document-sdk/javascript-powerpoint-library) supports programmatic creation and modification of PowerPoint presentations with rich content, including slides, text boxes, text, paragraphs,  and images.
@@ -23,6 +39,12 @@ The following are the key features of the [JavaScript PowerPoint Library](https:
 * Add and edit charts in PowerPoint presentation.
 * Add, edit and remove [tables](working-with-tables) in PowerPoint presentation.
 * Add, edit, replace and remove the [images](working-with-images) in a PowerPoint Presentation.
+* Ability to [create](working-with-slide-transitions#set-a-transition-effect-to-a-powerpoint-slide) and [edit](working-with-slide-transitions#modify-a-transition-effect-applied-to-a-powerpoint-slide) transition effects.
+* Ability to [encrypt](security#encrypting-with-password) and [decrypt](security#decrypting-the-powerpoint-presentation) PowerPoint presentation.
+* Ability to [set and remove write protection](security#write-protection) of PowerPoint presentation.
+* Ability to access the [Built-in](working-with-powerpoint-presentation#built-in-document-properties) and [Custom](working-with-powerpoint-presentation#custom-document-properties) document properties.
+* Ability to [create](working-with-sections#creating-a-section) and [modify](working-with-sections) sections in PowerPoint presentation.
+* Ability to [find and replace](working-with-find-and-replace#find-and-replace-in-powerpoint-presentation) and [find and highlight](working-with-find-and-replace#find-and-highlight-in-powerpoint-presentation) text in PowerPoint presentation.
 
 ## Supported environments
 

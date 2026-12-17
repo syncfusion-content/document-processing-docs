@@ -53,6 +53,11 @@
               <e-cell index="3" formula="=Max(B3:B11)" format="$#,##0"></e-cell>
             </e-cells>
           </e-row>
+          <e-row>
+            <e-cells>
+              <e-cell :index="1" value="Spend Status" :colSpan="2" :style="{ fontWeight: 'bold', textAlign: 'right' }"></e-cell>
+            </e-cells>
+          </e-row>
         </e-rows>
       </e-sheet>
     </e-sheets>
@@ -76,6 +81,12 @@ const roundDownHandler = function (value, digit) {
   let multiplier = Math.pow(10, digit);
   return Math.floor(value * multiplier) / multiplier;
 }
+// Asynchronous custom function to calculate spend status compared to the previous year.
+const spendStatusHandler = function (currentYear, lastYear) {
+  return new Promise(resolve => {
+    setTimeout(() => resolve(currentYear <= lastYear ? 'Cost Reduced' : 'Cost Increased'), 2000);
+  });
+}
 
 const created = function () {
   spreadsheet.value.cellFormat(
@@ -88,10 +99,14 @@ const created = function () {
   spreadsheet.value.addCustomFunction(calculatePercentage, "PERCENTAGE");
   // Adding custom function for calculating round down for the value.
   spreadsheet.value.addCustomFunction(roundDownHandler, "ROUNDDOWN");
+  // Adding custom function for calculating the spend status compared to the previous year.
+  spreadsheet.value.addCustomFunction(spendStatusHandler, "SPENDSTATUS");
   // Calculate percentage using custom added formula in E12 cell.
   spreadsheet.value.updateCell({ formula: "=PERCENTAGE(C12,D12)" }, "E12");
   // Calculate round down for average values using custom added formula in F12 cell.
   spreadsheet.value.updateCell({ formula: "=ROUNDDOWN(F11,1)" }, "F12");
+  // Calculate spend status using Annual Spend (C12) and Last Year Spend (D12).
+  spreadsheet.value.updateCell({ formula: "=SPENDSTATUS(C12,D12)" }, "D17");
 }
 </script>
 <style>

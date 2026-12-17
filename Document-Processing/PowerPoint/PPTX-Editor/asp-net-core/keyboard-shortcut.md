@@ -20,6 +20,7 @@ The following table lists the default keyboard shortcuts for navigating through 
 | Next slide | Right Arrow / Down Arrow / Page Down |
 | Previous slide | Left Arrow / Up Arrow / Page Up |
 | First slide / last slide | Home / End |
+| New slide | Ctrl + M |
 
 ## Slide show
 
@@ -41,12 +42,53 @@ The following table lists the default keyboard shortcuts for adjusting the view 
 
 ## Clipboard and history
 
-The following table lists the default keyboard shortcuts for clipboard actions operations:
+The following table lists the default keyboard shortcuts for clipboard actions and undo/redo operations:
 
 | Action | Shortcut |
 | --- | --- |
 | Copy | Ctrl + C |
+| Undo | Ctrl + Z |
+| Redo | Ctrl + Y |
 
+## Search and find
+
+The following table lists the default keyboard shortcuts for finding content:
+
+| Action | Shortcut |
+| --- | --- |
+| Find | Ctrl + F |
+
+## File operations
+
+The following table lists the default keyboard shortcuts for file operations:
+
+| Action | Shortcut |
+| --- | --- |
+| Open PowerPoint file | Ctrl + O |
+
+## Text editing and selection
+
+The following table lists the default keyboard shortcuts for editing and selecting text inside text boxes:
+
+| Action | Shortcut |
+| --- | --- |
+| Edit text of the selected box / leave text editing | Enter / Esc |
+| Select all text in the box | Ctrl + A |
+| Move the caret by word | Ctrl + Left / Right Arrow |
+| Delete text while editing | Delete / Backspace |
+| Bold / italic / underline text | Ctrl + B / Ctrl + I / Ctrl + U |
+| Increase / decrease font size | Ctrl + Shift + &gt; / &lt; |
+
+## Object manipulation
+
+The following table lists the default keyboard shortcuts for selecting, positioning, resizing, and deleting shapes or text boxes:
+
+| Action | Shortcut |
+| --- | --- |
+| Nudge the selected box | Arrow keys (Ctrl: fine) |
+| Delete the selected box | Delete / Backspace |
+| Resize keeping the aspect ratio | Shift + drag a corner handle |
+| Cancel text box placement | Esc |
 
 ## See also
 

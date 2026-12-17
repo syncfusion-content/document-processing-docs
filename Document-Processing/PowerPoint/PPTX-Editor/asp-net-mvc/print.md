@@ -24,7 +24,7 @@ The following example injects the `Print` module, loads a presentation from `doc
 {% highlight cshtml tabtitle="CSHTML" %}
 
 <button id="printBtn">Print</button>
-@Html.EJS().PptxEditor("container").EnablePrint(true).DocumentPath("https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx").Render()
+@Html.EJS().PptxEditor("container").EnablePrint(true).DocumentPath("https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx").Render()
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -59,7 +59,7 @@ Set `enablePrint` to `false` to hide the print workflow. The File menu **Print**
 {% highlight cshtml tabtitle="CSHTML" %}
 
 <button id="printPresentation">Print</button>
-@Html.EJS().PptxEditor("container").EnablePrint(false).DocumentPath("https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx").Render()
+@Html.EJS().PptxEditor("container").EnablePrint(false).DocumentPath("https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx").Render()
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -89,7 +89,7 @@ You can print the presentation by passing a window instance. This is useful in h
 {% highlight cshtml tabtitle="CSHTML" %}
 
 <button id="print">Print</button>
-@Html.EJS().PptxEditor("container").EnablePrint(true).DocumentPath("https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx").Render()
+@Html.EJS().PptxEditor("container").EnablePrint(true).DocumentPath("https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx").Render()
 
 <script>
     var pptxeditor;

@@ -416,3 +416,66 @@ picture.addCaption('Figure', ej.docx.CaptionNumberingFormat.Arabic, ej.docx.Capt
 document.save('Output.docx');
 {% endhighlight %}
 {% endtabs %}
+
+## Add SVG image
+
+You can add an SVG image to a paragraph in the same way as a raster image. The following code example shows how to add an SVG image and set its size.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { WordDocument } from '@syncfusion/ej2-docx';
+
+// Create a new Word document
+let document = WordDocument.create();
+
+// Access the first section
+let section = document.sections[0];
+
+// Get a paragraph from the section
+let firstParagraph = section.body.paragraphs[0];
+
+// Load the SVG image data
+let responseSVG = await fetch('Image.svg');
+let imageBytesSVG= new Uint8Array(await response.arrayBuffer());
+
+// Load the PNG image data
+let responsePNG = await fetch('Image.png');
+let imageBytesPNG = new Uint8Array(await response.arrayBuffer());
+
+// Add the image to the paragraph and set the height and width
+let picture = firstParagraph.appendImage(imageBytesSVG, imageBytesPNG, {
+    width: 200,
+    height: 100,
+});
+
+// Save the Word document
+document.save('Output.docx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+// Create a new Word document
+let document = ej.docx.WordDocument.create();
+
+// Access the first section
+let section = document.sections[0];
+
+// Get a paragraph from the section
+let firstParagraph = section.body.paragraphs[0];
+
+// Load the SVG image data
+let responseSVG = await fetch('Image.svg');
+let imageBytesSVG= new Uint8Array(await response.arrayBuffer());
+
+// Load the PNG image data
+let responsePNG = await fetch('Image.png');
+let imageBytesPNG = new Uint8Array(await response.arrayBuffer());
+
+// Add the image to the paragraph and set the height and width
+let picture = firstParagraph.appendImage(imageBytesSVG, imageBytesPNG, {
+    width: 200,
+    height: 100,
+});
+
+// Save the document
+document.save('Output.docx');
+{% endhighlight %}
+{% endtabs %}

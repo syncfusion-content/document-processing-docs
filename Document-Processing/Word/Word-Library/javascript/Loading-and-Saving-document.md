@@ -437,7 +437,3 @@ const output = await document.save();
 await writeFile('./output.docx', output);
 {% endhighlight %}
 {% endtabs %}
-
-## Alternative load methods
-
-The library also provides `load`, `loadSync`, and `loadAsync` as aliases for `open`, `openSync`, and `openAsync`, respectively. The alias methods support the same corresponding input types. Use either the `open` naming style or the `load` naming style consistently within an application.

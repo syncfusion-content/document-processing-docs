@@ -14,16 +14,22 @@ The ASP.NET Core PPTX Editor provides a Ribbon interface similar to Microsoft Po
 
 The ribbon is available when the `Toolbar` module is injected and `enableToolbar` is `true`. By default, `enableToolbar` is `true` and `ribbonLayout` is `Simplified`.
 
+N> Inject the `Editor` module to enable the editing-related ribbon items.
+
 ## Enable the ribbon
 
 The following code shows how to enable the ribbon in the PPTX Editor.
 
-```
+{% tabs %}
+{% highlight cshtml tabtitle="index.cshtml" %}
+
 <ejs-pptxeditor id="pptxeditor" enableToolbar="true"></ejs-pptxeditor>
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
 </script>
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 ## Ribbon layouts
 
@@ -34,12 +40,16 @@ The PPTX Editor provides two ribbon layouts:
 
 The following code shows how to configure the Classic ribbon layout.
 
-```
+{% tabs %}
+{% highlight cshtml tabtitle="index.cshtml" %}
+
 <ejs-pptxeditor id="pptxeditor" enableToolbar="true" ribbonLayout="Classic"></ejs-pptxeditor>
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
 </script>
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 You can also switch the layout after the component is created:
 
@@ -95,7 +105,9 @@ pptxEditor.enableRibbonTab(ej.pptxeditor.RibbonTabId.SlideShow);
 
 `addRibbonTab` inserts a `RibbonTabInfo` tab. Pass an existing tab ID as the second argument to insert the new tab before that tab. Omit the second argument to append the tab. Invoke the method from a button click handler or any custom action after the PPTX Editor instance is available.
 
-```
+{% tabs %}
+{% highlight cshtml tabtitle="index.cshtml" %}
+
 <ejs-pptxeditor id="pptxeditor" enableToolbar="true"></ejs-pptxeditor>
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
@@ -129,7 +141,9 @@ pptxEditor.enableRibbonTab(ej.pptxeditor.RibbonTabId.SlideShow);
         // pptxEditor.addRibbonTab(ribbonTab, ej.pptxeditor.RibbonTabId.View);
     }, 100);
 </script>
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 Set `visible` to `false` on the tab to add it hidden. Call `showRibbonTab` with the same `id` to show it later.
 
@@ -167,7 +181,9 @@ pptxEditor.enableRibbonGroup(ej.pptxeditor.RibbonGroupId.Clipboard);
 
 The PPTX Editor provides the `addRibbonGroup` API to add a custom ribbon group to a tab. Specify an existing group ID as the third argument to insert the group before it. If not provided, the group is appended to the end of the tab.
 
-```
+{% tabs %}
+{% highlight cshtml tabtitle="index.cshtml" %}
+
 <ejs-pptxeditor id="pptxeditor" enableToolbar="true"></ejs-pptxeditor>
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
@@ -195,7 +211,9 @@ The PPTX Editor provides the `addRibbonGroup` API to add a custom ribbon group t
         // pptxEditor.addRibbonGroup(ej.pptxeditor.RibbonTabId.Home, ribbonGroup, ej.pptxeditor.RibbonGroupId.Font);
     }, 100);
 </script>
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 
 ## Item customization
@@ -242,7 +260,9 @@ Disabling a ribbon item does not change the matching editor property. `disableRi
 
 The PPTX Editor provides the `addRibbonItem` API, which allows you to add a custom ribbon item to a group using a `RibbonItemInfo` configuration. You can specify an existing item ID as the third argument to insert the new item before that item. If the third argument is not provided, the item is added to the end of the group. The new item is added to the group's first collection.
 
-```
+{% tabs %}
+{% highlight cshtml tabtitle="index.cshtml" %}
+
 <ejs-pptxeditor id="pptxeditor" enableToolbar="true"></ejs-pptxeditor>
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar);
@@ -265,7 +285,9 @@ The PPTX Editor provides the `addRibbonItem` API, which allows you to add a cust
         // pptxEditor.addRibbonItem(ej.pptxeditor.RibbonGroupId.Clipboard, ribbonItem, ej.pptxeditor.RibbonItemId.Copy);
     }, 100);
 </script>
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 Custom items added with this method are buttons. The built-in ribbon uses combo boxes and drop-downs for font and zoom, but those item types are not part of the public item descriptor.
 
@@ -273,7 +295,9 @@ Custom items added with this method are buttons. The built-in ribbon uses combo 
 
 The ribbon is rendered only when the `Toolbar` module is injected and `enableToolbar` is `true`. Set `enableToolbar` to `false` and call `dataBind()` to remove it. Set it back to `true` to show it again.
 
-```
+{% tabs %}
+{% highlight cshtml tabtitle="index.cshtml" %}
+
 <button id="disable-ribbon">Disable ribbon</button>
 <button id="enable-ribbon">Enable ribbon</button>
 <ejs-pptxeditor id="pptxeditor" enableToolbar="true"></ejs-pptxeditor>
@@ -291,7 +315,9 @@ The ribbon is rendered only when the `Toolbar` module is injected and `enableToo
         pptxEditor.dataBind();
     };
 </script>
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 While `enableToolbar` is `false`, the ribbon customization methods do nothing. Call them again after the ribbon is enabled.
 

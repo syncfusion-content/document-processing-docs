@@ -17,7 +17,7 @@ The following code shows how to prevent the `Ctrl + C` keyboard shortcut for cop
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
-<ejs-pptxeditor id="pptxeditor" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"></ejs-pptxeditor>
+<ejs-pptxeditor id="pptxeditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"></ejs-pptxeditor>
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.ThumbnailView, ej.pptxeditor.Magnification, ej.pptxeditor.Navigation, ej.pptxeditor.Print, ej.pptxeditor.SlideShow);
@@ -47,7 +47,7 @@ For example, the `F5` keyboard shortcut starts the slide show from the beginning
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
-<ejs-pptxeditor id="pptxeditor" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"></ejs-pptxeditor>
+<ejs-pptxeditor id="pptxeditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"></ejs-pptxeditor>
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.ThumbnailView, ej.pptxeditor.Magnification, ej.pptxeditor.Navigation, ej.pptxeditor.Print, ej.pptxeditor.SlideShow);

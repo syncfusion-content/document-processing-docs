@@ -29,7 +29,7 @@ PptxEditor.Inject(Print);
 
 let pptxeditor: PptxEditor = new PptxEditor({
     enablePrint: true,
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
 
@@ -84,7 +84,7 @@ PptxEditor.Inject(Print);
 
 let pptxeditor: PptxEditor = new PptxEditor({
     enablePrint: false,
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
 
@@ -137,7 +137,7 @@ PptxEditor.Inject(Print);
 
 let pptxeditor: PptxEditor = new PptxEditor({
     enablePrint: true,
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
 });
 pptxeditor.appendTo('#pptx-editor');
 

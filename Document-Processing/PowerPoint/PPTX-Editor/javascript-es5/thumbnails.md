@@ -21,20 +21,6 @@ The [thumbnailPanelVisible](https://ej2.syncfusion.com/documentation/api/pptxedi
 You can also toggle the thumbnail pane using the Thumbnails option in the View tab. This option is available when ToolbarService is injected and [enableToolbar](https://ej2.syncfusion.com/documentation/api/pptxeditor/index-default#enabletoolbar) is set to `true`.
 
 {% tabs %}
-{% highlight html tabtitle="index.html" %}
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-    <title>Syncfusion JavaScript PPTX Editor</title>
-    <!-- Add your style references here -->
-</head>
-<body>
-    <!-- Element that renders the PPTX Editor -->
-    <div id='pptxEditor'></div>
-    <script src="index.js" type="text/javascript"></script>
-</body>
-</html>
-{% endhighlight %}
 {% highlight js tabtitle="index.js" %}
 ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.ThumbnailView, ej.pptxeditor.Toolbar);
 
@@ -45,6 +31,21 @@ var pptxEditor = new ej.pptxeditor.PptxEditor({
     enableToolbar: true
 });
 pptxEditor.appendTo('#pptxEditor');
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Syncfusion JavaScript PPTX Editor</title>
+    <!-- Add your style references here -->
+</head>
+<body>
+    <!-- Element that renders the PPTX Editor -->
+    <div id='pptxEditor'></div>
+    <script src="./ej2.min.js"></script>
+    <script src="index.js" type="text/javascript"></script>
+</body>
+</html>
 {% endhighlight %}
 {% endtabs %}
 
@@ -57,6 +58,16 @@ Users can also resize the thumbnail pane using the resize handle on the pane edg
 The thumbnail pane displays a vertically scrollable list of slide previews when the slides exceed the available space. The scrollbar is built into the thumbnail list and cannot be enabled or disabled separately. Increasing the pane width enlarges the slide previews, while the preview height automatically maintains the slide's aspect ratio.
 
 {% tabs %}
+{% highlight js tabtitle="index.js" %}
+ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.ThumbnailView);
+
+var pptxEditor = new ej.pptxeditor.PptxEditor({
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
+    enableThumbnail: true,
+    thumbnailPanelWidth: 200
+});
+pptxEditor.appendTo('#pptxEditor');
+{% endhighlight %}
 {% highlight html tabtitle="index.html" %}
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -67,18 +78,9 @@ The thumbnail pane displays a vertically scrollable list of slide previews when 
 <body>
     <!-- Element that renders the PPTX Editor -->
     <div id='pptxEditor'></div>
+    <script src="./ej2.min.js"></script>
     <script src="index.js" type="text/javascript"></script>
 </body>
 </html>
-{% endhighlight %}
-{% highlight js tabtitle="index.js" %}
-ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.ThumbnailView);
-
-var pptxEditor = new ej.pptxeditor.PptxEditor({
-    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
-    enableThumbnail: true,
-    thumbnailPanelWidth: 200
-});
-pptxEditor.appendTo('#pptxEditor');
 {% endhighlight %}
 {% endtabs %}
