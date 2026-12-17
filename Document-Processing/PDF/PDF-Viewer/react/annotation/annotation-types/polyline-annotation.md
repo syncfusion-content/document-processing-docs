@@ -14,8 +14,7 @@ Polyline annotations are similar to line annotations, except you can draw multip
 
 Polyline annotations can have start and end line ending styles (`Open`, `Closed`, `Round`, `Square`, `Diamond`). They primarily use a stroke color, and can also have a fill color that affects closed line ending styles. The stroke or border style can be set to solid or dashed, which also affects the line endings.
 
-<!-- Add Polyline annotation overview image here -->
-![Polyline annotation overview](<!-- image-path -->)
+![Polyline annotation overview](../../images/polyline-annotation.png)
 
 ## Enable Polyline Annotation in the Viewer
 
@@ -88,9 +87,6 @@ export default function App() {
 4. Right-click or double-click to finish drawing the polyline.
 5. Press the **Escape** key while drawing to cancel the polyline annotation.
 
-<!-- Add Shape toolbar image here -->
-![Shape toolbar](<!-- image-path -->)
-
 N> When in Pan mode, selecting a shape tool automatically switches the viewer to selection mode for interaction.
 
 ### Enable Polyline Mode
@@ -159,8 +155,7 @@ You can customize the appearance of a polyline annotation:
 - **Border style**: Switch between **Solid** and **Dashed** stroke styles. Changing the border style also affects the line endings.
 - **Line ending styles**: Configure start and end styles using `Open`, `Closed`, `Round`, `Square`, or `Diamond`.
 
-<!-- Add Polyline appearance customization image here -->
-![Polyline appearance](<!-- image-path -->)
+![Polyline appearance](../../images/polyline-annotation-properties.png)
 
 ## Manage Polyline (Edit, Move, Resize, Delete)
 
@@ -172,8 +167,7 @@ You can customize the appearance of a polyline annotation:
 - Drag any vertex handle to adjust the path, or drag the line to move it.
 - Edit **stroke color**, **fill color** (for closed line endings), **thickness**, **opacity**, **border style**, and **line ending styles** using the annotation toolbar.
 
-<!-- Add Polyline edit toolbar images here -->
-![Edit polyline](<!-- image-path -->)
+![Edit polyline](../../images/edit-polyline-annotation.png)
 
 #### Edit Polyline Programmatically
 
