@@ -74,11 +74,11 @@ const pptxeditor = ref(null);
 provide("pptxeditor", [Toolbar, ThumbnailView, Editor]);
 
 const addDefaultSlide = () => {
-    pptxeditor.value.newSlide();
+    pptxeditor.value.ej2Instances.newSlide();
 };
 
 const addTitleAndContentSlide = () => {
-    pptxeditor.value.newSlide("obj");
+    pptxeditor.value.ej2Instances.newSlide("obj");
 };
 </script>
 
@@ -119,11 +119,11 @@ export default {
 
     methods: {
         addDefaultSlide() {
-            this.$refs.pptxeditor.newSlide();
+            this.$refs.pptxeditor.ej2Instances.newSlide();
         },
 
         addTitleAndContentSlide() {
-            this.$refs.pptxeditor.newSlide('obj');
+            this.$refs.pptxeditor.ej2Instances.newSlide('obj');
         }
     }
 }
