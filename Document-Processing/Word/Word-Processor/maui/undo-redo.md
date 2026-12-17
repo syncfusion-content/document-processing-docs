@@ -1,19 +1,19 @@
 ---
 layout: post
-title: Undo and Redo in .NET MAUI Document Editor | Syncfusion®
-description: Learn about undoing and redoing edits, and checking their availability, in the Syncfusion® .NET MAUI Document Editor control.
+title: Undo and Redo in .NET MAUI DOCX Editor | Syncfusion®
+description: Learn about undoing and redoing edits, and checking their availability, in the Syncfusion® .NET MAUI DOCX Editor control.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
 ---
 
-# Undo and Redo in .NET MAUI Document Editor
+# Undo and Redo in .NET MAUI DOCX Editor
 
-The [`.NET MAUI Document Editor`](https://www.syncfusion.com/maui-controls) keeps track of the edits made to a document so that they can be reverted with undo and re-applied with redo. The editor exposes the `Undo` and `Redo` methods to run these actions programmatically, and the `CanUndo` and `CanRedo` properties to determine whether each action is available.
+The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) keeps track of the edits made to a document so that they can be reverted with undo and re-applied with redo. The editor exposes the `Undo` and `Redo` methods to run these actions programmatically, and the `CanUndo` and `CanRedo` properties to determine whether each action is available.
 
 ## Undo an edit
 
-Use the `Undo` method to revert the last edit made in the Document Editor. The method returns immediately and runs the command on the UI thread. Errors are not reported to the caller.
+Use the `Undo` method to revert the last edit made in the DOCX Editor. The method returns immediately and runs the command on the UI thread. Errors are not reported to the caller.
 
 {% tabs %}
 {% highlight XAML %}

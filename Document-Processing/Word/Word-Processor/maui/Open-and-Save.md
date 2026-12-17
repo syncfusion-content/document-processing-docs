@@ -1,15 +1,15 @@
 ---
 layout: post
-title: Open and Save Documents in .NET MAUI Document Editor | Syncfusion®
-description: Learn how to create, open, and save documents in the Syncfusion® .NET MAUI Document Editor control, and about the supported file formats.
+title: Open and Save Documents in .NET MAUI DOCX Editor | Syncfusion®
+description: Learn how to create, open, and save documents in the Syncfusion® .NET MAUI DOCX Editor control, and about the supported file formats.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
 ---
 
-# Open and Save Documents in .NET MAUI Document Editor
+# Open and Save Documents in .NET MAUI DOCX Editor
 
-The `.NET MAUI Document Editor` lets users create new documents, open existing documents, and save their changes in the supported file formats.
+The `.NET MAUI DOCX Editor` lets users create new documents, open existing documents, and save their changes in the supported file formats.
 
 ## Supported file formats
 
@@ -74,7 +74,7 @@ await documentEditor.OpenDocumentAsync(
 
 N> Place the file in the `Resources/Raw` folder of the project so that `FileSystem.OpenAppPackageFileAsync` can read it.
 
-N> If opening fails, the Document Editor raises the `DocumentOpenFailed` event, keeps the current document, and throws the error.
+N> If opening fails, the DOCX Editor raises the `DocumentOpenFailed` event, keeps the current document, and throws the error.
 
 ## Save a document
 
@@ -127,7 +127,7 @@ if (documentEditor.IsDirty)
 
 ## Document events
 
-The Document Editor raises the following events when documents are opened and saved:
+The DOCX Editor raises the following events when documents are opened and saved:
 
  * `DocumentOpening` – Occurs before a document is opened. `DocumentLoadingEventArgs` provides `Format` and `SourcePath`. Set `Cancel` to `true` to stop the document from opening.
  * `DocumentOpened` – Occurs after a document is opened or a new document is created. `DocumentLoadedEventArgs` provides `Format`, `SourcePath`, and `IsSuccess`.

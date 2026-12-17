@@ -1,15 +1,15 @@
 ---
 layout: post
-title: Find and Replace in .NET MAUI Document Editor | Syncfusion®
-description: Learn about finding and replacing text, search options, and the search highlight color in the Syncfusion® .NET MAUI Document Editor control.
+title: Find and Replace in .NET MAUI DOCX Editor | Syncfusion®
+description: Learn about finding and replacing text, search options, and the search highlight color in the Syncfusion® .NET MAUI DOCX Editor control.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
 ---
 
-# Find and Replace in .NET MAUI Document Editor
+# Find and Replace in .NET MAUI DOCX Editor
 
-The [`.NET MAUI Document Editor`](https://www.syncfusion.com/maui-controls) supports searching for text in a document, moving between the matches, and replacing one or all matches.
+The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) supports searching for text in a document, moving between the matches, and replacing one or all matches.
 
 ## Find text
 

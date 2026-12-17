@@ -1,15 +1,15 @@
 ---
 layout: post
-title: Images in .NET MAUI Document Editor | Syncfusion®
-description: Learn about inserting images, and configuring their size, alternative text, and text wrapping, in the Syncfusion® .NET MAUI Document Editor control.
+title: Images in .NET MAUI DOCX Editor | Syncfusion®
+description: Learn about inserting images, and configuring their size, alternative text, and text wrapping, in the Syncfusion® .NET MAUI DOCX Editor control.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
 ---
 
-# Images in .NET MAUI Document Editor
+# Images in .NET MAUI DOCX Editor
 
-The [`.NET MAUI Document Editor`](https://www.syncfusion.com/maui-controls) supports inserting images into a document from a stream. You can set the size, alternative text, and text wrapping of the image while inserting it, and choose whether users can resize images with resize handles.
+The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) supports inserting images into a document from a stream. You can set the size, alternative text, and text wrapping of the image while inserting it, and choose whether users can resize images with resize handles.
 
 ## Insert an image
 
