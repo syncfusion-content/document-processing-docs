@@ -18,7 +18,7 @@ This guide explains how to integrate the [JavaScript PowerPoint Library](https:/
 
 Watch the following video to learn how to create a PowerPoint presentation in a React application using the JavaScript PowerPoint Library.
 
-<a href="https://www.youtube.com/watch?v=onSSd9KheCg" target="_blank" rel="noopener noreferrer" aria-label="Video tutorial: Create a PowerPoint presentation in a React app using the JavaScript PowerPoint Library">Create a PowerPoint Presentation in a React App Using the JavaScript PowerPoint Library</a>
+{% youtube "https://www.youtube.com/watch?v=onSSd9KheCg" %}
 
 ## Prerequisites
 
