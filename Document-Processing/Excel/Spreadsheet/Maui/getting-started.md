@@ -197,7 +197,7 @@ After the application starts, the Spreadsheet shows the ribbon, the formula bar,
 
 A live sample for the Getting Started scenario will be available at the following link.
 
-* [.NET MAUI Spreadsheet getting started sample](https://github.com/SyncfusionExamples/getting-started-with-.net-maui-spreadsheet)
+[.NET MAUI Spreadsheet getting started sample](https://github.com/SyncfusionExamples/getting-started-with-.net-maui-spreadsheet)
 
 ## See also
 
