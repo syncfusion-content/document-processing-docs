@@ -21,8 +21,9 @@ Layer support is enabled by default. The `enableLayerView` property defaults to 
 To turn layer support off, set `enableLayerView={false}`.
 
 {% tabs %}
-{% highlight ts tabtitle="App.tsx" %}
-import React, { useRef } from 'react';
+{% highlight js tabtitle="Standalone" %}
+{% raw %}
+import React from 'react';
 import {
   PdfViewerComponent,
   Inject,
@@ -40,15 +41,13 @@ import {
 } from '@syncfusion/ej2-react-pdfviewer';
 
 export default function App() {
-  const viewerRef = useRef<PdfViewerComponent>(null);
-  const document = window.location.origin + '/layered-document.pdf';
+  const documentPath = window.location.origin + '/layered-document.pdf';
   const resource = 'https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib';
 
   return (
     <PdfViewerComponent
-      ref={viewerRef}
       id="pdfViewer"
-      documentPath={document}
+      documentPath={documentPath}
       resourceUrl={resource}
       enableLayerView={true}
       style={{ height: '640px', display: 'block' }}
@@ -71,6 +70,7 @@ export default function App() {
     </PdfViewerComponent>
   );
 }
+{% endraw %}
 {% endhighlight %}
 {% endtabs %}
 
@@ -89,8 +89,10 @@ Click the layer icon in the left navigation pane to open the layer panel. The pa
 
 Read the document's layers through the `layerCollection` property of the `layerViewModule` instance. The collection holds `LayerNode` items. A node is either a `Layer` or a `LayerGroup`. Cast a node to `Layer` to read its `name`, `isVisible`, `isLocked`, and `printState`.
 
-```ts
-import React, { useRef } from 'react';
+{% tabs %}
+{% highlight js tabtitle="Standalone" %}
+{% raw %}
+import React from 'react';
 import {
   PdfViewerComponent,
   Inject,
@@ -110,16 +112,17 @@ import {
 } from '@syncfusion/ej2-react-pdfviewer';
 
 export default function App() {
-  const viewerRef = useRef<PdfViewerComponent>(null);
-  const document = window.location.origin + '/layered-document.pdf';
+  const documentPath = window.location.origin + '/layered-document.pdf';
   const resource = 'https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib';
 
-  const listLayers = (): void => {
-    const nodes: LayerNode[] = viewerRef.current?.layerViewModule.layerCollection || [];
-    nodes.forEach((node: LayerNode) => {
-      // A LayerGroup has no isVisible or isLocked property.
-      const layer = node as Layer;
-      console.log(layer.name, layer.isVisible, layer.isLocked);
+  const listLayers = () => {
+    const viewer = document.getElementById('pdfViewer').ej2_instances[0];
+    const nodes = viewer.layerViewModule.layerCollection || [];
+
+    nodes.forEach((node) => {
+      if ('isVisible' in node) {
+        console.log(node.name, node.isVisible, node.isLocked);
+      }
     });
   };
 
@@ -127,9 +130,8 @@ export default function App() {
     <div>
       <button onClick={listLayers}>List layers</button>
       <PdfViewerComponent
-        ref={viewerRef}
         id="pdfViewer"
-        documentPath={document}
+        documentPath={documentPath}
         resourceUrl={resource}
         enableLayerView={true}
         style={{ height: '640px', display: 'block' }}
@@ -153,7 +155,9 @@ export default function App() {
     </div>
   );
 }
-```
+{% endraw %}
+{% endhighlight %}
+{% endtabs %}
 
 ---
 
@@ -166,10 +170,15 @@ Right-click a layer row in the panel to open the layer context menu, then choose
 You can also change a layer from code. Set the properties on the `Layer` object, then call `edit(layer)`. The method applies the new values and refreshes the viewer.
 
 ```ts
-const layer = viewerRef.current?.layerViewModule.layerCollection[0] as Layer;
-layer.isVisible = false;
-layer.isLocked = true;
-viewerRef.current?.layerViewModule.edit(layer);
+const viewer = document.getElementById('pdfViewer').ej2_instances[0];
+
+const layer = viewer.layerViewModule.layerCollection[0];
+
+if (layer) {
+  layer.isVisible = false;
+  layer.isLocked = true;
+  viewer.layerViewModule.edit(layer);
+}
 ```
 
 ---
@@ -190,8 +199,10 @@ Use the `layerViewModule` methods to add, remove, reorder, and clear layers. Eac
 
 Pass `removeGraphicalContent` as `true` to remove the content drawn on the layer along with the layer entry. Pass `false` to remove only the layer entry and keep the content.
 
-```ts
-import React, { useRef } from 'react';
+{% tabs %}
+{% highlight js tabtitle="Standalone" %}
+{% raw %}
+import React from 'react';
 import {
   PdfViewerComponent,
   Inject,
@@ -211,25 +222,25 @@ import {
 } from '@syncfusion/ej2-react-pdfviewer';
 
 export default function App() {
-  const viewerRef = useRef<PdfViewerComponent>(null);
-  const document = window.location.origin + '/layered-document.pdf';
+  const documentPath = window.location.origin + '/layered-document.pdf';
   const resource = 'https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib';
 
-  const manageLayers = (): void => {
-    const layerModule = viewerRef.current?.layerViewModule;
+  const manageLayers = () => {
+    const viewer = document.getElementById('pdfViewer').ej2_instances[0];
+    const layerModule = viewer.layerViewModule;
     if (!layerModule) {
       return;
     }
 
     // Add a child layer under the first layer.
-    const parent = layerModule.layerCollection[0] as Layer | LayerGroup;
+    const parent = layerModule.layerCollection[0];
     layerModule.addLayer(parent, 'Review Notes', true);
 
     // Add a nested group under the first layer.
     layerModule.addGroup(parent, 'Markups');
 
     // Move the second layer to index 0.
-    const target = layerModule.layerCollection[1] as Layer;
+    const target = layerModule.layerCollection[1];
     layerModule.move(target, 0);
 
     // Remove the moved layer while keeping its graphical content.
@@ -240,9 +251,8 @@ export default function App() {
     <div>
       <button onClick={manageLayers}>Manage layers</button>
       <PdfViewerComponent
-        ref={viewerRef}
         id="pdfViewer"
-        documentPath={document}
+        documentPath={documentPath}
         resourceUrl={resource}
         enableLayerView={true}
         style={{ height: '640px', display: 'block' }}
@@ -266,7 +276,9 @@ export default function App() {
     </div>
   );
 }
-```
+{% endraw %}
+{% endhighlight %}
+{% endtabs %}
 
 ---
 
@@ -280,9 +292,11 @@ New annotations can be assigned to an existing layer so that toggling the layer 
 
 ![Assign annotations to a layer in React PDF Viewer](images/assign-annotations-to-layer.png)
 
-```ts
-const addAnnotationToLayer = (): void => {
-  const viewer = viewerRef.current;
+{% tabs %}
+{% highlight js tabtitle="Standalone" %}
+{% raw %}
+const addAnnotationToLayer = () => {
+  const viewer = document.getElementById('pdfViewer').ej2_instances[0];
   if (!viewer) {
     return;
   }
@@ -300,7 +314,9 @@ const addAnnotationToLayer = (): void => {
     layer: selectedLayer
   });
 };
-```
+{% endraw %}
+{% endhighlight %}
+{% endtabs %}
 
 ---
 
@@ -317,8 +333,10 @@ The viewer raises events before and after layer actions so you can validate, log
 | `layerVisibilityChanged` | Fired after a layer's visibility changes. | No |
 | `layerPropertyChanged` | Fired after a layer's properties are updated. | No |
 
-```ts
-import React, { useRef } from 'react';
+{% tabs %}
+{% highlight js tabtitle="Standalone" %}
+{% raw %}
+import React from 'react';
 import {
   PdfViewerComponent,
   Inject,
@@ -336,41 +354,39 @@ import {
 } from '@syncfusion/ej2-react-pdfviewer';
 
 export default function App() {
-  const viewerRef = useRef<PdfViewerComponent>(null);
-  const document = window.location.origin + '/layered-document.pdf';
+  const documentPath = window.location.origin + '/layered-document.pdf';
   const resource = 'https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib';
 
-  const onLayerVisibilityChanging = (args: any): void => {
+  const onLayerVisibilityChanging = (args) => {
     if (args.layer && args.layer.isLocked) {
       args.cancel = true;
     }
   };
 
-  const onLayerVisibilityChanged = (args: any): void => {
+  const onLayerVisibilityChanged = (args) => {
     console.log(args.layer?.name, args.isVisible);
   };
 
-  const onLayerAdded = (args: any): void => {
+  const onLayerAdded = (args) => {
     console.log('Added layer:', args.layer?.name);
   };
 
-  const onLayerRemoved = (args: any): void => {
+  const onLayerRemoved = (args) => {
     console.log('Removed layer:', args.layer?.name);
   };
 
-  const onLayerMoved = (args: any): void => {
+  const onLayerMoved = (args) => {
     console.log('Moved layer:', args.layer?.name, 'to', args.targetIndex);
   };
 
-  const onLayerPropertyChanged = (args: any): void => {
+  const onLayerPropertyChanged = (args) => {
     console.log('Updated layer:', args.layer?.name);
   };
 
   return (
     <PdfViewerComponent
-      ref={viewerRef}
       id="pdfViewer"
-      documentPath={document}
+      documentPath={documentPath}
       resourceUrl={resource}
       enableLayerView={true}
       layerVisibilityChanging={onLayerVisibilityChanging}
@@ -399,7 +415,9 @@ export default function App() {
     </PdfViewerComponent>
   );
 }
-```
+{% endraw %}
+{% endhighlight %}
+{% endtabs %}
 
 ---
 
