@@ -58,6 +58,8 @@ export class AppComponent {
 
 The grid offers up to 10 columns and 8 rows. To insert a larger table, use the `insertTable` method described above.
 
+![Insert Table](../images/Table.png)
+
 ## Enter Text in a Table
 
 1. Click a cell in the table to start editing.
