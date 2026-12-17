@@ -18,7 +18,6 @@ The [TypeScript DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/javascri
 ## Key Features
 
 * [Opens](./import) the native `Syncfusion Document Text (*.sfdt), DOCX and HTML` format documents on the client side.
-* The DOCX Editor now loads SFDT, DOCX and HTML files on the client side, and PDF export can run in the browser.
 * [Saves the documents](./export) on the client side as `Syncfusion Document Text (*.sfdt)` and `Word document (*.docx)`.
 * Supports document elements like text, [image](./image), [table](./table), fields, [bookmark](./bookmark), [shapes](./shapes), [section](./section-format), [header and footer](./header-footer).
 * Supports the commonly used fields like [hyperlink](./link), page number, page count, and table of contents.
