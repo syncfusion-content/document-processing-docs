@@ -29,10 +29,12 @@ keywords: Word, SDK, view, edit, read, document-editor
 
 {% doccard text="ASP.NET MVC" link="/document-processing/word/word-processor/asp-net-mvc/getting-started" icon="/document-processing/word/word-processor/asp-net-mvc/images/ASP.NET-MVC.png" %}
 
+{% doccard text="MAUI" link="/document-processing/word/word-processor/maui/getting-started" icon="/document-processing/word/word-processor/maui/images/dotnet-maui.svg" %}
+
 {% doccard text="WPF" link="/document-processing/word/word-processor/wpf/getting-started" icon="/document-processing/word/word-processor/wpf/overview_images/WPF.svg" %}
 
 {% doccard text="UWP" link="/document-processing/word/word-processor/uwp/getting-started" icon="/document-processing/word/word-processor/uwp/overview_images/UWP.svg" %}
 
 {% enddoccards %}
 
-Syncfusion<sup>&reg;</sup> DOCX Editor component is a Microsoft Word-like GUI component used to view, edit and print Word documents in WPF, JavaScript, Angular, React, Vue, ASP.NET MVC, ASP.NET Core, and Blazor applications that works without Microsoft Office dependencies. It eases you developers to just integrate this Word editor component to achieve the required Word document viewing, editing functionalities and concentrate on core logics of your application.
+Syncfusion<sup>&reg;</sup> DOCX Editor component is a Microsoft Word-like GUI component used to view, edit and print Word documents in WPF, MAUI, JavaScript, Angular, React, Vue, ASP.NET MVC, ASP.NET Core, and Blazor applications that works without Microsoft Office dependencies. It eases you developers to just integrate this Word editor component to achieve the required Word document viewing, editing functionalities and concentrate on core logics of your application.
