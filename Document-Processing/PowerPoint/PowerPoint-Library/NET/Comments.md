@@ -766,7 +766,7 @@ There are two types of comments:
 * Classic comments are only attached to a position on the slide.
 * Modern comments are the comments used in current versions of PowerPoint. A modern comment can be attached to a position on the slide, to a slide item such as a shape, table, picture, chart, etc., or to a selected part of the text in a slide item. Modern comment status can also be marked, for example, Resolved or Closed.
 
-N> From [v36.1.28](https://help.syncfusion.com/document-processing/release-notes/v36.1.28?type=all#powerpoint-library), our Syncfusion .NET PowerPoint Library supports Modern Comments. Starting with this release, comments added using the Add method are created as modern comments by default. In earlier versions, comments added through the same method were always created as classic comments.
+N> From [v36.1.28](https://help.syncfusion.com/document-processing/release-notes/v36.1.28#powerpoint-library), our Syncfusion .NET PowerPoint Library supports Modern Comments. Starting with this release, comments added using the Add method are created as modern comments by default. In earlier versions, comments added through the same method were always created as classic comments.
 
 The type of comment that `Add` creates depends on the presentation:
 
@@ -778,7 +778,7 @@ The type of comment that `Add` creates depends on the presentation:
 | Opened presentation that already has classic comments | Classic |
 
 * To get modern comments in a presentation that has classic comments, remove the classic comments from every slide first. Then add the new comments. You can use `slide.Comments.Clear()` on each slide.
-* Adding comments to slide items, attaching comments to selected text, and setting `ModernCommentStatus` are supported only for modern comments. Attempting to use these features with classic comments throws an `InvalidOperationException`.
+* Attempting to use modern comment specific APIs with classic comments will results in an `InvalidOperationException`.
 
 ## Online Demo
 
