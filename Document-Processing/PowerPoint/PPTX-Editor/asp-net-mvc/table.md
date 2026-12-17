@@ -16,6 +16,31 @@ This section explains how to insert tables through the editor ribbon, and how to
 
 N> Inject the `Editor` module to insert a table and edit table contents.
 
+## Insert Table
+
+Insert a table from the **Insert** tab or from code. Use the `insertTable` method with the number of rows and columns. The editor places the table on the current slide.
+
+{% tabs %}
+{% highlight cshtml tabtitle="index.cshtml" %}
+
+<button type="button" onclick="addTable()">Insert Table</button>
+@Html.EJS().PptxEditor("pptxeditor").DocumentPath("https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx").Render()
+
+<script>
+    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
+
+    function getPptxEditor() {
+        return document.getElementById('pptxeditor').ej2_instances[0];
+    }
+
+    function addTable() {
+        // Insert a table with 3 rows and 4 columns.
+        getPptxEditor().insertTable(3, 4);
+    }
+</script>
+{% endhighlight %}
+{% endtabs %}
+
 ## Insert Table Using the UI
 
 1. Open the **Insert** tab on the ribbon.
