@@ -119,6 +119,8 @@ Step 3: Create a complete `index.html` inside `my-app` with the following conten
 {% endhighlight %}
 {% endtabs %}
 
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PowerPoint-Examples/tree/master/Getting-started/javascript).
+
 N> The script tag is placed at the end of `<body>` so that `document.getElementById('createPptx')` finds the button. If you prefer to put the script in `<head>`, wrap the listener registration in a `DOMContentLoaded` event.
 
 ## License Registration
