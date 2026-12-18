@@ -173,8 +173,6 @@ document.Close()
 
 You can download a complete working sample from GitHub.
 
-N> EPUB to Word conversion is supported only in Windows Forms, UWP, WPF, ASP.NET Web, and MVC platforms.
-
 ## Supported Document elements
 <table>
 <thead> 
