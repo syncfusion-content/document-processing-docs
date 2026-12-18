@@ -85,7 +85,7 @@ Slide reordering lets users drag slides to change their order in the presentatio
 The following example adds buttons that turn slide reordering on and off.
 
 {% tabs %}
-{% highlight cshtml tabtitle="CSHTML" %}
+{% highlight cshtml tabtitle="index.cshtml" %}
 
 @page
 @model IndexModel
@@ -120,14 +120,6 @@ The following example adds buttons that turn slide reordering on and off.
             getPptxEditor().enableSlideDragAndDrop = false;
         }
     </script>
-
-{% endhighlight %}
-{% highlight c# tabtitle="HomeController.cs" %}
-
-public IActionResult Index()
-{
-    return View();
-}
 
 {% endhighlight %}
 {% endtabs %}
