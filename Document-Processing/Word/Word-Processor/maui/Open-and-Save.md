@@ -9,7 +9,7 @@ documentation: ug
 
 # Open and Save Documents in .NET MAUI DOCX Editor
 
-The [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) lets users create new documents, open existing documents, and save their changes in the supported file formats.
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) lets users create new documents, open existing documents, and save their changes in the supported file formats.
 
 ## Supported file formats
 

@@ -9,7 +9,7 @@ documentation: ug
 
 # Layout Types in .NET MAUI DOCX Editor
 
-The [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) displays documents in two layouts, Print Layout and Web Layout, so users can view a document as printed pages or as one continuous page.
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) displays documents in two layouts, Print Layout and Web Layout, so users can view a document as printed pages or as one continuous page.
 
 ## Change the layout type
 

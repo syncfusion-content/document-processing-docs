@@ -10,7 +10,7 @@ keywords: .net maui document editor, maui word processor, maui docx editor, sfdo
 
 # Getting Started with .NET MAUI DOCX Editor
 
-This section provides a quick overview of how to get started with the [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) and a walkthrough to configure the control in a real-time scenario. Follow the steps below to add the .NET MAUI DOCX Editor control to your project.
+This section provides a quick overview of how to get started with the [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) and a walkthrough to configure the control in a real-time scenario. Follow the steps below to add the .NET MAUI DOCX Editor control to your project.
 
 {% tabcontents %}
 {% tabcontent Visual Studio %}

@@ -9,7 +9,7 @@ documentation: ug
 
 # Document Styles in .NET MAUI DOCX Editor
 
-The [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) lets you read the styles defined in a document, so that you can list them in your own user interface or check whether a style is available.
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) lets you read the styles defined in a document, so that you can list them in your own user interface or check whether a style is available.
 
 N> Call the style methods after the [`EditorReady`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_EditorReady) event is raised and a document is loaded.
 

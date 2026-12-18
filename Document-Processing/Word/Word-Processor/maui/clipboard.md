@@ -9,7 +9,7 @@ documentation: ug
 
 # Clipboard Actions in .NET MAUI DOCX Editor
 
-The [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) supports clipboard actions that move selected content through the editor's clipboard. You can cut, copy, and paste content programmatically, and control how pasted content is formatted.
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) supports clipboard actions that move selected content through the editor's clipboard. You can cut, copy, and paste content programmatically, and control how pasted content is formatted.
 
 ## Cut content
 
@@ -105,7 +105,7 @@ private async void OnPasteTextClicked(object? sender, EventArgs e)
 The [`EnableLocalPaste`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_EnableLocalPaste) property (default `true`) controls whether content copied in the editor is pasted from the editor's own clipboard.
 
 {% tabs %}
-{% highlight XAML hl_lines="2" %}
+{% highlight XAML  %}
 
 <editor:SfDocumentEditor x:Name="documentEditor"
                          EnableLocalPaste="False" />

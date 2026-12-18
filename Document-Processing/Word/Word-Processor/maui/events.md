@@ -9,7 +9,7 @@ documentation: ug
 
 # Events in .NET MAUI DOCX Editor
 
-The [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) raises events when the content, zoom, or page changes, before a ribbon command or print runs, and when a key is pressed. The document open events are described in [Open and Save](Open-and-Save.md).
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) raises events when the content, zoom, or page changes, before a ribbon command or print runs, and when a key is pressed. The document open events are described in [Open and Save](Open-and-Save.md).
 
 ## ContentChanged
 

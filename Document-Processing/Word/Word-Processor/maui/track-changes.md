@@ -9,7 +9,7 @@ documentation: ug
 
 # Track Changes in .NET MAUI DOCX Editor
 
-The [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) can track edits as revisions and lets you list, accept, or reject them.
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) can track edits as revisions and lets you list, accept, or reject them.
 
 ## Enable track changes
 

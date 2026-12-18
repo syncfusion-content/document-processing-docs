@@ -9,7 +9,7 @@ documentation: ug
 
 # Insert Content in .NET MAUI DOCX Editor
 
-The [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) can insert text, fields, page numbers, a table of contents, footnotes, and endnotes at the cursor. Call these methods after the `EditorReady` event is raised.
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) can insert text, fields, page numbers, a table of contents, footnotes, and endnotes at the cursor. Call these methods after the `EditorReady` event is raised.
 
 ## Insert text
 

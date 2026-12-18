@@ -9,7 +9,7 @@ documentation: ug
 
 # Tables in .NET MAUI DOCX Editor
 
-The [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) supports inserting tables and editing their structure from code. The editor exposes methods to insert a table, select a part of it, add or delete rows and columns, merge cells, align cell content, and fit the table to its contents or to the page.
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) supports inserting tables and editing their structure from code. The editor exposes methods to insert a table, select a part of it, add or delete rows and columns, merge cells, align cell content, and fit the table to its contents or to the page.
 
 N> The table methods run asynchronously in the editor, so call them after the [`EditorReady`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_EditorReady) event is raised. Methods that change an existing table (select, insert row or column, delete, merge, align, and auto-fit) require the cursor to be inside a table.
 

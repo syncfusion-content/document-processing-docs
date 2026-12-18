@@ -9,7 +9,7 @@ documentation: ug
 
 # Hyperlinks in .NET MAUI DOCX Editor
 
-The [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) supports inserting hyperlinks into a document, removing them while keeping their text, and handling the click on a hyperlink in your application.
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) supports inserting hyperlinks into a document, removing them while keeping their text, and handling the click on a hyperlink in your application.
 
 N> Call the hyperlink methods after the [`EditorReady`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_EditorReady) event is raised.
 

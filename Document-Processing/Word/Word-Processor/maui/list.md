@@ -9,7 +9,7 @@ documentation: ug
 
 # Lists in .NET MAUI DOCX Editor
 
-The [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) supports bulleted and numbered lists. You can apply a list to the selected paragraphs, choose the bullet character or numbering pattern, continue or restart numbering, change the list level, and remove the list.
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) supports bulleted and numbered lists. You can apply a list to the selected paragraphs, choose the bullet character or numbering pattern, continue or restart numbering, change the list level, and remove the list.
 
 N> Call the list methods after the [`EditorReady`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_EditorReady) event is raised. List methods apply to the paragraphs in the current selection.
 

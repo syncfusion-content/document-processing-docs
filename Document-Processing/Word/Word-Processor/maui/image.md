@@ -9,7 +9,7 @@ documentation: ug
 
 # Images in .NET MAUI DOCX Editor
 
-The [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) supports inserting images into a document from a stream. You can set the size, alternative text, and text wrapping of the image while inserting it, and choose whether users can resize images with resize handles.
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) supports inserting images into a document from a stream. You can set the size, alternative text, and text wrapping of the image while inserting it, and choose whether users can resize images with resize handles.
 
 ## Insert an image
 

@@ -9,21 +9,21 @@ documentation: ug
 
 # Comments in .NET MAUI DOCX Editor
 
-The [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) supports adding comments to the selected content, replying to them, resolving or reopening them, and deleting them. You can also read the comments in a document and handle events raised when a comment changes.
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) supports adding comments to the selected content, replying to them, resolving or reopening them, and deleting them. You can also read the comments in a document and handle events raised when a comment changes.
 
 ## Set the comment author
 
 Use the [`CurrentUser`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CurrentUser) property to set the name of the author added to new comments and tracked changes. The default value is an empty string.
 
 {% tabs %}
-{% highlight XAML hl_lines="2" %}
+{% highlight XAML  %}
 
 <editor:SfDocumentEditor x:Name="documentEditor"
                          CurrentUser="John" />
 
 {% endhighlight %}
 
-{% highlight C# hl_lines="3" %}
+{% highlight C#  %}
 
 using Syncfusion.Maui.DocumentEditor;
 
@@ -70,14 +70,14 @@ private async void OnAddCommentClicked(object? sender, EventArgs e)
 Use the [`ShowComments`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_ShowComments) property to show or hide the comments in the review pane of the editor. The default value is `false`.Before setting the ShowComments property, ensure that at least one comment has been inserted into the document.
 
 {% tabs %}
-{% highlight XAML hl_lines="2" %}
+{% highlight XAML  %}
 
 <editor:SfDocumentEditor x:Name="documentEditor"
                          ShowComments="True" />
 
 {% endhighlight %}
 
-{% highlight C# hl_lines="3" %}
+{% highlight C#  %}
 
 using Syncfusion.Maui.DocumentEditor;
 
@@ -249,14 +249,14 @@ The [`CommentChanging`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Docu
 The event is raised for changes started with the API methods, such as [`InsertCommentAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_InsertCommentAsync_System_String_). For changes made in the comment pane of the editor, only [`CommentChanged`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CommentChanged) is raised.
 
 {% tabs %}
-{% highlight XAML hl_lines="2" %}
+{% highlight XAML  %}
 
 <editor:SfDocumentEditor x:Name="documentEditor"
                          CommentChanging="OnCommentChanging" />
 
 {% endhighlight %}
 
-{% highlight C# hl_lines="1 5" %}
+{% highlight C#  %}
 
 using Syncfusion.Maui.DocumentEditor;
 
@@ -276,14 +276,14 @@ private void OnCommentChanging(object? sender, CommentChangingEventArgs e)
 The [`CommentChanged`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CommentChanged) event occurs after a comment is posted, edited, replied to, resolved, reopened, or deleted. The event provides [`CommentChangedEventArgs`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentChangedEventArgs.html) with the [`Action`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentChangedEventArgs.html#Syncfusion_Maui_DocumentEditor_CommentChangedEventArgs_Action), [`CommentId`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentChangedEventArgs.html#Syncfusion_Maui_DocumentEditor_CommentChangedEventArgs_CommentId), [`Text`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentChangedEventArgs.html#Syncfusion_Maui_DocumentEditor_CommentChangedEventArgs_Text), and [`Author`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentChangedEventArgs.html#Syncfusion_Maui_DocumentEditor_CommentChangedEventArgs_Author) properties. `CommentId`, `Text`, and `Author` can be `null` when the editor does not report them.
 
 {% tabs %}
-{% highlight XAML hl_lines="2" %}
+{% highlight XAML  %}
 
 <editor:SfDocumentEditor x:Name="documentEditor"
                          CommentChanged="OnCommentChanged" />
 
 {% endhighlight %}
 
-{% highlight C# hl_lines="1 5" %}
+{% highlight C#  %}
 
 using Syncfusion.Maui.DocumentEditor;
 
