@@ -14,9 +14,53 @@ The Restrict Editing feature lets you control how users can change a presentatio
 
 ## Read-only mode
 
-Read-only mode stops users from modifying presentation content. Text, shapes, tables, and images can still be viewed, and the editing overlay, keyboard editing shortcuts, drag, paste, and programmatic editing methods are turned off.
+Read-only mode prevents users from modifying presentation content. Users can view slides, including text, shapes, tables, and images, without making changes.
 
-To enable read-only mode, inject the `EditorService` and set the `enableEditor` property to `false`. The loaded presentation is kept, and copy and text selection continue to follow the `enableCopy` and `enableTextSelection` properties.
+You can enable read-only mode in two ways:
+
+1. **Without injecting the Editor module:** Do not inject the `EditorService` to open the presentation in read-only mode.
+2. **Using the enableEditor property:** Inject the `EditorService` and set the `enableEditor` property to `false` to disable editing.
+
+### Read-only mode without injecting the Editor module
+
+You can open a presentation in read-only mode by excluding the `EditorService` from the component's providers.
+
+The following code example demonstrates how to open a presentation in read-only mode without injecting the `EditorService`.
+
+{% tabs %}
+{% highlight ts tabtitle="app.ts" %}
+import { Component, ViewChild } from '@angular/core';
+import {
+  PptxEditorComponent, MagnificationService, NavigationService,
+  PrintService, SlideShowService, ThumbnailViewService, ToolbarService
+} from '@syncfusion/ej2-angular-pptxeditor';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  templateUrl: './app.html',
+  imports: [PptxEditorComponent],
+  providers: [
+    MagnificationService, NavigationService,
+    PrintService, SlideShowService, ThumbnailViewService, ToolbarService
+  ]
+})
+export class AppComponent {
+  @ViewChild('pptxeditor') editor!: PptxEditorComponent;
+}
+{% endhighlight %}
+{% highlight html tabtitle="app.html" %}
+<div class="content-wrapper">
+  <ejs-pptxeditor #pptxeditor id="pptxEditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"></ejs-pptxeditor>
+</div>
+{% endhighlight %}
+{% endtabs %}
+
+### Read-only mode using the enableEditor property
+
+You can also enable read-only mode by injecting the `EditorService` and setting the `enableEditor` property to `false`. This allows users to view the presentation without modifying its content.
+
+The following code example demonstrates how to enable read-only mode using the `enableEditor` property.
 
 {% tabs %}
 {% highlight ts tabtitle="app.ts" %}
@@ -46,5 +90,3 @@ export class AppComponent {
 </div>
 {% endhighlight %}
 {% endtabs %}
-
-> **Note:** `EditorService` must stay in `providers` so that the `Editor` module is injected. Without it, `enableEditor` has no effect because editing is active only when the module is present and `enableEditor` is `true`.
