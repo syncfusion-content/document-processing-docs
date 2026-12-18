@@ -196,6 +196,26 @@ container.appendTo('#container');
 ```
 
 
+## Show or hide the comments pane
+
+The comments pane lists the comments in the document. Use the [showComments](https://ej2.syncfusion.com/documentation/api/document-editor/index-default#showcomments) property to show or hide it. It is a boolean property, and its default value is `false`.
+
+The comments pane is shown only while [enableComment](https://ej2.syncfusion.com/documentation/api/document-editor/index-default#enablecomment) is `true`. Adding a reply to a comment, or selecting a comment in the editor, sets `showComments` to `true`.
+
+The following example shows the comments pane when the editor is initialized.
+
+```ts
+let documentEditor: DocumentEditor = new DocumentEditor({ enableComment: true, showComments: true });
+documentEditor.appendTo('#DocumentEditor');
+```
+
+The following example toggles the comments pane at runtime.
+
+```ts
+documentEditor.showComments = true;  // Show the comments pane
+documentEditor.showComments = false; // Hide the comments pane
+```
+
 ## Events
 
 The DOCX Editor provides [beforeCommentAction](https://ej2.syncfusion.com/documentation/api/document-editor-container#beforecommentaction) event, which is triggered on comment actions like post, edit, reply, resolve, and reopen. This event provides an opportunity to perform custom logic on comment actions like post, edit, reply, resolve, and reopen. The event handler receives the [CommentActionEventArgs](https://ej2.syncfusion.com/documentation/api/document-editor/commentActionEventArgs) object as an argument, which allows access to information about the comment.

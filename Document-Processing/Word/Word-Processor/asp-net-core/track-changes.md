@@ -52,9 +52,17 @@ N> Track changes are document-level settings. When opening a document, if the do
 
 ## Show or hide revisions pane
 
-This feature lets users toggle the visibility of the revisions pane, providing flexibility in managing tracked changes within the document.
+The revisions pane lists the tracked changes in the document. Use the `showRevisions` property to show or hide it. It is a boolean property, and its default value is `false`.
 
-The following example code illustrates how to show or hide the revisions pane.
+`showRevisions` only shows or hides the pane. It does not turn tracking on; use `enableTrackChanges` for that. When `showRevisions` is set to `false` while the comments pane is open and the document has comments, the comments pane is shown instead. The revisions pane is also hidden when the editor is read-only or the document is protected.
+
+The following example shows the revisions pane when the editor is initialized.
+
+```cshtml
+<e-documenteditor enable-track-changes="true" show-revisions="true" height="330px"></e-documenteditor>
+```
+
+The following example code toggles the revisions pane at runtime.
 
 
 {% tabs %}
