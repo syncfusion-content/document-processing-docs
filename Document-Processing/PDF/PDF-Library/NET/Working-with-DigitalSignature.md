@@ -4922,6 +4922,113 @@ The [PdfSignatureValidationResult](https://help.syncfusion.com/cr/document-proce
 
 Accept a signature only when `IsSignatureValid` is `true` and `IsDocumentModified` is `false`. When you use trusted lists, also check `TrustedListResult`.
 
+## ETSI EN 319 102-1 signature validation
+
+The ETSI EN 319 102-1 validation model provides a separate standards-based indication for a signed PDF. Enable it by assigning a `PdfEtsiValidationPolicy` to the `EtsiValidationPolicy` property of [PdfSignatureValidationOptions](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfSignatureValidationOptions.html). The existing validation result properties keep their current behavior; the ETSI indication is returned separately in `PdfSignatureValidationResult.EtsiValidationResult`.
+
+The default policy accepts SHA-256, SHA-384, SHA-512, SHAKE128, and SHAKE256 digests, with minimum RSA and EC key sizes of 2048 and 256 bits respectively. Configure the policy when your validation requirements need different constraints. ETSI validation uses the trusted roots and revocation data supplied for signature validation, including the configured network settings.
+
+The following example validates a signature and reads its ETSI indication and sub-indication.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using System.Security.Cryptography.X509Certificates;
+
+// Load the signed PDF document
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
+
+// Get a signature field
+PdfLoadedSignatureField signatureField = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+
+// Add a trusted root certificate
+X509CertificateCollection trustedRoots = new X509CertificateCollection();
+trustedRoots.Add(new X509Certificate2("Root.cer"));
+
+// Enable ETSI EN 319 102-1 validation
+PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+options.EtsiValidationPolicy = new PdfEtsiValidationPolicy();
+
+// Validate the signature
+PdfSignatureValidationResult result = signatureField.ValidateSignature(trustedRoots, options);
+PdfEtsiValidationResult etsiResult = result.EtsiValidationResult;
+
+if (etsiResult != null)
+{
+    Console.WriteLine("ETSI indication: " + etsiResult.Indication);
+    Console.WriteLine("ETSI sub-indication: " + etsiResult.SubIndication);
+    Console.WriteLine("Best signature time: " + etsiResult.BestSignatureTime.ToString("u"));
+    Console.WriteLine("Best signature time source: " + etsiResult.BestSignatureTimeSource);
+
+    foreach (PdfEtsiTimeStampResult timeStamp in etsiResult.TimeStamps)
+    {
+        Console.WriteLine(timeStamp.Kind + ": " + timeStamp.Indication + " / " + timeStamp.SubIndication);
+    }
+
+    foreach (string entry in etsiResult.ValidationLog)
+    {
+        Console.WriteLine(entry);
+    }
+}
+
+// Close the document
+loadedDocument.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+Imports System.Security.Cryptography.X509Certificates
+
+' Load the signed PDF document
+Dim loadedDocument As New PdfLoadedDocument("Input.pdf")
+
+' Get a signature field
+Dim signatureField As PdfLoadedSignatureField = TryCast(loadedDocument.Form.Fields(0), PdfLoadedSignatureField)
+
+' Add a trusted root certificate
+Dim trustedRoots As New X509CertificateCollection()
+trustedRoots.Add(New X509Certificate2("Root.cer"))
+
+' Enable ETSI EN 319 102-1 validation
+Dim options As New PdfSignatureValidationOptions()
+options.EtsiValidationPolicy = New PdfEtsiValidationPolicy()
+
+' Validate the signature
+Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature(trustedRoots, options)
+Dim etsiResult As PdfEtsiValidationResult = result.EtsiValidationResult
+
+If etsiResult IsNot Nothing Then
+    Console.WriteLine("ETSI indication: " & etsiResult.Indication.ToString())
+    Console.WriteLine("ETSI sub-indication: " & etsiResult.SubIndication.ToString())
+    Console.WriteLine("Best signature time: " & etsiResult.BestSignatureTime.ToString("u"))
+    Console.WriteLine("Best signature time source: " & etsiResult.BestSignatureTimeSource.ToString())
+
+    For Each timeStamp As PdfEtsiTimeStampResult In etsiResult.TimeStamps
+        Console.WriteLine(timeStamp.Kind.ToString() & ": " & timeStamp.Indication.ToString() & " / " & timeStamp.SubIndication.ToString())
+    Next
+
+    For Each entry As String In etsiResult.ValidationLog
+        Console.WriteLine(entry)
+    Next
+End If
+
+' Close the document
+loadedDocument.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+`EtsiValidationResult` is `null` when the policy is not set or the field is unsigned. Interpret `Indication` and `SubIndication` together: `TotalPassed` means the ETSI validation checks passed, `TotalFailed` means a conclusive check failed, and `Indeterminate` means the result could not be established. `BestSignatureTimeSource` identifies whether the time is supported by a trusted timestamp (`TimeStamp`), assumed from the claimed signing time (`SigningTime`), or falls back to the current time (`CurrentTime`). Review `ValidationLog` for coded explanations and `TimeStamps` for the individual signature, content, and document timestamp results.
+
+The ETSI validation feature implements the basic, timestamp, and validation-with-time processes. The long-term validation process in EN 319 102-1 §5.6 is not included; results that require it remain `Indeterminate` and include `ETSI-I-LTA-NOT-PERFORMED` in the validation log.
+
 ## Customized revocation validation
 
 Customize revocation validation using the [PdfSignatureValidationOptions](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfSignatureValidationOptions.html) class.
