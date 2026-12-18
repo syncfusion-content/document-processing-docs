@@ -12,11 +12,7 @@ Hyperlinks turn a cell into a clickable link to a web page, file, network path, 
 
 `HyperlinkType` is a string union that identifies URL, file, network, and workbook links. When `type` is omitted, the library determines the hyperlink type from `target`.
 
-N> Setting `displayText` on a single-cell hyperlink also updates that cell’s visible value.
-
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
-## URL link
+## URL Link
 
 A URL hyperlink opens a web address from the cell. Use it for product pages, help topics, or any online resource related to the row.
 
@@ -75,7 +71,11 @@ sheet.cell('A2').hyperlink = {
 };
 ```
 
-## File link
+N> Setting `displayText` on a single-cell hyperlink also updates that cell’s visible value.
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
+
+## File Link
 
 A file link points to a local path or file URL. Users can open the related document from the worksheet when the path is available on their system.
 
@@ -114,7 +114,7 @@ await workbook.save('./HyperlinkFile.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## UNC network path link
+## UNC Network Path Link
 
 A UNC hyperlink points to a network share path. Use it when the target file lives on a shared server location rather than a local drive or website.
 
@@ -151,7 +151,7 @@ await workbook.save('./HyperlinkUnc.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Internal workbook link
+## Internal Workbook Link
 
 An internal workbook link jumps to another cell or defined location in the same file. Use it for table of contents rows, cross-sheet navigation, or jumping to a detail area.
 
@@ -188,7 +188,7 @@ await workbook.save('./HyperlinkWorkbook.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Manage sheet hyperlinks
+## Manage Sheet Hyperlinks
 
 You can manage hyperlinks for many cells from the worksheet hyperlink list. This is useful when links are added in bulk or maintained separately from other cell content.
 
@@ -227,7 +227,7 @@ await workbook.save('./HyperlinkCollection.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Remove a hyperlink
+## Remove a Hyperlink
 
 Removing a hyperlink clears the clickable link from a cell or from the sheet list. The cell value can remain even after the link is removed.
 
@@ -269,3 +269,8 @@ sheet.cell('A1').hyperlink = undefined;
 await workbook.save('RemoveAHyperlink.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+## See Also
+
+* [Cells](working-with-cells)
+* [Named Ranges](named-ranges)

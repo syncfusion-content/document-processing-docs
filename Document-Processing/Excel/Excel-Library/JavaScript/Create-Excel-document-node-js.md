@@ -29,7 +29,7 @@ node --version
 npm --version
 ```
 
-## Create a Node.js project
+## Create a Node.js Project
 
 Create a new project folder and initialize it with `npm init`. The project uses CommonJS (the default `npm init` setting), so `require` syntax is used in `server.js`.
 
@@ -49,7 +49,7 @@ excel-node-app/
 └── package.json
 ```
 
-## Install dependencies
+## Install Dependencies
 
 Install the [JavaScript Excel Library](https://www.syncfusion.com/document-sdk/javascript-excel-library) and Express. Express hosts the HTTP endpoint that generates and serves the Excel workbook.
 
@@ -57,7 +57,7 @@ Install the [JavaScript Excel Library](https://www.syncfusion.com/document-sdk/j
 npm install @syncfusion/ej2-xlsx express --save
 ```
 
-### Required dependencies
+### Required Dependencies
 
 The following packages are required to use the [JavaScript Excel Library](https://www.syncfusion.com/document-sdk/javascript-excel-library) in a Node.js application:
 
@@ -66,7 +66,7 @@ The following packages are required to use the [JavaScript Excel Library](https:
 
 N> `@syncfusion/ej2-base` is a dependency of `@syncfusion/ej2-xlsx` and is installed automatically. You do not need to install it separately.
 
-## Create a Node.js server application to generate an Excel document
+## Create an Excel Document
 
 * Create a `public` folder inside the project root. The Express server uses `express.static('public')` to serve files from this folder.
 
@@ -103,8 +103,6 @@ mkdir public
 </html>
 {% endhighlight %}
 {% endtabs %}
-
-N> The `fetch` call uses a relative path (`/generate-excel`) because the same Express server serves the frontend. This avoids CORS configuration. If you host the frontend on a different origin, enable CORS in Express by using the `cors` package and change the `fetch` URL to the full server origin.
 
 * Import the required modules in `server.js`. This guide uses CommonJS (the default `npm init` setting). If you prefer ES modules, add `"type": "module"` to `package.json` and use the imports shown in the **Module imports (ESM)** tab.
 
@@ -173,7 +171,9 @@ app.listen(PORT, () => {
 {% endhighlight %}
 {% endtabs %}
 
-### Code explanation
+N> The `fetch` call uses a relative path (`/generate-excel`) because the same Express server serves the frontend. This avoids CORS configuration. If you host the frontend on a different origin, enable CORS in Express by using the `cors` package and change the `fetch` URL to the full server origin.
+
+### Code Explanation
 
 - `Workbook.create()` — creates a new workbook with one visible worksheet named `Sheet1`.
 - `workbook.sheet(0)` — returns the worksheet at the zero-based index.
@@ -185,7 +185,7 @@ app.listen(PORT, () => {
 - `res.setHeader('Content-Disposition', ...)` — specifies the filename for the browser download.
 - `res.send(Buffer)` — sends the workbook bytes to the browser as an attachment.
 
-## Run the application
+## Run the Application
 
 Run the following command from the project root to start the Node.js server:
 
@@ -197,7 +197,7 @@ The server listens on `http://localhost:3000`. Open this URL in a browser and cl
 
 N> If the port is already in use, Node.js reports the `EADDRINUSE` error. Stop the conflicting process, or change `PORT` in `server.js` to an available port.
 
-## Output
+## Expected Output
 
 Clicking **Create Excel** triggers the `fetch('/generate-excel')` call. The server responds with the Excel bytes and the `Content-Disposition: attachment; filename=Output.xlsx` header causes the browser to download the file as `Output.xlsx`. The file contains a `Sales` worksheet with `Product`, `Quantity`, and `Price` headings and the `Notebook` and `Pen` sample rows.
 

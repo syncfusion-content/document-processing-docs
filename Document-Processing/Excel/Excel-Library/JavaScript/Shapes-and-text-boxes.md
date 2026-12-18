@@ -1,18 +1,18 @@
 ---
-title: Shapes and Text Boxes in JavaScript Excel Library | Syncfusion
+title: Drawing Objects in JavaScript Excel Library | Syncfusion
 description: Add AutoShapes and text boxes to worksheets and configure size, fill, and text with the Syncfusion JavaScript Excel Library.
 platform: document-processing
 control: Excel
 documentation: ug
 ---
 
-# Shapes and Text Boxes in JavaScript Excel Library
+# Drawing Objects in JavaScript Excel Library
 
-Worksheets support DrawingML text boxes and preset AutoShapes. Sizes use **points** (72 pt = 1 inch). Anchors are **1-based** row and column.
+Shapes and text boxes are drawing objects that you place on a worksheet to add callouts, titles, and graphics. Using the library, you can **add text boxes and preset AutoShapes, format their fill, outline, and text, and change their layout**.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
+Sizes use **points** (72 pt = 1 inch). Anchors are **1-based** row and column.
 
-## Text boxes
+## Text Boxes
 
 Text boxes place free-form text as floating drawings on the worksheet. Use them for callouts, titles, or notes that sit outside the cell grid.
 
@@ -42,7 +42,9 @@ await workbook.save('TextBoxes.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Format a text box
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
+
+## Format a Text Box
 
 Text boxes can have a fill color, a font, and horizontal and vertical alignment. Set the formatting on the object that `addTextBox` returns. The anchor row and column, width, and height are set when you add the text box.
 
@@ -95,7 +97,11 @@ await workbook.save('FormatTextBox.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Remove a text box
+By executing the program, you will get the Excel file as shown below.
+
+![Format a Text Box](Shapes-and-text-boxes_images/format-a-text-box.png)
+
+## Remove a Text Box
 
 Remove a text box by reference or by its zero-based position in `sheet.textBoxes`.
 
@@ -199,7 +205,7 @@ await workbook.save('AutoShapes.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Shape fill and outline
+## Shape Fill and Outline
 
 Set a solid fill color and an outline on a shape. Colors are `RRGGBB` or `#RRGGBB` strings, and the outline weight is in points from 1 to 10.
 
@@ -252,7 +258,7 @@ await workbook.save('ShapeFillAndOutline.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Shape text and alignment
+## Shape Text and Alignment
 
 A shape shows the text that you pass to `addShape`. To change the text or its alignment later, assign a complete `textFrame` object. Setting a single property on `shape.textFrame` does not change the shape.
 
@@ -307,7 +313,7 @@ await workbook.save('ShapeText.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Shape position, rotation, and behavior
+## Shape Layout
 
 Use the optional arguments of `addShape` to set the alternative text, rotation, and whether the shape moves or resizes with its cells. You can also change `row`, `column`, `width`, `height`, `rotation`, `name`, and `altText` on the returned shape.
 
@@ -370,7 +376,7 @@ await workbook.save('ShapePositionAndRotation.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Remove a shape
+## Remove a Shape
 
 Remove a shape by reference or by its zero-based position in `sheet.shapes.shapes`. The shapes collection is `sheet.shapes`.
 
@@ -411,7 +417,7 @@ await workbook.save('RemoveShape.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Common `AutoShapeType` values
+## Common Shape Types
 
 Common preset shapes cover rectangles, polygons, stars, arrows, and basic three-dimensional forms. Choose the type that matches the callout or diagram you need.
 
@@ -422,3 +428,9 @@ Common preset shapes cover rectangles, polygons, stars, arrows, and basic three-
 * Arrows: `RightArrow`, `LeftArrow`, `UpArrow`, `DownArrow`
 
 Use `ShapeLineStyle` and fill-related exports when styling outline and fill through the shape’s formatting objects.
+
+## See Also
+
+* [Pictures](images)
+* [Form Controls](form-controls)
+* [Comments](comments)
