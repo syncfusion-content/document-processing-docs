@@ -244,7 +244,19 @@ let settings =  { commentSettings: { highlightCommentsByAuthor : true } };
 
 ## Events
 
-DocumentEditor provides the [beforeCommentAction](https://ej2.syncfusion.com/react/documentation/api/document-editor#beforecommentaction) event, which is triggered on comment actions such as Post, edit, reply, resolve, and reopen. This event provides an opportunity to perform custom logic on these comment actions. The event handler receives the [CommentActionEventArgs](https://ej2.syncfusion.com/react/documentation/api/document-editor/commentactioneventargs) object as an argument, which allows access to information about the comment.
+DocumentEditor provides the [beforeCommentAction](https://ej2.syncfusion.com/react/documentation/api/document-editor#beforecommentaction) event, which is triggered on comment actions such as Post, edit, reply, resolve, reopen, and delete. This event provides an opportunity to perform custom logic on these comment actions. The event handler receives the [CommentActionEventArgs](https://ej2.syncfusion.com/react/documentation/api/document-editor/commentactioneventargs) object as an argument, which allows access to information about the comment.
+
+The `CommentActionEventArgs` object has the following properties:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `author` | `string` | The author of the comment. |
+| `cancel` | `boolean` | Specifies whether the event is canceled. Set it to `true` to cancel the comment action. |
+| `type` | `CommentAction` | The comment action type. |
+| `text` | `string` | Optional. The commented text. |
+| `mentions` | `FieldSettingsModel[]` | Optional. The mentions in the comment. |
+
+The `type` property can have one of the following values: `Delete`, `Reply`, `Edit`, `Resolve`, `Reopen`, and `Post`.
 
 To demonstrate a specific use case, let’s consider an example where we want to restrict the delete functionality based on the author’s name. The following code snippet illustrates how to allow only the author of a comment to delete:
 
