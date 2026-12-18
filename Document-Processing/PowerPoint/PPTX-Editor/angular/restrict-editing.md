@@ -58,9 +58,7 @@ export class AppComponent {
 
 ### Read-only mode using the enableEditor property
 
-You can also enable read-only mode by injecting the `EditorService` and setting the `enableEditor` property to `false`. This allows users to view the presentation without modifying its content.
-
-Copying content and selecting text are controlled by the `enableCopy` and `enableTextSelection` properties.
+You can also enable read-only mode by injecting the `EditorService` and setting the `enableEditor` property to `false`. This allows users to view the presentation without modifying its content. You can still use the `enableCopy` and `enableTextSelection` properties to control copying content and selecting text.
 
 The following code example demonstrates how to enable read-only mode using the `enableEditor` property.
 
