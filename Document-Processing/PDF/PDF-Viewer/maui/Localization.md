@@ -212,12 +212,12 @@ The following table contains the default name and value details used in the SfPd
 <td>Cancel</td>
 </tr>
 <tr>
-<td>CanOpenWebPage</td>
-<td>Do you want to open</td>
-</tr>
-<tr>
 <td>CancelDialogHint</td>
 <td>Closes the signature dialog without saving</td>
+</tr>
+<tr>
+<td>CanOpenWebPage</td>
+<td>Do you want to open</td>
 </tr>
 <tr>
 <td>CertificateInformation</td>
@@ -508,6 +508,14 @@ The following table contains the default name and value details used in the SfPd
 <td>Extract</td>
 </tr>
 <tr>
+<td>ExtractedPageFileName</td>
+<td>Extracted_Page_{0}.pdf</td>
+</tr>
+<tr>
+<td>ExtractedPagesFileName</td>
+<td>Extracted_Pages.pdf</td>
+</tr>
+<tr>
 <td>ExtractFailed</td>
 <td>Unable to extract the selected pages.</td>
 </tr>
@@ -518,14 +526,6 @@ The following table contains the default name and value details used in the SfPd
 <tr>
 <td>ExtractWriteFailed</td>
 <td>Unable to save the extracted PDF.</td>
-</tr>
-<tr>
-<td>ExtractedPageFileName</td>
-<td>Extracted_Page_{0}.pdf</td>
-</tr>
-<tr>
-<td>ExtractedPagesFileName</td>
-<td>Extracted_Pages.pdf</td>
 </tr>
 <tr>
 <td>Fill</td>
@@ -696,12 +696,12 @@ The following table contains the default name and value details used in the SfPd
 <td>More items</td>
 </tr>
 <tr>
-<td>MoreOptionSeparator</td>
-<td>More Option Separator</td>
-</tr>
-<tr>
 <td>MoreOptions</td>
 <td>More Options</td>
+</tr>
+<tr>
+<td>MoreOptionSeparator</td>
+<td>More Option Separator</td>
 </tr>
 <tr>
 <td>Name</td>
@@ -744,12 +744,12 @@ The following table contains the default name and value details used in the SfPd
 <td>No more matches were found</td>
 </tr>
 <tr>
-<td>NoOutline</td>
-<td>No outline</td>
+<td>None</td>
+<td>None</td>
 </tr>
 <tr>
-<td>None</td>
-<td>None</td>
+<td>NoOutline</td>
+<td>No outline</td>
 </tr>
 <tr>
 <td>NotAvailable</td>
@@ -764,6 +764,22 @@ The following table contains the default name and value details used in the SfPd
 <td>Odd pages only</td>
 </tr>
 <tr>
+<td>of</td>
+<td>of</td>
+</tr>
+<tr>
+<td>Ok</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Opacity</td>
+<td>Opacity</td>
+</tr>
+<tr>
+<td>Open</td>
+<td>OPEN</td>
+</tr>
+<tr>
 <td>OpenOutlineHint</td>
 <td>Opens Outline</td>
 </tr>
@@ -776,6 +792,10 @@ The following table contains the default name and value details used in the SfPd
 <td>Opens Page Thumbnail</td>
 </tr>
 <tr>
+<td>OpenWebPage</td>
+<td>Open Web Page</td>
+</tr>
+<tr>
 <td>Organization</td>
 <td>Organization</td>
 </tr>
@@ -784,12 +804,36 @@ The following table contains the default name and value details used in the SfPd
 <td>Organization Unit</td>
 </tr>
 <tr>
+<td>OrganizedDocumentFileName</td>
+<td>Organized_Document.pdf</td>
+</tr>
+<tr>
 <td>OrganizePages</td>
 <td>Organize Pages</td>
 </tr>
 <tr>
-<td>OrganizedDocumentFileName</td>
-<td>Organized_Document.pdf</td>
+<td>Outline</td>
+<td>Outline</td>
+</tr>
+<tr>
+<td>OutlineColor</td>
+<td>Outline color</td>
+</tr>
+<tr>
+<td>Page</td>
+<td>Page</td>
+</tr>
+<tr>
+<td>PageByPage</td>
+<td>Page by page</td>
+</tr>
+<tr>
+<td>PageCount</td>
+<td>Page count</td>
+</tr>
+<tr>
+<td>PageCountSeparator</td>
+<td>Page Count Separator</td>
 </tr>
 <tr>
 <td>PageDeleteDisabled</td>
@@ -820,20 +864,20 @@ The following table contains the default name and value details used in the SfPd
 <td>Unable to import pages from the source PDF.</td>
 </tr>
 <tr>
-<td>PageIndexOutOfRange</td>
-<td>Page index is outside the active organize projection.</td>
-</tr>
-<tr>
-<td>PageIndexRequired</td>
-<td>At least one page index is required.</td>
-</tr>
-<tr>
 <td>PageIndexesUnique</td>
 <td>Duplicate page indexes are not allowed.</td>
 </tr>
 <tr>
 <td>PageIndexesZeroBased</td>
 <td>Page indexes must be zero-based non-negative values.</td>
+</tr>
+<tr>
+<td>PageIndexOutOfRange</td>
+<td>Page index is outside the active organize projection.</td>
+</tr>
+<tr>
+<td>PageIndexRequired</td>
+<td>At least one page index is required.</td>
 </tr>
 <tr>
 <td>PageInsertDisabled</td>
@@ -844,6 +888,10 @@ The following table contains the default name and value details used in the SfPd
 <td>Unable to insert blank pages.</td>
 </tr>
 <tr>
+<td>PageLayoutMode</td>
+<td>Page layout mode</td>
+</tr>
+<tr>
 <td>PageMoveFailed</td>
 <td>Unable to move the specified pages.</td>
 </tr>
@@ -852,12 +900,20 @@ The following table contains the default name and value details used in the SfPd
 <td>Page {0}</td>
 </tr>
 <tr>
+<td>PageNotSelectedHint</td>
+<td>Page not selected</td>
+</tr>
+<tr>
 <td>PageNSelected</td>
 <td>Page {0}, selected</td>
 </tr>
 <tr>
-<td>PageNotSelectedHint</td>
-<td>Page not selected</td>
+<td>PageNumberEntry</td>
+<td>Page number entry</td>
+</tr>
+<tr>
+<td>PageNumberHint</td>
+<td>Enter page number here</td>
 </tr>
 <tr>
 <td>PageOrganizer</td>
@@ -898,6 +954,10 @@ The following table contains the default name and value details used in the SfPd
 <tr>
 <td>PagePreviewDescription</td>
 <td>Page {0} preview</td>
+</tr>
+<tr>
+<td>PageRange</td>
+<td>Page range</td>
 </tr>
 <tr>
 <td>PageRangeExample</td>
@@ -960,286 +1020,6 @@ The following table contains the default name and value details used in the SfPd
 <td>No Page Organizer operation is available to undo.</td>
 </tr>
 <tr>
-<td>Reason</td>
-<td>Reason</td>
-</tr>
-<tr>
-<td>ReasonHint</td>
-<td>Enter the reason for signing</td>
-</tr>
-<tr>
-<td>RotateLeft</td>
-<td>Rotate Left</td>
-</tr>
-<tr>
-<td>RotateRight</td>
-<td>Rotate Right</td>
-</tr>
-<tr>
-<td>SaveAs</td>
-<td>Save As</td>
-</tr>
-<tr>
-<td>SaveAsCancelled</td>
-<td>Save As was cancelled or failed while writing the file.</td>
-</tr>
-<tr>
-<td>SaveAsHandlerRequired</td>
-<td>Handle the SaveAsRequested event to choose where to save the organized PDF.</td>
-</tr>
-<tr>
-<td>SaveFailed</td>
-<td>Unable to save the page organizer changes.</td>
-</tr>
-<tr>
-<td>SelectAll</td>
-<td>Select All</td>
-</tr>
-<tr>
-<td>SelectAllCheckedHint</td>
-<td>All pages selected</td>
-</tr>
-<tr>
-<td>SelectAllIndeterminateHint</td>
-<td>Some pages selected</td>
-</tr>
-<tr>
-<td>SelectAllUncheckedHint</td>
-<td>No pages selected</td>
-</tr>
-<tr>
-<td>SelectPage</td>
-<td>Select page</td>
-</tr>
-<tr>
-<td>SelectPageHint</td>
-<td>Select this page</td>
-</tr>
-<tr>
-<td>SelectedPagesCount</td>
-<td>{0} of {1} pages selected</td>
-</tr>
-<tr>
-<td>SelectedPagesFormat</td>
-<td>{0} of {1} pages selected</td>
-</tr>
-<tr>
-<td>SerialNumber</td>
-<td>Serial Number</td>
-</tr>
-<tr>
-<td>Sign</td>
-<td>Sign</td>
-</tr>
-<tr>
-<td>SignHint</td>
-<td>Applies the digital signature to the document</td>
-</tr>
-<tr>
-<td>SignatureAlgorithm</td>
-<td>Signature Algorithm</td>
-</tr>
-<tr>
-<td>SignatureDetails</td>
-<td>Signature Details</td>
-</tr>
-<tr>
-<td>SignatureInvalidHeading</td>
-<td>Signature is INVALID.</td>
-</tr>
-<tr>
-<td>SignatureIsInvalid</td>
-<td>Signature is invalid</td>
-</tr>
-<tr>
-<td>SignatureIsValid</td>
-<td>Signature is valid</td>
-</tr>
-<tr>
-<td>SignatureModeTabsDescription</td>
-<td>Signature mode tabs</td>
-</tr>
-<tr>
-<td>SignatureModeTabsHint</td>
-<td>Swipe left or right to change the signature mode</td>
-</tr>
-<tr>
-<td>SignatureStatusInvalid</td>
-<td>The document has been digitally signed and at least one signature is invalid.</td>
-</tr>
-<tr>
-<td>SignatureStatusInvalidModified</td>
-<td>The document has been digitally signed, but it has been modified since it was signed and at least one signature is invalid.</td>
-</tr>
-<tr>
-<td>SignatureStatusUnknown</td>
-<td>The document has been digitally signed and at least one signature has problem.</td>
-</tr>
-<tr>
-<td>SignatureStatusValid</td>
-<td>The document has been digitally signed and all the signatures are valid.</td>
-</tr>
-<tr>
-<td>SignatureUnknownHeading</td>
-<td>Signature validity is UNKNOWN</td>
-</tr>
-<tr>
-<td>SignatureValidHeading</td>
-<td>Signature is VALID</td>
-</tr>
-<tr>
-<td>SignatureValidHeadingWithSigner</td>
-<td>Signature is VALID, signed by {0}</td>
-</tr>
-<tr>
-<td>SignatureValidationTitle</td>
-<td>Signature Validation Status</td>
-</tr>
-<tr>
-<td>SignatureValidityUnknown</td>
-<td>Signature validity is unknown</td>
-</tr>
-<tr>
-<td>SignedBy</td>
-<td>Signed by</td>
-</tr>
-<tr>
-<td>SignedOn</td>
-<td>Signed on: {0}</td>
-</tr>
-<tr>
-<td>SignerIdentityNotAvailable</td>
-<td>Signer identity is not available</td>
-</tr>
-<tr>
-<td>SignerIdentityUnknownTrust</td>
-<td>The signer's identity is unknown because it has not been included in your list of trusted certificates and none of its parent certificates are trusted certificates.</td>
-</tr>
-<tr>
-<td>SignerIdentityValid</td>
-<td>The signer's identity is valid and trusted.</td>
-</tr>
-<tr>
-<td>SigningCertificateRequired</td>
-<td>A certificate or signing provider is required.</td>
-</tr>
-<tr>
-<td>SigningFailed</td>
-<td>Signing Failed</td>
-</tr>
-<tr>
-<td>SubjectName</td>
-<td>Subject Name</td>
-</tr>
-<tr>
-<td>Thumbnail</td>
-<td>Page Thumbnail</td>
-</tr>
-<tr>
-<td>ThumbPrint</td>
-<td>ThumbPrint</td>
-</tr>
-<tr>
-<td>Title</td>
-<td>Title</td>
-</tr>
-<tr>
-<td>TotalPages</td>
-<td>Total {0} pages</td>
-</tr>
-<tr>
-<td>TotalPagesFormat</td>
-<td>Total {0} pages</td>
-</tr>
-<tr>
-<td>Unknown</td>
-<td>Unknown</td>
-</tr>
-<tr>
-<td>UnsavedChanges</td>
-<td>Unsaved changes</td>
-</tr>
-<tr>
-<td>UnsavedChangesMessage</td>
-<td>You have unsaved page organizer changes. Discard them and close?</td>
-</tr>
-<tr>
-<td>UnsignedSignatureField</td>
-<td>Unsigned signature field</td>
-</tr>
-<tr>
-<td>UnsignedSignatureFields</td>
-<td>Unsigned Signature Fields</td>
-</tr>
-<tr>
-<td>ValidFrom</td>
-<td>Valid From</td>
-</tr>
-<tr>
-<td>ValidTo</td>
-<td>Valid To</td>
-</tr>
-<tr>
-<td>of</td>
-<td>of</td>
-</tr>
-<tr>
-<td>Ok</td>
-<td>OK</td>
-</tr>
-<tr>
-<td>Opacity</td>
-<td>Opacity</td>
-</tr>
-<tr>
-<td>Open</td>
-<td>OPEN</td>
-</tr>
-<tr>
-<td>OpenWebPage</td>
-<td>Open Web Page</td>
-</tr>
-<tr>
-<td>Outline</td>
-<td>Outline</td>
-</tr>
-<tr>
-<td>OutlineColor</td>
-<td>Outline color</td>
-</tr>
-<tr>
-<td>Page</td>
-<td>Page</td>
-</tr>
-<tr>
-<td>PageByPage</td>
-<td>Page by page</td>
-</tr>
-<tr>
-<td>PageCount</td>
-<td>Page count</td>
-</tr>
-<tr>
-<td>PageCountSeparator</td>
-<td>Page Count Separator</td>
-</tr>
-<tr>
-<td>PageLayoutMode</td>
-<td>Page layout mode</td>
-</tr>
-<tr>
-<td>PageNumberEntry</td>
-<td>Page number entry</td>
-</tr>
-<tr>
-<td>PageNumberHint</td>
-<td>Enter page number here</td>
-</tr>
-<tr>
-<td>PageRange</td>
-<td>Page range</td>
-</tr>
-<tr>
 <td>Paragraph</td>
 <td>Paragraph</td>
 </tr>
@@ -1270,6 +1050,14 @@ The following table contains the default name and value details used in the SfPd
 <tr>
 <td>Properties</td>
 <td>Properties</td>
+</tr>
+<tr>
+<td>Reason</td>
+<td>Reason</td>
+</tr>
+<tr>
+<td>ReasonHint</td>
+<td>Enter the reason for signing</td>
 </tr>
 <tr>
 <td>RedactArea</td>
@@ -1328,8 +1116,32 @@ The following table contains the default name and value details used in the SfPd
 <td>This PDF file is protected. Please enter the password to open it.</td>
 </tr>
 <tr>
+<td>RotateLeft</td>
+<td>Rotate Left</td>
+</tr>
+<tr>
+<td>RotateRight</td>
+<td>Rotate Right</td>
+</tr>
+<tr>
 <td>Save</td>
 <td>Save</td>
+</tr>
+<tr>
+<td>SaveAs</td>
+<td>Save As</td>
+</tr>
+<tr>
+<td>SaveAsCancelled</td>
+<td>Save As was cancelled or failed while writing the file.</td>
+</tr>
+<tr>
+<td>SaveAsHandlerRequired</td>
+<td>Handle the SaveAsRequested event to choose where to save the organized PDF.</td>
+</tr>
+<tr>
+<td>SaveFailed</td>
+<td>Unable to save the page organizer changes.</td>
 </tr>
 <tr>
 <td>SaveSignature</td>
@@ -1344,12 +1156,148 @@ The following table contains the default name and value details used in the SfPd
 <td>Find in the document</td>
 </tr>
 <tr>
+<td>SelectAll</td>
+<td>Select All</td>
+</tr>
+<tr>
+<td>SelectAllCheckedHint</td>
+<td>All pages selected</td>
+</tr>
+<tr>
+<td>SelectAllIndeterminateHint</td>
+<td>Some pages selected</td>
+</tr>
+<tr>
+<td>SelectAllUncheckedHint</td>
+<td>No pages selected</td>
+</tr>
+<tr>
+<td>SelectedPagesCount</td>
+<td>{0} of {1} pages selected</td>
+</tr>
+<tr>
+<td>SelectedPagesFormat</td>
+<td>{0} of {1} pages selected</td>
+</tr>
+<tr>
+<td>SelectPage</td>
+<td>Select page</td>
+</tr>
+<tr>
+<td>SelectPageHint</td>
+<td>Select this page</td>
+</tr>
+<tr>
+<td>SerialNumber</td>
+<td>Serial Number</td>
+</tr>
+<tr>
 <td>Shapes</td>
 <td>Shapes</td>
 </tr>
 <tr>
+<td>Sign</td>
+<td>Sign</td>
+</tr>
+<tr>
 <td>Signature</td>
 <td>Signature</td>
+</tr>
+<tr>
+<td>SignatureAlgorithm</td>
+<td>Signature Algorithm</td>
+</tr>
+<tr>
+<td>SignatureDetails</td>
+<td>Signature Details</td>
+</tr>
+<tr>
+<td>SignatureInvalidHeading</td>
+<td>Signature is INVALID.</td>
+</tr>
+<tr>
+<td>SignatureIsInvalid</td>
+<td>Signature is invalid</td>
+</tr>
+<tr>
+<td>SignatureIsValid</td>
+<td>Signature is valid</td>
+</tr>
+<tr>
+<td>SignatureModeTabsDescription</td>
+<td>Signature mode tabs</td>
+</tr>
+<tr>
+<td>SignatureModeTabsHint</td>
+<td>Swipe left or right to change the signature mode</td>
+</tr>
+<tr>
+<td>SignatureStatusInvalid</td>
+<td>The document has been digitally signed and at least one signature is invalid.</td>
+</tr>
+<tr>
+<td>SignatureStatusInvalidModified</td>
+<td>The document has been digitally signed, but it has been modified since it was signed and at least one signature is invalid.</td>
+</tr>
+<tr>
+<td>SignatureStatusUnknown</td>
+<td>The document has been digitally signed and at least one signature has problem.</td>
+</tr>
+<tr>
+<td>SignatureStatusValid</td>
+<td>The document has been digitally signed and all the signatures are valid.</td>
+</tr>
+<tr>
+<td>SignatureUnknownHeading</td>
+<td>Signature validity is UNKNOWN</td>
+</tr>
+<tr>
+<td>SignatureValidationTitle</td>
+<td>Signature Validation Status</td>
+</tr>
+<tr>
+<td>SignatureValidHeading</td>
+<td>Signature is VALID</td>
+</tr>
+<tr>
+<td>SignatureValidHeadingWithSigner</td>
+<td>Signature is VALID, signed by {0}</td>
+</tr>
+<tr>
+<td>SignatureValidityUnknown</td>
+<td>Signature validity is unknown</td>
+</tr>
+<tr>
+<td>SignedBy</td>
+<td>Signed by</td>
+</tr>
+<tr>
+<td>SignedOn</td>
+<td>Signed on: {0}</td>
+</tr>
+<tr>
+<td>SignerIdentityNotAvailable</td>
+<td>Signer identity is not available</td>
+</tr>
+<tr>
+<td>SignerIdentityUnknownTrust</td>
+<td>The signer's identity is unknown because it has not been included in your list of trusted certificates and none of its parent certificates are trusted certificates.</td>
+</tr>
+<tr>
+<td>SignerIdentityValid</td>
+<td>The signer's identity is valid and trusted.</td>
+</tr>
+<tr>
+<td>SignHint</td>
+<td>Applies the digital signature to the document</td>
+</tr>
+<tr>
+<td>SigningCertificateRequired</td>
+<td>A certificate or signing provider is required.</td>
+</tr>
+<tr>
+<td>SigningFailed</td>
+<td>Signing Failed</td>
 </tr>
 <tr>
 <td>SpecificPage</td>
@@ -1392,6 +1340,10 @@ The following table contains the default name and value details used in the SfPd
 <td>Stroke</td>
 </tr>
 <tr>
+<td>SubjectName</td>
+<td>Subject Name</td>
+</tr>
+<tr>
 <td>Text</td>
 <td>Text</td>
 </tr>
@@ -1416,6 +1368,26 @@ The following table contains the default name and value details used in the SfPd
 <td>Thickness</td>
 </tr>
 <tr>
+<td>Thumbnail</td>
+<td>Page Thumbnail</td>
+</tr>
+<tr>
+<td>ThumbPrint</td>
+<td>ThumbPrint</td>
+</tr>
+<tr>
+<td>Title</td>
+<td>Title</td>
+</tr>
+<tr>
+<td>TotalPages</td>
+<td>Total {0} pages</td>
+</tr>
+<tr>
+<td>TotalPagesFormat</td>
+<td>Total {0} pages</td>
+</tr>
+<tr>
 <td>Type</td>
 <td>Type</td>
 </tr>
@@ -1432,6 +1404,26 @@ The following table contains the default name and value details used in the SfPd
 <td>Undo</td>
 </tr>
 <tr>
+<td>Unknown</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td>UnsavedChanges</td>
+<td>Unsaved changes</td>
+</tr>
+<tr>
+<td>UnsavedChangesMessage</td>
+<td>You have unsaved page organizer changes. Discard them and close?</td>
+</tr>
+<tr>
+<td>UnsignedSignatureField</td>
+<td>Unsigned signature field</td>
+</tr>
+<tr>
+<td>UnsignedSignatureFields</td>
+<td>Unsigned Signature Fields</td>
+</tr>
+<tr>
 <td>Upload</td>
 <td>Upload</td>
 </tr>
@@ -1442,6 +1434,14 @@ The following table contains the default name and value details used in the SfPd
 <tr>
 <td>UseOverlayText</td>
 <td>Use overlay text</td>
+</tr>
+<tr>
+<td>ValidFrom</td>
+<td>Valid From</td>
+</tr>
+<tr>
+<td>ValidTo</td>
+<td>Valid To</td>
 </tr>
 <tr>
 <td>Warning</td>
