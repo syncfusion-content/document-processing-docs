@@ -110,4 +110,4 @@ await workbook.save('HideRowsAndColumns.xlsx');
 
 ## See Also
 
-* [Worksheets](/document-processing/excel/excel-library/javascript/working-with-worksheets)
+* [Worksheets](/document-processing/excel/excel-library/javascript/worksheets)

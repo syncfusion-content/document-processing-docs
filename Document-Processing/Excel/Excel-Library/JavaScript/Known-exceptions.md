@@ -17,13 +17,13 @@ The following error types are exported from `@syncfusion/ej2-xlsx`. Each one ext
 | Error type | Thrown when |
 |---|---|
 | `InvalidArgumentError` | An argument is invalid. For example, an index is out of range, a range is missing or empty, options or geometry are invalid, or a `delimiter` is passed for an XLSX save. |
-| `InvalidCsvExportError` | The CSV delimiter is invalid, or the worksheet is too large to export. See [Excel to CSV Conversion](https://help.syncfusion.com/document-processing/excel/conversions/excel-to-csv/javascript/excel-to-csv-conversion). |
-| `InvalidCommentError` | Comment options are invalid, or the cell already has a note. See [Comments](working-with-comments). |
-| `InvalidThreadedCommentError` | The cell already has a threaded comment. See [Comments](working-with-comments). |
-| `InvalidPivotTableError` | The source range has fewer than two rows or has a blank or duplicate heading, a pivot table or field name is blank or duplicated, or a field belongs to another pivot table. See [Pivot Tables](working-with-pivot-tables). |
-| `InvalidPasswordError` | An encrypted workbook is opened without a password or with the wrong one, or a password is longer than 255 characters. See [Security](working-with-worksheet-and-workbook-protection). |
-| `InvalidProtectionError` | A protection password is required but missing or wrong, or an allowed edit range name is invalid or already used. See [Security](working-with-worksheet-and-workbook-protection). |
-| `UnsupportedEncryptionError` | The file uses an encryption scheme that the library cannot read. See [Security](working-with-worksheet-and-workbook-protection). |
+| `InvalidCsvExportError` | The CSV delimiter is invalid, or the worksheet is too large to export. See [Excel to CSV Conversion](csv-export). |
+| `InvalidCommentError` | Comment options are invalid, or the cell already has a note. See [Comments](comments). |
+| `InvalidThreadedCommentError` | The cell already has a threaded comment. See [Comments](comments). |
+| `InvalidPivotTableError` | The source range has fewer than two rows or has a blank or duplicate heading, a pivot table or field name is blank or duplicated, or a field belongs to another pivot table. See [Pivot Tables](pivot-table). |
+| `InvalidPasswordError` | An encrypted workbook is opened without a password or with the wrong one, or a password is longer than 255 characters. See [Security](worksheet-and-workbook-protection). |
+| `InvalidProtectionError` | A protection password is required but missing or wrong, or an allowed edit range name is invalid or already used. See [Security](worksheet-and-workbook-protection). |
+| `UnsupportedEncryptionError` | The file uses an encryption scheme that the library cannot read. See [Security](worksheet-and-workbook-protection). |
 
 N> Some operations throw the standard `RangeError` when a numeric index is outside the valid range, for example when a sheet index is out of bounds.
 
@@ -68,5 +68,5 @@ try {
 
 ## See Also
 
-* [Security](working-with-worksheet-and-workbook-protection)
-* [Workbooks](loading-and-saving-workbook)
+* [Security](worksheet-and-workbook-protection)
+* [Workbooks](create-and-open-excel-files)

@@ -15,23 +15,23 @@ Select your platform or framework to follow a step-by-step guide that creates an
 
 {% doccards %}
 
-{% doccard text="Node.js" link="/document-processing/excel/excel-library/javascript/create-excel-document-node-js" icon="/document-processing/excel/excel-library/javascript/images/Node.svg" %}
+{% doccard text="Node.js" link="/document-processing/excel/excel-library/javascript/create-excel-document-node-js" icon="/document-processing/excel/excel-library/javascript/icons/Node.svg" %}
 
-{% doccard text="JavaScript" link="/document-processing/excel/excel-library/javascript/create-excel-document-javascript" icon="/document-processing/excel/excel-library/javascript/images/Javascript.svg" %}
+{% doccard text="JavaScript" link="/document-processing/excel/excel-library/javascript/create-excel-document-javascript" icon="/document-processing/excel/excel-library/javascript/icons/Javascript.svg" %}
 
-{% doccard text="TypeScript" link="/document-processing/excel/excel-library/javascript/create-excel-document-typescript" icon="/document-processing/excel/excel-library/javascript/images/TypeScript.svg" %}
+{% doccard text="TypeScript" link="/document-processing/excel/excel-library/javascript/create-excel-document-typescript" icon="/document-processing/excel/excel-library/javascript/icons/TypeScript.svg" %}
 
-{% doccard text="Angular" link="/document-processing/excel/excel-library/javascript/create-excel-document-angular" icon="/document-processing/excel/excel-library/javascript/images/Angular.svg" %}
+{% doccard text="Angular" link="/document-processing/excel/excel-library/javascript/create-excel-document-angular" icon="/document-processing/excel/excel-library/javascript/icons/Angular.svg" %}
 
-{% doccard text="React" link="/document-processing/excel/excel-library/javascript/create-excel-document-react" icon="/document-processing/excel/excel-library/javascript/images/React.svg" %}
+{% doccard text="React" link="/document-processing/excel/excel-library/javascript/create-excel-document-react" icon="/document-processing/excel/excel-library/javascript/icons/React.svg" %}
 
-{% doccard text="Vue" link="/document-processing/excel/excel-library/javascript/create-excel-document-vue" icon="/document-processing/excel/excel-library/javascript/images/Vue.svg" %}
+{% doccard text="Vue" link="/document-processing/excel/excel-library/javascript/create-excel-document-vue" icon="/document-processing/excel/excel-library/javascript/icons/Vue.svg" %}
 
 {% enddoccards %}
 
 ## See Also
 
-* [Loading and Saving Workbook](loading-and-saving-workbook)
-* [Working with Worksheets](working-with-worksheets)
+* [Loading and Saving Workbook](create-and-open-excel-files)
+* [Working with Worksheets](worksheets)
 * [Working with Cells](working-with-cells)
 * [Licensing Overview](https://help.syncfusion.com/document-processing/licensing/overview)

@@ -63,7 +63,7 @@ await workbook.save('GetACell.xlsx');
 
 * [Values and Dates](/document-processing/excel/excel-library/javascript/cells/values-and-dates)
 * [Ranges and Properties](/document-processing/excel/excel-library/javascript/cells/ranges-and-properties)
-* [Formulas](working-with-formulas)
-* [Cell Formatting](working-with-cell-formatting)
-* [Named Ranges](working-with-named-ranges)
-* [Hyperlinks](working-with-hyperlinks)
+* [Formulas](formulas)
+* [Cell Formatting](cell-formatting)
+* [Named Ranges](named-ranges)
+* [Hyperlinks](hyperlinks)
