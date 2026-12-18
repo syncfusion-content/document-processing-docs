@@ -132,7 +132,7 @@ public ActionResult CreatePDF()
 {% endhighlight %}
 {% endtabs %}
 
-Step 8: Build and run the sample in Docker. The project uses the `mcr.microsoft.com/dotnet/aspnet` Linux base image pulled from Docker Hub. Once the container starts, the web page opens in the browser. Click the **Generate PDF Document** button to download the generated PDF document.
+Step 8: Build and run the sample in Docker. Once the container starts, the web page opens in the browser. Click the **Generate PDF Document** button to download the generated PDF document.
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Getting%20Started/Docker/Create-PDF-using-Docker).
 
