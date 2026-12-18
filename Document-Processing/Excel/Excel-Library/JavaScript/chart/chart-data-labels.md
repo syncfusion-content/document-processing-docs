@@ -95,6 +95,10 @@ await workbook.save('DataLabels.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+The following screenshot shows the output in Microsoft Excel.
+
+![Chart Data Labels output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/chart-data-labels.png)
+
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 The `DataLabelPosition` object has `Center`, `InsideBase`, `InsideEnd`, `OutsideEnd`, `BestFit`, `Left`, `Right`, `Top`, and `Bottom`. Not every position applies to every chart type.

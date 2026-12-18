@@ -21,6 +21,31 @@ import { Workbook } from '@syncfusion/ej2-xlsx';
 const workbook: Workbook = Workbook.create();
 const sheet = workbook.sheet(0);
 
+// Sample data in A1:B11
+const data = [
+  ['Score', 'Rate'],
+  [42, 20],
+  [87, 45],
+  [15, 20],
+  [63, 80],
+  [91, 35],
+  [28, 60],
+  [55, 45],
+  [74, 95],
+  [36, 10],
+  [68, 80],
+];
+data.forEach((row, r) => {
+  row.forEach((value, c) => {
+    const cell = sheet.cell(r + 1, c + 1);
+    if (typeof value === 'number') {
+      cell.number = value;
+    } else {
+      cell.value = value;
+    }
+  });
+});
+
 const format = {
   font: { bold: true },
   fill: { patternType: 'solid', fgColor: { rgb: 'FFC6EFCE' } },
@@ -51,6 +76,31 @@ import { Workbook } from '@syncfusion/ej2-xlsx';
 const workbook = Workbook.create();
 const sheet = workbook.sheet(0);
 
+// Sample data in A1:B11
+const data = [
+  ['Score', 'Rate'],
+  [42, 20],
+  [87, 45],
+  [15, 20],
+  [63, 80],
+  [91, 35],
+  [28, 60],
+  [55, 45],
+  [74, 95],
+  [36, 10],
+  [68, 80],
+];
+data.forEach((row, r) => {
+  row.forEach((value, c) => {
+    const cell = sheet.cell(r + 1, c + 1);
+    if (typeof value === 'number') {
+      cell.number = value;
+    } else {
+      cell.value = value;
+    }
+  });
+});
+
 const format = {
   font: { bold: true },
   fill: { patternType: 'solid', fgColor: { rgb: 'FFC6EFCE' } },
@@ -77,6 +127,10 @@ await workbook.save('TopAndBottomRules.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+The following screenshot shows the output in Microsoft Excel.
+
+![Top and Bottom Rules output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/top-and-bottom-rules.png)
+
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## Above and Below Average
@@ -89,6 +143,31 @@ import { Workbook } from '@syncfusion/ej2-xlsx';
 
 const workbook: Workbook = Workbook.create();
 const sheet = workbook.sheet(0);
+
+// Sample data in A1:C11
+const data = [
+  ['Score', 'Rate', 'Index'],
+  [42, 20, 50],
+  [87, 45, 52],
+  [15, 20, 48],
+  [63, 80, 95],
+  [91, 35, 5],
+  [28, 60, 51],
+  [55, 45, 49],
+  [74, 95, 50],
+  [36, 10, 53],
+  [68, 80, 47],
+];
+data.forEach((row, r) => {
+  row.forEach((value, c) => {
+    const cell = sheet.cell(r + 1, c + 1);
+    if (typeof value === 'number') {
+      cell.number = value;
+    } else {
+      cell.value = value;
+    }
+  });
+});
 
 const format = {
   fill: { patternType: 'solid', fgColor: { rgb: 'FFDDEBF7' } },
@@ -123,6 +202,31 @@ import { Workbook } from '@syncfusion/ej2-xlsx';
 
 const workbook = Workbook.create();
 const sheet = workbook.sheet(0);
+
+// Sample data in A1:C11
+const data = [
+  ['Score', 'Rate', 'Index'],
+  [42, 20, 50],
+  [87, 45, 52],
+  [15, 20, 48],
+  [63, 80, 95],
+  [91, 35, 5],
+  [28, 60, 51],
+  [55, 45, 49],
+  [74, 95, 50],
+  [36, 10, 53],
+  [68, 80, 47],
+];
+data.forEach((row, r) => {
+  row.forEach((value, c) => {
+    const cell = sheet.cell(r + 1, c + 1);
+    if (typeof value === 'number') {
+      cell.number = value;
+    } else {
+      cell.value = value;
+    }
+  });
+});
 
 const format = {
   fill: { patternType: 'solid', fgColor: { rgb: 'FFDDEBF7' } },

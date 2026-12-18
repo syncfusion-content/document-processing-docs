@@ -97,6 +97,10 @@ await workbook.save('FormatTextBox.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+The following screenshot shows the output in Microsoft Excel.
+
+![Format a Text Box output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/format-a-text-box.png)
+
 ## Remove a Text Box
 
 Remove a text box by reference or by its zero-based position in `sheet.textBoxes`.

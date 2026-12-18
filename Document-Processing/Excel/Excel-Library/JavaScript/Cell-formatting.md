@@ -166,6 +166,10 @@ await workbook.save('FontOptions.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+The following screenshot shows the output in Microsoft Excel.
+
+![Font Options output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/font-options.png)
+
 ## Color Values
 
 A `Color` object can describe a color in several ways:
@@ -236,6 +240,10 @@ pattern.style = {
 await workbook.save('FillPatterns.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+The following screenshot shows the output in Microsoft Excel.
+
+![Fill Patterns output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/fill-patterns.png)
 
 The `patternType` property accepts the following values:
 
@@ -614,6 +622,10 @@ cell.richText.characters(0, 4).font = bold;
 await workbook.save('RichText.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+The following screenshot shows the output in Microsoft Excel.
+
+![Rich Text output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/rich-text.png)
 
 N> `createFont()` builds a rich-text run font. It does not insert a shared style-table font entry by itself.
 

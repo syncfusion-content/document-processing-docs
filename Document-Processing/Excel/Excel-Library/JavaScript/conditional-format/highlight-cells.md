@@ -71,6 +71,10 @@ await workbook.save('CellValueRule.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+The following screenshot shows the output in Microsoft Excel.
+
+![Cell Value Rule output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/cell-value-rule.png)
+
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## Comparison Operators
@@ -380,6 +384,31 @@ import { Workbook } from '@syncfusion/ej2-xlsx';
 const workbook: Workbook = Workbook.create();
 const sheet = workbook.sheet(0);
 
+// Sample data in A1:B11
+const data = [
+  ['Unique', 'Duplicate'],
+  [42, 20],
+  [87, 45],
+  [15, 20],
+  [42, 80],
+  [91, 35],
+  [28, 60],
+  [15, 45],
+  [74, 95],
+  [36, 10],
+  [68, 80],
+];
+data.forEach((row, r) => {
+  row.forEach((value, c) => {
+    const cell = sheet.cell(r + 1, c + 1);
+    if (typeof value === 'number') {
+      cell.number = value;
+    } else {
+      cell.value = value;
+    }
+  });
+});
+
 const unique = sheet.conditionalFormats.add('A2:A20');
 unique.type = 'uniqueValues';
 unique.format = {
@@ -402,6 +431,31 @@ import { Workbook } from '@syncfusion/ej2-xlsx';
 const workbook = Workbook.create();
 const sheet = workbook.sheet(0);
 
+// Sample data in A1:B11
+const data = [
+  ['Unique', 'Duplicate'],
+  [42, 20],
+  [87, 45],
+  [15, 20],
+  [42, 80],
+  [91, 35],
+  [28, 60],
+  [15, 45],
+  [74, 95],
+  [36, 10],
+  [68, 80],
+];
+data.forEach((row, r) => {
+  row.forEach((value, c) => {
+    const cell = sheet.cell(r + 1, c + 1);
+    if (typeof value === 'number') {
+      cell.number = value;
+    } else {
+      cell.value = value;
+    }
+  });
+});
+
 const unique = sheet.conditionalFormats.add('A2:A20');
 unique.type = 'uniqueValues';
 unique.format = {
@@ -419,6 +473,10 @@ duplicate.format = {
 await workbook.save('UniqueAndDuplicateValues.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+The following screenshot shows the output in Microsoft Excel.
+
+![Unique and Duplicate Values output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/unique-and-duplicate-values.png)
 
 ## Date Rules
 

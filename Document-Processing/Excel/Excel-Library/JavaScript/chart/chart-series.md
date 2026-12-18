@@ -91,6 +91,10 @@ await workbook.save('ManageSeries.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+The following screenshot shows the output in Microsoft Excel.
+
+![Chart Series output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/chart-series.png)
+
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## See Also

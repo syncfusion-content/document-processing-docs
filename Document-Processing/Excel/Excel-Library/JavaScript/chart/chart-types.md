@@ -73,6 +73,10 @@ await workbook.save('ColumnChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+The following screenshot shows the output in Microsoft Excel.
+
+![Column Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/column-chart.png)
+
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 N> The chart title property is `chart.chartTitle` (not `title`). Series and axes use their own `title` properties separately.
@@ -146,6 +150,10 @@ await workbook.save('BarChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+The following screenshot shows the output in Microsoft Excel.
+
+![Bar Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/bar-chart.png)
+
 ## Line Chart
 
 A line chart shows how values change across ordered categories, such as months. Use `ChartType.Line` for lines, or `ChartType.LineMarkers` to add markers to each point.
@@ -215,6 +223,10 @@ await workbook.save('LineChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+The following screenshot shows the output in Microsoft Excel.
+
+![Line Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/line-chart.png)
+
 ## Pie Chart
 
 Pie charts show how each category contributes to a total. They use one data series. Set `explodePercent` on the series, or use `ChartType.PieExploded`, to pull the slices apart.
@@ -246,7 +258,7 @@ rows.forEach((row, r) => {
 });
 
 // Pie chart of the 2026 column
-const pie = sheet.addChart(ChartType.Pie, 2, 5, 360, 240, 'A1:A5');
+const pie = sheet.addChart(ChartType.Pie, 2, 5, 360, 240, '');
 const pieSeries = pie.addSeries('2026');
 pieSeries.categoryLabels = 'Sheet1!$A$2:$A$5';
 pieSeries.values = 'Sheet1!$C$2:$C$5';
@@ -282,7 +294,7 @@ rows.forEach((row, r) => {
 });
 
 // Pie chart of the 2026 column
-const pie = sheet.addChart(ChartType.Pie, 2, 5, 360, 240, 'A1:A5');
+const pie = sheet.addChart(ChartType.Pie, 2, 5, 360, 240, '');
 const pieSeries = pie.addSeries('2026');
 pieSeries.categoryLabels = 'Sheet1!$A$2:$A$5';
 pieSeries.values = 'Sheet1!$C$2:$C$5';
@@ -293,6 +305,10 @@ pie.chartTitle = '2026 sales share';
 await workbook.save('PieChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+The following screenshot shows the output in Microsoft Excel.
+
+![Pie Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/pie-chart.png)
 
 ## Doughnut Chart
 
@@ -325,7 +341,7 @@ rows.forEach((row, r) => {
 });
 
 // Doughnut chart of the same data
-const doughnut = sheet.addChart(ChartType.Doughnut, 2, 5, 360, 240, 'A1:A5');
+const doughnut = sheet.addChart(ChartType.Doughnut, 2, 5, 360, 240, '');
 const doughnutSeries = doughnut.addSeries('2026');
 doughnutSeries.categoryLabels = 'Sheet1!$A$2:$A$5';
 doughnutSeries.values = 'Sheet1!$C$2:$C$5';
@@ -360,7 +376,7 @@ rows.forEach((row, r) => {
 });
 
 // Doughnut chart of the same data
-const doughnut = sheet.addChart(ChartType.Doughnut, 2, 5, 360, 240, 'A1:A5');
+const doughnut = sheet.addChart(ChartType.Doughnut, 2, 5, 360, 240, '');
 const doughnutSeries = doughnut.addSeries('2026');
 doughnutSeries.categoryLabels = 'Sheet1!$A$2:$A$5';
 doughnutSeries.values = 'Sheet1!$C$2:$C$5';
@@ -370,6 +386,10 @@ doughnut.chartTitle = '2026 sales share';
 await workbook.save('DoughnutChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+The following screenshot shows the output in Microsoft Excel.
+
+![Doughnut Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/doughnut-chart.png)
 
 ## Area Chart
 
@@ -439,6 +459,10 @@ chart.chartTitle = 'Cumulative sales';
 await workbook.save('AreaChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+The following screenshot shows the output in Microsoft Excel.
+
+![Area Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/area-chart.png)
 
 ## Scatter Chart
 
@@ -602,6 +626,10 @@ await workbook.save('BubbleChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+The following screenshot shows the output in Microsoft Excel.
+
+![Bubble Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/bubble-chart.png)
+
 ## Stacked Charts
 
 Column, bar, and area charts can be clustered, stacked, or percent stacked. Pick the matching chart type, or change the `grouping` property of an existing chart to `clustered`, `stacked`, `percentStacked`, or `standard`. Area charts accept `standard`, `stacked`, and `percentStacked`.
@@ -676,6 +704,10 @@ chart.grouping = 'stacked';
 await workbook.save('ChartGrouping.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+The following screenshot shows the output in Microsoft Excel.
+
+![Stacked Charts output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/stacked-charts.png)
 
 ## Three-Dimensional Charts
 
@@ -759,6 +791,10 @@ chart.view3D = {
 await workbook.save('ThreeDimensionalCharts.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+The following screenshot shows the output in Microsoft Excel.
+
+![Three-Dimensional Charts output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/three-dimensional-charts.png)
 
 ## Funnel Chart
 
@@ -1001,6 +1037,10 @@ await workbook.save('RadarChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+The following screenshot shows the output in Microsoft Excel.
+
+![Radar Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/radar-chart.png)
+
 ## Stock Chart
 
 Stock charts plot price data, so arrange the columns in the order the type expects (for example date, open, high, low, and close for `StockOpenHighLowClose`). The stock types are `StockHighLowClose`, `StockOpenHighLowClose`, `StockVolumeHighLowClose`, and `StockVolumeOpenHighLowClose`.
@@ -1077,6 +1117,10 @@ combo.chartTitle = 'Columns with a line on the secondary axis';
 await workbook.save('CombinationChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+The following screenshot shows the output in Microsoft Excel.
+
+![Combination Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/combination-chart.png)
 
 N> Create a new chart when you need a different family of chart types. Do not change a chart between a standard type and an extended type.
 

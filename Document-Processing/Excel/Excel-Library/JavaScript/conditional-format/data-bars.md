@@ -19,6 +19,31 @@ import { Workbook } from '@syncfusion/ej2-xlsx';
 const workbook: Workbook = Workbook.create();
 const sheet = workbook.sheet(0);
 
+// Sample data in A1:A11
+const data = [
+  ['Score'],
+  [42],
+  [87],
+  [15],
+  [63],
+  [91],
+  [28],
+  [55],
+  [74],
+  [36],
+  [68],
+];
+data.forEach((row, r) => {
+  row.forEach((value, c) => {
+    const cell = sheet.cell(r + 1, c + 1);
+    if (typeof value === 'number') {
+      cell.number = value;
+    } else {
+      cell.value = value;
+    }
+  });
+});
+
 const rule = sheet.conditionalFormats.add('A2:A20');
 rule.type = 'dataBar';
 
@@ -53,6 +78,31 @@ import { Workbook } from '@syncfusion/ej2-xlsx';
 const workbook = Workbook.create();
 const sheet = workbook.sheet(0);
 
+// Sample data in A1:A11
+const data = [
+  ['Score'],
+  [42],
+  [87],
+  [15],
+  [63],
+  [91],
+  [28],
+  [55],
+  [74],
+  [36],
+  [68],
+];
+data.forEach((row, r) => {
+  row.forEach((value, c) => {
+    const cell = sheet.cell(r + 1, c + 1);
+    if (typeof value === 'number') {
+      cell.number = value;
+    } else {
+      cell.value = value;
+    }
+  });
+});
+
 const rule = sheet.conditionalFormats.add('A2:A20');
 rule.type = 'dataBar';
 
@@ -82,6 +132,10 @@ bar.barAxisColor = { rgb: 'FF000000' };
 await workbook.save('DataBar.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+The following screenshot shows the output in Microsoft Excel.
+
+![Data Bars output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/data-bars.png)
 
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 

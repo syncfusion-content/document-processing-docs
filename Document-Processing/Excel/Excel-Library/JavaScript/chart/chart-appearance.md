@@ -115,6 +115,10 @@ await workbook.save('ChartFormatting.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+The following screenshot shows the output in Microsoft Excel.
+
+![Chart Appearance output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/chart-appearance.png)
+
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 N> Colors are `RRGGBB` or `#RRGGBB` strings, line weights are in points, and fill transparency is a number from 0 (opaque) to 100.

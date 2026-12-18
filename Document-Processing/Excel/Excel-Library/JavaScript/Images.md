@@ -51,6 +51,10 @@ await workbook.save('AddAnImage.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+The following screenshot shows the output in Microsoft Excel.
+
+![Add an Image output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/add-an-image.png)
+
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## Resize and Move
@@ -158,6 +162,10 @@ const size = first.width + ' x ' + first.height;
 await workbook.save('AddSeveralImages.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+The following screenshot shows the output in Microsoft Excel.
+
+![Work with Multiple Images output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/work-with-multiple-images.png)
 
 The library detects the image format from the bytes. The supported formats are PNG, JPEG, GIF, BMP, TIFF, WebP, SVG, EMF, and WMF.
 

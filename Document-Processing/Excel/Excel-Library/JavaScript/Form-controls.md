@@ -59,6 +59,10 @@ await workbook.save('CheckBox.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+The following screenshot shows the output in Microsoft Excel.
+
+![Check Box output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/check-box.png)
+
 N> Button `onAction` stores a macro **name** only. This library does not execute macros.
 
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
@@ -177,6 +181,10 @@ sheet.addOptionButton(4, 3, 100, 18, 'PlanPro', 'Pro', 'unchecked', 'G2');
 await workbook.save('GroupBox.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+The following screenshot shows the output in Microsoft Excel.
+
+![Group Box output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/group-box.png)
 
 ## Label
 
@@ -545,6 +553,10 @@ button.sizeWithCells = false;
 await workbook.save('CommonControlSettings.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+The following screenshot shows the output in Microsoft Excel.
+
+![Common Control Settings output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/common-control-settings.png)
 
 ## Scroll and Spin Settings
 

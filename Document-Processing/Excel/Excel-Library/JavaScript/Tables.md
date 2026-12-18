@@ -58,6 +58,10 @@ await workbook.save('CreateATable.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+The following screenshot shows the output in Microsoft Excel.
+
+![Create a Table output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/create-a-table.png)
+
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 `style` is a `TableStyle` object (`name` plus optional banding flags). Authored tables are ordinary worksheet tables.
@@ -255,6 +259,10 @@ table.totalsRowShown = true;
 await workbook.save('TableTotalsRow.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+The following screenshot shows the output in Microsoft Excel.
+
+![Header and Totals output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/header-and-totals.png)
 
 ## Multiple Tables
 
