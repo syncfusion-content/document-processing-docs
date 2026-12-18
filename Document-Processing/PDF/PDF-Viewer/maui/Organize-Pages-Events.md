@@ -114,7 +114,7 @@ N> The event is raised for each change, including changes made by undo and redo.
 
 ## See Also
 
-- Organize Pages in .NET MAUI PDF Viewer
-- Undo and redo pages
-- Programmatic support for Organize Pages
-- Save pages
+- [Organize Pages in .NET MAUI PDF Viewer](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-overview)
+- [Undo and redo pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-undo-redo)
+- [Programmatic support for Organize Pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-programmatic-support)
+- [Save pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-save)
