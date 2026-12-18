@@ -261,11 +261,6 @@ The following table lists the PDF elements and their preservation details in the
       <td>Yes</td>
     </tr>
     <tr>
-      <td>Nested Table</td>
-      <td>No</td>
-      <td>No</td>
-    </tr>
-    <tr>
       <td>Text Inline Styles</td>
       <td>Yes (Bold and Italic)</td>
       <td>No</td>
@@ -291,7 +286,7 @@ The following table lists the PDF elements and their preservation details in the
       <td>Yes (Preserved as images)</td>
     </tr>
     <tr>
-      <td>Code blocks, Header, Footer, Page Number</td>
+      <td>Code blocks, Header, Footer, Page Numbers</td>
       <td>Yes (Preserved as text)</td>
       <td>Yes (Preserved as text)</td>
     </tr>
@@ -306,7 +301,7 @@ The following table lists the PDF elements and their preservation details in the
       <td>No</td>
     </tr>
     <tr>
-      <td>Logo in page header or footer</td>
+      <td>Logo at the Top or Bottom of the page</td>
       <td>Yes</td>
       <td>No</td>
     </tr>
