@@ -16,7 +16,7 @@ Check the following video to learn how to create a PDF document and publish it a
 ## Prerequisites
 
 * An active **Microsoft Azure subscription**.
-* Visual Studio 2022 (17.0 or later) with the **ASP.NET and web development** and **Azure development** workloads installed.
+* Visual Studio 2022 or later with the **ASP.NET and web development** and **Azure development** workloads installed.
 * An active Syncfusion license. If you do not have one, request a free 30-day trial at [https://www.syncfusion.com/sales/communitylicense](https://www.syncfusion.com/sales/communitylicense).
 
 ## Steps to create PDF document in Azure App Service on Windows
