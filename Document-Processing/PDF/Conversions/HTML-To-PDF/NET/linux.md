@@ -89,7 +89,9 @@ dotnet add package Syncfusion.HtmlToPdfConverter.Net.Linux -v xx.x.x.xx -s https
 
 ![Convert HTMLToPDF Linux Step2](htmlconversion_images/LinuxStep2.png)
 
-Step 3: The Blink rendering engine requires additional system libraries to perform HTML-to-PDF conversion on Linux environments. Ensure that the required dependencies are installed based on your Ubuntu version.
+Step 3: The Blink rendering engine requires additional system libraries to perform HTML-to-PDF conversion on Linux environments. The required packages and installation commands may vary depending on the Linux distribution and version.
+
+For Ubuntu environments, install the dependencies using the appropriate command below.
 
 **Ubuntu 20.04 and 22.04 LTS**
 
@@ -110,7 +112,7 @@ apt-get update && apt-get install -yq --no-install-recommends \
 
 **Ubuntu 24.04 LTS**
 
-Ubuntu 24.04 introduces changes to certain system library package names. The dependency installation command used for earlier Ubuntu versions may fail.
+Ubuntu 24.04 introduces changes to certain system library package names. Therefore, dependency installation commands used for earlier Ubuntu versions may not work.
 
 For Ubuntu 24.04, use the following command:
 
@@ -126,6 +128,8 @@ apt-get update && apt-get install -yq --no-install-recommends \
 
 {% endhighlight %}
 {% endtabs %}
+
+N> The above commands are applicable only to the specified Ubuntu versions. For other Linux distributions or versions, package names and installation commands may vary. Install the equivalent system libraries required by the Blink rendering engine using the appropriate package manager for your Linux environment.
 
 Step 4: Add the following namespaces to your **Program.cs** file:
 
