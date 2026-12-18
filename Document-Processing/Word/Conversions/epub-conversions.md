@@ -232,7 +232,7 @@ Not supported in EPUB output.<br/><br/></td>
 </tr>
 <tr>
 <td>
-Textrange<br/><br/></td>
+Text range<br/><br/></td>
 <td>
 Yes<br/><br/></td>
 <td>
