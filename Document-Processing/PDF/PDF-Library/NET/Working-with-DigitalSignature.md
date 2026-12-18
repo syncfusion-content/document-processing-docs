@@ -6243,6 +6243,478 @@ Console.WriteLine($"TrustedService: {qualification.TrustedService?.ServiceType}"
 
 N> `TrustedService` can be `null` when no trusted service matches the certificate. The examples use `?.` so that they do not throw in that case.
 
+## Configure network retrieval for signature validation
+
+Signature validation downloads three kinds of resource: issuer certificates from AIA caIssuers URLs, OCSP responses, and certificate revocation lists (CRLs). By default, the library downloads each resource when it needs it and does not reuse it. Use `PdfValidationNetworkSettings` to control these downloads. Assign it to `PdfSignatureValidationOptions.NetworkSettings`, and the settings apply to every download that the validation call makes.
+
+The same `NetworkSettings` property exists on `PdfCertificateValidationOptions` and `PdfTrustedCertificateValidationOptions`, so the settings also apply to direct certificate validation.
+
+| Member | Default | Purpose |
+|---|---|---|
+| `AllowNetworkAccess` | `true` | Set to `false` to make no validation-time download. |
+| `CacheLifetime` | `TimeSpan.Zero` (no cache) | How long a downloaded resource is reused. |
+| `RequestTimeout` | 30 seconds | Timeout for each request made by the built-in HTTP retriever. |
+| `MaximumResponseSizeInBytes` | 32 MB | Largest response the library accepts. Larger responses are discarded and reported as an error. |
+| `HttpClient` | Library-created client | HTTP client used by the built-in retriever. The library never disposes or reconfigures it. |
+| `ResourceRetriever` | Built-in HTTP retriever | Your own `IPdfValidationResourceRetriever` that replaces the built-in retriever. |
+| `ResourceRequestCompleted` | None | Event raised once for each resource request. |
+
+For each request, the library checks the settings in this order: the network access switch, the cache, the custom retriever, and then the built-in HTTP retriever. A request that the switch blocks is never sent, and a cached resource is returned without a request.
+
+N> The library reads the URLs from certificates and does not filter them by host or address. To restrict where validation connects, set `ResourceRetriever` or a configured `HttpClient`, or set `AllowNetworkAccess` to `false`.
+
+### Turn off network access
+
+Set `AllowNetworkAccess` to `false` when the application must not open connections. Typical cases are unit tests, air-gapped servers, and locked-down networks. The library makes no request. A certificate without supplied revocation data keeps an unknown revocation status instead of being downloaded.
+
+On `PdfCertificateValidationOptions`, `AllowNetworkAccess` = `false` also blocks requests when `AllowOnlineRevocationCheck` is `true`. The network settings take precedence.
+
+Supply the revocation data yourself with `OCSPResponseData` and `CRLResponseData`. See [External OCSP and CRL data for PDF signature validation](#external-ocsp-and-crl-data-for-pdf-signature-validation).
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+PdfValidationNetworkSettings network = new PdfValidationNetworkSettings();
+network.AllowNetworkAccess = false;
+
+PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+options.ValidateRevocationStatus = true;
+options.NetworkSettings = network;
+options.OCSPResponseData = new List<byte[]> { File.ReadAllBytes("signer_ocsp.der") };
+
+using (PdfLoadedDocument document = new PdfLoadedDocument("signed_document.pdf"))
+{
+    PdfLoadedSignatureField signatureField = document.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+    if (signatureField != null)
+    {
+        PdfSignatureValidationResult result = signatureField.ValidateSignature(options);
+        Console.WriteLine("Signature valid: " + result.IsSignatureValid);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.Collections.Generic
+Imports System.IO
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+
+Dim network As New PdfValidationNetworkSettings()
+network.AllowNetworkAccess = False
+
+Dim options As New PdfSignatureValidationOptions()
+options.ValidateRevocationStatus = True
+options.NetworkSettings = network
+options.OCSPResponseData = New List(Of Byte()) From {
+    File.ReadAllBytes("signer_ocsp.der")
+}
+
+Using document As New PdfLoadedDocument("signed_document.pdf")
+    Dim signatureField As PdfLoadedSignatureField =
+        TryCast(document.Form.Fields("Signature1"), PdfLoadedSignatureField)
+    If signatureField IsNot Nothing Then
+        Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature(options)
+        Console.WriteLine("Signature valid: " & result.IsSignatureValid.ToString())
+    End If
+End Using
+
+{% endhighlight %}
+
+{% endtabs %}
+
+### Cache resources and log each request
+
+Reuse one `PdfValidationNetworkSettings` instance across validations. The instance holds the cache, so a second validation can reuse resources that the first one downloaded. Set `CacheLifetime` to control how long a resource stays in the cache. A cached entry is returned only while it is younger than `CacheLifetime`, and only while the validation time is not after the `nextUpdate` time of the OCSP response or CRL. Call `ClearCache()` to empty the cache.
+
+The `ResourceRequestCompleted` event reports every resource request. It fires for downloads, cache hits, and requests that `AllowNetworkAccess` blocks. Use it to trace which URLs the validation contacts and how long each request takes. The event fires before the validation call returns. An exception thrown by a handler propagates to the code that started the validation.
+
+| Property of `PdfValidationResourceEventArgs` | Meaning |
+|---|---|
+| `Url` | The URL from the certificate. |
+| `ResourceType` | `CaIssuersCertificate`, `OcspResponse`, or `Crl`. |
+| `IsFromCache` | `true` when the resource came from the cache. |
+| `IsSkipped` | `true` when the request was not attempted, because network access is off or the URL scheme is not supported. |
+| `ElapsedTime` | Time spent on the request. `TimeSpan.Zero` for cache hits and skipped requests. |
+| `HttpStatusCode` | HTTP status from the built-in retriever, or `null`. |
+| `Error` | The failure, or `null` when the request succeeded. |
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+PdfValidationNetworkSettings network = new PdfValidationNetworkSettings();
+network.CacheLifetime = TimeSpan.FromMinutes(10);
+network.RequestTimeout = TimeSpan.FromSeconds(15);
+network.MaximumResponseSizeInBytes = 8 * 1024 * 1024;
+network.ResourceRequestCompleted += (sender, e) =>
+    Console.WriteLine(e.ResourceType + " " + e.Url + " cache=" + e.IsFromCache + " skipped=" + e.IsSkipped
+        + " status=" + e.HttpStatusCode + " elapsed=" + e.ElapsedTime.TotalMilliseconds.ToString("F0") + " ms"
+        + (e.Error != null ? " error=" + e.Error.Message : ""));
+
+PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+options.ValidateRevocationStatus = true;
+options.NetworkSettings = network;
+
+using (PdfLoadedDocument document = new PdfLoadedDocument("signed_document.pdf"))
+{
+    PdfLoadedSignatureField signatureField = document.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+    if (signatureField != null)
+    {
+        PdfSignatureValidationResult result = signatureField.ValidateSignature(options);
+        Console.WriteLine("Signature valid: " + result.IsSignatureValid);
+    }
+}
+
+// Empty the cache when the revocation data must be fetched again.
+network.ClearCache();
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+
+Dim network As New PdfValidationNetworkSettings()
+network.CacheLifetime = TimeSpan.FromMinutes(10)
+network.RequestTimeout = TimeSpan.FromSeconds(15)
+network.MaximumResponseSizeInBytes = 8 * 1024 * 1024
+AddHandler network.ResourceRequestCompleted, Sub(sender As Object, e As PdfValidationResourceEventArgs)
+                                                 Console.WriteLine(e.ResourceType.ToString() & " " & e.Url.ToString() & _
+                                                     " cache=" & e.IsFromCache.ToString() & " skipped=" & e.IsSkipped.ToString() & _
+                                                     " status=" & e.HttpStatusCode.ToString() & _
+                                                     If(e.Error IsNot Nothing, " error=" & e.Error.Message, ""))
+                                             End Sub
+
+Dim options As New PdfSignatureValidationOptions()
+options.ValidateRevocationStatus = True
+options.NetworkSettings = network
+
+Using document As New PdfLoadedDocument("signed_document.pdf")
+    Dim signatureField As PdfLoadedSignatureField =
+        TryCast(document.Form.Fields("Signature1"), PdfLoadedSignatureField)
+    If signatureField IsNot Nothing Then
+        Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature(options)
+        Console.WriteLine("Signature valid: " & result.IsSignatureValid.ToString())
+    End If
+End Using
+
+' Empty the cache when the revocation data must be fetched again.
+network.ClearCache()
+
+{% endhighlight %}
+
+{% endtabs %}
+
+### Use your own HTTP client or custom retriever
+
+Set `HttpClient` to send the built-in requests through a client that you configure, for example one with a proxy, custom handlers, or a shared connection pool. The library uses the client as it is and never disposes it. `RequestTimeout` applies only to the built-in retriever.
+
+Set `ResourceRetriever` to replace the built-in HTTP retriever completely. When it is set, the library ignores `HttpClient`. A custom retriever is useful for test fixtures that return recorded responses, or for a company transport with its own logging. Return `null` when a resource is not available.
+
+The library calls a retriever from several validations at once, so the implementation must be thread-safe. An exception thrown by a retriever is reported through `ResourceRequestCompleted` and treated as "not available", so validation continues. The exception `PdfDecompressionLimitException` is the one exception that is not caught. A response larger than `MaximumResponseSizeInBytes` is discarded and reported as an error, for both the built-in and a custom retriever.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+public class RecordedResourceRetriever : IPdfValidationResourceRetriever
+{
+    private readonly Dictionary<string, string> m_files;
+
+    public RecordedResourceRetriever(Dictionary<string, string> files)
+    {
+        m_files = files;
+    }
+
+    public byte[] GetResource(Uri url, PdfValidationResourceType type)
+    {
+        string file;
+        return m_files.TryGetValue(url.AbsoluteUri, out file) ? File.ReadAllBytes(file) : null;
+    }
+
+    public byte[] GetOcspResponse(Uri url, byte[] ocspRequest)
+    {
+        return null;
+    }
+}
+
+Dictionary<string, string> files = new Dictionary<string, string>
+{
+    { "http://ca.example.com/issuing-ca.cer", "recorded/issuing-ca.cer" }
+};
+
+PdfValidationNetworkSettings network = new PdfValidationNetworkSettings();
+network.ResourceRetriever = new RecordedResourceRetriever(files);
+
+PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+options.ValidateRevocationStatus = true;
+options.NetworkSettings = network;
+
+using (PdfLoadedDocument document = new PdfLoadedDocument("signed_document.pdf"))
+{
+    PdfLoadedSignatureField signatureField = document.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+    if (signatureField != null)
+    {
+        PdfSignatureValidationResult result = signatureField.ValidateSignature(options);
+        Console.WriteLine("Signature valid: " + result.IsSignatureValid);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.Collections.Generic
+Imports System.IO
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+
+Public Class RecordedResourceRetriever
+    Implements IPdfValidationResourceRetriever
+
+    Private ReadOnly m_files As Dictionary(Of String, String)
+
+    Public Sub New(files As Dictionary(Of String, String))
+        m_files = files
+    End Sub
+
+    Public Function GetResource(url As Uri, type As PdfValidationResourceType) As Byte() Implements IPdfValidationResourceRetriever.GetResource
+        Dim filePath As String = Nothing
+        If m_files.TryGetValue(url.AbsoluteUri, filePath) Then
+            Return File.ReadAllBytes(filePath)
+        End If
+        Return Nothing
+    End Function
+
+    Public Function GetOcspResponse(url As Uri, ocspRequest As Byte()) As Byte() Implements IPdfValidationResourceRetriever.GetOcspResponse
+        Return Nothing
+    End Function
+End Class
+
+Dim files As New Dictionary(Of String, String) From {
+    {"http://ca.example.com/issuing-ca.cer", "recorded/issuing-ca.cer"}
+}
+
+Dim network As New PdfValidationNetworkSettings()
+network.ResourceRetriever = New RecordedResourceRetriever(files)
+
+Dim options As New PdfSignatureValidationOptions()
+options.ValidateRevocationStatus = True
+options.NetworkSettings = network
+
+Using document As New PdfLoadedDocument("signed_document.pdf")
+    Dim signatureField As PdfLoadedSignatureField =
+        TryCast(document.Form.Fields("Signature1"), PdfLoadedSignatureField)
+    If signatureField IsNot Nothing Then
+        Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature(options)
+        Console.WriteLine("Signature valid: " & result.IsSignatureValid.ToString())
+    End If
+End Using
+
+{% endhighlight %}
+
+{% endtabs %}
+
+### Check revocation on a repaired certificate path
+
+A signer certificate can chain to a trusted-list service only through an intermediate certificate that the signature does not embed. Add that certificate to `AdditionalCertificates`, and the library builds the path with it. `AdditionalCertificates` only helps build the path. The supplied certificates are never trust anchors, so a trust anchor still comes from the trusted lists.
+
+Keep `ValidateRevocationStatus` set to `true` (the default). The library then checks the revocation status of each certificate on the path below the trust anchor. The trust anchor itself is not checked. Certificates that you supplied in `AdditionalCertificates` are checked like any other certificate on the path.
+
+The results appear in `PdfSignatureValidationResult.TrustedListResult`:
+
+* A certificate that is revoked at or before the validation time makes the path untrusted.
+* A certificate that is revoked after the validation time adds a warning, and the trust decision does not change.
+* When no usable OCSP response or CRL gives a definitive status, the trust decision does not change, and the result contains a `TL-W-REVOCATION-UNKNOWN` warning.
+
+N> `PdfTrustedListProvider.Load()` downloads the trusted lists when they are not cached. Load the trusted lists offline by following [Load trusted lists offline](#load-trusted-lists-offline).
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+PdfTrustedListProvider trustedLists = new PdfTrustedListProvider();
+trustedLists.Load();
+
+PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+options.TrustedListProvider = trustedLists;
+options.ValidateRevocationStatus = true;
+options.AdditionalCertificates.Add(new X509Certificate2("issuing-ca.cer"));
+
+using (PdfLoadedDocument document = new PdfLoadedDocument("signed_document.pdf"))
+{
+    PdfLoadedSignatureField signatureField = document.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+    if (signatureField != null)
+    {
+        PdfSignatureValidationResult result = signatureField.ValidateSignature(options);
+        Console.WriteLine("Signature valid: " + result.IsSignatureValid);
+
+        if (result.TrustedListResult != null)
+        {
+            foreach (PdfTrustedCertificateRevocationResult entry in result.TrustedListResult.CertificateRevocationResults)
+            {
+                string status = entry.IsStatusKnown ? entry.OcspStatus.ToString() : "unknown";
+                Console.WriteLine(entry.Certificate.Subject + ": " + status);
+            }
+        }
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.Security.Cryptography.X509Certificates
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+
+Dim trustedLists As New PdfTrustedListProvider()
+trustedLists.Load()
+
+Dim options As New PdfSignatureValidationOptions()
+options.TrustedListProvider = trustedLists
+options.ValidateRevocationStatus = True
+options.AdditionalCertificates.Add(New X509Certificate2("issuing-ca.cer"))
+
+Using document As New PdfLoadedDocument("signed_document.pdf")
+    Dim signatureField As PdfLoadedSignatureField =
+        TryCast(document.Form.Fields("Signature1"), PdfLoadedSignatureField)
+    If signatureField IsNot Nothing Then
+        Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature(options)
+        Console.WriteLine("Signature valid: " & result.IsSignatureValid.ToString())
+
+        If result.TrustedListResult IsNot Nothing Then
+            For Each entry As PdfTrustedCertificateRevocationResult In result.TrustedListResult.CertificateRevocationResults
+                Dim status As String = If(entry.IsStatusKnown, entry.OcspStatus.ToString(), "unknown")
+                Console.WriteLine(entry.Certificate.Subject & ": " & status)
+            Next
+        End If
+    End If
+End Using
+
+{% endhighlight %}
+
+{% endtabs %}
+
+### Check revocation for a certificate on a trusted list
+
+Use `PdfTrustedListProvider.ValidateCertificate` to check a certificate against the trusted lists without a PDF. Set `CheckRevocation` to `true` to check OCSP and CRL revocation for every certificate on the trusted path below the anchor. Certificates in `AdditionalCertificates` are included.
+
+| Member of `PdfTrustedCertificateValidationOptions` | Default | Purpose |
+|---|---|---|
+| `CheckRevocation` | `false` | Checks revocation when the path is trusted. |
+| `RevocationCheckMode` | `RevocationValidationType.Both` | Uses OCSP, CRL, or both. |
+| `OcspResponses` | Empty | Supplied DER OCSP data. It is used before any request. Unusable items are ignored with a warning. |
+| `Crls` | Empty | Supplied DER CRL data. It is used before any request. Unusable items are ignored with a warning. |
+| `NetworkSettings` | `null` | Network behaviour for the downloads of this call. |
+
+`OcspResponses` and `Crls` are never `null`. Each OCSP item can be a full `OCSPResponse` or a `BasicOCSPResponse`. Use `OcspResponses` when the response comes from a PDF DSS or from an earlier request.
+
+The result is a `PdfTrustedListValidationResult`. Its members describe the revocation outcome:
+
+| Member | Meaning |
+|---|---|
+| `RevocationResult` | The aggregated outcome of the path, or `null` when revocation was not checked. |
+| `TimeStampRevocationResult` | The outcome for the time-stamp authority path. It is `null` outside signature validation. |
+| `CertificateRevocationResults` | One entry per checked certificate, leaf first. Never `null`; empty when nothing was checked. |
+
+Each `PdfTrustedCertificateRevocationResult` in `CertificateRevocationResults` has these members:
+
+| Member | Meaning |
+|---|---|
+| `Certificate` | The checked certificate. |
+| `OcspStatus` | `Good`, `Revoked`, `Unknown`, or `None` when OCSP did not check the certificate. |
+| `IsRevokedByCrl` | `true` when a usable CRL lists the certificate. `false` does not prove that the certificate is not revoked. Check `IsStatusKnown`. |
+| `RevocationTime` | The UTC revocation time when the certificate is revoked, or `null`. |
+| `RevocationReason` | The reason, such as `keyCompromise`, or `null`. |
+| `IsStatusKnown` | `true` when a usable OCSP response or CRL gave a definitive status. |
+
+Read `IsStatusKnown` before you read `IsRevokedByCrl` or `OcspStatus`. A `false` value in `IsRevokedByCrl` can also mean that no CRL was checked.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.IO;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Security;
+
+PdfTrustedListProvider trustedLists = new PdfTrustedListProvider();
+trustedLists.Load();
+
+PdfTrustedCertificateValidationOptions options = new PdfTrustedCertificateValidationOptions();
+options.AdditionalCertificates.Add(new X509Certificate2("issuing-ca.cer"));
+options.CheckRevocation = true;
+options.RevocationCheckMode = RevocationValidationType.Both;
+options.OcspResponses.Add(File.ReadAllBytes("signer.ocsp"));
+options.NetworkSettings = new PdfValidationNetworkSettings();
+options.NetworkSettings.AllowNetworkAccess = false;   // supplied data only
+
+PdfTrustedListValidationResult result = trustedLists.ValidateCertificate(new X509Certificate2("signer.cer"), options);
+Console.WriteLine("Trusted: " + result.IsTrusted);
+foreach (PdfTrustedCertificateRevocationResult entry in result.CertificateRevocationResults)
+    Console.WriteLine(entry.Certificate.Subject + ": " + (entry.IsStatusKnown ? entry.OcspStatus.ToString() : "unknown"));
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.IO
+Imports System.Security.Cryptography.X509Certificates
+Imports Syncfusion.Pdf.Security
+
+Dim trustedLists As New PdfTrustedListProvider()
+trustedLists.Load()
+
+Dim options As New PdfTrustedCertificateValidationOptions()
+options.AdditionalCertificates.Add(New X509Certificate2("issuing-ca.cer"))
+options.CheckRevocation = True
+options.RevocationCheckMode = RevocationValidationType.Both
+options.OcspResponses.Add(File.ReadAllBytes("signer.ocsp"))
+options.NetworkSettings = New PdfValidationNetworkSettings()
+options.NetworkSettings.AllowNetworkAccess = False   ' supplied data only
+
+Dim result As PdfTrustedListValidationResult = trustedLists.ValidateCertificate(New X509Certificate2("signer.cer"), options)
+Console.WriteLine("Trusted: " & result.IsTrusted.ToString())
+For Each entry As PdfTrustedCertificateRevocationResult In result.CertificateRevocationResults
+    Console.WriteLine(entry.Certificate.Subject & ": " & If(entry.IsStatusKnown, entry.OcspStatus.ToString(), "unknown"))
+Next
+
+{% endhighlight %}
+
+{% endtabs %}
+
 ## Validate a certificate chain
 
 `PdfCertificateValidator` in `Syncfusion.Pdf.Security` validates X.509 chains and revocation without a PDF, following RFC 5280 and RFC 6960.
