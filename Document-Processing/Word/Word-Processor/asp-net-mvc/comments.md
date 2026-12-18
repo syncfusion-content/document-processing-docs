@@ -174,6 +174,25 @@ The following example illustrates how to enable comment highlights in the DOCX E
 {% endhighlight %}
 {% endtabs %}
 
+## Show or hide the comments pane
+
+The comments pane lists the comments in the document. Use the `ShowComments` property to show or hide it. It is a boolean property, and its default value is `false`.
+
+The comments pane is shown only while `EnableComment` is `true`. Adding a reply to a comment, or selecting a comment in the editor, sets `ShowComments` to `true`.
+
+The following example shows the comments pane when the editor is initialized.
+
+```cshtml
+@(Html.EJS().DocumentEditor("documenteditor").EnableComment(true).ShowComments(true).Height("330px").Render())
+```
+
+The following example toggles the comments pane at runtime.
+
+```javascript
+documentEditor.showComments = true;  // Show the comments pane
+documentEditor.showComments = false; // Hide the comments pane
+```
+
 ## Events
 
 The DOCX Editor provides the `beforeCommentAction` event, which is triggered on comment actions like Post, edit, reply, resolve, and reopen. This event provides an opportunity to perform custom logic on comment actions like Post, edit, reply, resolve, and reopen. The event handler receives the `CommentActionEventArgs` object as an argument, which allows access to information about the comment.
