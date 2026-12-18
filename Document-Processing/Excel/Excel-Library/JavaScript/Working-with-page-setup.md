@@ -14,7 +14,7 @@ N> Page margins are authored in **points** (72 points = 1 inch), the same unit u
 
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
-## Paper, orientation, and margins
+## Paper, Orientation, and Margins
 
 Paper size, orientation, and margins control how a worksheet prints on the page. Centering, gridlines, and row or column headings refine the printed layout without changing cell content.
 
@@ -68,7 +68,7 @@ await workbook.save('PaperOrientationAndMargins.xlsx');
 
 Set `orientation` to `'default'`, `'portrait'`, or `'landscape'` to control print layout.
 
-## Paper sizes
+## Paper Sizes
 
 Set `paperSize` to one of the `PaperSize` constants. Use the constants instead of raw numbers so that the intent is clear.
 
@@ -121,7 +121,7 @@ Common `PaperSize` constants include:
 
 The `PaperSize` object also has transverse, extra, and fanfold variants, such as `A4Transverse`, `A4Extra`, and `UsStandardFanfold`.
 
-## Fit to page and print area
+## Scaling and Print Area
 
 Fit-to-page scaling shrinks content to a set number of printed pages. A print area limits what prints, and repeating title rows or columns keeps labels visible on every page.
 
@@ -166,7 +166,7 @@ await workbook.save('FitToPageAndPrintArea.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Headers and footers
+## Headers and Footers
 
 Headers and footers print text at the top and bottom of each page. Place content on the left, center, or right, including dynamic items such as the date and page numbers.
 
@@ -205,9 +205,9 @@ await workbook.save('HeadersAndFooters.xlsx');
 
 Use `firstPage` / `evenPage` (and related flags) when first or odd/even headers differ. Prefer section properties over raw `&L` / `&C` / `&R` strings when possible.
 
-## First page and odd and even page headers
+## Different First Page
 
-Use `firstPage`, `oddPage`, and `evenPage` to set a different header and footer for the first page, or for odd and even pages. Writing a section on `firstPage` turns on `differentFirstPage`, and writing a section on `evenPage` turns on `oddAndEvenPagesHeaderFooter`.
+Use `firstPage` to set a different header and footer for the first page. Writing a section on `firstPage` turns on `differentFirstPage`.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
@@ -221,14 +221,8 @@ const setup = sheet.pageSetup;
 setup.firstPage.centerHeader = 'Annual Report';
 setup.firstPage.centerFooter = 'Confidential';
 
-// Different headers on odd and even pages
-setup.oddPage.rightHeader = 'Contoso';
-setup.oddPage.leftFooter = '&P';
-setup.evenPage.leftHeader = 'Annual Report';
-setup.evenPage.rightFooter = '&P';
-
 // Save the workbook.
-await workbook.save('FirstPageAndOddEvenHeaders.xlsx');
+await workbook.save('FirstPageHeader.xlsx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 import { Workbook } from '@syncfusion/ej2-xlsx';
@@ -241,6 +235,23 @@ const setup = sheet.pageSetup;
 setup.firstPage.centerHeader = 'Annual Report';
 setup.firstPage.centerFooter = 'Confidential';
 
+// Save the workbook.
+await workbook.save('FirstPageHeader.xlsx');
+{% endhighlight %}
+{% endtabs %}
+
+## Odd and Even Pages
+
+Use `oddPage` and `evenPage` to set different headers and footers for odd and even pages. Writing a section on `evenPage` turns on `oddAndEvenPagesHeaderFooter`.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook: Workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+const setup = sheet.pageSetup;
+
 // Different headers on odd and even pages
 setup.oddPage.rightHeader = 'Contoso';
 setup.oddPage.leftFooter = '&P';
@@ -248,11 +259,27 @@ setup.evenPage.leftHeader = 'Annual Report';
 setup.evenPage.rightFooter = '&P';
 
 // Save the workbook.
-await workbook.save('FirstPageAndOddEvenHeaders.xlsx');
+await workbook.save('OddAndEvenPageHeaders.xlsx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+const setup = sheet.pageSetup;
+
+// Different headers on odd and even pages
+setup.oddPage.rightHeader = 'Contoso';
+setup.oddPage.leftFooter = '&P';
+setup.evenPage.leftHeader = 'Annual Report';
+setup.evenPage.rightFooter = '&P';
+
+// Save the workbook.
+await workbook.save('OddAndEvenPageHeaders.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Page numbers and page order
+## Page Numbers and Order
 
 Set the number of the first printed page, and choose whether pages are ordered across and then down or down and then across when a sheet spans several pages.
 
@@ -296,3 +323,8 @@ setup.centerFooter = 'Page &P of &N';
 await workbook.save('PageNumbersAndOrder.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+## See Also
+
+* [Worksheets](working-with-worksheets)
+* [Workbooks](loading-and-saving-workbook)

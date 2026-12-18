@@ -31,7 +31,7 @@ node --version
 npm --version
 ```
 
-## Create a Vue 3 project (recommended)
+## Vue 3 Project (Recommended)
 
 Create a new Vue 3 project using the official scaffolding tool. This guide uses [Vite](https://vitejs.dev/) as the bundler.
 
@@ -56,7 +56,7 @@ my-excel-app/
 └── package.json
 ```
 
-## Create a Vue 2 project (legacy)
+## Vue 2 Project (Legacy)
 
 N> Use Vue 2 only for legacy projects.
 
@@ -70,7 +70,7 @@ cd quickstart
 
 When prompted, choose `Default ([Vue 2] babel, es-lint)`.
 
-## Install the JavaScript Excel Library
+## Install the Library
 
 All Syncfusion<sup>&reg;</sup> JS 2 packages are published in the `npmjs.com` registry. The `npm install` command below resolves `@syncfusion/ej2-xlsx` to the latest stable version compatible with Vue 2.7+ or Vue 3.4+.
 
@@ -88,13 +88,16 @@ yarn add @syncfusion/ej2-xlsx
 
 N> The JavaScript Excel Library does not require additional setup for images or other workbook content. Install only the main package `@syncfusion/ej2-xlsx` to create and edit workbooks.
 
-### Transitive dependencies
+### Transitive Dependencies
 
-The following package is included automatically by `@syncfusion/ej2-xlsx` and does not need to be installed separately:
+The following packages are included automatically by `@syncfusion/ej2-xlsx` and do not need to be installed separately:
 
-- `@syncfusion/ej2-base` — common utilities used by the library.
+- `@syncfusion/ej2-base`
+- `@syncfusion/ej2-calculate`
+- `@syncfusion/ej2-compression`
+- `@syncfusion/ej2-office-common`
 
-## Create an Excel document
+## Create an Excel Document
 
 Replace the contents of `src/App.vue` with the following code. The script imports the Excel classes as named exports from `@syncfusion/ej2-xlsx` and creates an Excel workbook in a click handler. The same code works for both Vue 2 and Vue 3.
 
@@ -157,7 +160,7 @@ export default {
 
 N> This sample uses **named imports** from the npm package (`import { Workbook, ... } from '@syncfusion/ej2-xlsx'`). The npm package does not expose a global `ej` namespace; using `ej.xlsx.Workbook` without an import will throw `ReferenceError: ej is not defined` in a Vite or Vue CLI build. If you prefer the UMD-style global, load `ej2.min.js` from the Syncfusion CDN in `index.html` (or `public/index.html`) instead of importing the npm package.
 
-## Code explanation
+## Code Explanation
 
 - `Workbook.create()` — creates a new workbook with one visible worksheet named `Sheet1`.
 - `workbook.sheet(0)` — returns the worksheet at the zero-based index.
@@ -169,7 +172,7 @@ N> This sample uses **named imports** from the npm package (`import { Workbook, 
 - `anchor.remove()` — removes the temporary anchor element after the download click.
 - `URL.revokeObjectURL(url)` — releases the temporary object URL after the download starts.
 
-## Run the application
+## Run the Application
 
 ### Vue 3 (Vite)
 

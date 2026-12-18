@@ -1,0 +1,88 @@
+---
+title: Data Bars in JavaScript Excel Library | Syncfusion
+description: Add data bars to a range with the Syncfusion JavaScript Excel Library.
+platform: document-processing
+control: Excel
+documentation: ug
+---
+
+# Data Bars in JavaScript Excel Library
+
+A data bar draws an in-cell bar whose length reflects the cell value. Use the `dataBar` properties to set the bar color, the values that the shortest and longest bars represent, the bar lengths, the border, the direction, and how negative values and the axis are drawn.
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook: Workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+const rule = sheet.conditionalFormats.add('A2:A20');
+rule.type = 'dataBar';
+
+const bar = rule.dataBar;
+bar.barColor = { rgb: 'FF638EC6' };
+bar.minPoint = { type: 'number', value: '0' };
+bar.maxPoint = { type: 'number', value: '100' };
+bar.minLength = 10;
+bar.maxLength = 90;
+bar.gradient = false;
+bar.showValue = true;
+
+// Border
+bar.hasBorder = true;
+bar.borderColor = { rgb: 'FF2F5597' };
+
+// Direction: 'context', 'leftToRight', or 'rightToLeft'
+bar.dataBarDirection = 'leftToRight';
+
+// Negative values and axis
+bar.negativeBarColorSameAsPositive = false;
+bar.negativeFillColor = { rgb: 'FFFF0000' };
+bar.dataBarAxisPosition = 'middle';
+bar.barAxisColor = { rgb: 'FF000000' };
+
+// Save the workbook.
+await workbook.save('DataBar.xlsx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+const rule = sheet.conditionalFormats.add('A2:A20');
+rule.type = 'dataBar';
+
+const bar = rule.dataBar;
+bar.barColor = { rgb: 'FF638EC6' };
+bar.minPoint = { type: 'number', value: '0' };
+bar.maxPoint = { type: 'number', value: '100' };
+bar.minLength = 10;
+bar.maxLength = 90;
+bar.gradient = false;
+bar.showValue = true;
+
+// Border
+bar.hasBorder = true;
+bar.borderColor = { rgb: 'FF2F5597' };
+
+// Direction: 'context', 'leftToRight', or 'rightToLeft'
+bar.dataBarDirection = 'leftToRight';
+
+// Negative values and axis
+bar.negativeBarColorSameAsPositive = false;
+bar.negativeFillColor = { rgb: 'FFFF0000' };
+bar.dataBarAxisPosition = 'middle';
+bar.barAxisColor = { rgb: 'FF000000' };
+
+// Save the workbook.
+await workbook.save('DataBar.xlsx');
+{% endhighlight %}
+{% endtabs %}
+
+## See Also
+
+* [Conditional Formatting](/document-processing/excel/excel-library/javascript/working-with-conditional-formatting)

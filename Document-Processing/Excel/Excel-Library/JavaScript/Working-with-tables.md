@@ -12,7 +12,7 @@ Tables turn a cell range into a named, structured data region. Optional header a
 
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
-## Create a table
+## Create a Table
 
 A table turns a cell range into a structured data region with an optional header row and totals row. Table styles make related rows easier to read and maintain.
 
@@ -62,7 +62,7 @@ await workbook.save('CreateATable.xlsx');
 
 `style` is a `TableStyle` object (`name` plus optional banding flags). Authored tables are ordinary worksheet tables.
 
-## Table styles and banding
+## Table Styles and Banding
 
 A table style sets the color scheme. Use the style options to emphasize the first or last column and to turn row or column stripes on or off. Set `style` to `undefined` to leave the table without a style.
 
@@ -175,7 +175,7 @@ The `name` property accepts the built-in Excel table style names:
 
 It also accepts the name of a custom table style that exists in the workbook.
 
-## Header rows and totals row
+## Header and Totals
 
 By default, the first row of the range is the header row. Pass `headerRowCount` to `tables.add` to change the number of header rows. Turn on the totals row to reserve a row below the data for totals. Include the totals row in the table range.
 
@@ -256,7 +256,7 @@ await workbook.save('TableTotalsRow.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Multiple tables on a sheet
+## Multiple Tables
 
 A worksheet can contain several tables. Each table needs a name that is unique on the worksheet, and tables must not overlap. Adding a table with a name that already exists throws an error.
 
@@ -349,7 +349,7 @@ await workbook.save('MultipleTables.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Access and remove tables
+## Access and Remove Tables
 
 After tables exist on a sheet, you can find them by name, list every table, or remove tables you no longer need without clearing the underlying cell values unless you choose to.
 
@@ -385,3 +385,9 @@ const exists = sheet.tables.has('SalesTable');
 await workbook.save('AccessAndRemoveTables.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+## See Also
+
+* [Data Sorting and Filtering](working-with-sort-and-filter)
+* [Pivot Tables](working-with-pivot-tables)
+* [Charts](working-with-charts)

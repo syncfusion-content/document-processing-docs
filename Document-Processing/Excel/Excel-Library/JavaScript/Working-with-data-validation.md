@@ -14,7 +14,7 @@ N> Validation formulas are opaque text. The library does not evaluate them. New 
 
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
-## Whole number validation
+## Whole Number Validation
 
 Whole-number validation limits entries to integers within the bounds you set. Input prompts and error messages help users enter valid values when the workbook is opened in Excel.
 
@@ -65,7 +65,7 @@ await workbook.save('WholeNumberRange.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## List validation
+## List Validation
 
 List validation restricts a cell to a fixed set of choices. A drop-down list in Excel helps users pick an allowed value instead of typing free text.
 
@@ -100,7 +100,7 @@ await workbook.save('ListValidation.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Decimal number validation
+## Decimal Number Validation
 
 Decimal validation accepts any number, including fractions, that satisfies the operator you choose. Use it for prices, percentages, or measurements where whole numbers are too restrictive.
 
@@ -141,7 +141,7 @@ await workbook.save('DecimalValidation.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Date validation
+## Date Validation
 
 Date validation restricts a cell to dates that satisfy the operator. Supply the bounds as date serial numbers or as formulas such as `DATE(year, month, day)`.
 
@@ -182,7 +182,7 @@ await workbook.save('DateValidation.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Time validation
+## Time Validation
 
 Time validation restricts a cell to times of day. Supply the bounds as fractions of a day or as formulas such as `TIME(hour, minute, second)`.
 
@@ -223,7 +223,7 @@ await workbook.save('TimeValidation.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Text length validation
+## Text Length Validation
 
 Text length validation limits how many characters a cell can contain. Use it for codes, identifiers, or comments that must fit a fixed size.
 
@@ -262,7 +262,7 @@ await workbook.save('TextLengthValidation.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Custom formula validation
+## Custom Formula Validation
 
 Custom validation accepts a value only when a formula evaluates to `TRUE`. Write the formula relative to the first cell of the range, as you would in Excel.
 
@@ -301,7 +301,7 @@ await workbook.save('CustomValidation.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## List validation from a cell range
+## List from a Range
 
 A list rule can read its choices from a cell range, so changing the source cells updates the drop-down list. Use `listValues` instead of `firstFormula` when you prefer to pass an array of values.
 
@@ -356,7 +356,7 @@ await workbook.save('ListFromRange.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Error alert styles and messages
+## Error Alerts
 
 The `errorStyle` property controls how Excel reacts to invalid input: `stop` rejects it, `warning` lets the user choose to keep it, and `information` only informs the user. Set `allowBlank` to allow empty cells, and use the prompt properties to show an input message when the cell is selected.
 
@@ -419,7 +419,7 @@ await workbook.save('ErrorAlertStyles.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Find and remove validation rules
+## Remove Validation
 
 After rules are added, you can read how many rules the sheet has, check whether a cell has a rule, find the rules that apply to a cell, and remove one rule or all rules.
 
@@ -482,21 +482,27 @@ await workbook.save('ManageValidationRules.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Supported types and operators
+## Supported Types and Operators
 
 The `type` property selects the kind of input that the rule accepts. Pair the type with an operator and one or two formulas to define the allowed values.
 
 | Type | Accepts | Sections |
 |---|---|---|
-| `whole` | Whole numbers | [Whole number validation](#whole-number-validation) |
-| `decimal` | Numbers, including fractions | [Decimal number validation](#decimal-number-validation) |
-| `list` | A value from a list | [List validation](#list-validation), [List validation from a cell range](#list-validation-from-a-cell-range) |
-| `date` | Dates | [Date validation](#date-validation) |
-| `time` | Times of day | [Time validation](#time-validation) |
-| `textLength` | Text of a given length | [Text length validation](#text-length-validation) |
-| `custom` | Values for which a formula returns `TRUE` | [Custom formula validation](#custom-formula-validation) |
+| `whole` | Whole numbers | [Whole Number Validation](#whole-number-validation) |
+| `decimal` | Numbers, including fractions | [Decimal Number Validation](#decimal-number-validation) |
+| `list` | A value from a list | [List Validation](#list-validation), [List from a Range](#list-from-a-range) |
+| `date` | Dates | [Date Validation](#date-validation) |
+| `time` | Times of day | [Time Validation](#time-validation) |
+| `textLength` | Text of a given length | [Text Length Validation](#text-length-validation) |
+| `custom` | Values for which a formula returns `TRUE` | [Custom Formula Validation](#custom-formula-validation) |
 | `none` | Any value (no restriction) | |
 
 Set `rule.operator` when the type compares values: `between`, `notBetween`, `equal`, `notEqual`, `lessThan`, `lessThanOrEqual`, `greaterThan`, or `greaterThanOrEqual`. The `between` and `notBetween` operators use both `firstFormula` and `secondFormula`; the other operators use only `firstFormula`. The `list` and `custom` types do not use an operator.
 
 Set `rule.errorStyle` to control how Excel presents invalid input: `stop`, `warning`, or `information`.
+
+## See Also
+
+* [Conditional Formatting](working-with-conditional-formatting)
+* [Cells](working-with-cells)
+* [Security](working-with-worksheet-and-workbook-protection)

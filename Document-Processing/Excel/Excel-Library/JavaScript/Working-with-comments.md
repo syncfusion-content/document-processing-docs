@@ -12,7 +12,7 @@ Comments attach notes to cells without changing the cell value. Classic notes ar
 
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
-## Classic comments (notes)
+## Classic Comments (Notes)
 
 Classic comments are single-body notes attached to a cell. They are useful for short annotations such as review feedback or reminders without changing the cell value.
 
@@ -47,7 +47,7 @@ await workbook.save('ClassicComments.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Comment size and visibility
+## Comment Size and Visibility
 
 A classic comment is hidden until the user points to the cell. Set `isVisible` to show it all the time, and set the width and height of the comment box.
 
@@ -90,7 +90,7 @@ await workbook.save('CommentSizeAndVisibility.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Add and find comments on a worksheet
+## Worksheet Comments
 
 You can also add comments through the worksheet. Identify the cell with `ref` or with `row` and `column`. Then look up comments by address, check whether a cell has a comment, and loop over all comments.
 
@@ -147,7 +147,7 @@ await workbook.save('WorksheetComments.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Threaded comments
+## Threaded Comments
 
 Threaded comments support a conversation of replies on a cell. Use them when multiple reviewers need to discuss the same value over time.
 
@@ -184,7 +184,7 @@ await workbook.save('ThreadedComments.xlsx');
 
 N> Classic comments and threaded comments are separate models. Prefer one style per cell for a clear authoring experience.
 
-## Threaded replies and resolution
+## Threaded Replies and Resolution
 
 A threaded comment can have replies and can be marked as resolved. Pass the author when you add a comment or a reply.
 
@@ -229,7 +229,7 @@ await workbook.save('ThreadedReplies.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Manage threaded comments
+## Manage Threaded Comments
 
 List the threaded comments on a worksheet, read a thread from a cell, and remove one thread or all threads.
 
@@ -275,3 +275,8 @@ sheet.removeThreadedComment(0);
 await workbook.save('ManageThreadedComments.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+## See Also
+
+* [Cells](working-with-cells)
+* [Drawing Objects](working-with-shapes-and-text-boxes)

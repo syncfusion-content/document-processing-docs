@@ -1,12 +1,12 @@
 ---
-title: Sort and Filter in JavaScript Excel Library | Syncfusion
+title: Data Sorting and Filtering in JavaScript Excel Library | Syncfusion
 description: Author worksheet sort state and AutoFilter column metadata with the Syncfusion JavaScript Excel Library.
 platform: document-processing
 control: Excel
 documentation: ug
 ---
 
-# Sort and Filter in JavaScript Excel Library
+# Data Sorting and Filtering in JavaScript Excel Library
 
 Sort and filter settings are stored as workbook metadata so spreadsheet applications can apply them when the file opens. Use sort state to define ordered columns and AutoFilter criteria to store which rows should be shown.
 
@@ -14,7 +14,7 @@ N> Calling sort or filter APIs does **not** rearrange rows or hide filtered rows
 
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
-## Configure sort state
+## Sort Data
 
 Sort state describes how a range should be ordered when Excel applies sorting. Define the target range, the sort key, and the direction so the intended order is ready when the workbook opens.
 
@@ -73,7 +73,7 @@ await workbook.save('ConfigureSortState.xlsx');
 
 Set `condition.sortBy` to one of the `SortBy` values: `'value'`, `'cellColor'`, `'fontColor'`, or `'icon'`. A worksheet holds at most one sort-state record. Use `sorter.clear()`, `remove`, or `removeAt` to drop conditions without removing the sorter itself.
 
-## Sort by a custom order
+## Custom Sort Order
 
 Sort state stores a custom order as a comma-separated list. Use it when the order is not alphabetical, such as `Low`, `Medium`, and `High`. Set `isDescending` to reverse the order, and `isCaseSensitive` to compare text with case.
 
@@ -144,7 +144,7 @@ await workbook.save('CustomSortOrder.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Sort columns instead of rows
+## Sort Columns
 
 By default, the sort state describes sorting rows from top to bottom. Set `isColumnSort` to `true` to describe sorting columns from left to right.
 
@@ -211,7 +211,7 @@ await workbook.save('SortColumns.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Configure AutoFilter criteria
+## Filter Data
 
 AutoFilter criteria define the filtering settings stored in the workbook. Spreadsheet applications can use these settings when displaying worksheet data.
 
@@ -268,7 +268,7 @@ await workbook.save('ConfigureAutoFilterCriteria.xlsx');
 
 N> Table-embedded auto filters follow the tables model and are separate from the worksheet-level `autoFilter` record.
 
-## Filter several columns
+## Filter Several Columns
 
 Add a filter column for each column that you want to filter. The `columnIndex` is zero-based within the filter range, so `0` is the first column of the range.
 
@@ -343,7 +343,7 @@ await workbook.save('FilterSeveralColumns.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Filter blanks and the filter button
+## Blanks and Filter Button
 
 Set `isBlank` to include blank cells in a column filter. Set `isButtonHidden` to hide the filter button on the header cell of a column, which is useful when a column should keep its filter but not offer it to users.
 
@@ -420,7 +420,7 @@ await workbook.save('FilterBlanksAndButtons.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Change and remove filter values
+## Edit Filters
 
 Change the values of a column filter after you create it. You can remove one value by name or position, clear all values, or remove the whole column filter.
 
@@ -502,3 +502,9 @@ status.removeValueAt(0);
 await workbook.save('ChangeFilterValues.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+## See Also
+
+* [Tables](working-with-tables)
+* [Pivot Tables](working-with-pivot-tables)
+* [Cells](working-with-cells)

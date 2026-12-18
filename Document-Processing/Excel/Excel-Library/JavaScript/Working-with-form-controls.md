@@ -14,7 +14,7 @@ N> Button `onAction` stores a macro **name** only. This library does not execute
 
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
-## Check box
+## Check Box
 
 A check box captures a yes-or-no choice on the worksheet. Linking it to a cell stores the checked state so formulas and other logic can use the selection.
 
@@ -63,7 +63,7 @@ await workbook.save('CheckBox.xlsx');
 
 Pass the check state as a string: `'unchecked'`, `'checked'`, or `'mixed'` (tri-state). The last argument links the control to a cell address when you need a linked value.
 
-## Combo box and drop-down list
+## Combo Box
 
 Combo boxes and drop-downs let users pick a value from a list source on the sheet. Choose a fixed list, a linked selection, or an editable field based on how free the input should be.
 
@@ -112,9 +112,40 @@ The combo box methods create the following styles:
 | `addComboEditBox` | Editable combo box | A drop-down list that the user can also type into. |
 | `addComboDropdown` | Simple drop-down | A drop-down list that stays visible only while its button is held. |
 
-## Option button, group box, and label
+## Option Button
 
-Option buttons present mutually exclusive choices within a group. Group boxes organize those options visually, and labels provide static captions beside the controls.
+Option buttons present mutually exclusive choices within a group.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook: Workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+sheet.addOptionButton(3, 3, 100, 18, 'PlanBasic', 'Basic', 'checked', 'G2', true, true);
+sheet.addOptionButton(4, 3, 100, 18, 'PlanPro', 'Pro', 'unchecked', 'G2');
+
+// Save the workbook.
+await workbook.save('OptionButton.xlsx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+sheet.addOptionButton(3, 3, 100, 18, 'PlanBasic', 'Basic', 'checked', 'G2', true, true);
+sheet.addOptionButton(4, 3, 100, 18, 'PlanPro', 'Pro', 'unchecked', 'G2');
+
+// Save the workbook.
+await workbook.save('OptionButton.xlsx');
+{% endhighlight %}
+{% endtabs %}
+
+## Group Box
+
+Group boxes organize options visually.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
@@ -126,10 +157,9 @@ const sheet = workbook.sheet(0);
 sheet.addGroupBox(2, 2, 200, 80, 'PlanGroup', 'Plan');
 sheet.addOptionButton(3, 3, 100, 18, 'PlanBasic', 'Basic', 'checked', 'G2', true, true);
 sheet.addOptionButton(4, 3, 100, 18, 'PlanPro', 'Pro', 'unchecked', 'G2');
-sheet.addFormLabel(6, 2, 120, 18, 'PlanLabel', 'Choose a plan');
 
 // Save the workbook.
-await workbook.save('OptionButtonGroupBoxAndLabel.xlsx');
+await workbook.save('GroupBox.xlsx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 import { Workbook } from '@syncfusion/ej2-xlsx';
@@ -140,16 +170,44 @@ const sheet = workbook.sheet(0);
 sheet.addGroupBox(2, 2, 200, 80, 'PlanGroup', 'Plan');
 sheet.addOptionButton(3, 3, 100, 18, 'PlanBasic', 'Basic', 'checked', 'G2', true, true);
 sheet.addOptionButton(4, 3, 100, 18, 'PlanPro', 'Pro', 'unchecked', 'G2');
-sheet.addFormLabel(6, 2, 120, 18, 'PlanLabel', 'Choose a plan');
 
 // Save the workbook.
-await workbook.save('OptionButtonGroupBoxAndLabel.xlsx');
+await workbook.save('GroupBox.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Button, list box, scroll bar, spin button, edit box
+## Label
 
-Buttons, list boxes, scroll bars, spin buttons, and edit boxes complete the classic form control set. They support actions, multi-item selection, numeric adjustment, and free-text input on the worksheet.
+Labels provide static captions beside the controls.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook: Workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+sheet.addFormLabel(6, 2, 120, 18, 'PlanLabel', 'Choose a plan');
+
+// Save the workbook.
+await workbook.save('Label.xlsx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+sheet.addFormLabel(6, 2, 120, 18, 'PlanLabel', 'Choose a plan');
+
+// Save the workbook.
+await workbook.save('Label.xlsx');
+{% endhighlight %}
+{% endtabs %}
+
+## Button
+
+Buttons run an action when the user clicks them.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
@@ -159,13 +217,9 @@ const workbook: Workbook = Workbook.create();
 const sheet = workbook.sheet(0);
 
 sheet.addButton(2, 2, 90, 24, 'RunBtn', 'Run', 'Module1.RunReport');
-sheet.addListBox(5, 2, 120, 80, 'ItemsList', 'A1:A5', 'B5');
-sheet.addScrollBar(5, 5, 18, 100, 'QtyScroll', 'C5', 0, 0, 100, 1, 10, false);
-sheet.addSpinButton(5, 7, 18, 24, 'QtySpin', 'D5', 1, 0, 50, 1);
-sheet.addEditBox(8, 2, 160, 24, 'NotesEdit', '', 'E8', true);
 
 // Save the workbook.
-await workbook.save('ButtonListBoxScrollBarSpinButtonEditBox.xlsx');
+await workbook.save('Button.xlsx');
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 import { Workbook } from '@syncfusion/ej2-xlsx';
@@ -174,17 +228,129 @@ const workbook = Workbook.create();
 const sheet = workbook.sheet(0);
 
 sheet.addButton(2, 2, 90, 24, 'RunBtn', 'Run', 'Module1.RunReport');
-sheet.addListBox(5, 2, 120, 80, 'ItemsList', 'A1:A5', 'B5');
-sheet.addScrollBar(5, 5, 18, 100, 'QtyScroll', 'C5', 0, 0, 100, 1, 10, false);
-sheet.addSpinButton(5, 7, 18, 24, 'QtySpin', 'D5', 1, 0, 50, 1);
-sheet.addEditBox(8, 2, 160, 24, 'NotesEdit', '', 'E8', true);
 
 // Save the workbook.
-await workbook.save('ButtonListBoxScrollBarSpinButtonEditBox.xlsx');
+await workbook.save('Button.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Check box and option button states
+## List Box
+
+List boxes support multi-item selection from a list source.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook: Workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+sheet.addListBox(5, 2, 120, 80, 'ItemsList', 'A1:A5', 'B5');
+
+// Save the workbook.
+await workbook.save('ListBox.xlsx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+sheet.addListBox(5, 2, 120, 80, 'ItemsList', 'A1:A5', 'B5');
+
+// Save the workbook.
+await workbook.save('ListBox.xlsx');
+{% endhighlight %}
+{% endtabs %}
+
+## Scroll Bar
+
+Scroll bars adjust a numeric value on the worksheet.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook: Workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+sheet.addScrollBar(5, 5, 18, 100, 'QtyScroll', 'C5', 0, 0, 100, 1, 10, false);
+
+// Save the workbook.
+await workbook.save('ScrollBar.xlsx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+sheet.addScrollBar(5, 5, 18, 100, 'QtyScroll', 'C5', 0, 0, 100, 1, 10, false);
+
+// Save the workbook.
+await workbook.save('ScrollBar.xlsx');
+{% endhighlight %}
+{% endtabs %}
+
+## Spin Button
+
+Spin buttons adjust a numeric value in steps.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook: Workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+sheet.addSpinButton(5, 7, 18, 24, 'QtySpin', 'D5', 1, 0, 50, 1);
+
+// Save the workbook.
+await workbook.save('SpinButton.xlsx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+sheet.addSpinButton(5, 7, 18, 24, 'QtySpin', 'D5', 1, 0, 50, 1);
+
+// Save the workbook.
+await workbook.save('SpinButton.xlsx');
+{% endhighlight %}
+{% endtabs %}
+
+## Edit Box
+
+Edit boxes accept free-text input on the worksheet.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook: Workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+sheet.addEditBox(8, 2, 160, 24, 'NotesEdit', '', 'E8', true);
+
+// Save the workbook.
+await workbook.save('EditBox.xlsx');
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+sheet.addEditBox(8, 2, 160, 24, 'NotesEdit', '', 'E8', true);
+
+// Save the workbook.
+await workbook.save('EditBox.xlsx');
+{% endhighlight %}
+{% endtabs %}
+
+## Check States
 
 Check boxes and option buttons use the states `'unchecked'`, `'checked'`, and `'mixed'` (a state that is neither on nor off). Set the state when you add the control, or change `checkState` later. The linked cell receives the result when a user changes the control in Excel.
 
@@ -225,7 +391,7 @@ await workbook.save('CheckStates.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Format caption controls
+## Format Caption Controls
 
 Check boxes, option buttons, buttons, group boxes, labels, and edit boxes share caption formatting options: fill color, font, font style, underline, strikethrough, and alignment.
 
@@ -286,7 +452,7 @@ await workbook.save('FormatFormControls.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Edit box options
+## Edit Box Options
 
 An edit box accepts typed text and can write it to a linked cell. Set `isMultiLine` to allow several lines, and `isPassword` to mask the typed characters.
 
@@ -325,7 +491,7 @@ await workbook.save('EditBoxOptions.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Common control settings
+## Common Control Settings
 
 All form controls share settings for the name, visibility, alternative text, macro, printing, locking, and behavior with cells. Set them on the object that the `add` method returns. The macro name is only stored; the library does not run macros.
 
@@ -378,7 +544,7 @@ await workbook.save('CommonControlSettings.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Scroll bar and spin button settings
+## Scroll and Spin Settings
 
 A scroll bar and a spin button write their position to a linked cell. Set the minimum and maximum values and the step size. A scroll bar also has a page step and an orientation.
 
@@ -427,6 +593,11 @@ await workbook.save('ScrollBarAndSpinButton.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## List and remove form controls
+## Manage Form Controls
 
 After controls are on a sheet, you can list each control type and remove controls you no longer need. Removal targets a specific control or its position in that control list.
+
+## See Also
+
+* [Drawing Objects](working-with-shapes-and-text-boxes)
+* [Cells](working-with-cells)
