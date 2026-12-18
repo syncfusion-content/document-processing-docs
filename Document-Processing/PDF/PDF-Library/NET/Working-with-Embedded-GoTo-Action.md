@@ -148,7 +148,7 @@ document.Close(true);
 
 {% endtabs %}
 
-You can also identify the page by its named destination with the overload that accepts `pageDestinationName`. A child target must identify either an embedded-file name by itself, or both a page and an attachment annotation. A parent target must not set `EmbeddedFileName`, a page locator, or an annotation locator.
+You can also identify the page by its named destination with the overload that accepts `pageDestinationName`. A child target must identify either an embedded-file name by itself, or both a page and an attachment annotation. A parent target must not set `EmbeddedFileName`, a page locater, or an annotation locater.
 
 ## Navigating to a parent or sibling document
 
