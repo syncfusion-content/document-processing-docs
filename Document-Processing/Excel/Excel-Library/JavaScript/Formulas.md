@@ -8,6 +8,8 @@ documentation: ug
 
 # Formulas in JavaScript Excel Library
 
+A formula is an expression that calculates a value from other cells, constants, and functions. Using the library, you can **set, read, and clear formulas, work with array formulas, and control how formulas are calculated**.
+
 The library stores formula expressions on cells and never evaluates them. External links are not resolved. When you open a file in Microsoft Excel, Excel recalculates as usual.
 
 ## Set a Formula

@@ -1,6 +1,6 @@
 ---
 title: Show or Hide in JavaScript Excel Library | Syncfusion
-description: Show, hide, and configure the view settings of a worksheet with the Syncfusion JavaScript Excel Library.
+description: Show or hide settings describe how the Syncfusion JavaScript Excel Library controls sheet visibility and the worksheet view.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,7 @@ documentation: ug
 
 # Show or Hide in JavaScript Excel Library
 
-Visibility and view settings control whether a sheet tab is shown and how the grid appears while editing. Gridlines, headers, zero display, layout direction, and zoom shape the on-screen experience without changing cell data.
+Visibility and view settings control whether a sheet tab is shown and how the grid appears while editing. Gridlines, headers, zero display, layout direction, and zoom shape the on-screen experience without changing cell data. Using the library, you can **show or hide a sheet tab and control gridlines, headings, zero display, zoom, and layout direction**.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}

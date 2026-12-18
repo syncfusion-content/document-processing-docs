@@ -8,7 +8,7 @@ documentation: ug
 
 # Conditional Formatting in JavaScript Excel Library
 
-Conditional formatting applies visual styles when cell values meet a rule you define. Use it to highlight thresholds, trends, or exceptions across a selected range when the workbook opens in Excel.
+Conditional formatting applies visual styles when cell values meet a rule you define. Use it to highlight thresholds, trends, or exceptions across a selected range when the workbook opens in Excel. Using the library, you can **add, edit, and remove rules** for values, text, dates, duplicates, top and bottom items, color scales, data bars, and icon sets.
 
 `ConditionalFormatType` and `ConditionalFormatOperator` are **string union types** (for example `'cellIs'`, `'greaterThan'`), not numeric enums. New rules start as a `cellIs` value-comparison rule. Use `firstFormula` / `secondFormula` (or the `formulas` array) for thresholds. Apply highlight styling through `format` (`DifferentialFormatInput`: font, fill, and border).
 

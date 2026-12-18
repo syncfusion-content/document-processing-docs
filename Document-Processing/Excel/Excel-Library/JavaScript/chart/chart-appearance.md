@@ -1,6 +1,6 @@
 ---
 title: Chart Appearance in JavaScript Excel Library | Syncfusion
-description: Format the chart area, plot area, series, and text with the Syncfusion JavaScript Excel Library.
+description: Chart appearance describes how the Syncfusion JavaScript Excel Library formats the chart area, plot area, series, and text in Excel charts.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,7 @@ documentation: ug
 
 # Chart Appearance in JavaScript Excel Library
 
-Format the chart area, plot area, series, and text. Colors are `RRGGBB` or `#RRGGBB` strings, line weights are in points, and fill transparency is a number from 0 (opaque) to 100.
+Chart appearance refers to the visual styling of a chart, such as the fill, border, and text of its elements. Using the library, you can **format the chart area, plot area, series, and text**.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
@@ -116,6 +116,8 @@ await workbook.save('ChartFormatting.xlsx');
 {% endtabs %}
 
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
+
+N> Colors are `RRGGBB` or `#RRGGBB` strings, line weights are in points, and fill transparency is a number from 0 (opaque) to 100.
 
 ## See Also
 

@@ -1,6 +1,6 @@
 ---
 title: Chart Series in JavaScript Excel Library | Syncfusion
-description: Add, remove, and configure chart series with the Syncfusion JavaScript Excel Library.
+description: Chart series describe how the Syncfusion JavaScript Excel Library adds, removes, and configures the series of Excel charts.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,7 @@ documentation: ug
 
 # Chart Series in JavaScript Excel Library
 
-Add or remove series, and switch whether series are read from rows or columns.
+A chart series is a set of related data points, usually one row or column of the source range. Using the library, you can **add series, remove series, and switch whether series are read from rows or columns**.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}

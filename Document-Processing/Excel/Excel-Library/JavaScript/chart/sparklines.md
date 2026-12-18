@@ -1,6 +1,6 @@
 ---
 title: Sparklines in JavaScript Excel Library | Syncfusion
-description: Add and format sparklines with the Syncfusion JavaScript Excel Library.
+description: Sparklines describe how the Syncfusion JavaScript Excel Library adds and formats sparklines in Excel worksheets.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,9 @@ documentation: ug
 
 # Sparklines in JavaScript Excel Library
 
-Sparklines are small charts that fit inside a single cell and show the trend of a row or column of data. Sparklines are organized in groups: all sparklines in a group share the same type, colors, and display settings. Add a group with `sheet.sparklineGroups.add()`, set `sparklineType` to `'line'`, `'column'`, or `'stacked100'` (win/loss), and add sparklines with `group.sparklines.add(dataRange, referenceRange)`.
+Sparklines are small charts that fit inside a single cell and show the trend of a row or column of data. Using the library, you can **add sparkline groups, choose the sparkline type, and format the sparklines**.
+
+Sparklines are organized in groups: all sparklines in a group share the same type, colors, and display settings. Add a group with `sheet.sparklineGroups.add()`, set `sparklineType` to `'line'`, `'column'`, or `'stacked100'` (win/loss), and add sparklines with `group.sparklines.add(dataRange, referenceRange)`.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}

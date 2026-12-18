@@ -8,7 +8,7 @@ documentation: ug
 
 # Cell Formatting in JavaScript Excel Library
 
-Cell formatting controls how values appear in Excel, including font, fill, borders, alignment, and number display. Apply formatting to individual cells to keep reports readable without changing the stored values.
+Cell formatting controls how values appear in Excel, including font, fill, borders, alignment, and number display. Apply formatting to individual cells to keep reports readable without changing the stored values. Using the library, you can **apply cell styles, set fonts, fills, borders, alignment, and number formats, and add rich text**.
 
 The `numberFormat` property accepts standard Excel format codes, such as `#,##0.00`, `yyyy-mm-dd`, and `0%`. Colors in style objects use `{ rgb: 'RRGGBB' }` or theme-based color objects where supported.
 

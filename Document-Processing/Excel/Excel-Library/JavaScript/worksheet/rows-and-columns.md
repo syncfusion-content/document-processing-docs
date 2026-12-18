@@ -1,6 +1,6 @@
 ---
 title: Rows and Columns in JavaScript Excel Library | Syncfusion
-description: Set row heights and column widths, and hide or show rows and columns with the Syncfusion JavaScript Excel Library.
+description: Rows and columns describe how the Syncfusion JavaScript Excel Library sets sizes and visibility in Excel worksheets.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,7 @@ documentation: ug
 
 # Rows and Columns in JavaScript Excel Library
 
-Set the size of rows and columns, and hide or show them.
+Rows and columns form the grid of a worksheet, and you can control how large they are and whether they are visible. Using the library, you can **set row heights and column widths, and hide or show rows and columns**.
 
 ## Row and Column Size
 

@@ -1,6 +1,6 @@
 ---
 title: Data Bars in JavaScript Excel Library | Syncfusion
-description: Add data bars to a range with the Syncfusion JavaScript Excel Library.
+description: Data bars describe how the Syncfusion JavaScript Excel Library adds in-cell bars to ranges in Excel worksheets.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,9 @@ documentation: ug
 
 # Data Bars in JavaScript Excel Library
 
-A data bar draws an in-cell bar whose length reflects the cell value. Use the `dataBar` properties to set the bar color, the values that the shortest and longest bars represent, the bar lengths, the border, the direction, and how negative values and the axis are drawn.
+A data bar draws an in-cell bar whose length reflects the cell value. Using the library, you can **set the bar color, value range, bar length, border, direction, and axis**.
+
+Use the `dataBar` properties to set the bar color, the values that the shortest and longest bars represent, the bar lengths, the border, the direction, and how negative values and the axis are drawn.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}

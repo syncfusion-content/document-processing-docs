@@ -8,7 +8,9 @@ documentation: ug
 
 # Form Controls in JavaScript Excel Library
 
-Form controls place interactive choices on a worksheet, such as check boxes, lists, and buttons. Sizes use points, and placement anchors use 1-based row and column positions so controls align with the grid when the file opens in Excel.
+Form controls are interactive objects, such as check boxes, lists, and buttons, that you place on a worksheet. Using the library, you can **add check boxes, combo boxes, option buttons, group boxes, labels, buttons, list boxes, scroll bars, spin buttons, and edit boxes**.
+
+Sizes use points, and placement anchors use 1-based row and column positions so controls align with the grid when the file opens in Excel.
 
 ## Check Box
 

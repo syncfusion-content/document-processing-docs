@@ -1,6 +1,6 @@
 ---
 title: Highlight Cells in JavaScript Excel Library | Syncfusion
-description: Highlight cells by value, formula, text, blanks, errors, duplicates, and dates with the Syncfusion JavaScript Excel Library.
+description: Highlight cell rules describe how the Syncfusion JavaScript Excel Library formats cells that meet a condition in Excel worksheets.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,7 @@ documentation: ug
 
 # Highlight Cells in JavaScript Excel Library
 
-Highlight cells that meet a rule, such as a value, formula, text, or date condition.
+Highlight cell rules apply a format to the cells that meet a condition. Using the library, you can **highlight cells by value, formula, text, blanks, errors, duplicates, and dates**.
 
 ## Cell Value Rule
 

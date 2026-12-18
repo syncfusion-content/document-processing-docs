@@ -1,6 +1,6 @@
 ---
 title: Color Scales in JavaScript Excel Library | Syncfusion
-description: Add color scales to a range with the Syncfusion JavaScript Excel Library.
+description: Color scales describe how the Syncfusion JavaScript Excel Library shades cells by value in Excel worksheets.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,9 @@ documentation: ug
 
 # Color Scales in JavaScript Excel Library
 
-A color scale shades each cell by its value. Use three points for a lowest, middle, and highest color, or remove the middle point for a two-color scale. Each point has a `type` (`lowestValue`, `highestValue`, `number`, `percent`, `percentile`, or `formula`), a `value` for types that need one, and a `color`.
+A color scale shades each cell by its value. Using the library, you can **create two-color and three-color scales and set the type, value, and color of each point**.
+
+Use three points for a lowest, middle, and highest color, or remove the middle point for a two-color scale. Each point has a `type` (`lowestValue`, `highestValue`, `number`, `percent`, `percentile`, or `formula`), a `value` for types that need one, and a `color`.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}

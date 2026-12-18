@@ -1,6 +1,6 @@
 ---
 title: Chart Data Labels in JavaScript Excel Library | Syncfusion
-description: Add and format chart data labels with the Syncfusion JavaScript Excel Library.
+description: Chart data labels describe how the Syncfusion JavaScript Excel Library adds and formats data labels in Excel charts.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,9 @@ documentation: ug
 
 # Chart Data Labels in JavaScript Excel Library
 
-Data labels show the value, category name, series name, or percentage next to each point. Set the label options on the series and choose the position with `DataLabelPosition`.
+Data labels show the value, category name, series name, or percentage next to each data point. Using the library, you can **show data labels, choose what they display, and set their position**.
+
+Set the label options on the series and choose the position with `DataLabelPosition`.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}

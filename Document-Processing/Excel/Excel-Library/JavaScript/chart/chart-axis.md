@@ -1,6 +1,6 @@
 ---
 title: Chart Axis in JavaScript Excel Library | Syncfusion
-description: Configure chart axes with the Syncfusion JavaScript Excel Library.
+description: Chart axis settings describe how the Syncfusion JavaScript Excel Library configures the category and value axes in Excel charts.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,9 @@ documentation: ug
 
 # Chart Axis in JavaScript Excel Library
 
-Use the `primaryCategoryAxis` and `primaryValueAxis` objects to set titles, scale limits, number formats, gridlines, tick marks, and visibility.
+Chart axes define the scale and categories that frame the plotted data. Using the library, you can **set axis titles, scale limits, number formats, gridlines, tick marks, and visibility**.
+
+Use the `primaryCategoryAxis` and `primaryValueAxis` objects to configure these options.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}

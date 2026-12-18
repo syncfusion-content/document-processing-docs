@@ -1,6 +1,6 @@
 ---
 title: Freeze Panes in JavaScript Excel Library | Syncfusion
-description: Freeze rows and columns in a worksheet with the Syncfusion JavaScript Excel Library.
+description: Freeze panes describe how the Syncfusion JavaScript Excel Library keeps rows and columns visible while a worksheet scrolls.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,7 @@ documentation: ug
 
 # Freeze Panes in JavaScript Excel Library
 
-Freezing rows or columns keeps selected worksheet areas visible while the remaining content is scrolled. This is useful for keeping headings or labels visible in large worksheets.
+Freezing rows or columns keeps selected worksheet areas visible while the remaining content is scrolled. This is useful for keeping headings or labels visible in large worksheets. Using the library, you can **freeze rows, columns, or both at a cell position**.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}

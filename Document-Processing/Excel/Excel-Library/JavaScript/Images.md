@@ -8,7 +8,9 @@ documentation: ug
 
 # Pictures in JavaScript Excel Library
 
-Images place floating pictures on a worksheet so logos and other visuals appear when the file opens in Excel. Provide image bytes and position the picture with row, column, width, and height.
+Pictures are images that float over the cells of a worksheet, such as logos and diagrams. Using the library, you can **add images, resize and move them, work with multiple images, remove images, and place a picture in a cell**.
+
+Provide the image bytes and position the picture with the row, column, width, and height.
 
 * `bytes` — raw image file content as a `Uint8Array`. The library detects the format from the bytes.
 * `row` / `column` — 1-based anchor cell for the top-left of the picture.

@@ -1,6 +1,6 @@
 ---
 title: Values and Dates in JavaScript Excel Library | Syncfusion
-description: Set cell values, dates, and cell errors with the Syncfusion JavaScript Excel Library.
+description: Cell values describe how the Syncfusion JavaScript Excel Library sets values, dates, and errors in cells.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,7 @@ documentation: ug
 
 # Values and Dates in JavaScript Excel Library
 
-Write values, dates, and error values to cells.
+Cells store text, numbers, dates, and error values. Using the library, you can **set cell values, write dates, and set cell errors**.
 
 ## Set Values
 

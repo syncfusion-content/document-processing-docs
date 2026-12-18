@@ -1,6 +1,6 @@
 ---
 title: Chart Types in JavaScript Excel Library | Syncfusion
-description: Create column, bar, line, pie, area, scatter, bubble, 3-D, stock, and other chart types with the Syncfusion JavaScript Excel Library.
+description: Chart types describe how the Syncfusion JavaScript Excel Library creates column, bar, line, pie, area, scatter, bubble, 3-D, stock, and other charts in Excel documents.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,7 @@ documentation: ug
 
 # Chart Types in JavaScript Excel Library
 
-Create charts of each supported type.
+Excel provides many chart types to present data in different ways. Using the library, you can **create charts of each supported type**, such as column, bar, line, pie, area, scatter, stock, and combination charts.
 
 ## Column Chart
 

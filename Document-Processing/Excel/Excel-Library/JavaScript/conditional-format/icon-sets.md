@@ -1,6 +1,6 @@
 ---
 title: Icon Sets in JavaScript Excel Library | Syncfusion
-description: Add icon sets to a range with the Syncfusion JavaScript Excel Library.
+description: Icon sets describe how the Syncfusion JavaScript Excel Library adds icons to ranges based on thresholds in Excel worksheets.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,9 @@ documentation: ug
 
 # Icon Sets in JavaScript Excel Library
 
-An icon set places an icon in each cell based on thresholds. Choose the icon family with `iconSetType`, and set `iconCriteria` with one threshold for each icon, from lowest to highest.
+An icon set places an icon in each cell based on thresholds. Using the library, you can **choose the icon family and set a threshold for each icon**.
+
+Choose the icon family with `iconSetType`, and set `iconCriteria` with one threshold for each icon, from lowest to highest.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}

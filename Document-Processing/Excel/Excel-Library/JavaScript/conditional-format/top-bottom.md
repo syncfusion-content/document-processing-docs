@@ -1,6 +1,6 @@
 ---
 title: Top and Bottom in JavaScript Excel Library | Syncfusion
-description: Format the top and bottom values and the values above or below average with the Syncfusion JavaScript Excel Library.
+description: Top and bottom rules describe how the Syncfusion JavaScript Excel Library formats the highest, lowest, and above or below average values.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,7 @@ documentation: ug
 
 # Top and Bottom in JavaScript Excel Library
 
-Format the highest and lowest values, or the values above or below the average.
+Top and bottom rules format the cells that hold the highest or lowest values, or the values above or below the average. Using the library, you can **format the highest and lowest values and the values above or below the average**.
 
 ## Top and Bottom Rules
 

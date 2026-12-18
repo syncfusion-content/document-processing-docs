@@ -1,6 +1,6 @@
 ---
 title: Chart Legend in JavaScript Excel Library | Syncfusion
-description: Show, position, and format the chart legend and data table with the Syncfusion JavaScript Excel Library.
+description: Chart legend settings describe how the Syncfusion JavaScript Excel Library shows, positions, and formats legends in Excel charts.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,9 @@ documentation: ug
 
 # Chart Legend in JavaScript Excel Library
 
-Show or hide the legend, move it with `LegendPosition`, and show a data table under the plot.
+A legend identifies the data series or categories plotted in a chart. Using the library, you can **show or hide the legend, change its position, and show a data table under the plot**.
+
+Use `LegendPosition` to move the legend.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}

@@ -8,7 +8,9 @@ documentation: ug
 
 # Drawing Objects in JavaScript Excel Library
 
-Worksheets support DrawingML text boxes and preset AutoShapes. Sizes use **points** (72 pt = 1 inch). Anchors are **1-based** row and column.
+Shapes and text boxes are drawing objects that you place on a worksheet to add callouts, titles, and graphics. Using the library, you can **add text boxes and preset AutoShapes, format their fill, outline, and text, and change their layout**.
+
+Sizes use **points** (72 pt = 1 inch). Anchors are **1-based** row and column.
 
 ## Text Boxes
 

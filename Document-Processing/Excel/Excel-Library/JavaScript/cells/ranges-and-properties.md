@@ -1,6 +1,6 @@
 ---
 title: Ranges and Properties in JavaScript Excel Library | Syncfusion
-description: Work with cell ranges, cell properties, and clear cell content with the Syncfusion JavaScript Excel Library.
+description: Cell ranges and properties describe how the Syncfusion JavaScript Excel Library works with ranges, cell properties, and cell content.
 platform: document-processing
 control: Excel
 documentation: ug
@@ -8,7 +8,7 @@ documentation: ug
 
 # Ranges and Properties in JavaScript Excel Library
 
-Work with ranges and cell properties, and clear cell content.
+A range is a group of adjacent cells that you can address together, and cell properties describe how a cell is stored. Using the library, you can **work with cell ranges, read and set cell properties, and clear cell content**.
 
 ## Ranges
 
