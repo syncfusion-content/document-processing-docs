@@ -9,13 +9,13 @@ documentation: ug
 
 # Selection in .NET MAUI DOCX Editor
 
-The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) supports selecting content in a document programmatically. You can select the whole document, select the content of a bookmark or a table region, read the selected text, query the formatting and context at the selection, and delete the selected content.
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) supports selecting content in a document programmatically. You can select the whole document, select the content of a bookmark or a table region, read the selected text, query the formatting and context at the selection, and delete the selected content.
 
-N> The selection methods are asynchronous. Call them after the `EditorReady` event is raised. Selecting a table region requires the cursor to be inside a table.
+N> The selection methods are asynchronous. Call them after the [EditorReady](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_EditorReady) event is raised. Selecting a table region requires the cursor to be inside a table.
 
 ## Select all content
 
-Use the `SelectAllAsync` method to select the entire document.
+Use the [SelectAllAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_SelectAllAsync) method to select the entire document.
 
 {% tabs %}
 {% highlight XAML %}
@@ -43,7 +43,7 @@ private async void OnSelectAllClicked(object? sender, EventArgs e)
 
 ## Get the selected text
 
-Use the `GetSelectedTextAsync` method to get the text of the current selection. The method returns an empty string when nothing is selected.
+Use the [GetSelectedTextAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_GetSelectedTextAsync) method to get the text of the current selection. The method returns an empty string when nothing is selected.
 
 {% tabs %}
 {% highlight C# %}
@@ -57,7 +57,7 @@ string selectedText = await documentEditor.GetSelectedTextAsync();
 
 ## Select a bookmark
 
-Use the `SelectBookmarkAsync` method to select the content of a bookmark by its name. Use the `GetBookmarksAsync` method to get the names of the bookmarks in the document.
+Use the [SelectBookmarkAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_SelectBookmarkAsync_System_String_) method to select the content of a bookmark by its name. Use the [GetBookmarksAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_GetBookmarksAsync) method to get the names of the bookmarks in the document.
 
 {% tabs %}
 {% highlight C# %}
@@ -76,12 +76,12 @@ if (bookmarks.Count > 0)
 
 ## Select a table region
 
-Use the `SelectTableRegionAsync` method to select the cell, row, column, or the whole table that contains the cursor. The `TableSelectionRegion` enum supports the following values:
+Use the [SelectTableRegionAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_SelectTableRegionAsync_Syncfusion_Maui_DocumentEditor_TableSelectionRegion_) method to select the cell, row, column, or the whole table that contains the cursor. The [TableSelectionRegion](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableSelectionRegion.html) enum supports the following values:
 
-* `Cell` – Selects the cell that contains the cursor.
-* `Row` – Selects the row that contains the cursor.
-* `Column` – Selects the column that contains the cursor.
-* `Table` – Selects the whole table.
+* [Cell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableSelectionRegion.html#Syncfusion_Maui_DocumentEditor_TableSelectionRegion_Cell) – Selects the cell that contains the cursor.
+* [Row](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableSelectionRegion.html#Syncfusion_Maui_DocumentEditor_TableSelectionRegion_Row) – Selects the row that contains the cursor.
+* [Column](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableSelectionRegion.html#Syncfusion_Maui_DocumentEditor_TableSelectionRegion_Column) – Selects the column that contains the cursor.
+* [Table](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableSelectionRegion.html#Syncfusion_Maui_DocumentEditor_TableSelectionRegion_Table) – Selects the whole table.
 
 {% tabs %}
 {% highlight C# %}
@@ -95,7 +95,7 @@ await documentEditor.SelectTableRegionAsync(TableSelectionRegion.Row);
 
 ## Delete the selection
 
-Use the `DeleteSelectionAsync` method to remove the selected content from the document.
+Use the [DeleteSelectionAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_DeleteSelectionAsync) method to remove the selected content from the document.
 
 {% tabs %}
 {% highlight XAML %}
@@ -121,7 +121,7 @@ private async void OnDeleteSelectionClicked(object? sender, EventArgs e)
 
 ## Get the selection format
 
-Use the `GetSelectionFormatAsync` method to get the character and paragraph formatting of the selection. The method returns a `SelectionFormat` object with the `Character` and `Paragraph` properties. A property whose value is `null` means the formatting is mixed or not set in the selection.
+Use the [GetSelectionFormatAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_GetSelectionFormatAsync) method to get the character and paragraph formatting of the selection. The method returns a [SelectionFormat](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SelectionFormat.html) object with the [`Character`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SelectionFormat.html#Syncfusion_Maui_DocumentEditor_SelectionFormat_Character) and [`Paragraph`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SelectionFormat.html#Syncfusion_Maui_DocumentEditor_SelectionFormat_Paragraph) properties. A property whose value is `null` means the formatting is mixed or not set in the selection.
 
 {% tabs %}
 {% highlight C# %}
@@ -139,7 +139,7 @@ ParagraphAlignment? alignment = format.Paragraph.Alignment;
 
 ## Get the selection context
 
-Use the `GetSelectionContextAsync` method to get a `SelectionContext` object that describes the selection. It includes the selected text, font details, style name, and table, image, and list information.
+Use the [GetSelectionContextAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_GetSelectionContextAsync) method to get a [SelectionContext](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SelectionContext.html) object that describes the selection. It includes the selected text, font details, style name, and table, image, and list information.
 
 {% tabs %}
 {% highlight C# %}
@@ -157,7 +157,7 @@ bool inTable = context.IsInTable;
 
 ## Insert bookmark
 
-Use the `InsertBookmarkAsync` method to insert a bookmark with the specified name at the current selection.
+Use the [InsertBookmarkAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_InsertBookmarkAsync_System_String_) method to insert a bookmark with the specified name at the current selection.
 
 {% tabs %}
 {% highlight XAML %}
@@ -182,7 +182,7 @@ private async void OnInsertBookmarkClicked(object? sender, EventArgs e)
 
 ## Delete bookmark
 
-Use the `DeleteBookmarkAsync` method to delete an existing bookmark by its name.
+Use the [DeleteBookmarkAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_DeleteBookmarkAsync_System_String_) method to delete an existing bookmark by its name.
 
 {% tabs %}
 {% highlight XAML %}
