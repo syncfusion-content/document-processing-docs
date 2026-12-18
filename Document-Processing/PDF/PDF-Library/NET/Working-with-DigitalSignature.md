@@ -5703,6 +5703,272 @@ End Using
 
 N> Supplying an OCSP response does not disable network access. This example loads trusted lists using the default online settings. Check the trusted list load result before relying on its trust information.
 
+### Validate Certificate Qualification Using eIDAS Standards
+
+Use `PdfTrustedListProvider.ValidateCertificate` to find out whether a certificate is qualified under eIDAS. Pass `PdfTrustedCertificateValidationOptions` with a `ValidationTime` to evaluate the certificate at a specific point in time. The result is available in `PdfTrustedListValidationResult.CertificateQualification`, a `PdfQualifiedCertificateResult` object.
+
+The following example checks a qualified electronic signature certificate. The provider loads the trusted lists from local files, so the example does not need network access.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Security;
+
+PdfTrustedListSettings settings = new PdfTrustedListSettings
+{
+    OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
+    OfficialJournalCertificates = new X509Certificate2Collection(
+        X509CertificateLoader.LoadCertificateFromFile("OjSigner.cer")),
+    AllowOnlineFetch = false
+};
+
+PdfTrustedListProvider trustedLists = new PdfTrustedListProvider(settings);
+trustedLists.Load("trusted-lists");
+
+Console.WriteLine($"Load Status: {trustedLists.LoadResult.Status}");
+
+X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile("EsigSscd.cer");
+
+PdfTrustedCertificateValidationOptions options = new PdfTrustedCertificateValidationOptions
+{
+    ValidationTime = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc)
+};
+
+PdfTrustedListValidationResult trust = trustedLists.ValidateCertificate(certificate, options);
+PdfQualifiedCertificateResult qualification = trust.CertificateQualification;
+
+Console.WriteLine($"Trusted: {trust.IsTrusted}, Qualified: {trust.IsQualified}");
+Console.WriteLine($"Status: {qualification.Status}");
+Console.WriteLine($"StatusAtIssuanceTime: {qualification.StatusAtIssuanceTime}");
+Console.WriteLine($"StatusAtValidationTime: {qualification.StatusAtValidationTime}");
+Console.WriteLine($"CertificateType: {qualification.CertificateType}");
+Console.WriteLine($"IsQscdProtected: {qualification.IsQscdProtected}");
+Console.WriteLine($"CertificateNotBefore: {qualification.CertificateNotBefore}");
+Console.WriteLine($"ValidationTime: {qualification.ValidationTime}");
+Console.WriteLine($"ValidationTimeSource: {qualification.ValidationTimeSource}");
+Console.WriteLine($"TrustedService: {qualification.TrustedService?.ServiceType}");
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Security;
+
+PdfTrustedListSettings settings = new PdfTrustedListSettings
+{
+    OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
+    OfficialJournalCertificates = new X509Certificate2Collection(
+        X509CertificateLoader.LoadCertificateFromFile("OjSigner.cer")),
+    AllowOnlineFetch = false
+};
+
+PdfTrustedListProvider trustedLists = new PdfTrustedListProvider(settings);
+trustedLists.Load("trusted-lists");
+
+Console.WriteLine($"Load Status: {trustedLists.LoadResult.Status}");
+
+X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile("EsigSscd.cer");
+
+PdfTrustedCertificateValidationOptions options = new PdfTrustedCertificateValidationOptions
+{
+    ValidationTime = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc)
+};
+
+PdfTrustedListValidationResult trust = trustedLists.ValidateCertificate(certificate, options);
+PdfQualifiedCertificateResult qualification = trust.CertificateQualification;
+
+Console.WriteLine($"Trusted: {trust.IsTrusted}, Qualified: {trust.IsQualified}");
+Console.WriteLine($"Status: {qualification.Status}");
+Console.WriteLine($"StatusAtIssuanceTime: {qualification.StatusAtIssuanceTime}");
+Console.WriteLine($"StatusAtValidationTime: {qualification.StatusAtValidationTime}");
+Console.WriteLine($"CertificateType: {qualification.CertificateType}");
+Console.WriteLine($"IsQscdProtected: {qualification.IsQscdProtected}");
+Console.WriteLine($"CertificateNotBefore: {qualification.CertificateNotBefore}");
+Console.WriteLine($"ValidationTime: {qualification.ValidationTime}");
+Console.WriteLine($"ValidationTimeSource: {qualification.ValidationTimeSource}");
+Console.WriteLine($"TrustedService: {qualification.TrustedService?.ServiceType}");
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.Security.Cryptography.X509Certificates
+Imports Syncfusion.Pdf.Security
+
+Dim settings As New PdfTrustedListSettings()
+settings.OfficialJournalUrl = New Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026")
+settings.OfficialJournalCertificates = New X509Certificate2Collection(
+    X509CertificateLoader.LoadCertificateFromFile("OjSigner.cer"))
+settings.AllowOnlineFetch = False
+
+Dim trustedLists As New PdfTrustedListProvider(settings)
+trustedLists.Load("trusted-lists")
+
+Console.WriteLine($"Load Status: {trustedLists.LoadResult.Status}")
+
+Dim certificate As X509Certificate2 = X509CertificateLoader.LoadCertificateFromFile("EsigSscd.cer")
+
+Dim options As New PdfTrustedCertificateValidationOptions()
+options.ValidationTime = New DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc)
+
+Dim trust As PdfTrustedListValidationResult = trustedLists.ValidateCertificate(certificate, options)
+Dim qualification As PdfQualifiedCertificateResult = trust.CertificateQualification
+
+Console.WriteLine($"Trusted: {trust.IsTrusted}, Qualified: {trust.IsQualified}")
+Console.WriteLine($"Status: {qualification.Status}")
+Console.WriteLine($"StatusAtIssuanceTime: {qualification.StatusAtIssuanceTime}")
+Console.WriteLine($"StatusAtValidationTime: {qualification.StatusAtValidationTime}")
+Console.WriteLine($"CertificateType: {qualification.CertificateType}")
+Console.WriteLine($"IsQscdProtected: {qualification.IsQscdProtected}")
+Console.WriteLine($"CertificateNotBefore: {qualification.CertificateNotBefore}")
+Console.WriteLine($"ValidationTime: {qualification.ValidationTime}")
+Console.WriteLine($"ValidationTimeSource: {qualification.ValidationTimeSource}")
+Console.WriteLine($"TrustedService: {qualification.TrustedService?.ServiceType}")
+
+{% endhighlight %}
+
+{% endtabs %}
+
+N> Read `CertificateQualification.Status`, `StatusAtIssuanceTime`, and `StatusAtValidationTime` together with `IsQualified`. A certificate can be qualified at issuance but not at the validation time, so compare both statuses. The examples use a fixed `ValidationTime` so that the results are repeatable.
+
+### Qualified e-seal certificate without QSCD protection
+
+A qualified electronic seal certificate can be issued for a key that is not QSCD-protected. eIDAS Articles 38 and 39 cover qualified electronic seals. Validate such a certificate the same way as a signature certificate, then check `IsQscdProtected` to see whether its key is QSCD-protected.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Security;
+
+PdfTrustedListSettings settings = new PdfTrustedListSettings
+{
+    OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
+    OfficialJournalCertificates = new X509Certificate2Collection(
+        X509CertificateLoader.LoadCertificateFromFile("OjSigner.cer")),
+    AllowOnlineFetch = false
+};
+
+PdfTrustedListProvider trustedLists = new PdfTrustedListProvider(settings);
+trustedLists.Load("trusted-lists");
+
+Console.WriteLine($"Load Status: {trustedLists.LoadResult.Status}");
+
+X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile("SealNoQscd.cer");
+
+PdfTrustedCertificateValidationOptions options = new PdfTrustedCertificateValidationOptions
+{
+    ValidationTime = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc)
+};
+
+PdfTrustedListValidationResult trust = trustedLists.ValidateCertificate(certificate, options);
+PdfQualifiedCertificateResult qualification = trust.CertificateQualification;
+
+Console.WriteLine($"Trusted: {trust.IsTrusted}, Qualified: {trust.IsQualified}");
+Console.WriteLine($"Status: {qualification.Status}");
+Console.WriteLine($"StatusAtIssuanceTime: {qualification.StatusAtIssuanceTime}");
+Console.WriteLine($"StatusAtValidationTime: {qualification.StatusAtValidationTime}");
+Console.WriteLine($"CertificateType: {qualification.CertificateType}");
+Console.WriteLine($"IsQscdProtected: {qualification.IsQscdProtected}");
+Console.WriteLine($"CertificateNotBefore: {qualification.CertificateNotBefore}");
+Console.WriteLine($"ValidationTime: {qualification.ValidationTime}");
+Console.WriteLine($"ValidationTimeSource: {qualification.ValidationTimeSource}");
+Console.WriteLine($"TrustedService: {qualification.TrustedService?.ServiceType}");
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Security;
+
+PdfTrustedListSettings settings = new PdfTrustedListSettings
+{
+    OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
+    OfficialJournalCertificates = new X509Certificate2Collection(
+        X509CertificateLoader.LoadCertificateFromFile("OjSigner.cer")),
+    AllowOnlineFetch = false
+};
+
+PdfTrustedListProvider trustedLists = new PdfTrustedListProvider(settings);
+trustedLists.Load("trusted-lists");
+
+Console.WriteLine($"Load Status: {trustedLists.LoadResult.Status}");
+
+X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile("SealNoQscd.cer");
+
+PdfTrustedCertificateValidationOptions options = new PdfTrustedCertificateValidationOptions
+{
+    ValidationTime = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc)
+};
+
+PdfTrustedListValidationResult trust = trustedLists.ValidateCertificate(certificate, options);
+PdfQualifiedCertificateResult qualification = trust.CertificateQualification;
+
+Console.WriteLine($"Trusted: {trust.IsTrusted}, Qualified: {trust.IsQualified}");
+Console.WriteLine($"Status: {qualification.Status}");
+Console.WriteLine($"StatusAtIssuanceTime: {qualification.StatusAtIssuanceTime}");
+Console.WriteLine($"StatusAtValidationTime: {qualification.StatusAtValidationTime}");
+Console.WriteLine($"CertificateType: {qualification.CertificateType}");
+Console.WriteLine($"IsQscdProtected: {qualification.IsQscdProtected}");
+Console.WriteLine($"CertificateNotBefore: {qualification.CertificateNotBefore}");
+Console.WriteLine($"ValidationTime: {qualification.ValidationTime}");
+Console.WriteLine($"ValidationTimeSource: {qualification.ValidationTimeSource}");
+Console.WriteLine($"TrustedService: {qualification.TrustedService?.ServiceType}");
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.Security.Cryptography.X509Certificates
+Imports Syncfusion.Pdf.Security
+
+Dim settings As New PdfTrustedListSettings()
+settings.OfficialJournalUrl = New Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026")
+settings.OfficialJournalCertificates = New X509Certificate2Collection(
+    X509CertificateLoader.LoadCertificateFromFile("OjSigner.cer"))
+settings.AllowOnlineFetch = False
+
+Dim trustedLists As New PdfTrustedListProvider(settings)
+trustedLists.Load("trusted-lists")
+
+Console.WriteLine($"Load Status: {trustedLists.LoadResult.Status}")
+
+Dim certificate As X509Certificate2 = X509CertificateLoader.LoadCertificateFromFile("SealNoQscd.cer")
+
+Dim options As New PdfTrustedCertificateValidationOptions()
+options.ValidationTime = New DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc)
+
+Dim trust As PdfTrustedListValidationResult = trustedLists.ValidateCertificate(certificate, options)
+Dim qualification As PdfQualifiedCertificateResult = trust.CertificateQualification
+
+Console.WriteLine($"Trusted: {trust.IsTrusted}, Qualified: {trust.IsQualified}")
+Console.WriteLine($"Status: {qualification.Status}")
+Console.WriteLine($"StatusAtIssuanceTime: {qualification.StatusAtIssuanceTime}")
+Console.WriteLine($"StatusAtValidationTime: {qualification.StatusAtValidationTime}")
+Console.WriteLine($"CertificateType: {qualification.CertificateType}")
+Console.WriteLine($"IsQscdProtected: {qualification.IsQscdProtected}")
+Console.WriteLine($"CertificateNotBefore: {qualification.CertificateNotBefore}")
+Console.WriteLine($"ValidationTime: {qualification.ValidationTime}")
+Console.WriteLine($"ValidationTimeSource: {qualification.ValidationTimeSource}")
+Console.WriteLine($"TrustedService: {qualification.TrustedService?.ServiceType}")
+
+{% endhighlight %}
+
+{% endtabs %}
+
+N> `TrustedService` can be `null` when no trusted service matches the certificate. The examples use `?.` so that they do not throw in that case.
+
 ## Validate a certificate chain
 
 `PdfCertificateValidator` in `Syncfusion.Pdf.Security` validates X.509 chains and revocation without a PDF, following RFC 5280 and RFC 6960.
