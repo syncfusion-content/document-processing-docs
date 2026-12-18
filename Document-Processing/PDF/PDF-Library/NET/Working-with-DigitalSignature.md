@@ -6228,9 +6228,9 @@ Public Class RecordedResourceRetriever
     End Sub
 
     Public Function GetResource(url As Uri, type As PdfValidationResourceType) As Byte() Implements IPdfValidationResourceRetriever.GetResource
-        Dim file As String = Nothing
-        If m_files.TryGetValue(url.AbsoluteUri, file) Then
-            Return File.ReadAllBytes(file)
+        Dim filePath As String = Nothing
+        If m_files.TryGetValue(url.AbsoluteUri, filePath) Then
+            Return File.ReadAllBytes(filePath)
         End If
         Return Nothing
     End Function
@@ -6275,8 +6275,6 @@ The results appear in `PdfSignatureValidationResult.TrustedListResult`:
 * A certificate that is revoked at or before the validation time makes the path untrusted.
 * A certificate that is revoked after the validation time adds a warning, and the trust decision does not change.
 * When no usable OCSP response or CRL gives a definitive status, the trust decision does not change, and the result contains a `TL-W-REVOCATION-UNKNOWN` warning.
-
-With revocation checked on the repaired path, a trusted and unrevoked signature no longer ends as indeterminate, because the revocation status is established.
 
 N> `PdfTrustedListProvider.Load()` downloads the trusted lists when they are not cached. Load the trusted lists offline by following [Load trusted lists offline](#load-trusted-lists-offline).
 
