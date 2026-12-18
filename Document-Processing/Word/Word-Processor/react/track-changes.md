@@ -83,7 +83,13 @@ The revisions pane lists the tracked changes in the document. Use the [showRevis
 
 `showRevisions` only shows or hides the pane. It does not turn tracking on; use [enableTrackChanges](https://ej2.syncfusion.com/react/documentation/api/document-editor/index-default#enabletrackchanges) for that. When `showRevisions` is set to `false` while the comments pane is open and the document has comments, the comments pane is shown instead. The revisions pane is also hidden when the editor is read-only or the document is protected.
 
-The following example code illustrates how to show or hide the revisions pane.
+The following example shows the revisions pane when the editor is initialized.
+
+```ts
+<DocumentEditorComponent enableTrackChanges={true} showRevisions={true} height={'330px'} />
+```
+
+The following example code toggles the revisions pane at runtime.
 
 {% tabs %}
 {% highlight ts tabtitle="TS" %}
