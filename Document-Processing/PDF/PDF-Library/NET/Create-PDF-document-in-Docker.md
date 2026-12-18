@@ -16,7 +16,7 @@ To integrate the .NET PDF library into your Docker application, refer to the off
 ## Prerequisites
 
 - Docker Desktop installed and running ([Download Docker Desktop](https://www.docker.com/products/docker-desktop))
-- Visual Studio 2022 with the ASP.NET and web development workload installed
+- Visual Studio 2022 or later with the ASP.NET and web development workload installed
 - .NET 8.0 SDK or later
 - A valid Syncfusion license key (required for production use; a free Community License is available)
 - Ensure Docker Desktop is switched to **Linux containers** before creating the project
