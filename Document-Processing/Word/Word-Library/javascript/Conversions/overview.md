@@ -9,7 +9,7 @@ canonical_url: https://help.syncfusion.com/document-processing/word/word-library
 
 # About Syncfusion JavaScript Word to PDF Conversion
 
-The Syncfusion JavaScript Word Library converts Word documents to PDF in the browser, without Microsoft Word. The `DocxRenderer` class opens a document, lays out its pages, and exports them as a PDF `Blob`. The conversion runs on the client, so the document does not need to be uploaded to a server.
+The Syncfusion JavaScript Word Library converts Word documents to PDF in the browser and Node.js, without Microsoft Word. The `DocxRenderer` class opens a document, lays out its pages, and exports them as a PDF `Blob`. The conversion runs on the client, so the document does not need to be uploaded to a server.
 
 ## Prerequisites
 

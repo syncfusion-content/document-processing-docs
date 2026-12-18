@@ -8,33 +8,7 @@ documentation: UG
 keywords: comments, modern comments, reply, resolve, text selection
 ---
 # Comments in .NET PowerPoint Presentation
-A comment is a text note attached to a slide or a slide item such as a shape, table, picture, chart, etc., , or to a selected portion of text within a slide item. Each comment contains an unformatted text string, information about its author and the time it was added. In a PowerPoint slide, the comments and the reply comments are sequentially maintained in a single collection. The top most comment will have the index position 0 and the other comments and replies in that slide will have the incremental index positions.
-
-There are two types of comments:
-
-* **Classic comments** are only attached to a position on the slide.
-* **Modern comments** are the comments used in current versions of PowerPoint. A modern comment can be attached to a position on the slide, to a slide item such as a shape, table, picture, chart, etc., or to a selected part of the text in a Slide item. Modern comments status can also be marked, for example Resolved or Closed.
-
-From **Essential Studio® 2026 Volume 4 release (v36.1.28)**, our Syncfusion .NET PowerPoint Library supports **Modern Comments**. Starting with this release, comments added using the `Add` method are created as **modern comments by default**. In earlier versions, comments added through the same method were always created as classic comments.
-
-## Default comment type
-
-**From Essential Studio® 2026 Volume 4 release (v36.1.28)**, Comments added with `Add` are **modern comments** by default. In earlier versions, they were always classic comments.
-
-The type of comment that `Add` creates depends on the presentation:
-
-| Presentation | Comment created by `Add` |
-|---|---|
-| New presentation created with `Presentation.Create()` | Modern |
-| Opened presentation that has no comments | Modern |
-| Opened presentation that already has modern comments | Modern |
-| Opened presentation that already has classic comments | Classic |
-
-* The check covers the whole presentation. If any slide has classic comments, new comments on every slide of that presentation are classic. This includes slides that have no comments yet.
-* A reply is always the same type as its parent comment.
-* To get modern comments in a presentation that has classic comments, remove the classic comments from every slide first. Then add the new comments. You can use `slide.Comments.Clear()` on each slide.
-
-Features that only work with modern comments are adding a comment to a slide item, attaching a comment to selected text, and `ModernCommentStatus`. Using them on classic comments throws `InvalidOperationException`.
+A comment is a text note attached to a slide or a slide item such as a shape, table, picture, chart, etc., or to a selected portion of text within a slide item. Each comment contains an unformatted text string, information about its author and the time it was added. In a PowerPoint slide, the comments and the reply comments are sequentially maintained in a single collection. The topmost comment will have the index position 0, and the other comments and replies in that slide will have incremental index positions.
 
 ## Adding a comment
 The `Add` method appends a new comment to the slide at the specified location. The signature used below is:
@@ -182,7 +156,6 @@ A modern comment on a shape can refer to a part of the text in the shape. Set th
 
 * `TextSelectionStart` is the 0-based start of the selection. The default is `-1`, which means no selection.
 * `TextSelectionLength` is the length of the selection. The default is `0`. A paragraph break counts as one character.
-* The selected text is not copied into the comment. The comment only points to it.
 * Setting the length to `0`, or the start to `-1`, removes the selection. The comment stays attached to the Slide Item.
 * A reply returns the selection of its parent comment.
 
@@ -579,9 +552,9 @@ The `ModernCommentStatus` property sets the review state of a modern comment. It
 
 | Value | Description |
 |---|---|
-| `Active` | The comment is open. This is the default. |
-| `Resolved` | The comment is marked as resolved in PowerPoint. |
-| `Closed` | Removes the comment and all of its replies from the slide. |
+| **Active** | The comment is open. This is the default. |
+| **Resolved** | The comment is marked as resolved in PowerPoint. |
+| **Closed** | Removes the comment and all of its replies from the slide. |
 
 A comment and its replies share one status. When you read or set the status on a reply, it applies to the parent comment. Setting `ModernCommentStatus` on a classic comment throws `InvalidOperationException`.
 
@@ -785,6 +758,27 @@ pptxDoc.Close()
 {% endtabs %}
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PowerPoint-Examples/tree/master/Comments/Deleting-all-comments).
+
+## Comment Types
+
+There are two types of comments:
+
+* Classic comments are only attached to a position on the slide.
+* Modern comments are the comments used in current versions of PowerPoint. A modern comment can be attached to a position on the slide, to a slide item such as a shape, table, picture, chart, etc., or to a selected part of the text in a slide item. Modern comment status can also be marked, for example, Resolved or Closed.
+
+N> From [v36.1.28](https://help.syncfusion.com/document-processing/release-notes/v36.1.28#powerpoint-library), our Syncfusion .NET PowerPoint Library supports Modern Comments. Starting with this release, comments added using the Add method are created as modern comments by default. In earlier versions, comments added through the same method were always created as classic comments.
+
+The type of comment that `Add` creates depends on the presentation:
+
+| Presentation | Comment created by `Add` |
+|---|---|
+| New presentation created with `Presentation.Create()` | Modern |
+| Opened presentation that has no comments | Modern |
+| Opened presentation that already has modern comments | Modern |
+| Opened presentation that already has classic comments | Classic |
+
+* To get modern comments in a presentation that has classic comments, remove the classic comments from every slide first. Then add the new comments. You can use `slide.Comments.Clear()` on each slide.
+* Attempting to use modern comment specific APIs with classic comments will results in an `InvalidOperationException`.
 
 ## Online Demo
 

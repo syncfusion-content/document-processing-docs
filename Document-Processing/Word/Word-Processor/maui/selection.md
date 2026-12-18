@@ -1,15 +1,15 @@
 ---
 layout: post
-title: Selection in .NET MAUI Document Editor | Syncfusion®
-description: Learn how to select, read, and delete content, and retrieve selection details in the Syncfusion® .NET MAUI Document Editor control.
+title: Selection in .NET MAUI DOCX Editor | Syncfusion®
+description: Learn how to select, read, and delete content, and retrieve selection details in the Syncfusion® .NET MAUI DOCX Editor control.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
 ---
 
-# Selection in .NET MAUI Document Editor
+# Selection in .NET MAUI DOCX Editor
 
-The [`.NET MAUI Document Editor`](https://www.syncfusion.com/maui-controls) supports selecting content in a document programmatically. You can select the whole document, select the content of a bookmark or a table region, read the selected text, query the formatting and context at the selection, and delete the selected content.
+The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) supports selecting content in a document programmatically. You can select the whole document, select the content of a bookmark or a table region, read the selected text, query the formatting and context at the selection, and delete the selected content.
 
 N> The selection methods are asynchronous. Call them after the `EditorReady` event is raised. Selecting a table region requires the cursor to be inside a table.
 

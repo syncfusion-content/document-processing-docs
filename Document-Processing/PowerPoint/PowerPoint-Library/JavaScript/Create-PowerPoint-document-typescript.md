@@ -192,6 +192,8 @@ document.getElementById('normalButton').onclick = async (): Promise<void> => {
 {% endhighlight %}
 {% endtabs %}
 
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PowerPoint-Examples/tree/master/Getting-started/typescript).
+
 ## Run the Application
 
 The quickstart project is configured to compile and run in the browser. Use the following command from the project root to start the application:
