@@ -26,7 +26,7 @@ To insert a shape, go to the **Insert tab**, select **Shapes**, and choose the d
 The following example adds a button that inserts a rectangle. After you click the button, click or drag on the slide to place the shape.
 
 {% tabs %}
-{% highlight cshtml tabtitle="index.cshtml" %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
 
 <button type="button" onclick="addRectangle()">Insert Rectangle</button>
 <div id="host"></div>

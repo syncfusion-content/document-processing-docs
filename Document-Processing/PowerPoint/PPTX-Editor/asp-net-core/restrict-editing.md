@@ -28,7 +28,7 @@ You can open a presentation in read-only mode by excluding the `Editor` module f
 The following code example demonstrates how to open a presentation in read-only mode without injecting the `Editor` module.
 
 {% tabs %}
-{% highlight cshtml tabtitle="index.cshtml" %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
 
 <ejs-pptxeditor id="pptxeditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"></ejs-pptxeditor>
 
@@ -46,7 +46,7 @@ You can also enable read-only mode by injecting the `Editor` module and setting 
 The following code example demonstrates how to enable read-only mode using the `enableEditor` property.
 
 {% tabs %}
-{% highlight cshtml tabtitle="index.cshtml" %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
 
 <ejs-pptxeditor id="pptxeditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" enableEditor="false"></ejs-pptxeditor>
 

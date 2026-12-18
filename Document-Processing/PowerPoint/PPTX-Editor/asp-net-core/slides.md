@@ -48,7 +48,7 @@ Use the `newSlide` method to add a slide after the currently selected slide. Spe
 The following example adds a slide with the default layout and a slide with the **Title and Content** layout.
 
 {% tabs %}
-{% highlight cshtml tabtitle="index.cshtml" %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
 
 <button type="button" onclick="addDefaultSlide()">New Slide</button>
 <button type="button" onclick="addTitleAndContentSlide()">Add Title and Content Slide</button>
@@ -85,7 +85,7 @@ Slide reordering lets users drag slides to change their order in the presentatio
 The following example adds buttons that turn slide reordering on and off.
 
 {% tabs %}
-{% highlight cshtml tabtitle="index.cshtml" %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
 
 @page
 @model IndexModel
