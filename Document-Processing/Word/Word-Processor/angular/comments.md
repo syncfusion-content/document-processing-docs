@@ -231,6 +231,25 @@ export class AppComponent implements OnInit {
 }
 ```
 
+## Show or hide the comments pane
+
+The comments pane lists the comments in the document. Use the [showComments](https://ej2.syncfusion.com/angular/documentation/api/document-editor/index-default#showcomments) property to show or hide it. It is a boolean property, and its default value is `false`.
+
+The comments pane is shown only while [enableComment](https://ej2.syncfusion.com/angular/documentation/api/document-editor/index-default#enablecomment) is `true`. Adding a reply to a comment, or selecting a comment in the editor, sets `showComments` to `true`.
+
+The following example shows the comments pane when the editor is initialized.
+
+```typescript
+<ejs-documenteditor [enableComment]="true" [showComments]="true" height="330px" style="display:block"></ejs-documenteditor>
+```
+
+The following example toggles the comments pane at runtime.
+
+```typescript
+this.documentEditor.showComments = true;  // Show the comments pane
+this.documentEditor.showComments = false; // Hide the comments pane
+```
+
 ## Events
 
 DocumentEditor provides the [beforeCommentAction](https://ej2.syncfusion.com/angular/documentation/api/document-editor#beforecommentaction) event, which is triggered on comment actions such as Post, edit, reply, resolve, and reopen. This event provides an opportunity to perform custom logic on these comment actions. The event handler receives the [CommentActionEventArgs](https://ej2.syncfusion.com/angular/documentation/api/document-editor/commentActionEventArgs) object as an argument, which allows access to information about the comment.
