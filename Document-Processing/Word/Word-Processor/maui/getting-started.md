@@ -164,3 +164,9 @@ private async void OnEditorReady(object sender, DocumentInitializedEventArgs e)
 ![Output of MAUI DOCX Editor](images\maui-docx-editor.gif)
 
 N> On Mac Catalyst, add the `com.apple.security.files.user-selected.read-write` and `com.apple.security.print` entitlements to `Entitlements.plist` so users can open, save, and print documents.
+
+## Sample
+
+A live sample for the Getting Started scenario will be available at the following link.
+
+[.NET MAUI Spreadsheet getting started sample](https://github.com/syncfusion/docx-editor-sdk-net-maui-demos)

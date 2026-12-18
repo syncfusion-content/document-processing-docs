@@ -189,8 +189,6 @@ dotnet build -t:Run -f net10.0-android
 
 Replace `net10.0-android` with the target framework for the platform you want to run, such as `net10.0-windows10.0.19041.0`, `net10.0-ios`, or `net10.0-maccatalyst`.
 
-## Expected output
-
 After the application starts, the Spreadsheet shows the ribbon, the formula bar, and the worksheets of the loaded workbook, as shown in the following image.
 
 ![Spreadsheet control showing the loaded workbook](./images/maui-spreadsheet-banner.png)
@@ -199,7 +197,7 @@ After the application starts, the Spreadsheet shows the ribbon, the formula bar,
 
 A live sample for the Getting Started scenario will be available at the following link.
 
-* [.NET MAUI Spreadsheet getting started sample](https://github.com/SyncfusionExamples)
+[.NET MAUI Spreadsheet getting started sample](https://github.com/syncfusion/spreadsheet-editor-sdk-net-maui-demos)
 
 ## See also
 

@@ -17,10 +17,10 @@ The [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-edito
 
 1. Select the **File** tab in the ribbon. The **File Operations** group contains **New**, **Open**, **Save As**, and **Print**.
 
-   **Screenshot unavailable in the repository:** File tab of the Spreadsheet ribbon with the File Operations group
+   ![File tab of the Spreadsheet ribbon with the File Operations group](./images/maui-spreadsheet-print-ribbon.png)
 2. Select **Save As**. A drop-down menu lists the available formats. The ScreenTip of the command reads "Choose an Excel save format."
 
-   **Screenshot unavailable in the repository:** Save As drop-down listing the two save formats
+   ![Save As drop-down listing the two save formats](./images/maui-spreadsheet-saveoptions.png)
 3. Select a format from the menu.
 
    | Menu item | Format | Extension |
@@ -30,7 +30,8 @@ The [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-edito
 
 4. The save dialog of the platform appears, with the workbook name set to **Workbook** and the extension of the chosen format. Choose the destination folder and confirm.
 
-   **Screenshot unavailable in the repository:** Platform save dialog with the suggested file name Workbook.xlsx
+   ![Platform save dialog with the suggested file name Workbook.xlsx](./images/maui-spreadsheet-savedialog.png)
+
 5. The Spreadsheet writes the file to the chosen destination.
 
 If the user cancels the save dialog, no file is written and the workbook stays open as it was.

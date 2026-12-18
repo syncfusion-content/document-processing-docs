@@ -17,16 +17,14 @@ The [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-edito
 
 1. Select the **File** tab in the ribbon. The **File Operations** group contains four commands: **New**, **Open**, **Save As**, and **Print**.
 
-   **Screenshot unavailable in the repository:** File tab of the Spreadsheet ribbon with the File Operations group
+   ![File tab of the Spreadsheet ribbon with the File Operations group](./images/maui-spreadsheet-print-ribbon.png)
 2. Select **Open**. The ScreenTip of the command reads "Choose an Excel workbook to open."
 
-   **Screenshot unavailable in the repository:** Open command in the File Operations group
 3. The file picker of the platform appears. Browse to the folder that contains the workbook and select an `.xlsx` or `.csv` file.
 
-   **Screenshot unavailable in the repository:** Platform file picker showing supported workbook files
 4. Confirm the selection. The Spreadsheet reads the file and shows its data in place of the previous workbook.
 
-   **Screenshot unavailable in the repository:** Workbook displayed in the Spreadsheet after opening
+   ![Workbook displayed in the Spreadsheet after opening](./images/maui-spreadsheet-openfile.png)
 If the user closes the picker without choosing a file, nothing changes and the current workbook stays open.
 
 > **Note:** The **Open** command is disabled until the Spreadsheet has finished loading. Its ScreenTip explains why the command is unavailable.
