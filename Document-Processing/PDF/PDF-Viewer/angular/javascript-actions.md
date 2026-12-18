@@ -1,7 +1,7 @@
 ---
 layout: post
 title: JavaScript Actions in Angular PDF Viewer | Syncfusion
-description: Learn how the Angular PDF Viewer supports Adobe AcroForm text box and drop-down field format actions for Number, Percentage, Special, and Arbitrary Mask formatting.
+description: Learn how the Angular PDF Viewer supports Text box and drop-down field format actions for Number, Percentage, Special, and Arbitrary Mask formatting.
 platform: document-processing
 control: PDF Viewer
 documentation: ug
@@ -48,21 +48,19 @@ N> Choosing **Date** or **Time** in the Format tab converts the text box into a 
 
 ## Configure format for drop-down fields
 
-Drop-down fields support the same Number, Percentage, Special, and Arbitrary Mask format actions as text box fields. In Form Designer mode, selecting a drop-down field opens the **Dropdown Properties** dialog, which also has a **Format** tab.
+Drop-down fields support the same Number, Percentage, Special, and Arbitrary Mask format actions as text box fields. In Form Designer mode, double clicking a drop-down field opens the **Dropdown Properties** dialog, which also has a **Format** tab.
 
 ![Dropdown Properties dialog with the Format tab selected](images/javascript-actions-dropdown-format-tab.png)
 
 ### Validation when adding options
 
-After you choose a format for a drop-down field, the viewer checks each new option against that format. Add options in the **General** tab of the **Dropdown Properties** dialog. If the option does not match the format, the viewer shows a pop-up with a validation message and does not add the option. For example, with the `AFNumber_Format` action applied, the option `abc` is rejected because it is not a number.
+After you choose a format for a drop-down field, the viewer checks each new option against that format. Add options in the **Options** tab of the **Dropdown Properties** dialog. If the option does not match the format, the viewer shows a pop-up with a validation message and does not add the option. For example, with the `AFNumber_Format` action applied, the option `abc` is rejected because it is not a number.
 
 ![Validation message shown when an option does not match the format](images/javascript-actions-dropdown-option-validation.png)
 
 ### Formatting in fill mode
 
 When a user selects an option in a drop-down field and moves focus out of the field, the viewer applies the configured format to the selected value. For example, with `AFNumber_Format(2, 0, 0, 0, "$", true)`, the option `1234.5` is displayed as `$1,234.50`.
-
-![Drop-down field showing the formatted value after focus moves out](images/javascript-actions-dropdown-formatted-value.png)
 
 N> Keystroke actions, such as `AFNumber_Keystroke`, apply only when the drop-down field accepts typed input. For other drop-down fields, the format action formats the selected value.
 
