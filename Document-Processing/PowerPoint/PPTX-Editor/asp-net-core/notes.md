@@ -29,7 +29,7 @@ These methods allow you to control the Notes pane based on your application's wo
 The following example demonstrates how to show and hide the Notes pane:
 
 {% tabs %}
-{% highlight cshtml tabtitle="Index.cshtml" %}
+{% highlight cshtml tabtitle="index.cshtml" %}
 
 <button id="showNotes" onclick="showNotes()">Show Notes</button>
 <button id="hideNotes" onclick="hideNotes()">Hide Notes</button>
