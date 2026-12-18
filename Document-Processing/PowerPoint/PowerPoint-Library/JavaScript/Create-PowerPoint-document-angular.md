@@ -203,6 +203,8 @@ export class App implements AfterViewInit {
 {% endhighlight %}
 {% endtabs %}
 
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PowerPoint-Examples/tree/master/Getting-started/angular).
+
 ## Code Explanation
 
 - `app.html` — contains the `createPptxButton` button and the `<router-outlet />` placeholder.
