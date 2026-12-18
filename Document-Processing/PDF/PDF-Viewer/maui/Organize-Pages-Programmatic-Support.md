@@ -128,7 +128,7 @@ The view raises events for page changes and save requests. Use the [PagesModifie
 
 ## See Also
 
-- Organize Pages in .NET MAUI PDF Viewer
-- Organize Pages toolbar
-- Organize Pages events
-- Organize Pages in mobile view
+- [Organize Pages in .NET MAUI PDF Viewer](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-overview)
+- [Organize Pages toolbar](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-toolbar)
+- [Organize Pages events](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-events)
+- [Organize Pages in mobile view](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-mobile-view)
