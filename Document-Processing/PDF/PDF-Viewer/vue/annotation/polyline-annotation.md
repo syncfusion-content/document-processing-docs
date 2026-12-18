@@ -25,73 +25,57 @@ To enable Polyline annotations, inject the following modules into the Vue PDF Vi
 
 {% tabs %}
 {% highlight html tabtitle="Composition API" %}
+
 <template>
-  <div class="pdf-viewer-container">
-
-    <div class="control-section">
-      <button type="button" @click="togglePolyLine">Toggle PolyLine</button>
-      <button type="button" @click="addPolyLine">Add Annotation</button>
-      <button type="button" @click="editPolyLine">Edit Added Annotation</button>
-      <button type="button" @click="deleteAnnotation">Delete Annotation</button>
-    </div>
-
-    <ejs-pdfviewer
-      id="container"
-      ref="pdfviewer"
-      :documentPath="documentPath"
-      :resourceUrl="resourceUrl"
-      :isAnnotationToolbarOpen="true"
-      :isCommandPanelOpen="true"
-      :style="{ height: '640px', display: 'block' }"
-    />
-
+  <div id="app">
+    <ejs-pdfviewer id="pdfViewer" ref="pdfviewer" :documentPath="documentPath" :resourceUrl="resourceUrl"
+      :isAnnotationToolbarOpen="true" :style="{ height: '650px', display: 'block' }">
+    </ejs-pdfviewer>
   </div>
 </template>
 
 <script setup>
 import { provide, ref } from 'vue';
-
-import {
-  PdfViewerComponent as EjsPdfviewer,
-  Toolbar,
-  Magnification,
-  Navigation,
-  LinkAnnotation,
-  BookmarkView,
-  ThumbnailView,
-  Print,
-  TextSelection,
-  Annotation,
-  TextSearch,
-  FormFields,
-  FormDesigner,
-  PageOrganizer
-} from '@syncfusion/ej2-vue-pdfviewer';
+import { PdfViewerComponent as EjsPdfviewer, Toolbar, Annotation } from '@syncfusion/ej2-vue-pdfviewer';
 
 const pdfviewer = ref(null);
+const documentPath = 'https://cdn.syncfusion.com/content/pdf/pdf-succinctly.pdf';
+const resourceUrl = 'https://cdn.syncfusion.com/ej2/34.2.2/dist/ej2-pdfviewer-lib';
 
-const documentPath = ref('https://cdn.syncfusion.com/content/pdf/pdf-succinctly.pdf');
-
-const resourceUrl = ref('https://cdn.syncfusion.com/ej2/34.2.2/dist/ej2-pdfviewer-lib');
-
-provide('PdfViewer', [
-  Toolbar,
-  Magnification,
-  Navigation,
-  LinkAnnotation,
-  BookmarkView,
-  ThumbnailView,
-  Print,
-  TextSelection,
-  Annotation,
-  TextSearch,
-  FormFields,
-  FormDesigner,
-  PageOrganizer
-]);
-
-const getViewer = () => pdfviewer.value?.ej2Instances;
+provide('PdfViewer', [Toolbar, Annotation]);
 </script>
+
+{% endhighlight %}
+{% highlight html tabtitle="Options API (Standalone)" %}
+
+<template>
+  <div id="app">
+    <ejs-pdfviewer id="pdfViewer" ref="pdfviewer" :documentPath="documentPath" :resourceUrl="resourceUrl"
+      :isAnnotationToolbarOpen="true" :style="{ height: '650px', display: 'block' }">
+    </ejs-pdfviewer>
+  </div>
+</template>
+
+<script>
+import { PdfViewerComponent, Toolbar, Annotation } from '@syncfusion/ej2-vue-pdfviewer';
+
+export default {
+  name: 'App',
+  components: {
+    'ejs-pdfviewer': PdfViewerComponent
+  },
+  data() {
+    return {
+      documentPath: 'https://cdn.syncfusion.com/content/pdf/pdf-succinctly.pdf',
+      resourceUrl: 'https://cdn.syncfusion.com/ej2/34.2.2/dist/ej2-pdfviewer-lib'
+    };
+  },
+  provide: {
+    PdfViewer: [Toolbar, Annotation]
+  }
+};
+</script>
+
 {% endhighlight %}
 {% endtabs %}
 
@@ -113,12 +97,12 @@ Switch the viewer into Polyline mode using `setAnnotationMode('Polyline')`.
 
 {% tabs %}
 {% highlight js tabtitle="Composition API" %}
-const togglePolyLine = () => {
-  const viewer = getViewer();
-  if (!viewer) return;
+  togglePolyLine() {
+    const viewer = this.getViewer();
+    if (!viewer) return;
 
-  viewer.annotation.setAnnotationMode('Polyline');
-};
+    viewer.annotation.setAnnotationMode('Polyline');
+  }
 {% endhighlight %}
 {% endtabs %}
 
@@ -128,12 +112,12 @@ Switch back to normal mode using `setAnnotationMode('None')`:
 
 {% tabs %}
 {% highlight js tabtitle="Composition API" %}
-const exitPolyLineMode = () => {
-  const viewer = getViewer();
-  if (!viewer) return;
+  exitPolyLineMode() {
+    const viewer = this.getViewer();
+    if (!viewer) return;
 
-  viewer.annotation.setAnnotationMode('None');
-};
+    viewer.annotation.setAnnotationMode('None');
+  }
 {% endhighlight %}
 {% endtabs %}
 
@@ -143,8 +127,8 @@ Use the [`addAnnotation`](https://ej2.syncfusion.com/vue/documentation/api/pdfvi
 
 {% tabs %}
 {% highlight js tabtitle="Composition API" %}
-const addPolyLine = () => {
-  const viewer = getViewer();
+addPolyLine() {
+  const viewer = this.getViewer();
   if (!viewer) return;
 
   viewer.annotation.addAnnotation('Polyline', {
@@ -152,15 +136,15 @@ const addPolyLine = () => {
     vertexPoints: [
       { x: 100, y: 100 },
       { x: 200, y: 150 },
-      { x: 300, y: 100 }
+      { x: 300, y: 100 },
     ],
     strokeColor: '#FF0000',
     thickness: 2,
     opacity: 1,
     author: 'Guest',
-    subject: 'Polyline Annotation'
+    subject: 'Polyline Annotation',
   });
-};
+}
 {% endhighlight %}
 {% endtabs %}
 
@@ -193,27 +177,31 @@ Modify an existing Polyline programmatically using `editAnnotation()`.
 
 {% tabs %}
 {% highlight js tabtitle="Composition API" %}
-const editPolyLine = () => {
-  const viewer = getViewer();
-  if (!viewer) return;
+ editPolyLine() {
+    const viewer = this.getViewer();
+    if (!viewer) return;
 
-  const polyline = viewer.annotationCollection.find(
-    annotation => annotation.subject === 'Polyline Annotation'
-  );
+    const polyline = viewer.annotationCollection.find(
+      (annotation) =>
+        annotation.subject === 'Polyline Annotation' ||
+        annotation.subject === 'Edited Polyline'
+    );
 
-  if (polyline) {
-    polyline.strokeColor = '#0000FF';
-    polyline.thickness = 5;
-    polyline.opacity = 0.5;
-    polyline.subject = 'Edited Polyline';
-    polyline.vertexPoints = [
-      { x: 100, y: 100 },
-      { x: 250, y: 200 },
-      { x: 400, y: 120 }
-    ];
-    viewer.annotation.editAnnotation(polyline);
-  }
-};
+    if (polyline) {
+      polyline.strokeColor = '#0000FF';
+      polyline.thickness = 5;
+      polyline.opacity = 0.5;
+      polyline.subject = 'Edited Polyline';
+
+      polyline.vertexPoints = [
+        { x: 100, y: 100 },
+        { x: 250, y: 200 },
+        { x: 400, y: 120 },
+      ];
+
+      viewer.annotation.editAnnotation(polyline);
+    }
+  },
 {% endhighlight %}
 {% endtabs %}
 
@@ -223,16 +211,20 @@ Delete an existing Polyline programmatically using `deleteAnnotationById()`:
 
 {% tabs %}
 {% highlight js tabtitle="Composition API" %}
-const deleteAnnotation = () => {
-  const viewer = getViewer();
-  if (!viewer) return;
+  deleteAnnotation() {
+    const viewer = this.getViewer();
+    if (!viewer) return;
 
-  if (viewer.annotationCollection && viewer.annotationCollection.length > 0) {
-    viewer.annotation.deleteAnnotationById(
-      viewer.annotationCollection[viewer.annotationCollection.length - 1].annotationId
-    );
-  }
-};
+    if (
+      viewer.annotationCollection &&
+      viewer.annotationCollection.length > 0
+    ) {
+      const lastAnnotation =
+        viewer.annotationCollection[viewer.annotationCollection.length - 1];
+
+      viewer.annotation.deleteAnnotationById(lastAnnotation.annotationId);
+    }
+  },
 {% endhighlight %}
 {% endtabs %}
 

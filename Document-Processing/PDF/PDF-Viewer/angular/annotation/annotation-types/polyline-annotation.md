@@ -66,15 +66,6 @@ import {
   ],
   template: `
     <div class="pdf-viewer-container" style="margin: 50px 90px">
-
-      <div class="control-section"
-           style="margin-bottom: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
-        <button (click)="togglePolyLine()">Toggle PolyLine</button>
-        <button (click)="addPolyLine()">Add Annotation</button>
-        <button (click)="editPolyLine()">Edit Added Annotation</button>
-        <button (click)="deleteAnnotation()">Delete Annotation</button>
-      </div>
-
       <ejs-pdfviewer
         #pdfViewer
         id="container"
@@ -84,7 +75,6 @@ import {
         [isCommandPanelOpen]="true"
         style="height: 640px; display: block">
       </ejs-pdfviewer>
-
     </div>
   `
 })

@@ -24,14 +24,6 @@ The Annotation and Toolbar modules are available by default in the ASP.NET MVC P
 {% highlight cshtml tabtitle="Standalone" %}
 <div>
 
-    <div class="toolbar-actions"
-         style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-        <button type="button" onclick="togglePolyLine()">Toggle PolyLine</button>
-        <button type="button" onclick="addPolyLine()">Add Annotation</button>
-        <button type="button" onclick="editPolyLine()">Edit Added Annotation</button>
-        <button type="button" onclick="deleteAnnotation()">Delete Annotation</button>
-    </div>
-
     <div style="height:500px;width:100%;">
         @Html.EJS().PdfViewer("pdfviewer").DocumentPath("https://cdn.syncfusion.com/content/pdf/pdf-succinctly.pdf").ResourceUrl("https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib").IsCommandPanelOpen(true).IsAnnotationToolbarVisible(true).Render()
     </div>
@@ -91,7 +83,7 @@ Switch back to normal mode using `setAnnotationMode('None')`:
 
 ### Add Polyline Programmatically
 
-Use the [`addAnnotation`](https://ej2.syncfusion.com/aspnetmvc/documentation/api/pdfviewer/index-default#addannotation) API to draw a polyline by specifying `vertexPoints` along with appearance properties.
+Use the [`addAnnotation`](https://ej2.syncfusion.com/javascript/documentation/api/pdfviewer/index-default#addannotation) API to draw a polyline by specifying `vertexPoints` along with appearance properties.
 
 {% tabs %}
 {% highlight html tabtitle="Standalone" %}

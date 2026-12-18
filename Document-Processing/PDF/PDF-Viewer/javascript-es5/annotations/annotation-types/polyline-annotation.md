@@ -26,16 +26,7 @@ To enable Polyline annotations, inject the following modules into the JavaScript
 {% tabs %}
 {% highlight html tabtitle="index.html" %}
 <div id="container">
-
-  <div style="margin-bottom: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
-    <button id="TogglePolyLine">Toggle PolyLine</button>
-    <button id="AddPolyLine">Add Annotation</button>
-    <button id="EditPolyLine">Edit Added Annotation</button>
-    <button id="DeleteAnnotation">Delete Annotation</button>
-  </div>
-
   <div id="PdfViewer" style="height:640px;width:100%;"></div>
-
 </div>
 {% endhighlight %}
 {% highlight js tabtitle="index.js" %}

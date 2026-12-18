@@ -30,13 +30,6 @@ The Annotation and Toolbar modules are available by default in the ASP.NET Core 
     var document = "https://cdn.syncfusion.com/content/pdf/pdf-succinctly.pdf";
 }
 
-<div class="toolbar-actions">
-    <button onclick="togglePolyLine()">Toggle PolyLine</button>
-    <button onclick="addPolyLine()">Add Annotation</button>
-    <button onclick="editPolyLine()">Edit Added Annotation</button>
-    <button onclick="deleteAnnotation()">Delete Annotation</button>
-</div>
-
 <div style="width:100%;height:680px">
     <ejs-pdfviewer id="pdfviewer"
                    documentPath="@document"
@@ -99,7 +92,7 @@ Switch back to normal mode using `setAnnotationMode('None')`:
 
 ### Add Polyline Programmatically
 
-Use the [`addAnnotation`](https://ej2.syncfusion.com/aspnetcore/documentation/api/pdfviewer/index-default#addannotation) API to draw a polyline by specifying `vertexPoints` along with appearance properties.
+Use the [`addAnnotation`](https://ej2.syncfusion.com/javascript/documentation/api/pdfviewer/index-default#addannotation) API to draw a polyline by specifying `vertexPoints` along with appearance properties.
 
 {% tabs %}
 {% highlight html tabtitle="Standalone" %}
