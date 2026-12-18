@@ -31,7 +31,7 @@ N> Slides are rendered using HTML, CSS, and SVG. PowerPoint slide transitions an
 The following example injects the `SlideShow` module and starts the presentation from the first slide after the presentation is created.
 
 {% tabs %}
-{% highlight cshtml tabtitle="index.cshtml" %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
 
 <ejs-pptxeditor id="pptxeditor"
                 height="590px"
@@ -68,7 +68,7 @@ The following example injects the `SlideShow` module and starts the presentation
 The following example injects the `SlideShow` module and starts the presentation from the current slide after the presentation is created.
 
 {% tabs %}
-{% highlight cshtml tabtitle="index.cshtml" %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
 <ejs-pptxeditor id="pptxeditor"
                 height="590px"
                 enableSlideShow="true"
@@ -117,7 +117,7 @@ Presenter View provides the following information and controls:
 The following example injects the `SlideShow` module and starts the presentation in Presenter View from the first slide after the presentation is created.
 
 {% tabs %}
-{% highlight cshtml tabtitle="index.cshtml" %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
 
 <ejs-pptxeditor id="pptxeditor"
                 height="590px"
@@ -159,7 +159,7 @@ The **Present** dropdown in the Slide Show toolbar provides the same three optio
 The following example demonstrates how to disable the slide show. [enableSlideShow](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PptxEditor.PptxEditor.html#Syncfusion_EJ2_PptxEditor_PptxEditor_EnableSlideShow) controls whether Slide Show is available. The default value is `true`, so Slide Show works when the `SlideShow` module is injected. Set [enableSlideShow](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PptxEditor.PptxEditor.html#Syncfusion_EJ2_PptxEditor_PptxEditor_EnableSlideShow) to `false` to disable it. Slide Show actions then have no effect.
 
 {% tabs %}
-{% highlight cshtml tabtitle="index.cshtml" %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
 
 <ejs-pptxeditor id="pptxeditor"
                 height="590px"

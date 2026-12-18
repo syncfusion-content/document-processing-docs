@@ -19,7 +19,7 @@ You can insert an image from your local device onto the current slide. When inse
 The following example demonstrates how to open a file picker and insert an image using the `insertPictureFile()` method.
 
 {% tabs %}
-{% highlight cshtml tabtitle="index.cshtml" %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
 
 <input type="file" id="insertImageButton" style="position: fixed; left: -110em;" accept=".jpg,.jpeg,.png,.bmp,.svg,.gif" onchange="onInsertImage(event)" />
 <button type="button" onclick="insertPicture()">Insert picture</button>
