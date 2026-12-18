@@ -9,11 +9,11 @@ documentation: ug
 
 # Clipboard Actions in .NET MAUI DOCX Editor
 
-The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) supports clipboard actions that move selected content through the editor's clipboard. You can cut, copy, and paste content programmatically, and control how pasted content is formatted.
+The [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) supports clipboard actions that move selected content through the editor's clipboard. You can cut, copy, and paste content programmatically, and control how pasted content is formatted.
 
 ## Cut content
 
-Use the `CutAsync` method to cut the selected content to the editor's clipboard.
+Use the [`CutAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CutAsync) method to cut the selected content to the editor's clipboard.
 
 {% tabs %}
 {% highlight XAML %}
@@ -39,7 +39,7 @@ private async void OnCutClicked(object? sender, EventArgs e)
 
 ## Copy content
 
-Use the `CopyAsync` method to copy the selected content to the editor's clipboard. The selection is left unchanged.
+Use the [`CopyAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CopyAsync) method to copy the selected content to the editor's clipboard. The selection is left unchanged.
 
 {% tabs %}
 {% highlight XAML %}
@@ -65,13 +65,13 @@ private async void OnCopyClicked(object? sender, EventArgs e)
 
 ## Paste content
 
-Use the `PasteAsync` method to paste the content of the editor's clipboard at the current selection. The optional `option` parameter of type `PasteOption` sets the paste formatting. When `option` is `null`, the paste uses the default behavior, which keeps the source formatting.
+Use the [`PasteAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_PasteAsync_System_Nullable_Syncfusion_Maui_DocumentEditor_PasteOption__) method to paste the content of the editor's clipboard at the current selection. The optional `option` parameter of type [`PasteOption`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.PasteOption.html) sets the paste formatting. When `option` is `null`, the paste uses the default behavior, which keeps the source formatting.
 
-The `PasteOption` enum supports the following values:
+The [`PasteOption`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.PasteOption.html) enum supports the following values:
 
-* `KeepSourceFormatting` – Keeps the formatting of the copied content.
-* `MergeFormatting` – Merges the copied content with the formatting at the destination.
-* `TextOnly` – Pastes the copied content as unformatted text.
+* [`KeepSourceFormatting`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.PasteOption.html#Syncfusion_Maui_DocumentEditor_PasteOption_KeepSourceFormatting) – Keeps the formatting of the copied content.
+* [`MergeFormatting`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.PasteOption.html#Syncfusion_Maui_DocumentEditor_PasteOption_MergeFormatting) – Merges the copied content with the formatting at the destination.
+* [`TextOnly`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.PasteOption.html#Syncfusion_Maui_DocumentEditor_PasteOption_TextOnly) – Pastes the copied content as unformatted text.
 
 {% tabs %}
 {% highlight XAML %}
@@ -102,7 +102,7 @@ private async void OnPasteTextClicked(object? sender, EventArgs e)
 
 ## Local paste
 
-The `EnableLocalPaste` property (default `true`) controls whether content copied in the editor is pasted from the editor's own clipboard.
+The [`EnableLocalPaste`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_EnableLocalPaste) property (default `true`) controls whether content copied in the editor is pasted from the editor's own clipboard.
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}

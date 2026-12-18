@@ -9,11 +9,11 @@ documentation: ug
 
 # Comments in .NET MAUI DOCX Editor
 
-The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) supports adding comments to the selected content, replying to them, resolving or reopening them, and deleting them. You can also read the comments in a document and handle events raised when a comment changes.
+The [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) supports adding comments to the selected content, replying to them, resolving or reopening them, and deleting them. You can also read the comments in a document and handle events raised when a comment changes.
 
 ## Set the comment author
 
-Use the `CurrentUser` property to set the name of the author added to new comments and tracked changes. The default value is an empty string.
+Use the [`CurrentUser`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CurrentUser) property to set the name of the author added to new comments and tracked changes. The default value is an empty string.
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
@@ -39,7 +39,7 @@ SfDocumentEditor documentEditor = new SfDocumentEditor
 
 ## Add a comment
 
-Use the `InsertCommentAsync` method to add a comment to the current selection. The author of the comment is the `CurrentUser`.
+Use the [`InsertCommentAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_InsertCommentAsync_System_String_) method to add a comment to the current selection. The author of the comment is the [`CurrentUser`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CurrentUser).
 
 {% tabs %}
 {% highlight XAML %}
@@ -67,7 +67,7 @@ private async void OnAddCommentClicked(object? sender, EventArgs e)
 
 ## Show comments
 
-Use the `ShowComments` property to show or hide the comments in the review pane of the editor. The default value is `false`.Before setting the ShowComments property, ensure that at least one comment has been inserted into the document.
+Use the [`ShowComments`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_ShowComments) property to show or hide the comments in the review pane of the editor. The default value is `false`.Before setting the ShowComments property, ensure that at least one comment has been inserted into the document.
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
@@ -93,14 +93,14 @@ SfDocumentEditor documentEditor = new SfDocumentEditor
 
 ## Get comments
 
-Use the `GetCommentsAsync` method to get the comments in the document with their replies. Each `CommentInfo` provides the following properties:
+Use the [`GetCommentsAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_GetCommentsAsync) method to get the comments in the document with their replies. Each [`CommentInfo`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentInfo.html) provides the following properties:
 
-* `Id` – Identifier of the comment.
-* `Author` – Author of the comment.
-* `Text` – Text of the comment.
-* `Date` – Date of the comment, as a nullable `DateTimeOffset`.
-* `IsResolved` – Indicates whether the comment is resolved.
-* `Replies` – Replies to the comment, as a list of `CommentInfo`.
+* [`Id`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentInfo.html#Syncfusion_Maui_DocumentEditor_CommentInfo_Id) – Identifier of the comment.
+* [`Author`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentInfo.html#Syncfusion_Maui_DocumentEditor_CommentInfo_Author) – Author of the comment.
+* [`Text`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentInfo.html#Syncfusion_Maui_DocumentEditor_CommentInfo_Text) – Text of the comment.
+* [`Date`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentInfo.html#Syncfusion_Maui_DocumentEditor_CommentInfo_Date) – Date of the comment, as a nullable `DateTimeOffset`.
+* [`IsResolved`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentInfo.html#Syncfusion_Maui_DocumentEditor_CommentInfo_IsResolved) – Indicates whether the comment is resolved.
+* [`Replies`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentInfo.html#Syncfusion_Maui_DocumentEditor_CommentInfo_Replies) – Replies to the comment, as a list of [`CommentInfo`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentInfo.html).
 
 {% tabs %}
 {% highlight C# %}
@@ -118,7 +118,7 @@ foreach (CommentInfo comment in comments)
 
 ## Reply to a comment
 
-Use the `ReplyToCommentAsync` method to reply to a comment. Pass the `Id` of the comment from `GetCommentsAsync`.
+Use the [`ReplyToCommentAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_ReplyToCommentAsync_System_String_System_String_) method to reply to a comment. Pass the `Id` of the comment from [`GetCommentsAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_GetCommentsAsync).
 
 {% tabs %}
 {% highlight XAML %}
@@ -149,7 +149,7 @@ private async void OnReplyToCommentClicked(object? sender, EventArgs e)
 
 ## Resolve or reopen a comment
 
-Use the `ResolveCommentAsync` method to resolve a comment, or to reopen it by passing `false` for the `resolve` parameter. By default, `resolve` is `true`.
+Use the [`ResolveCommentAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_ResolveCommentAsync_System_String_System_Boolean_) method to resolve a comment, or to reopen it by passing `false` for the `resolve` parameter. By default, `resolve` is `true`.
 
 {% tabs %}
 {% highlight XAML %}
@@ -178,7 +178,7 @@ private async void OnResolveCommentClicked(object? sender, EventArgs e)
 
 ## Delete comments
 
-Use the `DeleteCommentAsync` method to delete a comment by its `Id`, and the `DeleteAllCommentsAsync` method to delete all comments in the document.
+Use the [`DeleteCommentAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_DeleteCommentAsync_System_String_) method to delete a comment by its `Id`, and the [`DeleteAllCommentsAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_DeleteAllCommentsAsync) method to delete all comments in the document.
 
 {% tabs %}
 {% highlight XAML %}
@@ -204,7 +204,7 @@ private async void OnDeleteCommentClicked(object? sender, EventArgs e)
 
 ## Delete all comments
 
-Use the `DeleteAllCommentsAsync` method to delete all comments in the document.
+Use the [`DeleteAllCommentsAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_DeleteAllCommentsAsync) method to delete all comments in the document.
 
 {% tabs %}
 {% highlight C# %}
@@ -221,7 +221,7 @@ private async void OnDeleteCommentClicked(object? sender, EventArgs e)
 
 ## Navigate between comments
 
-Use the `NavigateCommentAsync` method to move the selection to the next or previous comment. Pass `true` for the next comment, which is the default, or `false` for the previous comment.
+Use the [`NavigateCommentAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_NavigateCommentAsync_System_Boolean_) method to move the selection to the next or previous comment. Pass `true` for the next comment, which is the default, or `false` for the previous comment.
 
 {% tabs %}
 {% highlight C# %}
@@ -238,15 +238,15 @@ await documentEditor.NavigateCommentAsync(false);
 
 ### CommentChanging
 
-The `CommentChanging` event occurs before a comment is changed. The event provides `CommentChangingEventArgs` with the following properties:
+The [`CommentChanging`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CommentChanging) event occurs before a comment is changed. The event provides [`CommentChangingEventArgs`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentChangingEventArgs.html) with the following properties:
 
-* `Action` – Action about to be performed, as a `CommentActionType` value.
-* `CommentId` – Identifier of the comment. It is `null` for a new comment.
-* `Text` – Text of the comment or reply. It is `null` for actions without text.
-* `Author` – Author of the comment.
-* `Cancel` – Set to `true` to leave the comment unchanged. In that case, `CommentChanged` is not raised.
+* [`Action`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentChangingEventArgs.html#Syncfusion_Maui_DocumentEditor_CommentChangingEventArgs_Action) – Action about to be performed, as a [`CommentActionType`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentActionType.html) value.
+* [`CommentId`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentChangingEventArgs.html#Syncfusion_Maui_DocumentEditor_CommentChangingEventArgs_CommentId) – Identifier of the comment. It is `null` for a new comment.
+* [`Text`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentChangingEventArgs.html#Syncfusion_Maui_DocumentEditor_CommentChangingEventArgs_Text) – Text of the comment or reply. It is `null` for actions without text.
+* [`Author`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentChangingEventArgs.html#Syncfusion_Maui_DocumentEditor_CommentChangingEventArgs_Author) – Author of the comment.
+* [`Cancel`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentChangingEventArgs.html#Syncfusion_Maui_DocumentEditor_CommentChangingEventArgs_Cancel) – Set to `true` to leave the comment unchanged. In that case, [`CommentChanged`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CommentChanged) is not raised.
 
-The event is raised for changes started with the API methods, such as `InsertCommentAsync`. For changes made in the comment pane of the editor, only `CommentChanged` is raised.
+The event is raised for changes started with the API methods, such as [`InsertCommentAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_InsertCommentAsync_System_String_). For changes made in the comment pane of the editor, only [`CommentChanged`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CommentChanged) is raised.
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
@@ -273,7 +273,7 @@ private void OnCommentChanging(object? sender, CommentChangingEventArgs e)
 
 ### CommentChanged
 
-The `CommentChanged` event occurs after a comment is posted, edited, replied to, resolved, reopened, or deleted. The event provides `CommentChangedEventArgs` with the `Action`, `CommentId`, `Text`, and `Author` properties. `CommentId`, `Text`, and `Author` can be `null` when the editor does not report them.
+The [`CommentChanged`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CommentChanged) event occurs after a comment is posted, edited, replied to, resolved, reopened, or deleted. The event provides [`CommentChangedEventArgs`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentChangedEventArgs.html) with the [`Action`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentChangedEventArgs.html#Syncfusion_Maui_DocumentEditor_CommentChangedEventArgs_Action), [`CommentId`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentChangedEventArgs.html#Syncfusion_Maui_DocumentEditor_CommentChangedEventArgs_CommentId), [`Text`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentChangedEventArgs.html#Syncfusion_Maui_DocumentEditor_CommentChangedEventArgs_Text), and [`Author`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentChangedEventArgs.html#Syncfusion_Maui_DocumentEditor_CommentChangedEventArgs_Author) properties. `CommentId`, `Text`, and `Author` can be `null` when the editor does not report them.
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
@@ -297,4 +297,4 @@ private void OnCommentChanged(object? sender, CommentChangedEventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-The `CommentActionType` enum supports the values `Post`, `Edit`, `Reply`, `Resolve`, `Reopen`, `Delete`, `Begin`, and `End`.
+The [`CommentActionType`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CommentActionType.html) enum supports the values `Post`, `Edit`, `Reply`, `Resolve`, `Reopen`, `Delete`, `Begin`, and `End`.

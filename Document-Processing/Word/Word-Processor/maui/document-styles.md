@@ -9,16 +9,16 @@ documentation: ug
 
 # Document Styles in .NET MAUI DOCX Editor
 
-The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) lets you read the styles defined in a document, so that you can list them in your own user interface or check whether a style is available.
+The [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) lets you read the styles defined in a document, so that you can list them in your own user interface or check whether a style is available.
 
-N> Call the style methods after the `EditorReady` event is raised and a document is loaded.
+N> Call the style methods after the [`EditorReady`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_EditorReady) event is raised and a document is loaded.
 
 ## Get styles
 
-Use the `GetStylesAsync` method to get the styles in the document as `StyleInfo` objects. Each `StyleInfo` provides the following properties:
+Use the [`GetStylesAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_GetStylesAsync_System_Nullable_Syncfusion_Maui_DocumentEditor_StyleType__) method to get the styles in the document as [`StyleInfo`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.StyleInfo.html) objects. Each `StyleInfo` provides the following properties:
 
-* `Name` – Name of the style.
-* `Type` – Type of the style, as a `StyleType` value.
+* [`Name`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.StyleInfo.html#Syncfusion_Maui_DocumentEditor_StyleInfo_Name) – Name of the style.
+* [`Type`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.StyleInfo.html#Syncfusion_Maui_DocumentEditor_StyleInfo_Type) – Type of the style, as a [`StyleType`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.StyleType.html) value.
 
 {% tabs %}
 {% highlight C# %}
@@ -36,7 +36,7 @@ foreach (StyleInfo style in styles)
 
 ## Get the style at the selection
 
-Use the `GetSelectionContextAsync` method to get a `SelectionContext`. Its `StyleName` property returns the name of the style at the selection. The context is built from the last state reported by the editor, so it can lag slightly behind the selection.
+Use the [`GetSelectionContextAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_GetSelectionContextAsync) method to get a [`SelectionContext`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SelectionContext.html). Its [`StyleName`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SelectionContext.html#Syncfusion_Maui_DocumentEditor_SelectionContext_StyleName) property returns the name of the style at the selection. The context is built from the last state reported by the editor, so it can lag slightly behind the selection.
 
 {% tabs %}
 {% highlight C# %}
@@ -51,7 +51,7 @@ string styleName = context.StyleName;
 
 ## Format the selection directly
 
-The DOCX Editor also lets you apply character and paragraph formatting directly to the selection with the `ApplyCharacterFormatAsync` and `ApplyParagraphFormatAsync` methods. Members of `CharacterFormat` and `ParagraphFormat` that are `null` are left unchanged. Use the `ClearFormattingAsync` method to clear the formatting of the selection, and `GetSelectionFormatAsync` to read it.
+The DOCX Editor also lets you apply character and paragraph formatting directly to the selection with the [`ApplyCharacterFormatAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_ApplyCharacterFormatAsync_Syncfusion_Maui_DocumentEditor_CharacterFormat_) and [`ApplyParagraphFormatAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_ApplyParagraphFormatAsync_Syncfusion_Maui_DocumentEditor_ParagraphFormat_) methods. Members of [`CharacterFormat`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CharacterFormat.html) and [`ParagraphFormat`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.ParagraphFormat.html) that are `null` are left unchanged. Use the [`ClearFormattingAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_ClearFormattingAsync) method to clear the formatting of the selection, and [`GetSelectionFormatAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_GetSelectionFormatAsync) to read it.
 
 {% tabs %}
 {% highlight C# %}
@@ -70,7 +70,7 @@ await documentEditor.ClearFormattingAsync();
 
 ## Get style names
 
-Use the `GetStyleNamesAsync` method to get only the names of the styles. Pass a `StyleType` (`Paragraph`, `Character`, or `Table`) to filter the names; the default returns all styles.
+Use the [`GetStyleNamesAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_GetStyleNamesAsync_System_Nullable_Syncfusion_Maui_DocumentEditor_StyleType__) method to get only the names of the styles. Pass a [`StyleType`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.StyleType.html) (`Paragraph`, `Character`, or `Table`) to filter the names; the default returns all styles.
 
 {% tabs %}
 {% highlight XAML %}

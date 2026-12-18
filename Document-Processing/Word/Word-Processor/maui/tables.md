@@ -9,13 +9,13 @@ documentation: ug
 
 # Tables in .NET MAUI DOCX Editor
 
-The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) supports inserting tables and editing their structure from code. The editor exposes methods to insert a table, select a part of it, add or delete rows and columns, merge cells, align cell content, and fit the table to its contents or to the page.
+The [.NET MAUI DOCX Editor](https://www.syncfusioninternal.com/maui-controls/maui-document-editor) supports inserting tables and editing their structure from code. The editor exposes methods to insert a table, select a part of it, add or delete rows and columns, merge cells, align cell content, and fit the table to its contents or to the page.
 
-N> The table methods run asynchronously in the editor, so call them after the `EditorReady` event is raised. Methods that change an existing table (select, insert row or column, delete, merge, align, and auto-fit) require the cursor to be inside a table.
+N> The table methods run asynchronously in the editor, so call them after the [`EditorReady`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_EditorReady) event is raised. Methods that change an existing table (select, insert row or column, delete, merge, align, and auto-fit) require the cursor to be inside a table.
 
 ## Insert a table
 
-Use the `InsertTableAsync` method to insert a table with the specified number of rows and columns at the cursor position.
+Use the [InsertTableAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_InsertTableAsync_System_Int32_System_Int32_) method to insert a table with the specified number of rows and columns at the cursor position.
 
 {% tabs %}
 {% highlight XAML %}
@@ -44,12 +44,12 @@ private async void OnInsertTableClicked(object? sender, EventArgs e)
 
 ## Select a table region
 
-Use the `SelectTableRegionAsync` method to select the cell, row, column, or the whole table that contains the cursor. The `TableSelectionRegion` enum supports the following values:
+Use the [SelectTableRegionAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_SelectTableRegionAsync_Syncfusion_Maui_DocumentEditor_TableSelectionRegion_) method to select the cell, row, column, or the whole table that contains the cursor. The [TableSelectionRegion](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableSelectionRegion.html) enum supports the following values:
 
-* `Cell` – Selects the cell that contains the cursor.
-* `Row` – Selects the row that contains the cursor.
-* `Column` – Selects the column that contains the cursor.
-* `Table` – Selects the whole table.
+* [Cell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableSelectionRegion.html#Syncfusion_Maui_DocumentEditor_TableSelectionRegion_Cell) – Selects the cell that contains the cursor.
+* [Row](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableSelectionRegion.html#Syncfusion_Maui_DocumentEditor_TableSelectionRegion_Row) – Selects the row that contains the cursor.
+* [Column](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableSelectionRegion.html#Syncfusion_Maui_DocumentEditor_TableSelectionRegion_Column) – Selects the column that contains the cursor.
+* [Table](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableSelectionRegion.html#Syncfusion_Maui_DocumentEditor_TableSelectionRegion_Table) – Selects the whole table.
 
 {% tabs %}
 {% highlight XAML %}
@@ -76,16 +76,16 @@ private async void OnSelectTableRowClicked(object? sender, EventArgs e)
 
 ## Insert rows and columns
 
-Use the `InsertTableRowOrColumnAsync` method to add a row or column next to the current cell. The `TableInsertionPosition` enum supports the following values:
+Use the [InsertTableRowOrColumnAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_InsertTableRowOrColumnAsync_Syncfusion_Maui_DocumentEditor_TableInsertionPosition_) method to add a row or column next to the current cell. The [TableInsertionPosition](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableInsertionPosition.html) enum supports the following values:
 
-* `RowAbove` – Inserts a row above the current row.
-* `RowBelow` – Inserts a row below the current row.
-* `ColumnLeft` – Inserts a column to the left of the current column.
-* `ColumnRight` – Inserts a column to the right of the current column.
+* [RowAbove](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableInsertionPosition.html#Syncfusion_Maui_DocumentEditor_TableInsertionPosition_RowAbove) – Inserts a row above the current row.
+* [RowBelow](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableInsertionPosition.html#Syncfusion_Maui_DocumentEditor_TableInsertionPosition_RowBelow) – Inserts a row below the current row.
+* [ColumnLeft](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableInsertionPosition.html#Syncfusion_Maui_DocumentEditor_TableInsertionPosition_ColumnLeft) – Inserts a column to the left of the current column.
+* [ColumnRight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableInsertionPosition.html#Syncfusion_Maui_DocumentEditor_TableInsertionPosition_ColumnRight) – Inserts a column to the right of the current column.
 
 ## Insert table row
 
-Use the `InsertTableRowOrColumnAsync` method with `TableInsertionPosition.RowBelow` to insert a new row below the currently selected table row.
+Use the [InsertTableRowOrColumnAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_InsertTableRowOrColumnAsync_Syncfusion_Maui_DocumentEditor_TableInsertionPosition_) method with [TableInsertionPosition.RowBelow](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableInsertionPosition.html#Syncfusion_Maui_DocumentEditor_TableInsertionPosition_RowBelow) to insert a new row below the currently selected table row.
 
 {% tabs %}
 {% highlight XAML %}
@@ -112,7 +112,7 @@ private async void OnInsertTableRowClicked(object? sender, EventArgs e)
 
 ## Insert table column
 
-Use the `InsertTableRowOrColumnAsync` method with `TableInsertionPosition.ColumnRight` to insert a new column to the right of the currently selected table column.
+Use the [InsertTableRowOrColumnAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_InsertTableRowOrColumnAsync_Syncfusion_Maui_DocumentEditor_TableInsertionPosition_) method with [TableInsertionPosition.ColumnRight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableInsertionPosition.html#Syncfusion_Maui_DocumentEditor_TableInsertionPosition_ColumnRight) to insert a new column to the right of the currently selected table column.
 
 {% tabs %}
 {% highlight XAML %}
@@ -139,7 +139,7 @@ private async void OnInsertTableColumnClicked(object? sender, EventArgs e)
 
 ## Delete a table, row, or column
 
-Use the `DeleteTablePartAsync` method to delete the current row, the current column, or the whole table. The `TablePart` enum supports the values `Row`, `Column`, and `Table`.
+Use the [DeleteTablePartAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_DeleteTablePartAsync_Syncfusion_Maui_DocumentEditor_TablePart_) method to delete the current row, the current column, or the whole table. The [TablePart](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TablePart.html) enum supports the values `Row`, `Column`, and `Table`.
 
 {% tabs %}
 {% highlight XAML %}
@@ -164,7 +164,7 @@ private async void OnDeleteTableColumnClicked(object? sender, EventArgs e)
 
 ## Merge cells
 
-Use the `CanMergeTableCellsAsync` method to check whether the selected cells can be merged, and the `MergeTableCellsAsync` method to merge them. `CanMergeTableCellsAsync` returns `true` when the selection can be merged.
+Use the [CanMergeTableCellsAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CanMergeTableCellsAsync) method to check whether the selected cells can be merged, and the [`MergeTableCellsAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_MergeTableCellsAsync) method to merge them. `CanMergeTableCellsAsync` returns `true` when the selection can be merged.
 
 {% tabs %}
 {% highlight XAML %}
@@ -194,11 +194,11 @@ private async void OnMergeTableCellsClicked(object? sender, EventArgs e)
 
 ## Auto-fit a table
 
-Use the `AutoFitTableAsync` method to change how the current table is sized. The `TableAutoFitType` enum supports the following values:
+Use the [AutoFitTableAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_AutoFitTableAsync_Syncfusion_Maui_DocumentEditor_TableAutoFitType_) method to change how the current table is sized. The [TableAutoFitType](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableAutoFitType.html) enum supports the following values:
 
-* `FitToContents` – Fits the table to its contents.
-* `FitToWindow` – Fits the table to the page width.
-* `FixedColumnWidth` – Uses fixed column widths.
+* [FitToContents](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableAutoFitType.html#Syncfusion_Maui_DocumentEditor_TableAutoFitType_FitToContents) – Fits the table to its contents.
+* [FitToWindow](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableAutoFitType.html#Syncfusion_Maui_DocumentEditor_TableAutoFitType_FitToWindow) – Fits the table to the page width.
+* [FixedColumnWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableAutoFitType.html#Syncfusion_Maui_DocumentEditor_TableAutoFitType_FixedColumnWidth) – Uses fixed column widths.
 
 {% tabs %}
 {% highlight XAML %}
@@ -223,7 +223,7 @@ private async void OnAutoFitTableClicked(object? sender, EventArgs e)
 
 ## Vertical alignment of table cells
 
-Use the `SetTableCellVerticalAlignmentAsync` method to align the content of the selected cells. The `TableCellVerticalAlignment` enum supports `Top`, `Middle`, and `Bottom`.
+Use the [SetTableCellVerticalAlignmentAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_SetTableCellVerticalAlignmentAsync_Syncfusion_Maui_DocumentEditor_TableCellVerticalAlignment_) method to align the content of the selected cells. The [TableCellVerticalAlignment](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TableCellVerticalAlignment.html) enum supports `Top`, `Middle`, and `Bottom`.
 
 {% tabs %}
 {% highlight XAML %}
