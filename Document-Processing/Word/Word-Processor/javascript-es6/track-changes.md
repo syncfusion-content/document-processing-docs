@@ -46,7 +46,9 @@ container.documentChange = (): void => {
 
 ## Show or hide revisions pane
 
-The Show or Hide Revisions Pane option in the DOCX Editor allows users to toggle the visibility of the revisions pane, providing flexibility in managing tracked changes within the document.
+The revisions pane lists the tracked changes in the document. Use the [showRevisions](https://ej2.syncfusion.com/documentation/api/document-editor/index-default#showrevisions) property to show or hide it. It is a boolean property, and its default value is `false`.
+
+`showRevisions` only shows or hides the pane. It does not turn tracking on; use [enableTrackChanges](https://ej2.syncfusion.com/documentation/api/document-editor/index-default#enabletrackchanges) for that. When `showRevisions` is set to `false` while the comments pane is open and the document has comments, the comments pane is shown instead. The revisions pane is also hidden when the editor is read-only or the document is protected.
 
 The following example code illustrates how to show or hide the revisions pane.
 

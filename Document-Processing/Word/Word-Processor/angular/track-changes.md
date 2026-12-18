@@ -47,6 +47,21 @@ onDocumentChange(): void {
 }
 ```
 
+## Show or hide revisions pane
+
+The revisions pane lists the tracked changes in the document. Use the [showRevisions](https://ej2.syncfusion.com/angular/documentation/api/document-editor/index-default#showrevisions) property to show or hide it. It is a boolean property, and its default value is `false`.
+
+`showRevisions` only shows or hides the pane. It does not turn tracking on; use [enableTrackChanges](https://ej2.syncfusion.com/angular/documentation/api/document-editor/index-default#enabletrackchanges) for that. When `showRevisions` is set to `false` while the comments pane is open and the document has comments, the comments pane is shown instead. The revisions pane is also hidden when the editor is read-only or the document is protected.
+
+```typescript
+<ejs-documenteditor [enableTrackChanges]="true" [showRevisions]="true" height="330px" style="display:block"></ejs-documenteditor>
+```
+
+```typescript
+this.documentEditor.showRevisions = true;  // Show the revisions pane
+this.documentEditor.showRevisions = false; // Hide the revisions pane
+```
+
 ## Get all tracked revisions
 
 The following example demonstrates how to get all tracked revisions from the current document.
