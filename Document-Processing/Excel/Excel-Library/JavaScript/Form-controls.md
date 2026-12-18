@@ -10,10 +10,6 @@ documentation: ug
 
 Form controls place interactive choices on a worksheet, such as check boxes, lists, and buttons. Sizes use points, and placement anchors use 1-based row and column positions so controls align with the grid when the file opens in Excel.
 
-N> Button `onAction` stores a macro **name** only. This library does not execute macros.
-
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Check Box
 
 A check box captures a yes-or-no choice on the worksheet. Linking it to a cell stores the checked state so formulas and other logic can use the selection.
@@ -60,6 +56,10 @@ const checkBox = sheet.addCheckBox(
 await workbook.save('CheckBox.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> Button `onAction` stores a macro **name** only. This library does not execute macros.
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 Pass the check state as a string: `'unchecked'`, `'checked'`, or `'mixed'` (tri-state). The last argument links the control to a cell address when you need a linked value.
 

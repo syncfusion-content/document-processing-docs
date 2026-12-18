@@ -10,8 +10,6 @@ documentation: ug
 
 Highlight cells that meet a rule, such as a value, formula, text, or date condition.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Cell Value Rule
 
 A cell value rule compares cell values with one or more specified values. When a cell meets the selected condition, the specified formatting is applied.
@@ -72,6 +70,8 @@ rule.stopIfTrue = true;
 await workbook.save('CellValueRule.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## Comparison Operators
 

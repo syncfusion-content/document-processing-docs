@@ -10,10 +10,6 @@ documentation: ug
 
 A pivot table summarizes a block of source data by the fields you place on its row, column, and filter axes. Create a pivot cache over the source range, add a pivot table to a worksheet, and choose the fields and the values to aggregate.
 
-N> The library writes the pivot definition but does not paint the report body. The cache is set to refresh when the file opens, so Excel rebuilds the report on load.
-
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Create a Pivot Table
 
 The first row of the source range holds the field headings, and every following row is a record. Create the cache with `workbook.pivotCaches.add(range)`, then add the table with `sheet.pivotTables.add(cache, { name, location })`. Place fields with `rowFields`, `columnFields`, and `filterFields`, and aggregate a field with `dataFields.add`.
@@ -102,6 +98,10 @@ table.dataFields.add(table.fields.get('Amount'), {
 await workbook.save('PivotTable.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The library writes the pivot definition but does not paint the report body. The cache is set to refresh when the file opens, so Excel rebuilds the report on load.
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## Fields and Axes
 

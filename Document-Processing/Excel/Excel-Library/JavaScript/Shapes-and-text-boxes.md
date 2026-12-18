@@ -10,8 +10,6 @@ documentation: ug
 
 Worksheets support DrawingML text boxes and preset AutoShapes. Sizes use **points** (72 pt = 1 inch). Anchors are **1-based** row and column.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Text Boxes
 
 Text boxes place free-form text as floating drawings on the worksheet. Use them for callouts, titles, or notes that sit outside the cell grid.
@@ -41,6 +39,8 @@ const box = sheet.addTextBox(2, 2, 144, 72, 'Quarterly notes');
 await workbook.save('TextBoxes.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## Format a Text Box
 

@@ -10,8 +10,6 @@ documentation: ug
 
 An icon set places an icon in each cell based on thresholds. Choose the icon family with `iconSetType`, and set `iconCriteria` with one threshold for each icon, from lowest to highest.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
 import { Workbook } from '@syncfusion/ej2-xlsx';
@@ -74,6 +72,8 @@ arrows.iconSet.iconCriteria = [
 await workbook.save('IconSet.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 The `iconSetType` property accepts the following families:
 

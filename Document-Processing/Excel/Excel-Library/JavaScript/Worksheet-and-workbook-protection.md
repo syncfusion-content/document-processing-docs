@@ -10,8 +10,6 @@ documentation: ug
 
 Worksheet and workbook protection store restrictions that control the changes users can make when the workbook is opened in a spreadsheet application. Sheet protection controls editing on a worksheet, while workbook protection can lock structure, windows, or revision tracking. Optional passwords strengthen these limits.
 
-N> Protection is **not** file encryption. To encrypt the file itself, see [Encrypt a Workbook](#encrypt-a-workbook). It stores protection flags (and optional password hashes) so Excel enforces allowed actions. It does not encrypt package contents.
-
 ## Protect a Worksheet
 
 Worksheet protection stores restrictions that control the changes users can make when the workbook is opened in a spreadsheet application. You can allow specific actions while protected and optionally require a password to unprotect the sheet.
@@ -59,6 +57,8 @@ sheet.protect('sheet-secret', {
 await workbook.save('./SheetProtected.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> Protection is **not** file encryption. To encrypt the file itself, see [Encrypt a Workbook](#encrypt-a-workbook). It stores protection flags (and optional password hashes) so Excel enforces allowed actions. It does not encrypt package contents.
 
 Common `SheetProtectionOptions` flags include:
 

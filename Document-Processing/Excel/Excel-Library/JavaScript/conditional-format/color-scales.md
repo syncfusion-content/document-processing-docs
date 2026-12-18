@@ -10,8 +10,6 @@ documentation: ug
 
 A color scale shades each cell by its value. Use three points for a lowest, middle, and highest color, or remove the middle point for a two-color scale. Each point has a `type` (`lowestValue`, `highestValue`, `number`, `percent`, `percentile`, or `formula`), a `value` for types that need one, and a `color`.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
 import { Workbook } from '@syncfusion/ej2-xlsx';
@@ -60,6 +58,8 @@ twoColor.colorScale.maxPoint = { type: 'number', value: '100', color: { rgb: 'FF
 await workbook.save('ColorScale.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## See Also
 

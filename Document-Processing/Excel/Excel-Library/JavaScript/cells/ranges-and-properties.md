@@ -10,8 +10,6 @@ documentation: ug
 
 Work with ranges and cell properties, and clear cell content.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Ranges
 
 A range is a block of cells that you address as `A1:C3`. Use `sheet.range()` to read its bounds, check whether it is merged, and merge or unmerge it. Row and column numbers in the bounds are 1-based.
@@ -60,6 +58,8 @@ const merged = range.isMerged;
 await workbook.save('Ranges.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## Cell Properties
 

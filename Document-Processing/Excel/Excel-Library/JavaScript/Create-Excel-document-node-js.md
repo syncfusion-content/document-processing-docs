@@ -104,8 +104,6 @@ mkdir public
 {% endhighlight %}
 {% endtabs %}
 
-N> The `fetch` call uses a relative path (`/generate-excel`) because the same Express server serves the frontend. This avoids CORS configuration. If you host the frontend on a different origin, enable CORS in Express by using the `cors` package and change the `fetch` URL to the full server origin.
-
 * Import the required modules in `server.js`. This guide uses CommonJS (the default `npm init` setting). If you prefer ES modules, add `"type": "module"` to `package.json` and use the imports shown in the **Module imports (ESM)** tab.
 
 {% tabs %}
@@ -172,6 +170,8 @@ app.listen(PORT, () => {
 });
 {% endhighlight %}
 {% endtabs %}
+
+N> The `fetch` call uses a relative path (`/generate-excel`) because the same Express server serves the frontend. This avoids CORS configuration. If you host the frontend on a different origin, enable CORS in Express by using the `cors` package and change the `fetch` URL to the full server origin.
 
 ### Code Explanation
 

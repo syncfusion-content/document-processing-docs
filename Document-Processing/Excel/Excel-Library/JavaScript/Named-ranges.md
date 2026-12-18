@@ -10,8 +10,6 @@ documentation: ug
 
 Named ranges and named formulas give friendly labels to cell areas or expressions. Names make formulas easier to read and can be scoped to the whole workbook or to one worksheet.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Add a Workbook-Scoped Name
 
 A workbook-scoped name is a friendly label for a range or formula that every sheet can use. Named references make formulas easier to read and maintain than raw cell addresses.
@@ -48,6 +46,8 @@ workbook.names.add('SalesData', 'Sales!$A$1:$A$10');
 await workbook.save('AddAWorkbookScopedName.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## Sheet-Scoped Names
 

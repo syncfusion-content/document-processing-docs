@@ -10,10 +10,6 @@ documentation: ug
 
 Page setup controls how a worksheet prints, including paper size, orientation, margins, headers and footers, fit-to-page scaling, and the print area. These settings travel with the workbook and apply when users print from Excel.
 
-N> Page margins are authored in **points** (72 points = 1 inch), the same unit used for chart and shape sizes. SpreadsheetML stores margins in inches on save.
-
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Paper, Orientation, and Margins
 
 Paper size, orientation, and margins control how a worksheet prints on the page. Centering, gridlines, and row or column headings refine the printed layout without changing cell content.
@@ -65,6 +61,10 @@ setup.printHeadings = true;
 await workbook.save('PaperOrientationAndMargins.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> Page margins are authored in **points** (72 points = 1 inch), the same unit used for chart and shape sizes. SpreadsheetML stores margins in inches on save.
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 Set `orientation` to `'default'`, `'portrait'`, or `'landscape'` to control print layout.
 

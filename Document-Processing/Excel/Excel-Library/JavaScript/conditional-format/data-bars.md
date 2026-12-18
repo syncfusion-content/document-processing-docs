@@ -10,8 +10,6 @@ documentation: ug
 
 A data bar draws an in-cell bar whose length reflects the cell value. Use the `dataBar` properties to set the bar color, the values that the shortest and longest bars represent, the bar lengths, the border, the direction, and how negative values and the axis are drawn.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
 import { Workbook } from '@syncfusion/ej2-xlsx';
@@ -82,6 +80,8 @@ bar.barAxisColor = { rgb: 'FF000000' };
 await workbook.save('DataBar.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## See Also
 

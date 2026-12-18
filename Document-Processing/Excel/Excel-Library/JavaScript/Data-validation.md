@@ -10,10 +10,6 @@ documentation: ug
 
 Data validation limits what users can enter in a cell or range. You can restrict values by type, range, or list, and show input tips or error messages when the workbook is opened in Excel.
 
-N> Validation formulas are opaque text. The library does not evaluate them. New rules start with `showErrorMessage = true`.
-
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Whole Number Validation
 
 Whole-number validation limits entries to integers within the bounds you set. Input prompts and error messages help users enter valid values when the workbook is opened in Excel.
@@ -64,6 +60,10 @@ rule.showInputMessage = true;
 await workbook.save('WholeNumberRange.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> Validation formulas are opaque text. The library does not evaluate them. New rules start with `showErrorMessage = true`.
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## List Validation
 

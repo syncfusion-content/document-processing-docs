@@ -10,8 +10,6 @@ documentation: ug
 
 Comments attach notes to cells without changing the cell value. Classic notes are single-body annotations, while threaded comments support a chain of replies for review discussions.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Classic Comments (Notes)
 
 Classic comments are single-body notes attached to a cell. They are useful for short annotations such as review feedback or reminders without changing the cell value.
@@ -46,6 +44,8 @@ note.author = 'Analyst';
 await workbook.save('ClassicComments.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## Comment Size and Visibility
 

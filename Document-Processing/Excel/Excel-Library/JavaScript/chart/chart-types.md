@@ -10,8 +10,6 @@ documentation: ug
 
 Create charts of each supported type.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Column Chart
 
 A column chart compares values across categories as vertical bars. Clustering related series side by side makes it easy to contrast groups in the same chart.
@@ -74,6 +72,8 @@ chart.chartTitle = 'Monthly sales';
 await workbook.save('ColumnChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 N> The chart title property is `chart.chartTitle` (not `title`). Series and axes use their own `title` properties separately.
 
@@ -764,8 +764,6 @@ await workbook.save('ThreeDimensionalCharts.xlsx');
 
 Funnel charts show how values decrease across stages, such as a sales pipeline. Use `ChartType.Funnel`.
 
-N> Funnel, waterfall, Pareto, box and whisker, sunburst, and treemap charts are extended chart types (`ChartType.Funnel`, `ChartType.Waterfall`, `ChartType.Pareto`, `ChartType.BoxAndWhisker`, `ChartType.Sunburst`, and `ChartType.TreeMap`). For these types, pass the category labels and the values to `addChart` as two formulas. Do not pass a single data range, and do not change a chart between a standard type and an extended type. Create a new chart instead.
-
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
 import { Workbook, ChartType } from '@syncfusion/ej2-xlsx';
@@ -846,6 +844,8 @@ funnel.chartTitle = '2026 sales funnel';
 await workbook.save('FunnelChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> Funnel, waterfall, Pareto, box and whisker, sunburst, and treemap charts are extended chart types (`ChartType.Funnel`, `ChartType.Waterfall`, `ChartType.Pareto`, `ChartType.BoxAndWhisker`, `ChartType.Sunburst`, and `ChartType.TreeMap`). For these types, pass the category labels and the values to `addChart` as two formulas. Do not pass a single data range, and do not change a chart between a standard type and an extended type. Create a new chart instead.
 
 ## Waterfall Chart
 

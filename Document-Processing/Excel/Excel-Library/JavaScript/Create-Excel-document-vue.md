@@ -13,8 +13,6 @@ The [JavaScript Excel Library](https://www.syncfusion.com/document-sdk/javascrip
 
 This guide explains how to integrate the [JavaScript Excel Library](https://www.syncfusion.com/document-sdk/javascript-excel-library) into a Vue application that runs in the browser. The generated workbook is downloaded directly from the browser; no server-side Excel processing is required.
 
-N> Vue 2 reached end of life on December 31, 2023. This guide uses **Vue 3** (recommended) and provides a separate Vue 2 path for legacy projects.
-
 ## Prerequisites
 
 Before you begin, make sure you have the following installed:
@@ -58,8 +56,6 @@ my-excel-app/
 
 ## Vue 2 Project (Legacy)
 
-N> Use Vue 2 only for legacy projects.
-
 To create a Vue 2 project using the legacy Vue CLI:
 
 ```bash
@@ -67,6 +63,8 @@ npm install -g @vue/cli
 vue create quickstart
 cd quickstart
 ```
+
+N> Use Vue 2 only for legacy projects.
 
 When prompted, choose `Default ([Vue 2] babel, es-lint)`.
 
@@ -157,6 +155,8 @@ export default {
 </template>
 {% endhighlight %}
 {% endtabs %}
+
+N> Vue 2 reached end of life on December 31, 2023. This guide uses **Vue 3** (recommended) and provides a separate Vue 2 path for legacy projects.
 
 N> This sample uses **named imports** from the npm package (`import { Workbook, ... } from '@syncfusion/ej2-xlsx'`). The npm package does not expose a global `ej` namespace; using `ej.xlsx.Workbook` without an import will throw `ReferenceError: ej is not defined` in a Vite or Vue CLI build. If you prefer the UMD-style global, load `ej2.min.js` from the Syncfusion CDN in `index.html` (or `public/index.html`) instead of importing the npm package.
 

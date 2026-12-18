@@ -10,8 +10,6 @@ documentation: ug
 
 Format the highest and lowest values, or the values above or below the average.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Top and Bottom Rules
 
 A top or bottom rule highlights the highest or lowest values in a range. Set `rank` to the number of items or the percentage, set `percent` to switch between items and percent, and set `bottom` to `true` to select the lowest values instead of the highest.
@@ -78,6 +76,8 @@ bottom.format = format;
 await workbook.save('TopAndBottomRules.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## Above and Below Average
 

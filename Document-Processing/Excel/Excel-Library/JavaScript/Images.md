@@ -14,8 +14,6 @@ Images place floating pictures on a worksheet so logos and other visuals appear 
 * `row` / `column` — 1-based anchor cell for the top-left of the picture.
 * `width` / `height` — size in **points** (72 points = 1 inch).
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Add an Image
 
 Images place pictures as floating drawings on the worksheet. Embed image bytes so logos, charts exported as pictures, or other visuals appear when the file opens in Excel.
@@ -50,6 +48,8 @@ const picture = sheet.addImage(imageBytes, 1, 1, 200, 120);
 await workbook.save('AddAnImage.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## Resize and Move
 

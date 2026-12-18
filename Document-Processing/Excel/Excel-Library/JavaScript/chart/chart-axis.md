@@ -10,8 +10,6 @@ documentation: ug
 
 Use the `primaryCategoryAxis` and `primaryValueAxis` objects to set titles, scale limits, number formats, gridlines, tick marks, and visibility.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
 import { Workbook, ChartType, ChartFillType, DataLabelPosition, TickMarkType, LegendPosition } from '@syncfusion/ej2-xlsx';
@@ -108,6 +106,8 @@ categoryAxis.line.color = '7F7F7F';
 await workbook.save('ChartAxes.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 The `TickMarkType` object has `None`, `Inside`, `Outside`, and `Cross`.
 

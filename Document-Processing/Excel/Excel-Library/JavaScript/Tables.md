@@ -10,8 +10,6 @@ documentation: ug
 
 Tables turn a cell range into a named, structured data region. Optional header and totals rows, plus table styles, make related records easier to read and maintain in Excel.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Create a Table
 
 A table turns a cell range into a structured data region with an optional header row and totals row. Table styles make related rows easier to read and maintain.
@@ -59,6 +57,8 @@ table.style = { name: 'TableStyleMedium9' };
 await workbook.save('CreateATable.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 `style` is a `TableStyle` object (`name` plus optional banding flags). Authored tables are ordinary worksheet tables.
 

@@ -10,8 +10,6 @@ documentation: ug
 
 Sparklines are small charts that fit inside a single cell and show the trend of a row or column of data. Sparklines are organized in groups: all sparklines in a group share the same type, colors, and display settings. Add a group with `sheet.sparklineGroups.add()`, set `sparklineType` to `'line'`, `'column'`, or `'stacked100'` (win/loss), and add sparklines with `group.sparklines.add(dataRange, referenceRange)`.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
 import { Workbook } from '@syncfusion/ej2-xlsx';
@@ -92,6 +90,8 @@ group.sparklines.add('B2:D4', 'E2:E4');
 await workbook.save('Sparklines.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 * `add(dataRange, referenceRange)` creates one sparkline per row of the data range. Pass `true` as the third argument to create one per column.
 * `displayAxis`, `displayHiddenCells`, `plotRightToLeft`, `showFirstPoint`, `showLastPoint`, `showHighPoint`, `showLowPoint`, `showNegativePoint`, and `showMarkers` turn on axis and point highlights. Each has a matching color property such as `firstPointColor`, `negativePointColor`, or `markersColor`, and `axisColor` colors the axis.

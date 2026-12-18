@@ -10,10 +10,6 @@ documentation: ug
 
 Sort and filter settings are stored as workbook metadata so spreadsheet applications can apply them when the file opens. Use sort state to define ordered columns and AutoFilter criteria to store which rows should be shown.
 
-N> Calling sort or filter APIs does **not** rearrange rows or hide filtered rows inside the library. Cell values stay as stored. Excel (or another consumer) applies the persisted state.
-
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Sort Data
 
 Sort state describes how a range should be ordered when Excel applies sorting. Define the target range, the sort key, and the direction so the intended order is ready when the workbook opens.
@@ -70,6 +66,10 @@ const existing = sheet.dataSorter;
 await workbook.save('ConfigureSortState.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> Calling sort or filter APIs does **not** rearrange rows or hide filtered rows inside the library. Cell values stay as stored. Excel (or another consumer) applies the persisted state.
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 Set `condition.sortBy` to one of the `SortBy` values: `'value'`, `'cellColor'`, `'fontColor'`, or `'icon'`. A worksheet holds at most one sort-state record. Use `sorter.clear()`, `remove`, or `removeAt` to drop conditions without removing the sorter itself.
 

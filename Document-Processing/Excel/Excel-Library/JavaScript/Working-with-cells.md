@@ -10,8 +10,6 @@ documentation: ug
 
 Cells hold values, formulas, and formatting on a worksheet. You can address a cell by A1 notation or by 1-based row and column position; reading an empty address still gives you a cell you can write to.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Get a Cell
 
 You can address any cell by A1 notation or by row and column position. Reading an empty address still gives you a cell to work with so you can set values or formatting as needed.
@@ -58,6 +56,8 @@ console.log(a1.address); // 'A1'
 await workbook.save('GetACell.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## See Also
 

@@ -10,10 +10,6 @@ documentation: ug
 
 The library stores formula expressions on cells and never evaluates them. External links are not resolved. When you open a file in Microsoft Excel, Excel recalculates as usual.
 
-N> Setting `cell.value` clears any formula. Plain text that looks like a formula is never promoted to a formula when assigned through `value` or `text`.
-
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Set a Formula
 
 A formula stores a calculation expression on a cell so Excel can evaluate it when the file opens. A leading equals sign is optional and is normalized when the expression is saved.
@@ -46,6 +42,10 @@ sheet.cell('A3').formula = 'SUM(A1:A2)';
 await workbook.save('SetAFormula.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> Setting `cell.value` clears any formula. Plain text that looks like a formula is never promoted to a formula when assigned through `value` or `text`.
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## Read a Formula
 

@@ -12,10 +12,6 @@ Hyperlinks turn a cell into a clickable link to a web page, file, network path, 
 
 `HyperlinkType` is a string union that identifies URL, file, network, and workbook links. When `type` is omitted, the library determines the hyperlink type from `target`.
 
-N> Setting `displayText` on a single-cell hyperlink also updates that cell’s visible value.
-
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## URL Link
 
 A URL hyperlink opens a web address from the cell. Use it for product pages, help topics, or any online resource related to the row.
@@ -74,6 +70,10 @@ sheet.cell('A2').hyperlink = {
   type: 'url',
 };
 ```
+
+N> Setting `displayText` on a single-cell hyperlink also updates that cell’s visible value.
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## File Link
 

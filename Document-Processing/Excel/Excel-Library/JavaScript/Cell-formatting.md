@@ -12,8 +12,6 @@ Cell formatting controls how values appear in Excel, including font, fill, borde
 
 The `numberFormat` property accepts standard Excel format codes, such as `#,##0.00`, `yyyy-mm-dd`, and `0%`. Colors in style objects use `{ rgb: 'RRGGBB' }` or theme-based color objects where supported.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 ## Apply a Cell Style
 
 A cell style groups font, fill, border, and alignment settings so that values are presented consistently. A partial style update keeps any fields that you do not change.
@@ -90,6 +88,8 @@ cell.style = {
 await workbook.save('CellStyle.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 ## Font Options
 

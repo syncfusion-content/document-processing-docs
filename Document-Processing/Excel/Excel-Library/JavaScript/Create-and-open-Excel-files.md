@@ -10,8 +10,6 @@ documentation: ug
 
 The [JavaScript Excel Library](https://www.syncfusion.com/document-sdk/javascript-excel-library) creates, opens, and saves Microsoft Excel (`.xlsx`) workbooks in Node.js and browser environments. You can start from a blank workbook or load an existing file from bytes or a file path, then save the result as bytes or back to disk.
 
-N> Opening and saving with a file path require the Node.js file system module, so the snippets on this page that save to a path run only in Node.js. In a browser, open a workbook from a `Uint8Array` or `ArrayBuffer`, and save it with the parameterless `save()` overload that returns bytes.
-
 ## Create a New Workbook
 
 A new workbook starts with one visible worksheet named Sheet1. You can write cells on that sheet immediately, then add more sheets as needed.
@@ -44,6 +42,8 @@ sheet.cell('A1').value = 'Hello Excel';
 const bytes = await workbook.save();
 {% endhighlight %}
 {% endtabs %}
+
+N> Opening and saving with a file path require the Node.js file system module, so the snippets on this page that save to a path run only in Node.js. In a browser, open a workbook from a `Uint8Array` or `ArrayBuffer`, and save it with the parameterless `save()` overload that returns bytes.
 
 ## Open from Bytes
 

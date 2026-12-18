@@ -10,8 +10,6 @@ documentation: ug
 
 Data labels show the value, category name, series name, or percentage next to each point. Set the label options on the series and choose the position with `DataLabelPosition`.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
 import { Workbook, ChartType, ChartFillType, DataLabelPosition, TickMarkType, LegendPosition } from '@syncfusion/ej2-xlsx';
@@ -94,6 +92,8 @@ labels.textArea.bold = true;
 await workbook.save('DataLabels.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
 The `DataLabelPosition` object has `Center`, `InsideBase`, `InsideEnd`, `OutsideEnd`, `BestFit`, `Left`, `Right`, `Top`, and `Bottom`. Not every position applies to every chart type.
 
