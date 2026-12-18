@@ -51,7 +51,7 @@ Open the **More options** menu and select **Save** to apply the changes to the o
 
 ## See Also
 
-- Organize Pages in .NET MAUI PDF Viewer
-- Organize Pages toolbar
-- Programmatic support for Organize Pages
-- Organize Pages events
+- [Organize Pages in .NET MAUI PDF Viewer](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-overview)
+- [Organize Pages toolbar](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-toolbar)
+- [Programmatic support for Organize Pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-programmatic-support)
+- [Organize Pages events](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-events)

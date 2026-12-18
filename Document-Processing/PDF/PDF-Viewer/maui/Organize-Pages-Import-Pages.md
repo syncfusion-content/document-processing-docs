@@ -92,7 +92,7 @@ N> The Import Document button is not built in, so it is not disabled by [CanImpo
 
 ## See Also
 
-- Organize Pages in .NET MAUI PDF Viewer
-- Reorder pages
-- Extract pages
-- Programmatic support for Organize Pages
+- [Organize Pages in .NET MAUI PDF Viewer](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-overview)
+- [Reorder pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-reorder-pages)
+- [Extract pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-extract-pages)
+- [Programmatic support for Organize Pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-programmatic-support)

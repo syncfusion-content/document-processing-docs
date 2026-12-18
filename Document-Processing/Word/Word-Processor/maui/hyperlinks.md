@@ -9,13 +9,13 @@ documentation: ug
 
 # Hyperlinks in .NET MAUI DOCX Editor
 
-The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) supports inserting hyperlinks into a document, removing them while keeping their text, and handling the click on a hyperlink in your application.
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) supports inserting hyperlinks into a document, removing them while keeping their text, and handling the click on a hyperlink in your application.
 
-N> Call the hyperlink methods after the `EditorReady` event is raised.
+N> Call the hyperlink methods after the [`EditorReady`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_EditorReady) event is raised.
 
 ## Insert a hyperlink
 
-Use the `InsertHyperlinkAsync` method to insert a hyperlink at the cursor position. The method accepts the target of the hyperlink and the text to display.
+Use the [`InsertHyperlinkAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_InsertHyperlinkAsync_System_String_System_String_) method to insert a hyperlink at the cursor position. The method accepts the target of the hyperlink and the text to display.
 
 {% tabs %}
 {% highlight XAML %}
@@ -41,7 +41,7 @@ private async void OnInsertHyperlinkClicked(object? sender, EventArgs e)
 
 ## Remove a hyperlink
 
-Use the `RemoveHyperlinkAsync` method to remove the hyperlink at the selection. The display text of the hyperlink is kept in the document.
+Use the [`RemoveHyperlinkAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_RemoveHyperlinkAsync) method to remove the hyperlink at the selection. The display text of the hyperlink is kept in the document.
 
 {% tabs %}
 {% highlight C# %}
@@ -55,21 +55,21 @@ await documentEditor.RemoveHyperlinkAsync();
 
 ## Handle hyperlink clicks
 
-The `HyperlinkClicked` event occurs when a hyperlink in the document is followed. The event provides `HyperlinkEventArgs` with the following properties:
+The [`HyperlinkClicked`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_HyperlinkClicked) event occurs when a hyperlink in the document is followed. The event provides [`HyperlinkEventArgs`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.HyperlinkEventArgs.html) with the following properties:
 
-* `Url` – Target of the hyperlink.
-* `LinkType` – Type of the hyperlink, as a `HyperlinkType` value: `WebPage`, `Bookmark`, or `Email`.
-* `Handled` – Gets or sets whether your application has handled the hyperlink. The default value is `false`.
+* [`Url`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.HyperlinkEventArgs.html#Syncfusion_Maui_DocumentEditor_HyperlinkEventArgs_Url) – Target of the hyperlink.
+* [`LinkType`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.HyperlinkEventArgs.html#Syncfusion_Maui_DocumentEditor_HyperlinkEventArgs_LinkType) – Type of the hyperlink, as a [`HyperlinkType`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.HyperlinkType.html) value: `WebPage`, `Bookmark`, or `Email`.
+* [`Handled`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.HyperlinkEventArgs.html#Syncfusion_Maui_DocumentEditor_HyperlinkEventArgs_Handled) – Gets or sets whether your application has handled the hyperlink. The default value is `false`.
 
 {% tabs %}
-{% highlight XAML hl_lines="2" %}
+{% highlight XAML %}
 
 <editor:SfDocumentEditor x:Name="documentEditor"
                          HyperlinkClicked="OnHyperlinkClicked" />
 
 {% endhighlight %}
 
-{% highlight C# hl_lines="1 5 7 9" %}
+{% highlight C# %}
 
 using Syncfusion.Maui.DocumentEditor;
 
