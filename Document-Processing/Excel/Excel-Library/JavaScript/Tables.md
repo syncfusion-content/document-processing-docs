@@ -58,9 +58,9 @@ await workbook.save('CreateATable.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Create a Table output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/create-a-table.png)
+![Create a Table](Tables_images/create-a-table.png)
 
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
@@ -260,9 +260,9 @@ await workbook.save('TableTotalsRow.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Header and Totals output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/header-and-totals.png)
+![Header and Totals](Tables_images/header-and-totals.png)
 
 ## Multiple Tables
 

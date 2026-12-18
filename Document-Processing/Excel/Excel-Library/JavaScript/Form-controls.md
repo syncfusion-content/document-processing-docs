@@ -59,9 +59,9 @@ await workbook.save('CheckBox.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Check Box output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/check-box.png)
+![Check Box](Form-controls_images/check-box.png)
 
 N> Button `onAction` stores a macro **name** only. This library does not execute macros.
 
@@ -182,9 +182,9 @@ await workbook.save('GroupBox.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Group Box output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/group-box.png)
+![Group Box](Form-controls_images/group-box.png)
 
 ## Label
 
@@ -554,9 +554,9 @@ await workbook.save('CommonControlSettings.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Common Control Settings output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/common-control-settings.png)
+![Common Control Settings](Form-controls_images/common-control-settings.png)
 
 ## Scroll and Spin Settings
 

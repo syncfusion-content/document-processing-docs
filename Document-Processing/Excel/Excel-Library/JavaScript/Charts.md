@@ -88,9 +88,9 @@ await workbook.save('ConfigureSeriesLegendAndAxes.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Customize Chart Elements output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/customize-chart-elements.png)
+![Customize Chart Elements](Charts_images/customize-chart-elements.png)
 
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
@@ -177,9 +177,9 @@ await workbook.save('ChartPosition.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Chart Position output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/chart-position.png)
+![Chart Position](Charts_images/chart-position.png)
 
 ## Remove a Chart
 
@@ -258,9 +258,9 @@ await workbook.save('RemoveChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Remove a Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/remove-a-chart.png)
+![Remove a Chart](Charts_images/remove-a-chart.png)
 
 ## See Also
 

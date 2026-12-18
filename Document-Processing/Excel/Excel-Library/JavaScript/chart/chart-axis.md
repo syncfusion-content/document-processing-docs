@@ -109,9 +109,9 @@ await workbook.save('ChartAxes.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Chart Axis output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/chart-axis.png)
+![Chart Axis](../Charts_images/chart-axis.png)
 
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 

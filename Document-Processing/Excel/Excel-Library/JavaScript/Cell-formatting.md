@@ -166,9 +166,9 @@ await workbook.save('FontOptions.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Font Options output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/font-options.png)
+![Font Options](Cell-formatting_images/font-options.png)
 
 ## Color Values
 
@@ -241,9 +241,9 @@ await workbook.save('FillPatterns.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Fill Patterns output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/fill-patterns.png)
+![Fill Patterns](Cell-formatting_images/fill-patterns.png)
 
 The `patternType` property accepts the following values:
 
@@ -623,9 +623,9 @@ await workbook.save('RichText.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Rich Text output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/rich-text.png)
+![Rich Text](Cell-formatting_images/rich-text.png)
 
 N> `createFont()` builds a rich-text run font. It does not insert a shared style-table font entry by itself.
 

@@ -97,9 +97,9 @@ await workbook.save('FormatTextBox.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Format a Text Box output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/format-a-text-box.png)
+![Format a Text Box](Shapes-and-text-boxes_images/format-a-text-box.png)
 
 ## Remove a Text Box
 

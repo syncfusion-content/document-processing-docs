@@ -73,9 +73,9 @@ await workbook.save('ColumnChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Column Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/column-chart.png)
+![Column Chart](../Charts_images/column-chart.png)
 
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
@@ -150,9 +150,9 @@ await workbook.save('BarChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Bar Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/bar-chart.png)
+![Bar Chart](../Charts_images/bar-chart.png)
 
 ## Line Chart
 
@@ -223,9 +223,9 @@ await workbook.save('LineChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Line Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/line-chart.png)
+![Line Chart](../Charts_images/line-chart.png)
 
 ## Pie Chart
 
@@ -306,9 +306,9 @@ await workbook.save('PieChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Pie Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/pie-chart.png)
+![Pie Chart](../Charts_images/pie-chart.png)
 
 ## Doughnut Chart
 
@@ -387,9 +387,9 @@ await workbook.save('DoughnutChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Doughnut Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/doughnut-chart.png)
+![Doughnut Chart](../Charts_images/doughnut-chart.png)
 
 ## Area Chart
 
@@ -460,9 +460,9 @@ await workbook.save('AreaChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Area Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/area-chart.png)
+![Area Chart](../Charts_images/area-chart.png)
 
 ## Scatter Chart
 
@@ -626,9 +626,9 @@ await workbook.save('BubbleChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Bubble Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/bubble-chart.png)
+![Bubble Chart](../Charts_images/bubble-chart.png)
 
 ## Stacked Charts
 
@@ -705,9 +705,9 @@ await workbook.save('ChartGrouping.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Stacked Charts output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/stacked-charts.png)
+![Stacked Charts](../Charts_images/stacked-charts.png)
 
 ## Three-Dimensional Charts
 
@@ -792,9 +792,9 @@ await workbook.save('ThreeDimensionalCharts.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Three-Dimensional Charts output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/three-dimensional-charts.png)
+![Three-Dimensional Charts](../Charts_images/three-dimensional-charts.png)
 
 ## Funnel Chart
 
@@ -1037,9 +1037,9 @@ await workbook.save('RadarChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Radar Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/radar-chart.png)
+![Radar Chart](../Charts_images/radar-chart.png)
 
 ## Stock Chart
 
@@ -1118,9 +1118,9 @@ await workbook.save('CombinationChart.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Combination Chart output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/combination-chart.png)
+![Combination Chart](../Charts_images/combination-chart.png)
 
 N> Create a new chart when you need a different family of chart types. Do not change a chart between a standard type and an extended type.
 

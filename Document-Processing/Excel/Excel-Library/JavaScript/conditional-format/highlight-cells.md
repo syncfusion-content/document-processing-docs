@@ -71,9 +71,9 @@ await workbook.save('CellValueRule.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Cell Value Rule output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/cell-value-rule.png)
+![Cell Value Rule](../Conditional-formatting_images/cell-value-rule.png)
 
 N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
 
@@ -474,9 +474,9 @@ await workbook.save('UniqueAndDuplicateValues.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-The following screenshot shows the output in Microsoft Excel.
+By executing the program, you will get the Excel file as shown below.
 
-![Unique and Duplicate Values output in Microsoft Excel](/document-processing/excel/excel-library/javascript/output-images/unique-and-duplicate-values.png)
+![Unique and Duplicate Values](../Conditional-formatting_images/unique-and-duplicate-values.png)
 
 ## Date Rules
 
