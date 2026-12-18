@@ -9,11 +9,11 @@ documentation: ug
 
 # Events in .NET MAUI DOCX Editor
 
-The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) raises events when the content, zoom, or page changes, before a ribbon command or print runs, and when a key is pressed. The document open events are described in [Open and Save](Open-and-Save.md).
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) raises events when the content, zoom, or page changes, before a ribbon command or print runs, and when a key is pressed. The document open events are described in [Open and Save](Open-and-Save.md).
 
 ## ContentChanged
 
-The `ContentChanged` event occurs when the content of the document changes. `ContentChangedEventArgs` provides `WordCount` and `IsDirty`. The values come from the last state reported by the editor, so they can lag behind the change by one poll.
+The [`ContentChanged`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_ContentChanged) event occurs when the content of the document changes. [`ContentChangedEventArgs`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.ContentChangedEventArgs.html) provides [`WordCount`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.ContentChangedEventArgs.html#Syncfusion_Maui_DocumentEditor_ContentChangedEventArgs_WordCount) and [`IsDirty`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.ContentChangedEventArgs.html#Syncfusion_Maui_DocumentEditor_ContentChangedEventArgs_IsDirty). The values come from the last state reported by the editor, so they can lag behind the change by one poll.
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
@@ -39,7 +39,7 @@ private void OnContentChanged(object? sender, ContentChangedEventArgs e)
 
 ## DocumentChanged
 
-The `DocumentChanged` event occurs when a different document is loaded.
+The [`DocumentChanged`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_DocumentChanged) event occurs when a different document is loaded.
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
@@ -63,7 +63,7 @@ private void OnDocumentChanged(object? sender, EventArgs e)
 
 ## ZoomChanged
 
-The `ZoomChanged` event occurs when the zoom changes. `ZoomChangedEventArgs.NewZoomFactor` reports the zoom in percent, while the `ZoomFactor` property is a factor.
+The [`ZoomChanged`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_ZoomChanged) event occurs when the zoom changes. [`ZoomChangedEventArgs.NewZoomFactor`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.ZoomChangedEventArgs.html#Syncfusion_Maui_DocumentEditor_ZoomChangedEventArgs_NewZoomFactor) reports the zoom in percent, while the [`ZoomFactor`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_ZoomFactor) property is a factor.
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
@@ -89,7 +89,7 @@ private void OnZoomChanged(object? sender, ZoomChangedEventArgs e)
 
 ## PageChanged
 
-The `PageChanged` event occurs when the current page or the page count changes. Use `PageChangedEventArgs.CurrentPage` to get the page, or read the `CurrentPage` and `PageCount` properties.
+The [`PageChanged`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_PageChanged) event occurs when the current page or the page count changes. Use [`PageChangedEventArgs.CurrentPage`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.PageChangedEventArgs.html#Syncfusion_Maui_DocumentEditor_PageChangedEventArgs_CurrentPage) to get the page, or read the [`CurrentPage`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CurrentPage) and [`PageCount`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_PageCount) properties.
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
@@ -115,7 +115,7 @@ private void OnPageChanged(object? sender, PageChangedEventArgs e)
 
 ## CommandExecuting
 
-The `CommandExecuting` event occurs before a ribbon command runs. Set `DocumentEditingEventArgs.Cancel` to `true` to stop the command. The event covers the ribbon buttons that map to an `EditorCommand`. Keyboard shortcuts are not reported.
+The [`CommandExecuting`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CommandExecuting) event occurs before a ribbon command runs. Set [`DocumentEditingEventArgs.Cancel`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.DocumentEditingEventArgs.html#Syncfusion_Maui_DocumentEditor_DocumentEditingEventArgs_Cancel) to `true` to stop the command. The event covers the ribbon buttons that map to an [`EditorCommand`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.EditorCommand.html). Keyboard shortcuts are not reported.
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
@@ -141,7 +141,7 @@ private void OnCommandExecuting(object? sender, DocumentEditingEventArgs e)
 
 ## KeyDown
 
-The `KeyDown` event occurs when a key is pressed on a hardware keyboard. `KeyEventArgs` provides `Key`, `Ctrl`, `Shift`, `Alt`, `Meta`, and `Handled`. The event is reported after the editor has handled the key, so it cannot block the key.
+The [`KeyDown`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_KeyDown) event occurs when a key is pressed on a hardware keyboard. [`KeyEventArgs`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.KeyEventArgs.html) provides [`Key`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.KeyEventArgs.html#Syncfusion_Maui_DocumentEditor_KeyEventArgs_Key), [`Ctrl`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.KeyEventArgs.html#Syncfusion_Maui_DocumentEditor_KeyEventArgs_Ctrl), [`Shift`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.KeyEventArgs.html#Syncfusion_Maui_DocumentEditor_KeyEventArgs_Shift), [`Alt`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.KeyEventArgs.html#Syncfusion_Maui_DocumentEditor_KeyEventArgs_Alt), [`Meta`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.KeyEventArgs.html#Syncfusion_Maui_DocumentEditor_KeyEventArgs_Meta), and [`Handled`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.KeyEventArgs.html#Syncfusion_Maui_DocumentEditor_KeyEventArgs_Handled). The event is reported after the editor has handled the key, so it cannot block the key.
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
@@ -167,7 +167,7 @@ private void OnKeyDown(object? sender, KeyEventArgs e)
 
 ## Printing
 
-The `Printing` event occurs before the document is printed. Set `PrintingEventArgs.Cancel` to `true` to cancel printing.
+The [`Printing`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_Printing) event occurs before the document is printed. Set [`PrintingEventArgs.Cancel`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.PrintingEventArgs.html#Syncfusion_Maui_DocumentEditor_PrintingEventArgs_Cancel) to `true` to cancel printing.
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
@@ -193,7 +193,7 @@ private void OnPrinting(object? sender, PrintingEventArgs e)
 
 ## BeforeAcceptRejectChanges
 
-The `BeforeAcceptRejectChanges` event occurs before tracked changes are accepted or rejected. `RevisionActionEventArgs` provides `Action` (a `RevisionAction`) and `Cancel`. Setting `Cancel` cancels changes accepted or rejected with the API. For changes accepted or rejected from the UI, the event is reported after the operation and `Cancel` is ignored.
+The [`BeforeAcceptRejectChanges`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_BeforeAcceptRejectChanges) event occurs before tracked changes are accepted or rejected. [`RevisionActionEventArgs`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.RevisionActionEventArgs.html) provides [`Action`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.RevisionActionEventArgs.html#Syncfusion_Maui_DocumentEditor_RevisionActionEventArgs_Action) (a [`RevisionAction`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.RevisionAction.html)) and [`Cancel`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.RevisionActionEventArgs.html#Syncfusion_Maui_DocumentEditor_RevisionActionEventArgs_Cancel). Setting `Cancel` cancels changes accepted or rejected with the API. For changes accepted or rejected from the UI, the event is reported after the operation and `Cancel` is ignored.
 
 {% tabs %}
 {% highlight XAML hl_lines="2" %}
