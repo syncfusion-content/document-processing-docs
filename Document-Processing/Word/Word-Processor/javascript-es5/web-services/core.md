@@ -93,8 +93,7 @@ The following example code illustrates how to use the `MetafileImageParsed` even
     {
         if (args.IsMetafile)
         {
-            // Metafile image conversion (EMF and WMF)
-            // You can write your own method definition for converting a metafile to a raster image using any third-party image converter.
+            //MetaFile image conversion (EMF and WMF) using Syncfusion.MetafileRenderer.NET.
             args.ImageStream = ConvertMetafileToRasterImage(args.MetafileStream);
         }
         else
@@ -164,7 +163,15 @@ The following example code illustrates how to use the `MetafileImageParsed` even
         }
         return imageStream;
     }
+    private static Stream ConvertMetafileToRasterImage(Stream ImageStream)
+    {
+        Syncfusion.Metafile.MetafileRenderer renderer = new Syncfusion.Metafile.MetafileRenderer();
+        byte[] byteArr = renderer.ConvertToImageBytes(ImageStream);
+        return byteArr != null ?  new MemoryStream(byteArr): new MemoryStream();
+    }
 ```
+
+N> In the above example, the metafile image (WMF, EMF) is converted to a raster image in the ConvertMetafileToRasterImage() method using [Syncfusion.MetafileRenderer.Net.Core](https://www.nuget.org/packages/Syncfusion.MetafileRenderer.Net.Core).
 
 ## Paste with formatting
 
