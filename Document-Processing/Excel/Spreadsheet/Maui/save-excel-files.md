@@ -11,7 +11,7 @@ documentation: ug
 
 ## Save Excel files from the ribbon
 
-The [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) lets users save the current workbook from the **File** tab of the ribbon. The **Save As** command offers two formats. After the user chooses a format, the platform shows its own save dialog so that the user can pick the destination.
+The [.NET MAUI Spreadsheet](https://www.syncfusion.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) lets users save the current workbook from the **File** tab of the ribbon. The **Save As** command offers two formats. After the user chooses a format, the platform shows its own save dialog so that the user can pick the destination.
 
 ### Save a workbook
 
@@ -204,7 +204,7 @@ private async Task<byte[]?> SaveToBytesAsync()
 
 ## Supported Excel versions for saving files
 
-This page lists the formats that the [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) can save, and the Excel versions that open those formats.
+This page lists the formats that the [.NET MAUI Spreadsheet](https://www.syncfusion.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) can save, and the Excel versions that open those formats.
 
 ### Supported save formats
 

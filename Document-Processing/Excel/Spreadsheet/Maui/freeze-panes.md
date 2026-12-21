@@ -243,7 +243,7 @@ public partial class MainPage : ContentPage
 
 ## Freeze pane limitations
 
-This page lists the restrictions that apply to **Freeze Panes**, **Freeze Rows**, and **Freeze Columns** in the [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor).
+This page lists the restrictions that apply to **Freeze Panes**, **Freeze Rows**, and **Freeze Columns** in the [.NET MAUI Spreadsheet](https://www.syncfusion.com/spreadsheet-editor-sdk/maui-spreadsheet-editor).
 
 ### Ribbon commands
 

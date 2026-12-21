@@ -11,7 +11,7 @@ documentation: ug
 
 ## Add a worksheet
 
-A workbook in the [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) can contain several worksheets. Users add a worksheet from the sheet tab bar at the bottom of the control. The ribbon does not contain a command for adding worksheets.
+A workbook in the [.NET MAUI Spreadsheet](https://www.syncfusion.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) can contain several worksheets. Users add a worksheet from the sheet tab bar at the bottom of the control. The ribbon does not contain a command for adding worksheets.
 
 ### Add a worksheet with the Add Sheet button
 

@@ -11,7 +11,7 @@ documentation: ug
 
 ## Open Excel files from the ribbon
 
-The [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) lets users open a workbook from the **File** tab of the ribbon. The **Open** command starts the file picker of the operating system. After the user chooses a file, the Spreadsheet replaces the current workbook with the chosen one.
+The [.NET MAUI Spreadsheet](https://www.syncfusion.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) lets users open a workbook from the **File** tab of the ribbon. The **Open** command starts the file picker of the operating system. After the user chooses a file, the Spreadsheet replaces the current workbook with the chosen one.
 
 ### Open a workbook
 
@@ -295,7 +295,7 @@ if (!result.Succeeded)
 
 ## Supported Excel versions for opening files
 
-This page lists the workbook formats that the [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) can open, the Excel versions that create those formats, and the known limitations.
+This page lists the workbook formats that the [.NET MAUI Spreadsheet](https://www.syncfusion.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) can open, the Excel versions that create those formats, and the known limitations.
 
 ### Supported workbook formats
 

@@ -9,7 +9,7 @@ documentation: ug
 
 # Context menu in .NET MAUI Spreadsheet
 
-The [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) shows a context menu when the user right-clicks a cell, a row header, a column header, or a sheet tab. Each target has its own set of commands. The menus come from the Spreadsheet engine that the control hosts.
+The [.NET MAUI Spreadsheet](https://www.syncfusion.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) shows a context menu when the user right-clicks a cell, a row header, a column header, or a sheet tab. Each target has its own set of commands. The menus come from the Spreadsheet engine that the control hosts.
 
 ## Open the context menu
 

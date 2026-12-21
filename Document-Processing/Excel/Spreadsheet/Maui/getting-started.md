@@ -9,7 +9,7 @@ documentation: ug
 
 # Getting Started with the .NET MAUI Spreadsheet
 
-This section explains how to add the [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) (`SfSpreadsheet`) to a .NET MAUI application and load an Excel workbook into it.
+This section explains how to add the [.NET MAUI Spreadsheet](https://www.syncfusion.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) (`SfSpreadsheet`) to a .NET MAUI application and load an Excel workbook into it.
 
 The Spreadsheet provides an Excel-like editing surface with a ribbon, a formula bar, and worksheet tabs. It supports formulas, formatting, sorting and filtering, images and charts, and worksheet and workbook protection.
 
