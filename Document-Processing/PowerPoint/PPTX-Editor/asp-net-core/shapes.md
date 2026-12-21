@@ -23,6 +23,26 @@ The PPTX Editor supports Lines, Rectangles, Basic Shapes, Block Arrows, Equation
 
 To insert a shape, go to the **Insert tab**, select **Shapes**, and choose the desired shape. Click or drag on the slide to place the shape.
 
+The following example adds a button that inserts a rectangle. After you click the button, click or drag on the slide to place the shape.
+
+{% tabs %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
+
+<button type="button" onclick="addRectangle()">Insert Rectangle</button>
+<div id="host"></div>
+
+<script>
+    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
+    var editor = new ej.pptxeditor.PptxEditor({}, document.getElementById('host'));
+
+    function addRectangle() {
+        editor.insertShape('rect');
+    }
+</script>
+
+{% endhighlight %}
+{% endtabs %}
+
 ## Insert Text Box
 
 To insert a text box, go to the **Insert** tab and select **Text Box**. Click on the slide to place the text box and start typing.
