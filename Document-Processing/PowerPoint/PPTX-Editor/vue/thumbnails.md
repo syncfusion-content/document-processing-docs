@@ -81,7 +81,7 @@ export default {
 {% endhighlight %}
 {% endtabs %}
 
-## Size and scrollbar
+## Resize thumbnail panel width
 
 The [thumbnailPanelWidth](https://ej2.syncfusion.com/vue/documentation/api/pptxeditor/index-default#thumbnailpanelwidth) property controls the width of the thumbnail pane in CSS pixels. The default value is 184, and supported values range from 120 to 240. Values outside this range are automatically clamped. If a non-numeric value is provided, it is ignored and the default width is retained.
 
