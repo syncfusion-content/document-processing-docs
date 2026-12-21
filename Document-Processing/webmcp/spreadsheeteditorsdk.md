@@ -59,9 +59,9 @@ Understanding how WebMCP processes your request helps you write better prompts a
 
 When you invoke a WebMCP tool, the following happens behind the scenes:
 
-1. **Tool Discovery** — Retrieve available tool schemas via `getWebMcpTools()`
-2. **Tool Registration** — Register tools on `document.modelContext` with unique prefixes
-3. **Tool Invocation** — AI Agent calls tool via `document.modelContext`
+1. **Tool Discovery** — Retrieve available tool schemas
+2. **Tool Registration** — Register tools with unique prefixes
+3. **Tool Invocation** — AI Agent calls available tools
 4. **Adapter Routing** — WebMcpAdapter strips prefix and fires `beforeWebMcpToolExecute` event
 5. **Confirmation & Execution** — Write tools are confirmed through `beforeWebMcpToolExecute`, while read tools execute immediately
 6. **Response Formatting** — Returns structured response with success or error
