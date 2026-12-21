@@ -47,7 +47,7 @@ N> When [CanRearrange](https://help.syncfusion.com/cr/document-processing/Syncfu
 
 ## See Also
 
-- Organize Pages in .NET MAUI PDF Viewer
-- Insert blank pages
-- Duplicate pages
-- Programmatic support for Organize Pages
+- [Organize Pages in .NET MAUI PDF Viewer](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-overview)
+- [Insert blank pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-insert-blank-pages)
+- [Duplicate pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-duplicate-pages)
+- [Programmatic support for Organize Pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-programmatic-support)
