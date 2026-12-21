@@ -68,14 +68,13 @@ When you run the `sf` command, the CLI prompts you to select the required projec
 √ Choose Template: » Spreadsheet Editor
 √ Choose Theme: » Tailwind3
 √ Choose Style Format: » CSS
-√ Would you like to integrate the Syncfusion MCP Server (AI Assistant) into this project? ... no
 √ Would you like to install Syncfusion Component Skills for AI-powered development? ... no      
 √ Install dependencies and start app now? ... no
 
 {% endhighlight %}
 {% endtabs %}
 
-The above selections generate a React Vite application configured with the Syncfusion<sup style="font-size:70%">&reg;</sup> `Spreadsheet Editor` component. You can choose different values for language, theme, style format, MCP setup, and skills installation based on your project requirements.
+The above selections generate a React Vite application configured with the Syncfusion<sup style="font-size:70%">&reg;</sup> `Spreadsheet Editor` component. You can choose different values for language, theme, style format, and skills installation based on your project requirements.
 
 The Syncfusion<sup style="font-size:70%">&reg;</sup> CLI creates the project with a predefined template. After the project is generated, you can customize or replace the component code based on your application requirements.
 
