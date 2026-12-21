@@ -204,17 +204,6 @@ Install-Package Syncfusion.DocToPdfConverter.Wpf
 </tr>
 <tr>
 <td>
-.NET Framework 3.5 or 4.0 Client Profile
-</td>
-<td>
-Syncfusion.DocToPdfConverter.ClientProfile.nupkg
-</td>
-<td>
-Install-Package Syncfusion.DocToPdfConverter.ClientProfile
-</td>
-</tr>
-<tr>
-<td>
 {{'[ASP.NET MVC4](https://help.syncfusion.com/document-processing/word/conversions/word-to-pdf/net/convert-word-document-to-pdf-in-asp-net-mvc)'|  markdownify }}
 </td>
 <td>
@@ -302,6 +291,17 @@ Syncfusion.Xamarin.DocIORenderer.nupkg
 </td>
 <td>
 Install-Package Syncfusion.Xamarin.DocIORenderer
+</td>
+</tr>
+<tr>
+<td>
+.NET Framework 3.5 or 4.0 Client Profile
+</td>
+<td>
+Syncfusion.DocToPdfConverter.ClientProfile.nupkg
+</td>
+<td>
+Install-Package Syncfusion.DocToPdfConverter.ClientProfile
 </td>
 </tr>
 </table>
@@ -393,17 +393,6 @@ Install-Package Syncfusion.DocIO.Wpf
 </tr>
 <tr>
 <td>
-.NET Framework 3.5 or 4.0 Client Profile
-</td>
-<td>
-Syncfusion.DocIO.ClientProfile.nupkg
-</td>
-<td>
-Install-Package Syncfusion.DocIO.ClientProfile
-</td>
-</tr>
-<tr>
-<td>
 ASP.NET MVC4
 </td>
 <td>
@@ -489,6 +478,17 @@ Syncfusion.Xamarin.DocIORenderer.nupkg
 </td>
 <td>
 Install-Package Syncfusion.Xamarin.DocIORenderer
+</td>
+</tr>
+<tr>
+<td>
+.NET Framework 3.5 or 4.0 Client Profile
+</td>
+<td>
+Syncfusion.DocIO.ClientProfile.nupkg
+</td>
+<td>
+Install-Package Syncfusion.DocIO.ClientProfile
 </td>
 </tr>
 </table>
