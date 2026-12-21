@@ -1215,7 +1215,7 @@ signature.SignedName = "Syncfusion";
 signature.ContactInfo = "johndoe@owned.us";
 signature.LocationInfo = "Honolulu, Hawaii";
 signature.Reason = "I am author of this document.";
-//Create appearance for the digital siganture.
+//Create appearance for the digital signature.
 signature.Appearance.Normal.Graphics.DrawImage(signatureImage, signature.Bounds);
 
 //Save the document.
@@ -1251,7 +1251,7 @@ signature.SignedName = "Syncfusion";
 signature.ContactInfo = "johndoe@owned.us";
 signature.LocationInfo = "Honolulu, Hawaii";
 signature.Reason = "I am author of this document.";
-//Create appearance for the digital siganture.
+//Create appearance for the digital signature.
 signature.Appearance.Normal.Graphics.DrawImage(signatureImage, signature.Bounds);
 
 //Save the document.
@@ -6635,7 +6635,7 @@ Use `PdfTrustedListProvider.ValidateCertificate` to check a certificate against 
 | `RevocationCheckMode` | `RevocationValidationType.Both` | Uses OCSP, CRL, or both. |
 | `OcspResponses` | Empty | Supplied DER OCSP data. It is used before any request. Unusable items are ignored with a warning. |
 | `Crls` | Empty | Supplied DER CRL data. It is used before any request. Unusable items are ignored with a warning. |
-| `NetworkSettings` | `null` | Network behaviour for the downloads of this call. |
+| `NetworkSettings` | `null` | Network behavior for the downloads of this call. |
 
 `OcspResponses` and `Crls` are never `null`. Each OCSP item can be a full `OCSPResponse` or a `BasicOCSPResponse`. Use `OcspResponses` when the response comes from a PDF DSS or from an earlier request.
 
@@ -7147,7 +7147,7 @@ Console.WriteLine("Digitally Signed by: " + signature.Certificate.IssuerName);
 Console.WriteLine("Valid From: " + signature.Certificate.ValidFrom);
 Console.WriteLine("Valid To: " + signature.Certificate.ValidTo);
 Console.WriteLine("Hash Algorithm : " + signature.Settings.DigestAlgorithm);
-Console.WriteLine("Cryptographics Standard : " + signature.Settings.CryptographicStandard);
+Console.WriteLine("Cryptographic Standard : " + signature.Settings.CryptographicStandard);
 
 //Close the document.
 loadedDocument.Close(true);
@@ -7171,7 +7171,7 @@ Console.WriteLine("Digitally Signed by: " + signature.Certificate.IssuerName);
 Console.WriteLine("Valid From: " + signature.Certificate.ValidFrom);
 Console.WriteLine("Valid To: " + signature.Certificate.ValidTo);
 Console.WriteLine("Hash Algorithm : " + signature.Settings.DigestAlgorithm);
-Console.WriteLine("Cryptographics Standard : " + signature.Settings.CryptographicStandard);
+Console.WriteLine("Cryptographic Standard : " + signature.Settings.CryptographicStandard);
 
 //Close the document.
 loadedDocument.Close(true);
@@ -7195,7 +7195,7 @@ Console.WriteLine("Digitally Signed by: " & signature.Certificate.IssuerName)
 Console.WriteLine("Valid From: " & signature.Certificate.ValidFrom)
 Console.WriteLine("Valid To: " & signature.Certificate.ValidTo)
 Console.WriteLine("Hash Algorithm : " & signature.Settings.DigestAlgorithm)
-Console.WriteLine("Cryptographics Standard : " & signature.Settings.CryptographicStandard)
+Console.WriteLine("Cryptographic Standard : " & signature.Settings.CryptographicStandard)
 
 'Close the document.
 loadedDocument.Close(True)
@@ -7244,7 +7244,7 @@ foreach (PdfSignerCertificate signerCertificate in result.SignerCertificates)
         {
             string subjectName = "The OCSP Response was signed by " + item.SubjectName.Name;
         }
-        bool isEmbbed = signerCertificate.OcspCertificate.IsEmbedded;
+        bool isEmbedded = signerCertificate.OcspCertificate.IsEmbedded;
         DateTime validForm = signerCertificate.OcspCertificate.ValidFrom;
         DateTime validTo = signerCertificate.OcspCertificate.ValidTo;
 
@@ -7255,7 +7255,7 @@ foreach (PdfSignerCertificate signerCertificate in result.SignerCertificates)
         {
             string subjectName = "The CRL was signed by " + item.SubjectName.Name;
         }
-        bool isEmbbed = signerCertificate.CrlCertificate.IsEmbedded;
+        bool isEmbedded = signerCertificate.CrlCertificate.IsEmbedded;
         DateTime validForm = signerCertificate.CrlCertificate.ValidFrom;
         DateTime validTo = signerCertificate.CrlCertificate.ValidTo;
     }
@@ -7299,7 +7299,7 @@ foreach (PdfSignerCertificate signerCertificate in result.SignerCertificates)
         {
             string subjectName = "The OCSP Response was signed by " + item.SubjectName.Name;
         }
-        bool isEmbbed = signerCertificate.OcspCertificate.IsEmbedded;
+        bool isEmbedded = signerCertificate.OcspCertificate.IsEmbedded;
         DateTime validForm = signerCertificate.OcspCertificate.ValidFrom;
         DateTime validTo = signerCertificate.OcspCertificate.ValidTo;
 
@@ -7310,7 +7310,7 @@ foreach (PdfSignerCertificate signerCertificate in result.SignerCertificates)
         {
             string subjectName = "The CRL was signed by " + item.SubjectName.Name;
         }
-        bool isEmbbed = signerCertificate.CrlCertificate.IsEmbedded;
+        bool isEmbedded = signerCertificate.CrlCertificate.IsEmbedded;
         DateTime validForm = signerCertificate.CrlCertificate.ValidFrom;
         DateTime validTo = signerCertificate.CrlCertificate.ValidTo;
     }
@@ -7353,7 +7353,7 @@ For Each signerCertificate As PdfSignerCertificate In result.SignerCertificates
             Dim subjectName As String = "The OCSP Response was signed by " & item.SubjectName.Name
         Next
 
-        Dim isEmbbed As Boolean = signerCertificate.OcspCertificate.IsEmbedded
+        Dim isEmbedded As Boolean = signerCertificate.OcspCertificate.IsEmbedded
         Dim validForm As DateTime = signerCertificate.OcspCertificate.ValidFrom
         Dim validTo As DateTime = signerCertificate.OcspCertificate.ValidTo
     End If
@@ -7364,7 +7364,7 @@ For Each signerCertificate As PdfSignerCertificate In result.SignerCertificates
             Dim subjectName As String = "The CRL was signed by " & item.SubjectName.Name
         Next
 
-        Dim isEmbbed As Boolean = signerCertificate.CrlCertificate.IsEmbedded
+        Dim isEmbedded As Boolean = signerCertificate.CrlCertificate.IsEmbedded
         Dim validForm As DateTime = signerCertificate.CrlCertificate.ValidFrom
         Dim validTo As DateTime = signerCertificate.CrlCertificate.ValidTo
     End If
@@ -7399,7 +7399,7 @@ PdfLoadedSignatureField signatureField = document.Form.Fields[0] as PdfLoadedSig
 //Validates signature and gets the validation result.
 PdfSignatureValidationResult result = signatureField.ValidateSignature();
 //Gets signer certificates
-PdfSignerCertificate[] certifcate = result.TimeStampInformation.SignerCertificates;
+PdfSignerCertificate[] certificate = result.TimeStampInformation.SignerCertificates;
 //Close the document.
 document.Close(true);
 
@@ -7418,7 +7418,7 @@ PdfLoadedSignatureField signatureField = document.Form.Fields[0] as PdfLoadedSig
 //Validates signature and gets the validation result.
 PdfSignatureValidationResult result = signatureField.ValidateSignature();
 //Gets signer certificates
-PdfSignerCertificate[] certifcate = result.TimeStampInformation.SignerCertificates;
+PdfSignerCertificate[] certificate = result.TimeStampInformation.SignerCertificates;
 //Close the document.
 document.Close(true);
 
@@ -7437,7 +7437,7 @@ Dim loadedSignatureField As PdfLoadedSignatureField = TryCast(loadedDocument.For
 'Validates signature and gets the validation result.
 Dim result As PdfSignatureValidationResult = loadedSignatureField.ValidateSignature()
 'Gets signer certificates
-Dim certifcate As PdfSignerCertificate() = result.TimeStampInformation.SignerCertificates
+Dim certificate As PdfSignerCertificate() = result.TimeStampInformation.SignerCertificates
 'Close the document.
 loadedDocument.Close(True)
 
