@@ -49,17 +49,6 @@ Install-Package Syncfusion.DocIO.Wpf
 </tr>
 <tr>
 <td>
-.NET Framework 4.0 Client Profile
-</td>
-<td>
-Syncfusion.DocIO.ClientProfile.nupkg
-</td>
-<td>
-Install-Package Syncfusion.DocIO.ClientProfile
-</td>
-</tr>
-<tr>
-<td>
 {{'[ASP.NET MVC4](https://help.syncfusion.com/document-processing/word/word-library/net/create-word-document-in-asp-net-mvc)'| markdownify }}
 </td>
 <td>
@@ -153,6 +142,17 @@ Syncfusion.Xamarin.DocIO.nupkg
 </td>
 <td>
 Install-Package Syncfusion.Xamarin.DocIO
+</td>
+</tr>
+<tr>
+<td>
+.NET Framework 4.0 Client Profile
+</td>
+<td>
+Syncfusion.DocIO.ClientProfile.nupkg
+</td>
+<td>
+Install-Package Syncfusion.DocIO.ClientProfile
 </td>
 </tr>
 </table>
