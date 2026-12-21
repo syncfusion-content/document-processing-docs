@@ -57,7 +57,8 @@ To register fonts:
 2. Convert each file to a Base64 string.
 3. Pass the Base64 strings to `FontManager.registerFonts`.
 
-```ts
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
 import { FontManager } from '@syncfusion/ej2-file-utils';
 
 // Downloads a font file and returns it as a Base64 string.
@@ -80,7 +81,8 @@ FontManager.registerFonts(fonts);
 
 // Lists the font names that are registered.
 console.log(FontManager.registeredFontNames());
-```
+{% endhighlight %}
+{% endtabs %}
 
 N> Register the fonts once, before you call `docxRenderer.open`. Add more font files when your documents use other fonts. For the complete list of core font files and a version that limits parallel downloads, see [Convert Word to PDF in a TypeScript app](/document-processing/word/word-library/javascript/conversions/word-to-pdf-typescript).
 
