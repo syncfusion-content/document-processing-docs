@@ -58,7 +58,7 @@ To register fonts:
 3. Pass the Base64 strings to `FontManager.registerFonts`.
 
 {% tabs %}
-{% highlight ts tabtitle="index.ts" %}
+{% highlight typescript tabtitle="TypeScript" %}
 import { FontManager } from '@syncfusion/ej2-file-utils';
 
 // Downloads a font file and returns it as a Base64 string.
@@ -81,6 +81,36 @@ FontManager.registerFonts(fonts);
 
 // Lists the font names that are registered.
 console.log(FontManager.registeredFontNames());
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+var FontManager = ej.fileutils.FontManager;
+
+// Downloads a font file and returns it as a Base64 string.
+function fontToBase64(fontPath) {
+    return fetch(fontPath).then(function (response) {
+        return response.blob();
+    }).then(function (blob) {
+        return new Promise(function (resolve, reject) {
+            var reader = new FileReader();
+            reader.onloadend = function () {
+                resolve(reader.result.split(',')[1]);
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+        });
+    });
+}
+
+var baseUrl = 'https://document.syncfusion.com/content/document-editor-resources/Fonts/';
+var fontFiles = ['arial.ttf', 'arialbd.ttf', 'calibri.ttf', 'times.ttf'];
+
+Promise.all(fontFiles.map(function (name) {
+    return fontToBase64(baseUrl + name);
+})).then(function (fonts) {
+    FontManager.registerFonts(fonts);
+    // Lists the font names that are registered.
+    console.log(FontManager.registeredFontNames());
+});
 {% endhighlight %}
 {% endtabs %}
 
