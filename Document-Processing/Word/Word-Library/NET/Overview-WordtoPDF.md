@@ -80,17 +80,6 @@ Install-Package Syncfusion.DocToPdfConverter.Wpf
 </tr>
 <tr>
 <td>
-.NET Framework 3.5 or 4.0 Client Profile
-</td>
-<td>
-Syncfusion.DocToPdfConverter.ClientProfile.nupkg
-</td>
-<td>
-Install-Package Syncfusion.DocToPdfConverter.ClientProfile
-</td>
-</tr>
-<tr>
-<td>
 {{'[ASP.NET](https://help.syncfusion.com/document-processing/word/conversions/word-to-pdf/net/convert-word-document-to-pdf-in-asp-net)'|  markdownify }}
 </td>
 <td>
@@ -164,3 +153,34 @@ N> 1. Starting with v16.2.0.x, if you reference Syncfusion<sup>&reg;</sup> assem
 N> 2. Syncfusion<sup>&reg;</sup> components are available in [nuget.org](https://www.nuget.org/)
 N> 3. Please refer the procedure to deploy your .NET Core application in Linux OS from [here](https://support.syncfusion.com/kb/article/7626/how-to-deploy-net-core-application-with-word-to-pdf-conversion-capabilities-in-linux-os).
 N> 4. From v20.3.0.56, the dependent package SkiaSharp is upgraded from 2.88.0-preview.209 to 2.88.2 version and it is mandatory to use SkiaSharp.NativeAssets.Linux v2.88.2 and HarfBuzzSharp.NativeAssets.Linux v2.8.2.2 packages for converting Word documents into PDF in Linux environment.
+
+### Retired Platforms
+
+The following NuGet packages need to be installed in your application based on the platform.
+
+<table>
+<thead>
+<tr>
+<th width="20%">
+Platform(s)
+</th>
+<th width="40%">
+Package name
+</th>
+<th width="40%">
+Package manager console command
+</th>
+</tr>
+</thead>
+<tr>
+<td>
+.NET Framework 3.5 or 4.0 Client Profile
+</td>
+<td>
+Syncfusion.DocToPdfConverter.ClientProfile.nupkg
+</td>
+<td>
+Install-Package Syncfusion.DocToPdfConverter.ClientProfile
+</td>
+</tr>
+</table>
