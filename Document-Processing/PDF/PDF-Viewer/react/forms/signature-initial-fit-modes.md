@@ -24,6 +24,8 @@ When a user signs or adds initials in a form field, the React PDF Viewer must fi
 
 Each property works on its own. For example, you can keep signatures at `Default` and stretch initials.
 
+![Signature and initial field fit mode](../images/signature-initial-fit-mode.png)
+
 ## Set the fit modes
 
 Set both properties on the `PdfViewerComponent`.
