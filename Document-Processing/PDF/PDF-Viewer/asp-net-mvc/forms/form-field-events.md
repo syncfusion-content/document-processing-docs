@@ -108,4 +108,6 @@ You can wire up form field events on the PDF Viewer instance to execute custom l
 - [Add custom data to form fields](./custom-data)  
 - [Form field flags](./form-constrain)
 - [Form validation](./form-validation)  
+- [Signature dialog events](./signature-dialog-events)
+- [Signature and initial fit modes](./signature-initial-fit-modes)
 - [Form fields API](./form-fields-api)
