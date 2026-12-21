@@ -10,8 +10,6 @@ documentation: UG
 
 Syncfusion<sup>&reg;</sup> JavaScript Word Library allows you to convert an HTML file into a Word document (DOCX, DOTX, DOCM, and DOTM).
 
-When importing HTML content into the Word Library, ensure that the input HTML contains properly structured elements with valid opening and closing tags.
-
 N> Exporting to the HTML format is not supported. However, you can import HTML documents and export them to other supported Word file formats.
 
 The following code example shows how to convert the HTML file into a Word document.
