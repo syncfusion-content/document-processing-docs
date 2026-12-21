@@ -1933,3 +1933,7 @@ Example:
 {% endtabs %}
 
 > Tip: For annotation and signature events, see the dedicated Annotations Events topic.
+
+## See also
+
+- [Signature dialog events](./forms/signature-dialog-events)

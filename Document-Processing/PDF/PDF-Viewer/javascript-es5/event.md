@@ -1295,4 +1295,5 @@ viewer.appendTo('#pdfViewer');
 
 - [Annotation events](./annotations/annotation-event)
 - [Form field events](./form-designer/form-field-events)
+- [Signature dialog events](./forms/signature-dialog-events)
 - [Organize PDF events](./organize-pdf/organize-pdf-events)

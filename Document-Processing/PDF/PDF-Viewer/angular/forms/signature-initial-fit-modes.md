@@ -79,8 +79,6 @@ export class AppComponent {
 {% endhighlight %}
 {% endtabs %}
 
-[View the sample on GitHub](https://github.com/SyncfusionExamples/PDF-Viewer-Initial-Signatures-Fields-Fit-Mode-Dialog-Events)
-
 ## See also
 
 - [Signature dialog events](./signature-dialog-events)

@@ -2353,3 +2353,7 @@ Example:
 {% endtabs %}
 
 > For comprehensive documentation on **annotation events** and **signature events**, see the dedicated [Annotation Events](annotation/annotation-event) topic with complete examples and use cases.
+
+## See also
+
+- [Signature dialog events](./forms/signature-dialog-events)

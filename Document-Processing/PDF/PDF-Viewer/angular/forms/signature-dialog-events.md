@@ -170,8 +170,6 @@ public onSignatureDialogBeforeOpen(args: any): void {
 
 The flag applies only to the event where you set it. You can cancel opening, closing, the create, cancel, and clear button actions, and tab changes. Leave `cancel` unset for the default behavior.
 
-[View the sample on GitHub](https://github.com/SyncfusionExamples/PDF-Viewer-Initial-Signatures-Fields-Fit-Mode-Dialog-Events)
-
 ## See also
 
 - [Signature and initial fit modes](./signature-initial-fit-modes)
