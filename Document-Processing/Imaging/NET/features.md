@@ -1,48 +1,26 @@
 ---
-title: Imaging features in .NET | Syncfusion
-description: Learn how to enhance, resize, crop, recolor, adjust, watermark and redact images in .NET with the Syncfusion Imaging library.
+title: Image Editing and Enhancement in .NET | Syncfusion
+description: Learn how to enhance and edit images in .NET with ImagePreprocessor, including resizing, cropping, color adjustments, watermarking, and redaction.
 platform: document-processing
 control: Imaging
 documentation: UG
 ---
 
-# Imaging features in .NET
+# Image Editing and Enhancement in .NET
 
-## Features
+The `ImagePreprocessor` class provides methods to enhance and edit images in .NET. Use the `EnhanceImage` method to improve image quality or the `ProcessImage` method to perform operations such as resizing, cropping, rotation, color adjustments, watermarking, and redaction.
 
-The table lists the supported features. Each feature is a method on `ImagePreprocessor`, and its options are set on the class named in the last column. Each feature has a code example below the table.
+N> Install the `Syncfusion.ImagePreProcessor` NuGet package and add `using Syncfusion.ImagePreProcessor;` to access these APIs. The examples also use types from `System.IO`. For installation steps and platform-specific package guidance, see the [Imaging Overview in .NET](overview.md).
 
-| Feature | Method | Options and settings |
-|---|---|---|
-| Enhance with defaults | `EnhanceImage(Stream)` | Returns a PNG stream. |
-| Enhance with output format | `EnhanceImage(Stream, ImageOutputFormat)` | Output format: Png, Jpeg or WebP. |
-| Enhance with options | `EnhanceImage(Stream, ImageEnhancementOptions)` | ToEnhanceGrayscale, ToDeskew, ToDenoise, ToEnhanceContrast, ToBinarize. |
-| Resize | `ResizeImage` | `ImageResizeOptions`: Width, Height, MaintainAspectRatio. |
-| Rotate and flip | `TransformImage` | `ImageTransformOptions`: RotationDegrees, FlipDirection (Horizontal or Vertical). |
-| Crop by rectangle | `CropImage` | `ImageCropOptions.Rectangle` in pixels. It takes precedence over the ratio settings. |
-| Crop by preset ratio | `CropImage` | `ImageCropOptions.Preset` (`ImageCropPreset`): Square, Ratio4x3, Ratio3x2, Ratio16x9, Ratio9x16, Ratio2x3, Ratio5x4. |
-| Crop by custom ratio | `CropImage` | `ImageCropOptions.RatioWidth` and `RatioHeight`. |
-| Crop anchor | `CropImage` | `ImageCropOptions.Anchor` (`ImageCropAnchor`). The default is Center. |
-| Circle crop | `CropImage` | `ImageCropOptions.CircleCrop`. PNG keeps transparency. JPEG is flattened onto white. Quality sets the JPEG or WebP quality. |
-| Color effects | `RecolorImage` | `ImageRecolorEffect`: None, Grayscale, BlackAndWhite, Sepia. |
-| Black and white threshold | `ProcessImage` | `ImageColorOptions.BlackAndWhiteThreshold` (0 to 255, default 128). |
-| Brightness | `AdjustImage` | `ImageColorOptions.Brightness` (-1.0 to 1.0). |
-| Contrast | `AdjustImage` | `ImageColorOptions.Contrast` (0.0 to 2.0, default 1.0). |
-| Saturation | `AdjustImage` | `ImageColorOptions.Saturation` (0.0 to 2.0, default 1.0). |
-| Text watermark | `AddWatermark` | `ImageWatermarkOptions`: Text, FontFamily, FontSize (default 24), ArgbColor (default white). |
-| Image watermark | `AddWatermark` | `ImageWatermarkOptions.ImageStream`. It takes precedence over Text. Scale is 0.01 to 1.0 (default 0.25). |
-| Placement and style | `AddWatermark` | Position (`ImageWatermarkPosition`, default BottomRight), Opacity (0.0 to 1.0, default 0.5), RotationDegrees, Margin (default 10 pixels). |
-| Blur | `RedactImage` | `ImageRedactionOptions`: Rectangles in pixels, Mode = Blur, Strength as blur sigma (12 to 50, default 18). |
-| Pixelate | `RedactImage` | Mode = Pixelate, Strength as block size (12 to 64). |
-| Unified pipeline | `ProcessImage` | `ImageProcessingOptions`: Crop, Resize, Transform, Color, Redaction, Watermark, OutputFormat, OutputQuality (0 to 100, default 90). |
+## Image Enhancement
 
-## Feature examples
+### Enhance an Image with Default Filters
 
-### Enhance with defaults
+Call the `EnhanceImage` method with an image stream to apply the default filters. The method returns a PNG stream, as shown in the following example.
 
-To enhance an image with the default filters, call the `EnhanceImage` method of the `ImagePreprocessor` class. The output is a PNG stream. Refer to the following code example.
+{% tabs %}
 
-```csharp
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 //Open the input image file as a stream.
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 {
@@ -59,13 +37,36 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
         }
     }
 }
-```
+{% endhighlight %}
 
-### Enhance with output format
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+//Open the input image file as a stream.
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    //Initialize the ImagePreprocessor.
+    ImagePreprocessor processor = new ImagePreprocessor();
 
-To enhance an image and save it in a chosen format, call the `EnhanceImage` method with an `ImageOutputFormat` value. Refer to the following code example.
+    //Enhance the image with the default filters.
+    using (Stream outputStream = processor.EnhanceImage(stream))
+    {
+        //Save the enhanced image into an output file.
+        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+        {
+            outputStream.CopyTo(fileStream);
+        }
+    }
+}
+{% endhighlight %}
 
-```csharp
+{% endtabs %}
+
+### Specify the Output Image Format
+
+To choose the output format, pass an `ImageOutputFormat` value to the `EnhanceImage` method. The following example encodes the enhanced image as JPEG.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 //Open the input image file as a stream.
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 {
@@ -82,13 +83,36 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
         }
     }
 }
-```
+{% endhighlight %}
 
-### Enhance with options
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+//Open the input image file as a stream.
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    //Initialize the ImagePreprocessor.
+    ImagePreprocessor processor = new ImagePreprocessor();
 
-To choose which enhancement filters run, set the properties of an `ImageEnhancementOptions` object and pass it to the `EnhanceImage` method. Refer to the following code example.
+    //Enhance the image and encode it as JPEG.
+    using (Stream outputStream = processor.EnhanceImage(stream, ImageOutputFormat.Jpeg))
+    {
+        //Save the enhanced image into an output file.
+        using (FileStream fileStream = new FileStream("Output.jpg", FileMode.Create, FileAccess.Write))
+        {
+            outputStream.CopyTo(fileStream);
+        }
+    }
+}
+{% endhighlight %}
 
-```csharp
+{% endtabs %}
+
+### Configure Image Enhancement Options
+
+To select the enhancement filters, set the corresponding properties on an `ImageEnhancementOptions` object and pass it to the `EnhanceImage` method. The following example shows how to configure the available filters.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 //Open the input image file as a stream.
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 {
@@ -115,551 +139,687 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
         }
     }
 }
-```
+{% endhighlight %}
 
-### Resize Image
-
-To resize an image to the specified dimensions using the `ResizeImage` method of the `ImagePreprocessor` class, refer to the following code example.
-
-```csharp
+{% highlight c# tabtitle="C# [Windows-specific]" %}
 //Open the input image file as a stream.
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 {
     //Initialize the ImagePreprocessor.
     ImagePreprocessor processor = new ImagePreprocessor();
 
-    //Set the image resize options.
-    ImageResizeOptions options = new ImageResizeOptions
+    //Set the enhancement options.
+    ImageEnhancementOptions options = new ImageEnhancementOptions
     {
-        Width = 800,
-        Height = 600,
-        MaintainAspectRatio = false
+        ToEnhanceGrayscale = true,
+        ToDeskew = true,
+        ToDenoise = true,
+        ToEnhanceContrast = true,
+        ToBinarize = false
     };
 
-    //Resize the image to the specified dimensions.
-    using (Stream outputStream = processor.ResizeImage(stream, options))
+    //Enhance the image with the selected filters.
+    using (Stream outputStream = processor.EnhanceImage(stream, options))
     {
-        //Save the resized image into an output file.
+        //Save the enhanced image into an output file.
         using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
         {
             outputStream.CopyTo(fileStream);
         }
     }
 }
-```
+{% endhighlight %}
 
-### Rotate and flip
+{% endtabs %}
 
-To rotate or flip an image, set the `ImageTransformOptions` and call the `TransformImage` method of the `ImagePreprocessor` class. Refer to the following code example.
+## Image Editing
 
-```csharp
-//Open the input image file as a stream.
+To edit an image, call the `ProcessImage` method with an `ImageProcessingOptions` object. Set options only for the operations you need and leave the other options unset. The method returns a new output stream and does not dispose the input stream. The examples use `using` statements to dispose of the input and output streams after processing.
+
+### Image Processing Order
+
+When you set multiple options, `ProcessImage` applies them in the following order. Each operation uses the result of the preceding operation:
+
+1. Crop
+2. Resize
+3. Rotate and flip (`Transform`)
+4. Recolor, brightness, contrast, and saturation (`Color`)
+5. Redact
+6. Watermark
+7. Output encoding (format and quality)
+
+If `OutputFormat` is not set, the output is PNG. Set it to `Png`, `Jpeg`, or `WebP` to choose another format. `OutputQuality` ranges from 0 to 100, defaults to 90, and applies to JPEG and WebP.
+
+### Resize an Image
+
+To resize an image, set `ImageProcessingOptions.Resize`. The `Width` and `Height` properties specify the target dimensions in pixels. When `MaintainAspectRatio` is `true`, the image fits within those dimensions without changing its proportions. When it is `false`, the image is stretched to the exact dimensions.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 {
-    //Initialize the ImagePreprocessor.
     ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Rotate the image by 90 degrees and flip it horizontally.
-    ImageTransformOptions options = new ImageTransformOptions
+    ImageProcessingOptions options = new ImageProcessingOptions
     {
-        RotationDegrees = 90,
-        FlipDirection = ImageFlipDirection.Horizontal
+        Resize = new ImageResizeOptions
+        {
+            Width = 800,
+            Height = 600,
+            MaintainAspectRatio = true
+        }
     };
 
-    //Transform the image.
-    using (Stream outputStream = processor.TransformImage(stream, options))
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
     {
-        //Save the transformed image into an output file.
-        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-        {
-            outputStream.CopyTo(fileStream);
-        }
+        outputStream.CopyTo(fileStream);
     }
 }
-```
+{% endhighlight %}
 
-### Crop by rectangle
-
-To crop an image to a pixel rectangle, set `ImageCropOptions.Rectangle` and call the `CropImage` method. Refer to the following code example.
-
-```csharp
-//Open the input image file as a stream.
+{% highlight c# tabtitle="C# [Windows-specific]" %}
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 {
-    //Initialize the ImagePreprocessor.
     ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Set the crop rectangle in pixels (x, y, width, height).
-    ImageCropOptions options = new ImageCropOptions
+    ImageProcessingOptions options = new ImageProcessingOptions
     {
-        Rectangle = new System.Drawing.Rectangle(50, 50, 400, 300)
+        Resize = new ImageResizeOptions
+        {
+            Width = 800,
+            Height = 600,
+            MaintainAspectRatio = true
+        }
     };
 
-    //Crop the image.
-    using (Stream outputStream = processor.CropImage(stream, options))
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
     {
-        //Save the cropped image into an output file.
-        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-        {
-            outputStream.CopyTo(fileStream);
-        }
+        outputStream.CopyTo(fileStream);
     }
 }
-```
+{% endhighlight %}
 
-### Crop by preset ratio
+{% endtabs %}
 
-To crop an image to a preset aspect ratio, set `ImageCropOptions.Preset` and call the `CropImage` method. Refer to the following code example.
+### Rotate and Flip an Image
 
-```csharp
-//Open the input image file as a stream.
+To rotate or flip an image, set `ImageProcessingOptions.Transform`. You can set both `RotationDegrees` and `FlipDirection`; the method applies the rotation before the flip. The canvas expands to fit the rotated image.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 {
-    //Initialize the ImagePreprocessor.
     ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Crop to a 16:9 aspect ratio.
-    ImageCropOptions options = new ImageCropOptions
+    ImageProcessingOptions options = new ImageProcessingOptions
     {
-        Preset = ImageCropPreset.Ratio16x9
+        Transform = new ImageTransformOptions
+        {
+            RotationDegrees = 90,
+            FlipDirection = ImageFlipDirection.Horizontal
+        }
     };
 
-    //Crop the image.
-    using (Stream outputStream = processor.CropImage(stream, options))
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
     {
-        //Save the cropped image into an output file.
-        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-        {
-            outputStream.CopyTo(fileStream);
-        }
+        outputStream.CopyTo(fileStream);
     }
 }
-```
+{% endhighlight %}
 
-### Crop by custom ratio
-
-To crop an image to a custom aspect ratio, set `ImageCropOptions.RatioWidth` and `RatioHeight` and call the `CropImage` method. Refer to the following code example.
-
-```csharp
-//Open the input image file as a stream.
+{% highlight c# tabtitle="C# [Windows-specific]" %}
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 {
-    //Initialize the ImagePreprocessor.
     ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Crop to a custom 7:5 aspect ratio.
-    ImageCropOptions options = new ImageCropOptions
+    ImageProcessingOptions options = new ImageProcessingOptions
     {
-        RatioWidth = 7,
-        RatioHeight = 5
+        Transform = new ImageTransformOptions
+        {
+            RotationDegrees = 90,
+            FlipDirection = ImageFlipDirection.Horizontal
+        }
     };
 
-    //Crop the image.
-    using (Stream outputStream = processor.CropImage(stream, options))
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
     {
-        //Save the cropped image into an output file.
-        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-        {
-            outputStream.CopyTo(fileStream);
-        }
+        outputStream.CopyTo(fileStream);
     }
 }
-```
+{% endhighlight %}
 
-### Crop anchor
+{% endtabs %}
 
-To choose which part of the image is kept when cropping by ratio, set `ImageCropOptions.Anchor`. The default is `ImageCropAnchor.Center`. Refer to the following code example.
+### Crop an Image to a Rectangle
 
-```csharp
-//Open the input image file as a stream.
+To crop an exact area in pixels, set `ImageCropOptions.Rectangle`. The rectangle specifies the X and Y coordinates of its upper-left corner, followed by its width and height, in pixels. The rectangle must lie within the image. Otherwise, `ProcessImage` throws an `ArgumentOutOfRangeException`.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 {
-    //Initialize the ImagePreprocessor.
     ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Crop to a 1:1 square and keep the top part of the image.
-    ImageCropOptions options = new ImageCropOptions
+    ImageProcessingOptions options = new ImageProcessingOptions
     {
-        Preset = ImageCropPreset.Square,
-        Anchor = ImageCropAnchor.Top
+        Crop = new ImageCropOptions
+        {
+            Rectangle = new System.Drawing.Rectangle(50, 20, 400, 300)
+        }
     };
 
-    //Crop the image.
-    using (Stream outputStream = processor.CropImage(stream, options))
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
     {
-        //Save the cropped image into an output file.
-        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-        {
-            outputStream.CopyTo(fileStream);
-        }
+        outputStream.CopyTo(fileStream);
     }
 }
-```
+{% endhighlight %}
 
-### Circle crop
-
-To crop an image into a centered circle, set `ImageCropOptions.CircleCrop` to `true`. PNG output keeps the transparent area around the circle. Refer to the following code example.
-
-```csharp
-//Open the input image file as a stream.
+{% highlight c# tabtitle="C# [Windows-specific]" %}
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 {
-    //Initialize the ImagePreprocessor.
     ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Crop the image into a centered circle and keep transparency.
-    ImageCropOptions options = new ImageCropOptions
+    ImageProcessingOptions options = new ImageProcessingOptions
     {
-        CircleCrop = true,
+        Crop = new ImageCropOptions
+        {
+            Rectangle = new System.Drawing.Rectangle(50, 20, 400, 300)
+        }
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% endtabs %}
+
+### Crop an Image Using a Preset Aspect Ratio
+
+To crop an image to a common aspect ratio, set `ImageCropOptions.Preset`. Use `Anchor` to choose which part of the image to keep; the default is `Center`. Available presets are `Square`, `Ratio4x3`, `Ratio3x2`, `Ratio16x9`, `Ratio9x16`, `Ratio2x3`, and `Ratio5x4`.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Crop = new ImageCropOptions
+        {
+            Preset = ImageCropPreset.Ratio16x9,
+            Anchor = ImageCropAnchor.Top
+        }
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Crop = new ImageCropOptions
+        {
+            Preset = ImageCropPreset.Ratio16x9,
+            Anchor = ImageCropAnchor.Top
+        }
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% endtabs %}
+
+### Crop an Image Using a Custom Aspect Ratio
+
+To crop an image to a custom aspect ratio, set `RatioWidth` and `RatioHeight`. Use `Anchor` to choose which part of the image to keep.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Crop = new ImageCropOptions
+        {
+            RatioWidth = 5,
+            RatioHeight = 4,
+            Anchor = ImageCropAnchor.Center
+        }
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Crop = new ImageCropOptions
+        {
+            RatioWidth = 5,
+            RatioHeight = 4,
+            Anchor = ImageCropAnchor.Center
+        }
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% endtabs %}
+
+### Crop an Image to a Circle
+
+To crop an image to a centered circle, set `ImageCropOptions.CircleCrop` to `true`. The area outside the circle is transparent in PNG output. JPEG output fills the transparent area with white.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Crop = new ImageCropOptions
+        {
+            CircleCrop = true
+        },
         OutputFormat = ImageOutputFormat.Png
     };
 
-    //Crop the image.
-    using (Stream outputStream = processor.CropImage(stream, options))
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
     {
-        //Save the circle-cropped image into an output file.
-        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-        {
-            outputStream.CopyTo(fileStream);
-        }
+        outputStream.CopyTo(fileStream);
     }
 }
-```
+{% endhighlight %}
 
-### Color effects
-
-To apply a built-in color effect, call the `RecolorImage` method with an `ImageRecolorEffect` value. Refer to the following code example.
-
-```csharp
-//Open the input image file as a stream.
+{% highlight c# tabtitle="C# [Windows-specific]" %}
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 {
-    //Initialize the ImagePreprocessor.
     ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Apply the sepia color effect.
-    using (Stream outputStream = processor.RecolorImage(stream, ImageRecolorEffect.Sepia))
+    ImageProcessingOptions options = new ImageProcessingOptions
     {
-        //Save the recolored image into an output file.
-        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+        Crop = new ImageCropOptions
         {
-            outputStream.CopyTo(fileStream);
-        }
+            CircleCrop = true
+        },
+        OutputFormat = ImageOutputFormat.Png
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
     }
 }
-```
+{% endhighlight %}
 
-### Black and white threshold
+{% endtabs %}
 
-To convert an image to black and white with your own threshold, set `ImageColorOptions.RecolorEffect` and `BlackAndWhiteThreshold` and call the `ProcessImage` method. Refer to the following code example.
+### Apply a Recolor Effect
 
-```csharp
-//Open the input image file as a stream.
+To apply a built-in color effect, set `ImageColorOptions.RecolorEffect`. The supported effects are `None`, `Grayscale`, `BlackAndWhite`, and `Sepia`.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 {
-    //Initialize the ImagePreprocessor.
     ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Set the black and white effect with a threshold of 150.
     ImageProcessingOptions options = new ImageProcessingOptions
     {
         Color = new ImageColorOptions
         {
-            RecolorEffect = ImageRecolorEffect.BlackAndWhite,
-            BlackAndWhiteThreshold = 150
+            RecolorEffect = ImageRecolorEffect.Grayscale
         }
     };
 
-    //Process the image.
     using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
     {
-        //Save the processed image into an output file.
-        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-        {
-            outputStream.CopyTo(fileStream);
-        }
+        outputStream.CopyTo(fileStream);
     }
 }
-```
+{% endhighlight %}
 
-### Brightness
-
-To change the brightness of an image, set `ImageColorOptions.Brightness` and call the `AdjustImage` method. Refer to the following code example.
-
-```csharp
-//Open the input image file as a stream.
+{% highlight c# tabtitle="C# [Windows-specific]" %}
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 {
-    //Initialize the ImagePreprocessor.
     ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Increase the brightness by 0.2.
-    ImageColorOptions options = new ImageColorOptions
+    ImageProcessingOptions options = new ImageProcessingOptions
     {
-        Brightness = 0.2f
+        Color = new ImageColorOptions
+        {
+            RecolorEffect = ImageRecolorEffect.Grayscale
+        }
     };
 
-    //Adjust the image.
-    using (Stream outputStream = processor.AdjustImage(stream, options))
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
     {
-        //Save the adjusted image into an output file.
-        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-        {
-            outputStream.CopyTo(fileStream);
-        }
+        outputStream.CopyTo(fileStream);
     }
 }
-```
+{% endhighlight %}
 
-### Contrast
+{% endtabs %}
 
-To change the contrast of an image, set `ImageColorOptions.Contrast` and call the `AdjustImage` method. A value of 1.0 leaves the contrast unchanged. Refer to the following code example.
+### Adjust Brightness, Contrast, and Saturation
 
-```csharp
-//Open the input image file as a stream.
+To adjust an image's brightness, contrast, or saturation, set `Brightness` to a value from -1.0 to 1.0 (default 0), and set `Contrast` and `Saturation` to values from 0.0 to 2.0 (default 1.0). Values outside these ranges cause the method to throw an `ArgumentOutOfRangeException`.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 {
-    //Initialize the ImagePreprocessor.
     ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Increase the contrast.
-    ImageColorOptions options = new ImageColorOptions
+    ImageProcessingOptions options = new ImageProcessingOptions
     {
-        Contrast = 1.5f
+        Color = new ImageColorOptions
+        {
+            Brightness = 0.2f,
+            Contrast = 1.3f,
+            Saturation = 0.8f
+        }
     };
 
-    //Adjust the image.
-    using (Stream outputStream = processor.AdjustImage(stream, options))
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
     {
-        //Save the adjusted image into an output file.
-        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-        {
-            outputStream.CopyTo(fileStream);
-        }
+        outputStream.CopyTo(fileStream);
     }
 }
-```
+{% endhighlight %}
 
-### Saturation
-
-To change the color saturation of an image, set `ImageColorOptions.Saturation` and call the `AdjustImage` method. A value of 1.0 leaves the saturation unchanged. Refer to the following code example.
-
-```csharp
-//Open the input image file as a stream.
+{% highlight c# tabtitle="C# [Windows-specific]" %}
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 {
-    //Initialize the ImagePreprocessor.
     ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Reduce the color saturation by half.
-    ImageColorOptions options = new ImageColorOptions
+    ImageProcessingOptions options = new ImageProcessingOptions
     {
-        Saturation = 0.5f
+        Color = new ImageColorOptions
+        {
+            Brightness = 0.2f,
+            Contrast = 1.3f,
+            Saturation = 0.8f
+        }
     };
 
-    //Adjust the image.
-    using (Stream outputStream = processor.AdjustImage(stream, options))
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
     {
-        //Save the adjusted image into an output file.
-        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-        {
-            outputStream.CopyTo(fileStream);
-        }
+        outputStream.CopyTo(fileStream);
     }
 }
-```
+{% endhighlight %}
 
-### Text watermark
+{% endtabs %}
 
-To add a text watermark, set `ImageWatermarkOptions.Text` and call the `AddWatermark` method of the `ImagePreprocessor` class. Refer to the following code example.
+### Add a Text Watermark
 
-```csharp
-//Open the input image file as a stream.
+To add a text watermark, set the `Text` property of `ImageWatermarkOptions` and configure its style and position. The default position is `BottomRight`. Set `Opacity` from 0.0 (invisible) to 1.0 (fully opaque).
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 {
-    //Initialize the ImagePreprocessor.
     ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Set the text watermark options.
-    ImageWatermarkOptions options = new ImageWatermarkOptions
+    ImageProcessingOptions options = new ImageProcessingOptions
     {
-        Text = "CONFIDENTIAL",
-        FontSize = 32,
-        ArgbColor = unchecked((int)0xFF1F3864)
+        Watermark = new ImageWatermarkOptions
+        {
+            Text = "CONFIDENTIAL",
+            Position = ImageWatermarkPosition.Center,
+            FontSize = 48,
+            Opacity = 0.4f
+        }
     };
 
-    //Add the watermark to the image.
-    using (Stream outputStream = processor.AddWatermark(stream, options))
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
     {
-        //Save the watermarked image into an output file.
-        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-        {
-            outputStream.CopyTo(fileStream);
-        }
+        outputStream.CopyTo(fileStream);
     }
 }
-```
+{% endhighlight %}
 
-### Image watermark
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Watermark = new ImageWatermarkOptions
+        {
+            Text = "CONFIDENTIAL",
+            Position = ImageWatermarkPosition.Center,
+            FontSize = 48,
+            Opacity = 0.4f
+        }
+    };
 
-To add an image watermark, such as a logo, set `ImageWatermarkOptions.ImageStream` and call the `AddWatermark` method. Refer to the following code example.
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
 
-```csharp
-//Open the input image file as a stream.
+{% endtabs %}
+
+### Add an Image Watermark
+
+To use an image, such as a logo, as a watermark, set `ImageWatermarkOptions.ImageStream`. The library does not dispose of the input or logo stream, so keep both streams open until processing is complete and dispose of them afterward.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
 using (FileStream logo = new FileStream("Logo.png", FileMode.Open, FileAccess.Read))
 {
-    //Initialize the ImagePreprocessor.
     ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Set the image watermark options. The logo is scaled to 20% of the image width.
-    ImageWatermarkOptions options = new ImageWatermarkOptions
-    {
-        ImageStream = logo,
-        Scale = 0.2f
-    };
-
-    //Add the watermark to the image.
-    using (Stream outputStream = processor.AddWatermark(stream, options))
-    {
-        //Save the watermarked image into an output file.
-        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-        {
-            outputStream.CopyTo(fileStream);
-        }
-    }
-}
-```
-
-### Placement and style
-
-To place a watermark and set its style, set `Position`, `Opacity`, `RotationDegrees` and `Margin` on the `ImageWatermarkOptions` object. Refer to the following code example.
-
-```csharp
-//Open the input image file as a stream.
-using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
-{
-    //Initialize the ImagePreprocessor.
-    ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Place the watermark at the top left, rotated and semi-transparent.
-    ImageWatermarkOptions options = new ImageWatermarkOptions
-    {
-        Text = "DRAFT",
-        Position = ImageWatermarkPosition.TopLeft,
-        Opacity = 0.3f,
-        RotationDegrees = 45,
-        Margin = 20
-    };
-
-    //Add the watermark to the image.
-    using (Stream outputStream = processor.AddWatermark(stream, options))
-    {
-        //Save the watermarked image into an output file.
-        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-        {
-            outputStream.CopyTo(fileStream);
-        }
-    }
-}
-```
-
-### Blur
-
-To blur sensitive areas of an image, set the pixel rectangles in `ImageRedactionOptions.Rectangles` and call the `RedactImage` method with the Blur mode. Refer to the following code example.
-
-```csharp
-//Open the input image file as a stream.
-using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
-{
-    //Initialize the ImagePreprocessor.
-    ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Set the area to blur and the blur strength.
-    ImageRedactionOptions options = new ImageRedactionOptions
-    {
-        Rectangles = new System.Drawing.Rectangle[]
-        {
-            new System.Drawing.Rectangle(100, 120, 300, 80)
-        },
-        Mode = ImageRedactionMode.Blur,
-        Strength = 18
-    };
-
-    //Redact the image.
-    using (Stream outputStream = processor.RedactImage(stream, options))
-    {
-        //Save the redacted image into an output file.
-        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-        {
-            outputStream.CopyTo(fileStream);
-        }
-    }
-}
-```
-
-### Pixelate
-
-To pixelate sensitive areas of an image, set `ImageRedactionOptions.Mode` to `Pixelate` and set the block size in `Strength`. Refer to the following code example.
-
-```csharp
-//Open the input image file as a stream.
-using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
-{
-    //Initialize the ImagePreprocessor.
-    ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Set the area to pixelate and the block size.
-    ImageRedactionOptions options = new ImageRedactionOptions
-    {
-        Rectangles = new System.Drawing.Rectangle[]
-        {
-            new System.Drawing.Rectangle(100, 120, 300, 80)
-        },
-        Mode = ImageRedactionMode.Pixelate,
-        Strength = 16
-    };
-
-    //Redact the image.
-    using (Stream outputStream = processor.RedactImage(stream, options))
-    {
-        //Save the redacted image into an output file.
-        using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-        {
-            outputStream.CopyTo(fileStream);
-        }
-    }
-}
-```
-
-### Unified pipeline
-
-To run several operations in one call, set the options you need on an `ImageProcessingOptions` object and call the `ProcessImage` method. Refer to the following code example.
-
-```csharp
-//Open the input image file as a stream.
-using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
-{
-    //Initialize the ImagePreprocessor.
-    ImagePreprocessor processor = new ImagePreprocessor();
-
-    //Resize the image, adjust its brightness and save it as JPEG.
     ImageProcessingOptions options = new ImageProcessingOptions
     {
-        Resize = new ImageResizeOptions { Width = 800, Height = 600, MaintainAspectRatio = true },
-        Color = new ImageColorOptions { Brightness = 0.1f },
-        OutputFormat = ImageOutputFormat.Jpeg,
-        OutputQuality = 90
+        Watermark = new ImageWatermarkOptions
+        {
+            ImageStream = logo,
+            Position = ImageWatermarkPosition.TopRight,
+            Scale = 0.15f,
+            Opacity = 0.8f
+        }
     };
 
-    //Process the image.
     using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
     {
-        //Save the processed image into an output file.
-        using (FileStream fileStream = new FileStream("Output.jpeg", FileMode.Create, FileAccess.Write))
-        {
-            outputStream.CopyTo(fileStream);
-        }
+        outputStream.CopyTo(fileStream);
     }
 }
-```
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+using (FileStream logo = new FileStream("Logo.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Watermark = new ImageWatermarkOptions
+        {
+            ImageStream = logo,
+            Position = ImageWatermarkPosition.TopRight,
+            Scale = 0.15f,
+            Opacity = 0.8f
+        }
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% endtabs %}
+
+### Redact Sensitive Areas
+
+To blur or pixelate sensitive areas, set `ImageProcessingOptions.Redaction` and specify the areas in `ImageRedactionOptions.Rectangles` using pixel coordinates. Each rectangle must lie fully inside the image. For blur, `Strength` is the blur sigma (12 to 50, default 18). For pixelation, it is the block size (12 to 64).
+
+N> **Caution:** Blurring and pixelation may obscure sensitive content, but they may not securely remove it. Do not rely on these effects to protect information that must be permanently removed.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Redaction = new ImageRedactionOptions
+        {
+            Rectangles = new System.Drawing.Rectangle[]
+            {
+                new System.Drawing.Rectangle(120, 80, 300, 40),
+                new System.Drawing.Rectangle(120, 200, 300, 40)
+            },
+            Mode = ImageRedactionMode.Blur,
+            Strength = 18
+        }
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Redaction = new ImageRedactionOptions
+        {
+            Rectangles = new System.Drawing.Rectangle[]
+            {
+                new System.Drawing.Rectangle(120, 80, 300, 40),
+                new System.Drawing.Rectangle(120, 200, 300, 40)
+            },
+            Mode = ImageRedactionMode.Blur,
+            Strength = 18
+        }
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% endtabs %}
+
+### Combine Multiple Image Operations
+
+To apply multiple operations in one call, set them on the same `ImageProcessingOptions` object. The following example crops the image to a 4:3 ratio, resizes it to fit within 800 x 600 pixels, increases its contrast, adds a watermark, and saves the result as a JPEG image at quality 85.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Crop = new ImageCropOptions { Preset = ImageCropPreset.Ratio4x3 },
+        Resize = new ImageResizeOptions { Width = 800, Height = 600, MaintainAspectRatio = true },
+        Color = new ImageColorOptions { Contrast = 1.2f },
+        Watermark = new ImageWatermarkOptions
+        {
+            Text = "DRAFT",
+            Position = ImageWatermarkPosition.BottomCenter
+        },
+        OutputFormat = ImageOutputFormat.Jpeg,
+        OutputQuality = 85
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.jpg", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Crop = new ImageCropOptions { Preset = ImageCropPreset.Ratio4x3 },
+        Resize = new ImageResizeOptions { Width = 800, Height = 600, MaintainAspectRatio = true },
+        Color = new ImageColorOptions { Contrast = 1.2f },
+        Watermark = new ImageWatermarkOptions
+        {
+            Text = "DRAFT",
+            Position = ImageWatermarkPosition.BottomCenter
+        },
+        OutputFormat = ImageOutputFormat.Jpeg,
+        OutputQuality = 85
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.jpg", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% endtabs %}
