@@ -9,84 +9,87 @@ keywords: image enhancement, image resizing, image cropping, image watermark, im
 
 # Imaging Overview in .NET
 
-Syncfusion<sup>&reg;</sup> Imaging is a set of .NET libraries for processing images in code. It runs without an external image editor. Your application can enhance, resize, crop, recolor, watermark and redact images on its own.
+Syncfusion<sup>&reg;</sup> Imaging is a .NET library for processing images in code, without an external image editor. Use it to enhance, resize, crop, recolor, watermark, and redact images in your application.
 
-The Imaging library is the `Syncfusion.ImagePreProcessor` package. The Syncfusion<sup>&reg;</sup> Document Processing Libraries use it to prepare images. You can also use it directly in your own .NET applications.
+The library is distributed in the `Syncfusion.ImagePreProcessor` NuGet package and provides the `ImagePreprocessor` class. Syncfusion Document Processing Libraries use it to prepare images, and you can also use it directly in your .NET applications.
 
 ## When to use Imaging
 
 Use Imaging when you need to:
 
 * Improve scanned or low-contrast images before text recognition.
-* Convert images to PNG, JPEG or WebP.
-* Prepare images for display or storage: resize, rotate, flip or crop them.
+* Choose PNG, JPEG, or WebP as the output format when enhancing or processing images.
+* Prepare images for display or storage by resizing, rotating, flipping, or cropping them.
 * Add a text or image watermark.
-* Hide sensitive areas of an image by blurring or pixelating them.
+* Obscure image regions by blurring or pixelating them.
 
-## Image Library
+## Image Preprocessor
 
-### What is the Image Preprocessor
+### What is the Image Preprocessor?
 
-The Image Preprocessor is the main class of the Image Library. The class is `ImagePreprocessor`, in the `Syncfusion.ImagePreProcessor` namespace. Each method takes an input image stream and returns a new stream with the processed image. The input stream is not disposed.
+`ImagePreprocessor`, in the `Syncfusion.ImagePreProcessor` namespace, provides the image-processing methods. These methods accept an input image stream and return a stream containing the processed image. The library leaves the input stream open, so dispose streams in your application when you no longer need them.
 
-The library has two builds:
+The package provides two builds:
 
-* **Base:** uses System.Drawing and runs on Windows.
-* **Portable (.NET Standard):** uses SkiaSharp and runs on any platform that SkiaSharp supports.
+* **Base:** Uses System.Drawing and runs on Windows.
+* **Portable (.NET Standard):** Uses SkiaSharp and runs on platforms supported by SkiaSharp.
 
-### How to use it
+Choose the build that is compatible with your target platform.
 
-**Step 1:** Install the package.
+### Get started
 
-Run this command in the Package Manager Console in Visual Studio:
+**Step 1:** Install the `Syncfusion.ImagePreProcessor.NET` package from the Package Manager Console in Visual Studio:
 
 ```powershell
 Install-Package Syncfusion.ImagePreProcessor.NET
 ```
 
-**Step 2:** Create an `ImagePreprocessor` and enhance an image.
+**Step 2:** Import the required namespaces, create an `ImagePreprocessor`, and enhance an image.
 
-The following example enhances an image and saves the result.
+The following example opens an image, enhances it, and saves the output as a PNG file. The `using` statements dispose of the input and output streams after processing.
 
 ```csharp
-//Load the input image.
-FileStream docStream = new FileStream(Path.GetFullPath("Input.png"), FileMode.Open, FileAccess.Read);
-//Create a new instance of the ImagePreprocessor.
+using System.IO;
+using Syncfusion.ImagePreProcessor;
+
 ImagePreprocessor processor = new ImagePreprocessor();
-//Enhance the image. The output is a PNG stream.
-Stream outputStream = processor.EnhanceImage(docStream);
-FileStream fileStream = new FileStream("output.png", FileMode.Create, FileAccess.Write);
-outputStream.CopyTo(fileStream);
+
+using (FileStream inputStream = File.OpenRead("Input.png"))
+using (Stream outputStream = processor.EnhanceImage(inputStream))
+using (FileStream outputFileStream = File.Create("Output.png"))
+{
+    outputStream.CopyTo(outputFileStream);
+}
 ```
 
 **Step 3:** Combine operations (optional).
 
-Use `ProcessImage` with `ImageProcessingOptions` to run several operations in one call. Set only the options you need. See [Unified image processing](/document-processing/imaging/net/features/unified-image-processing).
+Use `ProcessImage` with `ImageProcessingOptions` to run several operations in one call. Set only the options you need. For an example, see [Unified image processing](/document-processing/imaging/net/features/unified-image-processing).
 
 ## Features
 
-The table lists the supported features. Each feature is a method on `ImagePreprocessor`. Its options are set on the class named in the last column. Each feature has a code example on its feature page.
+The table lists the supported features and their `ImagePreprocessor` methods. The final column lists the corresponding options and settings. Each feature page includes a code example.
 
 | Feature | Method | Options and settings |
 |---|---|---|
-| [Enhance with defaults](/document-processing/imaging/net/features/image-enhancement) | `EnhanceImage(Stream)` | Returns a PNG stream. |
-| [Enhance with output format](/document-processing/imaging/net/features/image-enhancement) | `EnhanceImage(Stream, ImageOutputFormat)` | Output format: Png, Jpeg or WebP. |
-| [Enhance with options](/document-processing/imaging/net/features/image-enhancement) | `EnhanceImage(Stream, ImageEnhancementOptions)` | ToEnhanceGrayscale, ToDeskew, ToDenoise, ToEnhanceContrast, ToBinarize. |
-| [Resize](/document-processing/imaging/net/features/image-resizing) | `ResizeImage` | `ImageResizeOptions`: Width, Height, MaintainAspectRatio. |
-| [Rotate and flip](/document-processing/imaging/net/features/image-rotation-and-flipping) | `TransformImage` | `ImageTransformOptions`: RotationDegrees, FlipDirection (Horizontal or Vertical). |
-| [Crop by rectangle](/document-processing/imaging/net/features/image-cropping) | `CropImage` | `ImageCropOptions.Rectangle` in pixels. It takes precedence over the ratio settings. |
-| [Crop by preset ratio](/document-processing/imaging/net/features/image-cropping) | `CropImage` | `ImageCropOptions.Preset` (`ImageCropPreset`): Square, Ratio4x3, Ratio3x2, Ratio16x9, Ratio9x16, Ratio2x3, Ratio5x4. |
-| [Crop by custom ratio](/document-processing/imaging/net/features/image-cropping) | `CropImage` | `ImageCropOptions.RatioWidth` and `RatioHeight`. |
-| [Crop anchor](/document-processing/imaging/net/features/image-cropping) | `CropImage` | `ImageCropOptions.Anchor` (`ImageCropAnchor`). The default is Center. |
-| [Circle crop](/document-processing/imaging/net/features/image-cropping) | `CropImage` | `ImageCropOptions.CircleCrop`. PNG keeps transparency. JPEG is flattened onto white. Quality sets the JPEG or WebP quality. |
-| [Color effects](/document-processing/imaging/net/features/image-color-effects) | `RecolorImage` | `ImageRecolorEffect`: None, Grayscale, BlackAndWhite, Sepia. |
-| [Black and white threshold](/document-processing/imaging/net/features/image-color-effects) | `ProcessImage` | `ImageColorOptions.BlackAndWhiteThreshold` (0 to 255, default 128). |
-| [Brightness](/document-processing/imaging/net/features/image-adjustments) | `AdjustImage` | `ImageColorOptions.Brightness` (-1.0 to 1.0). |
-| [Contrast](/document-processing/imaging/net/features/image-adjustments) | `AdjustImage` | `ImageColorOptions.Contrast` (0.0 to 2.0, default 1.0). |
-| [Saturation](/document-processing/imaging/net/features/image-adjustments) | `AdjustImage` | `ImageColorOptions.Saturation` (0.0 to 2.0, default 1.0). |
-| [Text watermark](/document-processing/imaging/net/features/image-watermarking) | `AddWatermark` | `ImageWatermarkOptions`: Text, FontFamily, FontSize (default 24), ArgbColor (default white). |
-| [Image watermark](/document-processing/imaging/net/features/image-watermarking) | `AddWatermark` | `ImageWatermarkOptions.ImageStream`. It takes precedence over Text. Scale is 0.01 to 1.0 (default 0.25). |
-| [Placement and style](/document-processing/imaging/net/features/image-watermarking) | `AddWatermark` | Position (`ImageWatermarkPosition`, default BottomRight), Opacity (0.0 to 1.0, default 0.5), RotationDegrees, Margin (default 10 pixels). |
-| [Blur](/document-processing/imaging/net/features/image-redaction) | `RedactImage` | `ImageRedactionOptions`: Rectangles in pixels, Mode = Blur, Strength as blur sigma (12 to 50, default 18). |
-| [Pixelate](/document-processing/imaging/net/features/image-redaction) | `RedactImage` | Mode = Pixelate, Strength as block size (12 to 64). |
-| [Unified pipeline](/document-processing/imaging/net/features/unified-image-processing) | `ProcessImage` | `ImageProcessingOptions`: Crop, Resize, Transform, Color, Redaction, Watermark, OutputFormat, OutputQuality (0 to 100, default 90). |
+| Enhance with defaults | `EnhanceImage(Stream)` | Returns a PNG stream. |
+| Enhance with output format | `EnhanceImage(Stream, ImageOutputFormat)` | Output format: Png, Jpeg or WebP. |
+| Enhance with options | `EnhanceImage(Stream, ImageEnhancementOptions)` | ToEnhanceGrayscale, ToDeskew, ToDenoise, ToEnhanceContrast, ToBinarize. |
+| Resize | `ResizeImage` | `ImageResizeOptions`: Width, Height, MaintainAspectRatio. |
+| Rotate and flip | `TransformImage` | `ImageTransformOptions`: RotationDegrees, FlipDirection (Horizontal or Vertical). |
+| Crop by rectangle | `CropImage` | `ImageCropOptions.Rectangle` in pixels. It takes precedence over the ratio settings. |
+| Crop by preset ratio | `CropImage` | `ImageCropOptions.Preset` (`ImageCropPreset`): Square, Ratio4x3, Ratio3x2, Ratio16x9, Ratio9x16, Ratio2x3, Ratio5x4. |
+| Crop by custom ratio | `CropImage` | `ImageCropOptions.RatioWidth` and `RatioHeight`. |
+| Crop anchor | `CropImage` | `ImageCropOptions.Anchor` (`ImageCropAnchor`). The default is Center. |
+| Circle crop | `CropImage` | `ImageCropOptions.CircleCrop`. PNG keeps transparency. JPEG is flattened onto white. Quality sets the JPEG or WebP quality. |
+| Color effects | `RecolorImage` | `ImageRecolorEffect`: None, Grayscale, BlackAndWhite, Sepia. |
+| Black and white threshold | `ProcessImage` | `ImageColorOptions.BlackAndWhiteThreshold` (0 to 255, default 128). |
+| Brightness | `AdjustImage` | `ImageColorOptions.Brightness` (-1.0 to 1.0). |
+| Contrast | `AdjustImage` | `ImageColorOptions.Contrast` (0.0 to 2.0, default 1.0). |
+| Saturation | `AdjustImage` | `ImageColorOptions.Saturation` (0.0 to 2.0, default 1.0). |
+| Text watermark | `AddWatermark` | `ImageWatermarkOptions`: Text, FontFamily, FontSize (default 24), ArgbColor (default white). |
+| Image watermark | `AddWatermark` | `ImageWatermarkOptions.ImageStream`. It takes precedence over Text. Scale is 0.01 to 1.0 (default 0.25). |
+| Placement and style | `AddWatermark` | Position (`ImageWatermarkPosition`, default BottomRight), Opacity (0.0 to 1.0, default 0.5), RotationDegrees, Margin (default 10 pixels). |
+| Blur | `RedactImage` | `ImageRedactionOptions`: Rectangles in pixels, Mode = Blur, Strength as blur sigma (12 to 50, default 18). |
+| Pixelate | `RedactImage` | Mode = Pixelate, Strength as block size (12 to 64). |
+| Unified pipeline | `ProcessImage` | `ImageProcessingOptions`: Crop, Resize, Transform, Color, Redaction, Watermark, OutputFormat, OutputQuality (0 to 100, default 90). |
