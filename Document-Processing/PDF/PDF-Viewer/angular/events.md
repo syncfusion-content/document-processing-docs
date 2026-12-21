@@ -3173,5 +3173,4 @@ See also:
 
 - [Annotation events](./annotation/annotation-event)
 - [Form field events](./forms/form-field-events)
-- [Signature dialog events](./forms/signature-dialog-events)
 - [Organize PDF events](./organize-pages/events)

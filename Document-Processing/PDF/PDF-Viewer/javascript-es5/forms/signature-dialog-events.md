@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Signature Dialog Events in JavaScript (ES5) PDF Viewer | Syncfusion
-description: Use the signature dialog events in the JavaScript (ES5) PDF Viewer to track when the signature dialog opens, closes, changes tabs, or handles button clicks, and to cancel those actions.
+description: Use signature dialog events in the JavaScript (ES5) PDF Viewer to track open, close, tab change, and button clicks, and to cancel actions.
 platform: document-processing
 control: PDF Viewer
 documentation: ug

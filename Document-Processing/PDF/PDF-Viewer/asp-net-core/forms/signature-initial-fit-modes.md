@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Signature and Initial Fit Modes in ASP.NET Core PDF Viewer | Syncfusion
-description: Learn how to set the signatureFitMode and initialFitMode properties in the ASP.NET Core PDF Viewer to control how signatures and initials fit inside their form fields.
+title: Signature Fit Modes in ASP.NET Core PDF Viewer | Syncfusion
+description: Set signatureFitMode and initialFitMode in the ASP.NET Core PDF Viewer to control how signatures and initials fit in form fields.
 platform: document-processing
 control: PDF Viewer
 documentation: ug
