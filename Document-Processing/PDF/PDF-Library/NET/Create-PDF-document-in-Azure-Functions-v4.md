@@ -13,7 +13,7 @@ The [.NET PDF library](https://www.syncfusion.com/document-sdk/net-pdf-library) 
 ## Prerequisites
 
 * An active **Microsoft Azure subscription**.
-* Visual Studio 2022 (17.0 or later) with the **Azure development** workload installed.
+* Visual Studio 2022 or later with the **Azure development** workload installed.
 * Azure Functions runtime **v4** with the **.NET 8.0 (Long-term support)** worker.
 * An active Syncfusion license. If you do not have one, request a free 30-day trial at [https://www.syncfusion.com/sales/communitylicense](https://www.syncfusion.com/sales/communitylicense).
 

@@ -71,7 +71,7 @@ N> When [CanRotate](https://help.syncfusion.com/cr/document-processing/Syncfusio
 
 ## See Also
 
-- Organize Pages in .NET MAUI PDF Viewer
-- Reorder pages
-- Undo and redo pages
-- Programmatic support for Organize Pages
+- [Organize Pages in .NET MAUI PDF Viewer](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-overview)
+- [Reorder pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-reorder-pages)
+- [Undo and redo pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-undo-redo)
+- [Programmatic support for Organize Pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-programmatic-support)

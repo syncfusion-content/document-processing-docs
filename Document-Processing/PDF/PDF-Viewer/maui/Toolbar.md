@@ -131,8 +131,6 @@ The names of these toolbars and their description are listed in the following se
 
 ![Desktop Annotations Toolbar](Images/AnnotationsToolbar.png)
 
-
-
 <table>
 <tr>
 <td>Keys</td>
@@ -224,6 +222,7 @@ The names of these toolbars and their description are listed in the following se
 </tr>
 <tr>
 </table>
+
 
 ### Toolbar customization
 
@@ -1069,6 +1068,7 @@ N> The **Undo** and **Redo** items in the Organize Pages toolbars apply to page 
 <td>PageOrganizerMobileCommandToolbar</td>
 </tr>
 </table>
+
 
 ## See Also
 - [Toolbar Customization](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar-customization)
