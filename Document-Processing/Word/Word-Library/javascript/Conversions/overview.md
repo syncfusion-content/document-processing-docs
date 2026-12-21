@@ -47,6 +47,43 @@ The conversion runs in the browser. Use the guide for your framework:
 * Register custom fonts with `FontManager.registerFonts` to keep the layout of the original document.
 * Download the PDF with `Save.save`, or use the returned `Blob` to preview or upload it.
 
+## Font Manager
+
+The `FontManager` class in `@syncfusion/ej2-file-utils` registers the fonts that the renderer uses to measure text and embed glyphs in the PDF. The renderer cannot read fonts that are installed on the device, so register every font that your documents use. Unregistered fonts are replaced with a fallback font, which can change the page layout.
+
+To register fonts:
+
+1. Download each font file (`.ttf`) with `fetch`. For example, the core fonts are available at `https://document.syncfusion.com/content/document-editor-resources/Fonts/`. You can also host your own font files.
+2. Convert each file to a Base64 string.
+3. Pass the Base64 strings to `FontManager.registerFonts`.
+
+```ts
+import { FontManager } from '@syncfusion/ej2-file-utils';
+
+// Downloads a font file and returns it as a Base64 string.
+async function fontToBase64(fontPath: string): Promise<string> {
+  const response: Response = await fetch(fontPath);
+  const blob: Blob = await response.blob();
+  return new Promise((resolve: (value: string) => void, reject: (reason?: any) => void) => {
+    const reader: FileReader = new FileReader();
+    reader.onloadend = () => resolve((reader.result as string).split(',')[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+
+const baseUrl: string = 'https://document.syncfusion.com/content/document-editor-resources/Fonts/';
+const fontFiles: string[] = ['arial.ttf', 'arialbd.ttf', 'calibri.ttf', 'times.ttf'];
+
+const fonts: string[] = await Promise.all(fontFiles.map((name: string) => fontToBase64(baseUrl + name)));
+FontManager.registerFonts(fonts);
+
+// Lists the font names that are registered.
+console.log(FontManager.registeredFontNames());
+```
+
+N> Register the fonts once, before you call `docxRenderer.open`. Add more font files when your documents use other fonts. For the complete list of core font files and a version that limits parallel downloads, see [Convert Word to PDF in a TypeScript app](/document-processing/word/word-library/javascript/conversions/word-to-pdf-typescript).
+
 ## How the Conversion Works
 
 1. `FontManager.registerFonts` registers the fonts as Base64 strings.
