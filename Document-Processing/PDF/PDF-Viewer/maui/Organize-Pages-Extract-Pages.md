@@ -75,7 +75,7 @@ N> The Extract Pages button is not built in, so it is not disabled by [CanExtrac
 
 ## See Also
 
-- Organize Pages in .NET MAUI PDF Viewer
-- Import pages
-- Save organized pages
-- Programmatic support for Organize Pages
+- [Organize Pages in .NET MAUI PDF Viewer](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-overview)
+- [Import pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-import-pages)
+- [Save organized pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-save)
+- [Programmatic support for Organize Pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-programmatic-support)
