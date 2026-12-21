@@ -9,7 +9,7 @@ documentation: ug
 
 # Worksheet in .NET MAUI Spreadsheet
 
-## Add a worksheet in .NET MAUI Spreadsheet
+## Add a worksheet
 
 A workbook in the [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) can contain several worksheets. Users add a worksheet from the sheet tab bar at the bottom of the control. The ribbon does not contain a command for adding worksheets.
 
@@ -38,7 +38,7 @@ The menu is part of the sheet tab bar. The repository does not describe how to o
 
 ### Add a worksheet from code
 
-Use `AddSheetAsync` or `AddWorksheetAsync`. Each returns a `Task<SpreadsheetOperationResult>`.
+Use `AddSheetAsync` or `AddWorksheetAsync`. Each returns a [Task<SpreadsheetOperationResult>](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Spreadsheet.SfSpreadsheet.html#Syncfusion_Maui_Spreadsheet_SfSpreadsheet_AddWorksheetAsync_System_String_System_Nullable_System_Int32__System_Threading_CancellationToken_).
 
 | Method | Description |
 | --- | --- |
@@ -98,9 +98,9 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-To react when a worksheet is added by the user or by code, handle the `WorksheetAdded` event. Its arguments expose the worksheet through the `Worksheet` property, which has the `Id`, `Name`, and `Visible` members.
+To react when a worksheet is added by the user or by code, handle the [WorksheetAdded](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Spreadsheet.SfSpreadsheet.html#Syncfusion_Maui_Spreadsheet_SfSpreadsheet_WorksheetAdded) event. Its arguments expose the worksheet through the `Worksheet` property, which has the `Id`, `Name`, and `Visible` members.
 
-## Delete a worksheet in .NET MAUI Spreadsheet
+## Delete a worksheet
 
 Users delete a worksheet from the menu of its sheet tab. The ribbon does not contain a command for deleting worksheets.
 
@@ -127,7 +127,7 @@ The sheet tab menu is part of the sheet tab bar. The repository does not describ
 
 ### Delete a worksheet from code
 
-The Spreadsheet offers two methods. Each returns a `Task<SpreadsheetOperationResult>`.
+The Spreadsheet `DeleteWorksheetAsync` or `RemoveSheet` for [DeleteWorksheet](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Spreadsheet.SfSpreadsheet.html#Syncfusion_Maui_Spreadsheet_SfSpreadsheet_RemoveSheet_System_String_System_Threading_CancellationToken_). Each returns a `Task<SpreadsheetOperationResult>`.
 
 | Method | Description |
 | --- | --- |
@@ -188,7 +188,7 @@ public partial class MainPage : ContentPage
 
 To react when a worksheet is removed, handle the `WorksheetRemoved` event.
 
-## Rename a worksheet in .NET MAUI Spreadsheet
+## Rename a worksheet
 
 Users rename a worksheet by editing the text of its sheet tab. The ribbon does not contain a command for renaming worksheets.
 
@@ -220,7 +220,7 @@ Other name rules, such as the maximum length or invalid characters, could not be
 
 ### Rename a worksheet from code
 
-Use `RenameWorksheetAsync`, which identifies the worksheet by its stable identifier.
+Use `RenameWorksheetAsync` [RenameSheet](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Spreadsheet.SfSpreadsheet.html#Syncfusion_Maui_Spreadsheet_SfSpreadsheet_RenameWorksheetAsync_System_String_System_String_System_Threading_CancellationToken_), which identifies the worksheet by its stable identifier.
 
 ```csharp
 public Task<SpreadsheetOperationResult> RenameWorksheetAsync(
@@ -291,7 +291,7 @@ public partial class MainPage : ContentPage
 
 To react when a worksheet is renamed by the user or by code, handle the `WorksheetRenamed` event.
 
-## Sheet visibility in .NET MAUI Spreadsheet
+## Sheet visibility
 
 A hidden worksheet stays in the workbook, but its tab is removed from the sheet tab bar. Users hide and unhide worksheets from the sheet tab bar. The ribbon does not contain a command for sheet visibility.
 
@@ -334,7 +334,7 @@ Worksheets that are marked "very hidden" in the source workbook are not shown in
 
 ### Change worksheet visibility from code
 
-Use `SetWorksheetVisibilityAsync`, which identifies the worksheet by its stable identifier.
+Use `SetWorksheetVisibilityAsync` [WorksheetVisibility](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Spreadsheet.SfSpreadsheet.html#Syncfusion_Maui_Spreadsheet_SfSpreadsheet_SetWorksheetVisibilityAsync_System_String_System_Boolean_System_Threading_CancellationToken_), which identifies the worksheet by its stable identifier.
 
 ```csharp
 public Task<SpreadsheetOperationResult> SetWorksheetVisibilityAsync(
@@ -416,9 +416,9 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-To react when visibility changes, handle the `WorksheetVisibilityChanged` event. Its arguments expose the worksheet through the `Worksheet` property.
+To react when visibility changes, handle the `WorksheetVisibilityChanged` [WorksheetVisiblity](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Spreadsheet.SfSpreadsheet.html#Syncfusion_Maui_Spreadsheet_SfSpreadsheet_WorksheetVisibilityChanged) event. Its arguments expose the worksheet through the `Worksheet` property.
 
-## Show or hide grid lines in .NET MAUI Spreadsheet
+## Show or hide grid lines
 
 Grid lines are the lines between the cells of a worksheet. Users hide or show them from the **View** tab of the ribbon.
 
@@ -453,7 +453,7 @@ Grid lines are the lines between the cells of a worksheet. Users hide or show th
 
 ### Show or hide grid lines from code
 
-The `ShowGridlines` property of `SfSpreadsheet` is a two-way bindable property. Its default value is `true`. Setting it to `false` hides the grid lines, and setting it to `true` shows them. A value that you set before the control is initialized is applied after initialization.
+The [Show Gridlines](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Spreadsheet.SfSpreadsheet.html#Syncfusion_Maui_Spreadsheet_SfSpreadsheet_ShowGridlines) property of `SfSpreadsheet` is a two-way bindable property. Its default value is `true`. Setting it to `false` hides the grid lines, and setting it to `true` shows them. A value that you set before the control is initialized is applied after initialization.
 
 The following sample hides the grid lines when the page opens, and lets the user switch them with a button.
 
@@ -494,7 +494,7 @@ public partial class MainPage : ContentPage
 
 If the Spreadsheet cannot apply the value, the property returns to the last value that the Spreadsheet confirmed, and the `OperationFailed` event is raised.
 
-## Show or hide headers in .NET MAUI Spreadsheet
+## Show or hide headers
 
 The row headers (1, 2, 3, ...) and column headers (A, B, C, ...) frame the cells of a worksheet. Users hide or show them from the **View** tab of the ribbon.
 
@@ -529,7 +529,7 @@ The row headers (1, 2, 3, ...) and column headers (A, B, C, ...) frame the cells
 
 ### Show or hide headers from code
 
-The `ShowHeaders` property of `SfSpreadsheet` is a two-way bindable property. Its default value is `true`. Setting it to `false` hides the headers, and setting it to `true` shows them. A value that you set before the control is initialized is applied after initialization.
+The [ShowHeaders](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Spreadsheet.SfSpreadsheet.html#Syncfusion_Maui_Spreadsheet_SfSpreadsheet_ShowHeaders) property of `SfSpreadsheet` is a two-way bindable property. Its default value is `true`. Setting it to `false` hides the headers, and setting it to `true` shows them. A value that you set before the control is initialized is applied after initialization.
 
 The following sample hides the headers when the page opens, and lets the user switch them with a button.
 
@@ -570,6 +570,6 @@ public partial class MainPage : ContentPage
 
 ### See also
 
-* [Show or hide grid lines](#show-or-hide-grid-lines-in-net-maui-spreadsheet)
-* [Sheet visibility](#sheet-visibility-in-net-maui-spreadsheet)
+* [Show or hide grid lines](#show-or-hide-grid-lines)
+* [Sheet visibility](#sheet-visibility)
 * [Getting started](./getting-started)

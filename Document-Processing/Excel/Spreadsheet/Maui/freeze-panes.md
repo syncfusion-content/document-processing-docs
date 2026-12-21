@@ -47,7 +47,7 @@ After you freeze panes, the command caption changes to **Unfreeze Panes**. The S
 * The command is disabled until the Spreadsheet has finished loading, and while it is busy. It is also disabled when no cell is selected. The ScreenTip of the disabled command explains the reason: "Select a cell to set the freeze position."
 * The caption shows **Unfreeze Panes** whenever any row or column is frozen.
 
-For restrictions, see [Freeze pane limitations](#freeze-pane-limitations-in-net-maui-spreadsheet).
+For restrictions, see [Freeze pane limitations](#freeze-pane-limitations).
 
 ## Freeze panes from code
 
@@ -93,7 +93,7 @@ public partial class MainPage : ContentPage
 
 If the Spreadsheet cannot apply a value, the property returns to the last value that the Spreadsheet confirmed, and the `OperationFailed` event is raised.
 
-## Freeze rows in .NET MAUI Spreadsheet
+## Freeze rows
 
 Freeze Rows keeps the rows above the selected cell visible while the user scrolls down the worksheet. The command only changes the rows. Columns that are already frozen stay frozen.
 
@@ -127,11 +127,11 @@ After you freeze rows, the command caption changes to **Unfreeze Rows**. The Scr
 * If you select a cell in row 1, no row is above it, so no row is frozen.
 * The command is disabled until the Spreadsheet has finished loading, while it is busy, and when no cell is selected.
 
-For restrictions, see [Freeze pane limitations](#freeze-pane-limitations-in-net-maui-spreadsheet).
+For restrictions, see [Freeze pane limitations](#freeze-pane-limitations).
 
 ### Freeze rows from code
 
-Set the `FrozenRows` property of `SfSpreadsheet` to the number of rows to freeze. The value `0` removes the frozen rows. The property does not change `FrozenColumns`.
+Set the [FrozenRows](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Spreadsheet.SfSpreadsheet.html#Syncfusion_Maui_Spreadsheet_SfSpreadsheet_FrozenRows) property of `SfSpreadsheet` to the number of rows to freeze. The value `0` removes the frozen rows. The property does not change `FrozenColumns`.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -168,7 +168,7 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-## Freeze columns in .NET MAUI Spreadsheet
+## Freeze columns
 
 Freeze Columns keeps the columns to the left of the selected cell visible while the user scrolls across the worksheet. The command only changes the columns. Rows that are already frozen stay frozen.
 
@@ -202,11 +202,9 @@ After you freeze columns, the command caption changes to **Unfreeze Columns**. T
 * If you select a cell in column A, no column is to its left, so no column is frozen.
 * The command is disabled until the Spreadsheet has finished loading, while it is busy, and when no cell is selected.
 
-For restrictions, see [Freeze pane limitations](#freeze-pane-limitations-in-net-maui-spreadsheet).
-
 ### Freeze columns from code
 
-Set the `FrozenColumns` property of `SfSpreadsheet` to the number of columns to freeze. The value `0` removes the frozen columns. The property does not change `FrozenRows`.
+Set the [FrozenColumns](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Spreadsheet.SfSpreadsheet.html#Syncfusion_Maui_Spreadsheet_SfSpreadsheet_FrozenColumns) property of `SfSpreadsheet` to the number of columns to freeze. The value `0` removes the frozen columns. The property does not change `FrozenRows`.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -243,7 +241,7 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-## Freeze pane limitations in .NET MAUI Spreadsheet
+## Freeze pane limitations
 
 This page lists the restrictions that apply to **Freeze Panes**, **Freeze Rows**, and **Freeze Columns** in the [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor).
 
@@ -273,6 +271,6 @@ The following behaviors could not be verified from the MAUI Spreadsheet reposito
 
 ### See also
 
-* [Freeze panes](#freeze-panes-in-net-maui-spreadsheet)
-* [Freeze rows](#freeze-rows-in-net-maui-spreadsheet)
-* [Freeze columns](#freeze-columns-in-net-maui-spreadsheet)
+* [Freeze panes](#freeze-panes)
+* [Freeze rows](#freeze-rows)
+* [Freeze columns](#freeze-columns)

@@ -78,11 +78,11 @@ Right-click a sheet tab at the bottom of the Spreadsheet.
 
 | Menu item | Description |
 | --- | --- |
-| **Insert** | Inserts a new worksheet. See [Add a worksheet](./worksheet#add-a-worksheet-in-net-maui-spreadsheet). |
-| **Delete** | Deletes the worksheet after a confirmation. See [Delete a worksheet](./worksheet#delete-a-worksheet-in-net-maui-spreadsheet). |
+| **Insert** | Inserts a new worksheet. See [Add a worksheet](./worksheet#add-a-worksheet). |
+| **Delete** | Deletes the worksheet after a confirmation. See [Delete a worksheet](./worksheet#delete-a-worksheet). |
 | **Duplicate** | Creates a copy of the worksheet. |
-| **Rename** | Makes the tab text editable. See [Rename a worksheet](./worksheet#rename-a-worksheet-in-net-maui-spreadsheet). |
-| **Hide** | Hides the worksheet. See [Sheet visibility](./worksheet#sheet-visibility-in-net-maui-spreadsheet). |
+| **Rename** | Makes the tab text editable. See [Rename a worksheet](./worksheet#rename-a-worksheet). |
+| **Hide** | Hides the worksheet. See [Sheet visibility](./worksheet#sheet-visibility). |
 | **Protect Sheet** | Protects the worksheet. For a protected worksheet, the item shows **Unprotect Sheet**. |
 | **Move Right** | Moves the worksheet one position to the right. |
 | **Move Left** | Moves the worksheet one position to the left. |
@@ -113,5 +113,5 @@ On these platforms, the long-press context menu of the browser is turned off for
 
 * [Sort](./sort)
 * [Filter](./filter)
-* [Add a worksheet](./worksheet#add-a-worksheet-in-net-maui-spreadsheet)
-* [Sheet visibility](./worksheet#sheet-visibility-in-net-maui-spreadsheet)
+* [Add a worksheet](./worksheet#add-a-worksheet)
+* [Sheet visibility](./worksheet#sheet-visibility)

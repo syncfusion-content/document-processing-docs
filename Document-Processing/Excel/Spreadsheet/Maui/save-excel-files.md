@@ -9,7 +9,7 @@ documentation: ug
 
 # Save Excel Files in .NET MAUI Spreadsheet
 
-## Save Excel files from the ribbon in .NET MAUI Spreadsheet
+## Save Excel files from the ribbon
 
 The [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) lets users save the current workbook from the **File** tab of the ribbon. The **Save As** command offers two formats. After the user chooses a format, the platform shows its own save dialog so that the user can pick the destination.
 
@@ -62,11 +62,11 @@ Both formats are created on the device. The Spreadsheet does not use a server or
 
 ### Save a workbook from code
 
-To save without user interaction, use the `SaveAsAsync` method. See [Save methods](#save-methods-in-net-maui-spreadsheet).
+To save without user interaction, use the `SaveAsAsync` method. See [Save methods](#save-methods).
 
-## Save methods in .NET MAUI Spreadsheet
+## Save methods
 
-Users save workbooks from the ribbon, as described in [Save Excel files from the ribbon](#save-excel-files-from-the-ribbon-in-net-maui-spreadsheet). To save a workbook from code, use the `SaveAsAsync` method of `SfSpreadsheet`. The method has two public overloads. Both write the workbook in `.xlsx` format and return a `Task<SpreadsheetOperationResult>`.
+Users save workbooks from the ribbon, as described in [Save Excel files from the ribbon](#save-excel-files-from-the-ribbon). To save a workbook from code, use the `SaveAsAsync` method of `SfSpreadsheet`. The method has two public overloads. Both write the workbook in `.xlsx` format and return a `Task<SpreadsheetOperationResult>`.
 
 All types on this page are in the `Syncfusion.Maui.Spreadsheet` namespace.
 
@@ -202,7 +202,7 @@ private async Task<byte[]?> SaveToBytesAsync()
 * Use the stream overload when you upload the workbook, or when the destination is not a local file.
 * Pass a `CancellationToken` so that users can cancel a long save.
 
-## Supported Excel versions for saving files in .NET MAUI Spreadsheet
+## Supported Excel versions for saving files
 
 This page lists the formats that the [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) can save, and the Excel versions that open those formats.
 
@@ -223,7 +223,7 @@ The `.xls`, `.xlsm`, and `.xlsb` formats are not supported for saving.
 
 * **Limits:** The `SaveAsAsync` API accepts a workbook of up to 50 MiB. Larger workbooks return `FileTooLarge`. The `.csv` export from the ribbon uses the same 50 MiB limit.
 * **CSV output:** The `.csv` file contains the cell values of the active worksheet. Trailing empty cells in a row and trailing empty rows are left out, and each line ends with a carriage return and a line feed.
-* **Save dialog:** Saving from the ribbon uses the native save dialog of the platform. See [Save Excel files from the ribbon](#save-excel-files-from-the-ribbon-in-net-maui-spreadsheet).
+* **Save dialog:** Saving from the ribbon uses the native save dialog of the platform. See [Save Excel files from the ribbon](#save-excel-files-from-the-ribbon).
 
 ### Limitations
 
@@ -234,7 +234,7 @@ The `.xls`, `.xlsm`, and `.xlsb` formats are not supported for saving.
 
 ### See also
 
-* [Save Excel files from the ribbon](#save-excel-files-from-the-ribbon-in-net-maui-spreadsheet)
-* [Save methods](#save-methods-in-net-maui-spreadsheet)
-* [Supported Excel versions for opening files](./open-excel-files#supported-excel-versions-for-opening-files-in-net-maui-spreadsheet)
+* [Save Excel files from the ribbon](#save-excel-files-from-the-ribbon)
+* [Save methods](#save-methods)
+* [Supported Excel versions for opening files](./open-excel-files#supported-excel-versions-for-opening-files)
 * [Getting started](./getting-started)

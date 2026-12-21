@@ -9,7 +9,7 @@ documentation: ug
 
 # Open Excel Files in .NET MAUI Spreadsheet
 
-## Open Excel files from the ribbon in .NET MAUI Spreadsheet
+## Open Excel files from the ribbon
 
 The [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) lets users open a workbook from the **File** tab of the ribbon. The **Open** command starts the file picker of the operating system. After the user chooses a file, the Spreadsheet replaces the current workbook with the chosen one.
 
@@ -40,7 +40,7 @@ The Spreadsheet opens two file types: Excel Workbook (`.xlsx`) and Comma-Separat
 | iOS | Excel Workbook (`.xlsx`), CSV |
 | Mac Catalyst | Excel Workbook (`.xlsx`), CSV |
 
-For more details, see [Supported Excel versions](#supported-excel-versions-for-opening-files-in-net-maui-spreadsheet).
+For more details, see [Supported Excel versions](#supported-excel-versions-for-opening-files).
 
 ### What happens after the file opens
 
@@ -58,18 +58,18 @@ For more details, see [Supported Excel versions](#supported-excel-versions-for-o
 
 ### Open a workbook from code
 
-To open a workbook without user interaction, use the `OpenAsync` method. See [Open methods](#open-methods-in-net-maui-spreadsheet).
+To open a workbook without user interaction, use the `OpenAsync` method. See [Open methods](#open-methods).
 
 ### See also
 
-* [Supported Excel versions](#supported-excel-versions-for-opening-files-in-net-maui-spreadsheet)
-* [Open methods](#open-methods-in-net-maui-spreadsheet)
-* [Save Excel files from the ribbon](./save-excel-files#save-excel-files-from-the-ribbon-in-net-maui-spreadsheet)
+* [Supported Excel versions](#supported-excel-versions-for-opening-files)
+* [Open methods](#open-methods)
+* [Save Excel files from the ribbon](./save-excel-files#save-excel-files-from-the-ribbon)
 * [Getting started](./getting-started)
 
-## Open methods in .NET MAUI Spreadsheet
+## Open methods
 
-Users open workbooks from the ribbon, as described in [Open Excel files from the ribbon](#open-excel-files-from-the-ribbon-in-net-maui-spreadsheet). To open a workbook from code, use the `OpenAsync` method of `SfSpreadsheet`. The method has three public overloads. Each overload returns a `Task<SpreadsheetOperationResult>` and replaces the loaded workbook when it succeeds.
+Users open workbooks from the ribbon, as described in [Open Excel files from the ribbon](#open-excel-files-from-the-ribbon). To open a workbook from code, use the `OpenAsync` method of `SfSpreadsheet`. The method has three public overloads. Each overload returns a `Task<SpreadsheetOperationResult>` and replaces the loaded workbook when it succeeds.
 
 All types on this page are in the `Syncfusion.Maui.Spreadsheet` namespace.
 
@@ -293,11 +293,7 @@ if (!result.Succeeded)
 * Dispose the stream after `OpenAsync` returns. The method does not close it.
 * Handle `ArgumentException` for user-provided file names, because an unsupported extension throws instead of returning a result.
 
-### Known documentation gaps
-
-* `CreateWorkbookAsync(string json, ...)` and `ReplaceWorkbookAsync(string json, ...)` exist in the source. The repository does not describe the JSON format, so this guide does not cover them.
-
-## Supported Excel versions for opening files in .NET MAUI Spreadsheet
+## Supported Excel versions for opening files
 
 This page lists the workbook formats that the [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) can open, the Excel versions that create those formats, and the known limitations.
 
@@ -323,7 +319,7 @@ The **Open** command in the **File** tab shows the same two types on every platf
 | iOS | `.xlsx`, `.csv` |
 | Mac Catalyst | `.xlsx`, `.csv` |
 
-See [Open Excel files from the ribbon](#open-excel-files-from-the-ribbon-in-net-maui-spreadsheet) for the workflow.
+See [Open Excel files from the ribbon](#open-excel-files-from-the-ribbon) for the workflow.
 
 ### Compatibility information
 
@@ -340,6 +336,6 @@ See [Open Excel files from the ribbon](#open-excel-files-from-the-ribbon-in-net-
 
 ### See also
 
-* [Open Excel files from the ribbon](#open-excel-files-from-the-ribbon-in-net-maui-spreadsheet)
-* [Open methods](#open-methods-in-net-maui-spreadsheet)
-* [Supported Excel versions for saving files](./save-excel-files#supported-excel-versions-for-saving-files-in-net-maui-spreadsheet)
+* [Open Excel files from the ribbon](#open-excel-files-from-the-ribbon)
+* [Open methods](#open-methods)
+* [Supported Excel versions for saving files](./save-excel-files#supported-excel-versions-for-saving-files)
