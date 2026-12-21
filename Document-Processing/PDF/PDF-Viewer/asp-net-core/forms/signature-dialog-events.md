@@ -101,7 +101,7 @@ The arguments differ by event. The following payload comes from a `signatureDial
 
 | Argument | Example | Description |
 |---|---|---|
-| `cancel` | `false` | Set to `true` on a cancellable event to stop its action. |
+| `cancel` | `false` | Set to `true` on an event that supports cancellation to stop its action. |
 | `dialogType` | `SignatureField` | Type of dialog that is open. |
 | `element` | `div#pdfviewer_signature_window` | The dialog HTML element. |
 | `fieldId` | `VE4id` | ID of the related field. |

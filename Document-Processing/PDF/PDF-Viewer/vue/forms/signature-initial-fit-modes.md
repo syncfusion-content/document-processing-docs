@@ -32,39 +32,79 @@ Bind both properties on the `ejs-pdfviewer` component.
 {% highlight html tabtitle="Options API (~/src/App.vue)" %}
 <template>
   <div>
-    <ejs-pdfviewer id="pdfViewer" ref="pdfviewer"
-      :documentPath="documentPath"
-      :resourceUrl="resourceUrl"
-      :signatureFitMode="signatureFitMode"
-      :initialFitMode="initialFitMode"
-      style="height:640px" />
+    <div class="control-section">
+      <ejs-pdfviewer
+        id="pdfviewer"
+        ref="pdfviewer"
+        :created="created"
+        :documentPath="documentPath"
+        :resourceUrl="resourceUrl"
+      >
+      </ejs-pdfviewer>
+    </div>
   </div>
 </template>
-
+<style scoped>
+#pdfviewer {
+  height: calc(100vh - 230px);
+}
+</style>
 <script>
 import {
   PdfViewerComponent,
   Toolbar,
   Magnification,
   Navigation,
-  Annotation,
+  LinkAnnotation,
+  BookmarkView,
+  ThumbnailView,
+  Print,
+  LayerView,
   TextSelection,
   TextSearch,
+  Annotation,
   FormFields,
   FormDesigner,
   PageOrganizer,
 } from '@syncfusion/ej2-vue-pdfviewer';
 
 export default {
-  components: { 'ejs-pdfviewer': PdfViewerComponent },
-  provide: { PdfViewer: [Toolbar, Magnification, Navigation, Annotation, TextSelection, TextSearch, FormFields, FormDesigner, PageOrganizer] },
-  data() {
+  components: {
+    'ejs-pdfviewer': PdfViewerComponent,
+  },
+  data: function () {
     return {
-      documentPath: 'https://cdn.syncfusion.com/content/pdf/form-filling-document.pdf',
-      resourceUrl: 'https://cdn.syncfusion.com/ej2/31.1.23/dist/ej2-pdfviewer-lib',
+      documentPath: 'https://cdn.syncfusion.com/content/pdf/pdf-succinctly.pdf',
+      resourceUrl:
+        'https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2-pdfviewer-lib',
       signatureFitMode: 'Default',
       initialFitMode: 'Stretch',
     };
+  },
+  provide: {
+    PdfViewer: [
+      Toolbar,
+      Magnification,
+      Navigation,
+      LinkAnnotation,
+      BookmarkView,
+      ThumbnailView,
+      Print,
+      LayerView,
+      TextSelection,
+      TextSearch,
+      Annotation,
+      FormFields,
+      FormDesigner,
+      PageOrganizer,
+    ],
+  },
+  methods: {
+    created() {
+      const viewer = this.$refs.pdfviewer && this.$refs.pdfviewer.ej2Instances;
+      viewer.initialFitMode = 'Stretch';
+      viewer.signatureFitMode = 'Default';
+    },
   },
 };
 </script>

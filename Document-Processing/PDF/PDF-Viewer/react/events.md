@@ -10,7 +10,7 @@ domainurl: ##DomainURL##
 
 # Events in React PDF Viewer
 
-The PDF Viewer component triggers events for component creation, page navigation, document lifecycle, context menu interactions, comments, bookmarks, download/export, hyperlinks, annotation import/export, custom keyboard commands, printing, signatures, text search, and text selection. These events enable integration of custom logic into application workflows.
+The PDF Viewer component triggers events for component creation, page navigation, document life cycle, context menu interactions, comments, bookmarks, download/export, hyperlinks, annotation import/export, custom keyboard commands, printing, signatures, text search, and text selection. These events enable integration of custom logic into application workflows.
 
 The following table lists commonly used events supported by the PDF Viewer component:
 
