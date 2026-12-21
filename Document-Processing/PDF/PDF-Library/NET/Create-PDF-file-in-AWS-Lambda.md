@@ -15,7 +15,7 @@ The [.NET PDF library](https://www.syncfusion.com/document-sdk/net-pdf-library) 
 
 * An active **Amazon Web Services (AWS) account** is required. If you don't have one, please [create an account](https://aws.amazon.com/) before starting.
 * Download and install the **AWS Toolkit** for Visual Studio from this [link](https://aws.amazon.com/visualstudio/). You can install the toolkit from the **Extensions > Manage Extensions** option in Visual Studio.
-* Visual Studio 2022 with the **AWS development** workload.
+* Visual Studio 2022 or later with the **AWS development** workload.
 * An active Syncfusion license. If you do not have one, request a free 30-day trial at [https://www.syncfusion.com/sales/communitylicense](https://www.syncfusion.com/sales/communitylicense).
 
 ## Steps to create a PDF document in AWS Lambda
