@@ -5121,12 +5121,6 @@ loadedDocument.Close(True)
 
 Some digest algorithms and key sizes stop being reliable on a known date. Set that date on the policy. The long-term process then treats the algorithm or key as reliable up to that date. If the proof of existence of the signature is on or before that date, the rejected algorithm or key does not decide the result.
 
-The policy has three dictionaries:
-
-* `DigestAlgorithmExpiryDates` maps a `DigestAlgorithm` to its last reliable date.
-* `RsaKeySizeExpiryDates` maps an RSA modulus size in bits to its last reliable date.
-* `EcKeySizeExpiryDates` maps an elliptic-curve field size in bits to its last reliable date.
-
 The dates are UTC and inclusive. For RSA and EC keys, the entry with the largest size that does not exceed the key size applies. The dictionaries are empty by default.
 
 The following example treats SHA-1 as reliable until the end of 2023.
@@ -6113,7 +6107,7 @@ N> Read `CertificateQualification.Status`, `StatusAtIssuanceTime`, and `StatusAt
 
 ### Qualified e-seal certificate without QSCD protection
 
-A qualified electronic seal certificate can be issued for a key that is not QSCD-protected. eIDAS Articles 38 and 39 cover qualified electronic seals. Validate such a certificate the same way as a signature certificate, then check `IsQscdProtected` to see whether its key is QSCD-protected.
+A qualified electronic seal certificate can be issued for a key that is not QSCD-protected. eIDAS Articles 38 and 39 cover qualified electronic seals. Validate such a certificate the same way as a signature certificate, then check to see whether its key is QSCD-protected.
 
 {% tabs %}
 
@@ -6341,7 +6335,6 @@ The `ResourceRequestCompleted` event reports every resource request. It fires fo
 | Property of `PdfValidationResourceEventArgs` | Meaning |
 |---|---|
 | `Url` | The URL from the certificate. |
-| `ResourceType` | `CaIssuersCertificate`, `OcspResponse`, or `Crl`. |
 | `IsFromCache` | `true` when the resource came from the cache. |
 | `IsSkipped` | `true` when the request was not attempted, because network access is off or the URL scheme is not supported. |
 | `ElapsedTime` | Time spent on the request. `TimeSpan.Zero` for cache hits and skipped requests. |
