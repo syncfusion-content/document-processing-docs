@@ -1,7 +1,7 @@
 ---
 layout: post
 title: JavaScript Actions in React PDF Viewer | Syncfusion
-description: Learn how the React PDF Viewer supports Adobe AcroForm text field format actions for Number, Percentage, Special, and Arbitrary Mask formatting.
+description: Learn how the React PDF Viewer supports Text box and drop-down field format actions for Number, Percentage, Special, and Arbitrary Mask formatting.
 platform: document-processing
 control: PDF Viewer
 documentation: ug
@@ -10,18 +10,20 @@ domainurl: ##DomainURL##
 
 # JavaScript Actions in React PDF Viewer
 
-The Syncfusion React PDF Viewer supports Adobe AcroForm text field format actions. Number, Percentage, Special, and Arbitrary Mask formatting behaviors can be applied to PDF form fields so that values are formatted and validated as users type and when a field loses focus.
+The Syncfusion React PDF Viewer supports Adobe AcroForm text box and drop-down field format actions. Number, Percentage, Special, and Arbitrary Mask formatting behaviors can be applied to PDF form fields so that values are formatted and validated as users type and when a field loses focus.
 
 The feature introduces a typed JavaScript action model for format actions, a `keyPressed` event for handling text field input, and support for parsing and applying Adobe Form Helper scripts. Only supported Adobe helper functions are parsed and executed.
 
 ## Key features
 
-- Support for Adobe AcroForm text field format actions.
+- Support for Adobe AcroForm text box and drop-down field format actions.
 - A typed JavaScript action model for PDF form fields.
 - A `keyPressed` event for validating and masking user input while typing.
 - Automatic parsing and application of supported Adobe Form Helper scripts.
 - Import, render, edit, and export of forms that contain supported AcroForm format actions.
-- A dedicated **Format** tab in Form Designer mode for text box fields, used to specify the format dynamically.
+- A dedicated **Format** tab in Form Designer mode for text box and drop-down fields, used to specify the format dynamically.
+- Validation of new drop-down options against the chosen format, with a pop-up message for options that do not match.
+- Formatting of the selected drop-down value when focus moves out of the field in fill mode.
 
 ## Configure format from the Format tab
 
@@ -43,6 +45,24 @@ The **Type** drop-down lists the available format types:
 | Special | Applies a predefined mask, such as ZIP code, ZIP+4, phone number, or Social Security Number, or a custom arbitrary mask. |
 
 N> Choosing **Date** or **Time** in the Format tab converts the text box into a DateTime picker. Custom scripts are not currently handled in the PDF Viewer.
+
+## Configure format for drop-down fields
+
+Drop-down fields support the same Number, Percentage, Special, and Arbitrary Mask format actions as text box fields. In Form Designer mode, double clicking a drop-down field opens the **Dropdown Properties** dialog, which also has a **Format** tab.
+
+![Dropdown Properties dialog with the Format tab selected](images/javascript-actions-dropdown-format-tab.png)
+
+### Validation when adding options
+
+After you choose a format for a drop-down field, the viewer checks each new option against that format. Add options in the **Options** tab of the **Dropdown Properties** dialog. If the option does not match the format, the viewer shows a pop-up with a validation message and does not add the option. For example, with the `AFNumber_Format` action applied, the option `abc` is rejected because it is not a number.
+
+![Validation message shown when an option does not match the format](images/javascript-actions-dropdown-option-validation.png)
+
+### Formatting in fill mode
+
+When a user selects an option in a drop-down field and moves focus out of the field, the viewer applies the configured format to the selected value. For example, with `AFNumber_Format(2, 0, 0, 0, "$", true)`, the option `1234.5` is displayed as `$1,234.50`.
+
+N> Keystroke actions, such as `AFNumber_Keystroke`, apply only when the drop-down field accepts typed input. For other drop-down fields, the format action formats the selected value.
 
 ## Supported format actions
 
@@ -249,10 +269,11 @@ N> `AFSpecial_KeystrokeEx` does not provide a corresponding format action. The v
 
 ## Add form fields with format actions
 
-Inject the `FormFields` and `FormDesigner` modules, then pass an `actions` object when adding a text box. The following example adds Number, Percentage, Special, and Arbitrary Mask fields.
+Inject the `FormFields` and `FormDesigner` modules, then pass an `actions` object when adding a text box or drop-down field. The following example adds Number, Percentage, Special, and Arbitrary Mask text boxes and drop-down fields. Both field types use the same `actions` object, so the drop-down fields reuse the scripts of the text boxes. A drop-down field also needs an `options` array.
 
 {% tabs %}
-{% highlight js tabtitle="index.js" %}
+{% highlight js tabtitle="Standalone" %}
+{% raw %}
 import * as ReactDOM from 'react-dom/client';
 import * as React from 'react';
 import {
@@ -275,67 +296,68 @@ import {
 function App() {
   const viewerRef = React.useRef(null);
 
-  const addFormatFields = () => {
+  // The same actions are used for text boxes and drop-down fields.
+  const formatFields = [
+    {
+      name: 'Number',
+      tooltip: 'Amount',
+      options: ['1234.5', '99'],
+      actions: {
+        keyPressed: { script: 'AFNumber_Keystroke(2, 0, 0, 0, "$", true)' },
+        format: { script: 'AFNumber_Format(2, 0, 0, 0, "$", true)' }
+      }
+    },
+    {
+      name: 'Percent',
+      tooltip: 'Percentage field',
+      options: ['0.5', '0.25'],
+      actions: {
+        format: { script: 'AFPercent_Format(2, 0)' }
+      }
+    },
+    {
+      name: 'Special',
+      tooltip: 'Special format',
+      options: ['12345', '67890'],
+      actions: {
+        format: { script: 'AFSpecial_Format(0)' }
+      }
+    },
+    {
+      name: 'Mask',
+      tooltip: 'Mask field',
+      options: ['ABC-1234', 'XYZ-5678'],
+      actions: {
+        keyPressed: { script: 'AFSpecial_KeystrokeEx("AAA-9999")' }
+      }
+    }
+  ];
+
+  const addFields = (fieldType, x) => {
     const viewer = viewerRef.current;
     if (!viewer) {
       return;
     }
 
-    viewer.formDesignerModule.addFormField('Textbox', {
-      name: 'NumberField',
-      bounds: { X: 146, Y: 200, Width: 200, Height: 24 },
-      pageNumber: 1,
-      tooltip: 'Amount',
-      actions: {
-        keyPressed: {
-          script: 'AFNumber_Keystroke(2, 0, 0, 0, "$", true)'
-        },
-        format: {
-          script: 'AFNumber_Format(2, 0, 0, 0, "$", true)'
-        }
+    formatFields.forEach((field, index) => {
+      const properties = {
+        name: field.name + fieldType + 'Field',
+        bounds: { X: x, Y: 200 + index * 60, Width: 200, Height: 24 },
+        pageNumber: 1,
+        tooltip: field.tooltip,
+        actions: field.actions
+      };
+      if (fieldType === 'DropDown') {
+        properties.options = field.options.map((value) => ({ itemName: value, itemValue: value }));
       }
-    });
-
-    viewer.formDesignerModule.addFormField('Textbox', {
-      name: 'PercentField',
-      bounds: { X: 146, Y: 260, Width: 200, Height: 24 },
-      pageNumber: 1,
-      tooltip: 'Percentage field',
-      actions: {
-        format: {
-          script: 'AFPercent_Format(2, 0)'
-        }
-      }
-    });
-
-    viewer.formDesignerModule.addFormField('Textbox', {
-      name: 'SpecialField',
-      bounds: { X: 146, Y: 320, Width: 200, Height: 24 },
-      pageNumber: 1,
-      tooltip: 'Special format',
-      actions: {
-        format: {
-          script: 'AFSpecial_Format(0)'
-        }
-      }
-    });
-
-    viewer.formDesignerModule.addFormField('Textbox', {
-      name: 'MaskField',
-      bounds: { X: 146, Y: 380, Width: 200, Height: 24 },
-      pageNumber: 1,
-      tooltip: 'Mask field',
-      actions: {
-        keyPressed: {
-          script: 'AFSpecial_KeystrokeEx("AAA-9999")'
-        }
-      }
+      viewer.formDesignerModule.addFormField(fieldType, properties);
     });
   };
 
   return (
     <div className="control-section">
-      <button onClick={addFormatFields}>Add Format Fields</button>
+      <button onClick={() => addFields('Textbox', 146)}>Add Format Textbox Fields</button>
+      <button onClick={() => addFields('DropDown', 446)}>Add Format Dropdown Fields</button>
       <PdfViewerComponent
         ref={viewerRef}
         id="container"
@@ -352,6 +374,7 @@ function App() {
 
 const root = ReactDOM.createRoot(document.getElementById('sample'));
 root.render(<App />);
+{% endraw %}
 {% endhighlight %}
 {% endtabs %}
 
@@ -370,8 +393,8 @@ actions: {
 
 | Property | Description |
 | --- | --- |
-| `keyPressed` | Invoked during user input validation and masking. |
-| `format` | Invoked when formatting the committed field value. |
+| `keyPressed` | Invoked during user input validation and masking, where typing is supported. |
+| `format` | Invoked when formatting the committed field value in text box and drop-down fields. |
 
 ## Security considerations
 
@@ -381,7 +404,7 @@ To keep document security intact:
 - Custom scripts are not currently handled in the PDF Viewer.
 - Script parameters are parsed and validated before execution.
 
-This provides Acrobat-compatible text field formatting for the supported helper functions without running arbitrary JavaScript from the document.
+This provides Acrobat-compatible text box and drop-down field formatting for the supported helper functions without running arbitrary JavaScript from the document.
 
 ## See also
 
