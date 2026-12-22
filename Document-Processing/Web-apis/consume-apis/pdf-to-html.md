@@ -1,4 +1,4 @@
-﻿---
+---
 title: Convert PDF to HTML Using Web API | Syncfusion
 description: Convert PDF documents to HTML using the Syncfusion Document Processing Web API. Extract the content of a PDF file and return it as an HTML file.
 platform: document-processing
