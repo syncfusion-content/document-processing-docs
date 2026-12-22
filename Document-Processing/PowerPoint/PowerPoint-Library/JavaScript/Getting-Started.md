@@ -18,7 +18,7 @@ This guide explains how to integrate the [JavaScript PowerPoint Library](https:/
 
 Watch the following video to learn how to create a PowerPoint presentation in a React application using the JavaScript PowerPoint Library.
 
-<a href="https://www.youtube.com/watch?v=onSSd9KheCg" target="_blank" rel="noopener noreferrer" aria-label="Video tutorial: Create a PowerPoint presentation in a React app using the JavaScript PowerPoint Library">Create a PowerPoint Presentation in a React App Using the JavaScript PowerPoint Library</a>
+{% youtube "https://www.youtube.com/watch?v=onSSd9KheCg" %}
 
 ## Prerequisites
 
@@ -26,7 +26,7 @@ Before you begin, make sure you have the following installed:
 
 - Node.js 18 or later.
 - npm 9 or later, or Yarn 1.22 or later.
-- React 18 or later.
+- React 18 or later. 
 - Visual Studio Code, Code Studio, or another code editor.
 - A supported browser such as the latest versions of Microsoft Edge, Google Chrome, or Mozilla Firefox.
 
@@ -135,6 +135,8 @@ export default function App() {
 {% endraw %}
 {% endhighlight %}
 {% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PowerPoint-Examples/tree/master/Getting-started/react).
 
 N> This sample uses **named imports** from the npm package (`import { Presentation, ... } from '@syncfusion/ej2-pptx'`). The npm package does not expose a global `ej` namespace; using `ej.pptx.Presentation` without an import will throw `ReferenceError: ej is not defined` in a Vite or Create-React-App build. If you prefer the UMD-style global, load `ej2.min.js` from the Syncfusion CDN in `index.html` instead of importing the npm package.
 

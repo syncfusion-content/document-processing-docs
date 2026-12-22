@@ -25,7 +25,7 @@ The PPTX Editor supports Lines, Rectangles, Basic Shapes, Block Arrows, Equation
 Insert a shape from the **Insert** tab or from code. Use the `insertShape` method with a preset id, such as `rect` for a rectangle. The editor then waits for the next press on the slide: a drag draws the shape at that size, and a click places a shape with a default size.
 
 {% tabs %}
-{% highlight vue tabtitle="Composition API (~/src/App.vue)" %}
+{% highlight html tabtitle="Composition API (~/src/App.vue)" %}
 <template>
   <div id="app">
     <button @click="insertShape">Insert Rectangle</button>
@@ -55,7 +55,7 @@ const insertShape = () => {
 </style>
 
 {% endhighlight %}
-{% highlight vue tabtitle="Options API (~/src/App.vue)" %}
+{% highlight html tabtitle="Options API (~/src/App.vue)" %}
 <template>
   <div id="app">
     <button @click="insertShape">Insert Rectangle</button>
@@ -96,7 +96,7 @@ A text box holds text on a slide. The editor places it on the current slide and 
 Text boxes are added from the **Insert** tab. You can also start text box placement from code with the `insertTextBox` method, as shown below.
 
 {% tabs %}
-{% highlight vue tabtitle="Composition API (~/src/App.vue)" %}
+{% highlight html tabtitle="Composition API (~/src/App.vue)" %}
 <template>
   <div id="app">
     <button @click="addTextBox">Insert Text Box</button>
@@ -121,7 +121,7 @@ const addTextBox = () => {
 @import "@syncfusion/ej2-tailwind3-theme/styles/pptxeditor/index.css";
 </style>
 {% endhighlight %}
-{% highlight vue tabtitle="Options API (~/src/App.vue)" %}
+{% highlight html tabtitle="Options API (~/src/App.vue)" %}
 <template>
   <div id="app">
     <button @click="addTextBox">Insert Text Box</button>

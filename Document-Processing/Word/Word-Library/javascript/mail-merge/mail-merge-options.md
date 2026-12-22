@@ -637,7 +637,6 @@ The following code example shows how to skip merging a specific image by setting
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
 import { WordDocument } from '@syncfusion/ej2-docx';
-import { readFileSync } from 'node:fs';
 
 let document = WordDocument.open(data);
 
@@ -650,7 +649,7 @@ document.mailMerge.mergeImageField = (sender, args) => {
     }
 
     // Loads image
-    args.imageStream = readFileSync(args.fieldValue as string);
+    args.imageStream = imageBytes;
 
     // Gets the picture to be merged
     const picture = args.picture;

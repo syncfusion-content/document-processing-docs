@@ -276,11 +276,6 @@ The following table lists the PDF elements and their preservation details in the
       <td>Yes</td>
     </tr>
     <tr>
-      <td>Nested Table</td>
-      <td>No</td>
-      <td>No</td>
-    </tr>
-    <tr>
       <td>Text Inline Styles</td>
       <td>Yes (Bold and Italic)</td>
       <td>No</td>

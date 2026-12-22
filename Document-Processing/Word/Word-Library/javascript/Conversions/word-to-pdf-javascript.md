@@ -29,6 +29,16 @@ The all-in-one `ej2.min.js` bundle exposes the `ej.docxrenderer` namespace (`Doc
 
 N> Replace `{Version}` with the latest available version when you start a new project.
 
+## License Registration
+
+If your project requires a Syncfusion license, call `ej.base.registerLicense` before you create the renderer. The `ej2.min.js` bundle exposes `registerLicense` in the `ej.base` namespace. The page in the next section includes this call.
+
+```javascript
+ej.base.registerLicense('YOUR_LICENSE_KEY');
+```
+
+Replace `YOUR_LICENSE_KEY` with the key from your Syncfusion account. For more information, see the [Syncfusion licensing documentation](https://help.syncfusion.com/document-processing/licensing/overview).
+
 ## Create the HTML Page
 
 Step 1: Create a folder named `my-app`.
@@ -115,16 +125,6 @@ Step 2: Create `index.html` in `my-app` with the following code. The script runs
 </html>
 {% endhighlight %}
 {% endtabs %}
-
-## License Registration
-
-If your project requires a Syncfusion license, call `ej.base.registerLicense` before you create the renderer. The `ej2.min.js` bundle exposes `registerLicense` in the `ej.base` namespace.
-
-```javascript
-ej.base.registerLicense('YOUR_LICENSE_KEY');
-```
-
-Replace `YOUR_LICENSE_KEY` with the key from your Syncfusion account. For more information, see the [Syncfusion licensing documentation](https://help.syncfusion.com/document-processing/licensing/overview).
 
 ## Code Explanation
 

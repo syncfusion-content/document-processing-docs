@@ -1,15 +1,15 @@
 ---
 layout: post
-title: Lists in .NET MAUI Document Editor | Syncfusion®
-description: Learn how to apply bulleted and numbered lists, continue or restart numbering, and adjust list indentation in the Syncfusion® .NET MAUI Document Editor control.
+title: Lists in .NET MAUI DOCX Editor | Syncfusion®
+description: Learn how to apply bulleted and numbered lists, continue or restart numbering, and adjust list indentation in the Syncfusion® .NET MAUI DOCX Editor control.
 platform: MAUI
 control: SfDocumentEditor
 documentation: ug
 ---
 
-# Lists in .NET MAUI Document Editor
+# Lists in .NET MAUI DOCX Editor
 
-The [`.NET MAUI Document Editor`](https://www.syncfusion.com/maui-controls) supports bulleted and numbered lists. You can apply a list to the selected paragraphs, choose the bullet character or numbering pattern, continue or restart numbering, change the list level, and remove the list.
+The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) supports bulleted and numbered lists. You can apply a list to the selected paragraphs, choose the bullet character or numbering pattern, continue or restart numbering, change the list level, and remove the list.
 
 N> Call the list methods after the `EditorReady` event is raised. List methods apply to the paragraphs in the current selection.
 
