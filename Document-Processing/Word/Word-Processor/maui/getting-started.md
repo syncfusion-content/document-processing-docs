@@ -124,12 +124,12 @@ using Syncfusion.Maui.DocumentEditor;
 Initialize the [`SfDocumentEditor`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html) to create and edit documents. The control fills the available space and shows a built-in ribbon.
 
 {% tabs %}
-{% highlight XAML hl_lines="1" %}
+{% highlight XAML  %}
 
 <editor:SfDocumentEditor x:Name="documentEditor" />
 
 {% endhighlight %}
-{% highlight C# hl_lines="3 4" %}
+{% highlight C#  %}
 
 using Syncfusion.Maui.DocumentEditor;
 
@@ -144,13 +144,13 @@ this.Content = documentEditor;
 Wait for the [`EditorReady`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_EditorReady) event before you call any API method. The following example opens a Word document that is added to the project's `Resources/Raw` folder.
 
 {% tabs %}
-{% highlight XAML hl_lines="2" %}
+{% highlight XAML  %}
 
 <editor:SfDocumentEditor x:Name="documentEditor"
                          EditorReady="OnEditorReady" />
 
 {% endhighlight %}
-{% highlight C# hl_lines="3 4 5 6" %}
+{% highlight C#  %}
 
 private async void OnEditorReady(object sender, DocumentInitializedEventArgs e)
 {
@@ -169,4 +169,4 @@ N> On Mac Catalyst, add the `com.apple.security.files.user-selected.read-write` 
 
 A live sample for the Getting Started scenario will be available at the following link.
 
-[.NET MAUI Spreadsheet getting started sample](https://github.com/syncfusion/docx-editor-sdk-net-maui-demos)
+[.NET MAUI Docx editor getting started sample](https://github.com/SyncfusionExamples/Getting-Started-with-the-Syncfusion-.NET-MAUI-Document-Editor)
