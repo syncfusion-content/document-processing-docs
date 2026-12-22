@@ -12,6 +12,8 @@ domainurl: ##DomainURL##
 
 The Paragraph group on the **Home** tab lets users arrange the paragraphs in a text box or placeholder. Users can turn text into bulleted or numbered lists, move paragraphs in and out, and align them on the slide. Select the paragraphs, then apply a format from the ribbon.
 
+![Pharagraph Formats](../images/ParagraphFormats.png)
+
 ## Bullets
 
 The bullet button turns the selected paragraphs into a bulleted list. Open the arrow next to it to choose a bullet style. Use bullets for points that do not need to be in a set order, such as features or key facts.
