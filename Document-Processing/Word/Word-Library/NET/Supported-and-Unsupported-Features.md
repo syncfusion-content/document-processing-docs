@@ -1216,7 +1216,13 @@ Yes<br/><br/></td></tr>
     <tr><td>UserName field</td><td>No</td></tr>
 </table>
 
+Yes. The Syncfusion .NET Word Library (DocIO) supports creating, accessing, modifying, and inserting AutoText entries and Building Blocks in DOCX documents. These entries can contain reusable content, including preformatted tables.
 
+You can access existing AutoText entries using the GlossaryDocument and GetBuildingBlock APIs and insert them into documents using the WAutoTextField API. The UpdateDocumentFields method inserts the AutoText content into the document.
+
+Note: Building Block support is limited to DOCX format.
+
+Documentation: [Building Blocks in .NET Word Library](https://help.syncfusion.com/document-processing/word/word-library/net/working-with-building-blocks)
 
 ## Blazor supported features
 
