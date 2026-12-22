@@ -62,7 +62,7 @@ The following table compares Excel functionality with the availability of EJ1 an
 | Pivot table | Yes | No | - |
 | Sparklines | Yes | No | - |
 | Form controls | Yes | Yes | - |
-| Shapes | No | Yes | - |
+| Shapes and Text Boxes | No | Yes | - |
 | Clear | Yes | Yes | - |
 
 ## See Also
