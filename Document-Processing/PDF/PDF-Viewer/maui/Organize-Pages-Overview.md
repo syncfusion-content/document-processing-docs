@@ -66,7 +66,7 @@ Every operation is enabled by default. To disable an operation, set its property
 
 ## See Also
 
-- Organize Pages toolbar
-- Programmatic support for Organize Pages
-- Organize Pages events
-- Organize Pages in mobile view
+- [Organize Pages toolbar](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-toolbar)
+- [Programmatic support for Organize Pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-programmatic-support)
+- [Organize Pages events](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-events)
+- [Organize Pages in mobile view](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-mobile-view)
