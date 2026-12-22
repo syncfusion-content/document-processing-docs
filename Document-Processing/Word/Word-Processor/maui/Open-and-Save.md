@@ -27,7 +27,7 @@ N> All documents are opened and saved on the device, so no network connection is
 Use the [NewDocumentAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_NewDocumentAsync) method to create a new blank document. Unsaved changes in the current document are discarded without a prompt.
 
 {% tabs %}
-{% highlight C# hl_lines="3" %}
+{% highlight C#  %}
 
 using Syncfusion.Maui.DocumentEditor;
 
@@ -43,7 +43,7 @@ await documentEditor.NewDocumentAsync();
 Use the [OpenDocumentAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_OpenDocumentAsync) method without parameters to show the platform file picker and open the document chosen by the user. The method returns `true` if the document was opened, and `false` if the user canceled the picker or a [`DocumentOpening`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_DocumentOpening) handler canceled the open.
 
 {% tabs %}
-{% highlight C# hl_lines="3" %}
+{% highlight C#  %}
 
 using Syncfusion.Maui.DocumentEditor;
 
@@ -57,7 +57,7 @@ bool opened = await documentEditor.OpenDocumentAsync();
 Use the [OpenDocumentAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_OpenDocumentAsync) method with a `Stream`, a [`DocumentFormat`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.DocumentFormat.html), and an optional document name to open a document without showing the file picker. If the name has no extension, the extension of the specified format is added.
 
 {% tabs %}
-{% highlight C# hl_lines="6 7 8 9" %}
+{% highlight C#  %}
 
 using Syncfusion.Maui.DocumentEditor;
 

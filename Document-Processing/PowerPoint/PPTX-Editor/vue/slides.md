@@ -23,6 +23,8 @@ You can add a slide using either of the following options:
 * **New Slide** - Click **New Slide** in the **Slides** group on the **Home** or **Insert** tab to add a slide with the default **Title Slide** layout.
 * **Choose a Layout** - Click the dropdown arrow next to **New Slide** and select a layout from the gallery to insert a slide with the selected layout.
 
+![Insert Slide](../images/InsertSlide.png)
+
 ## Slide Layouts
 
 The layout gallery lists nine layouts in the order PowerPoint shows them. Each layout has a preview icon and a name.
@@ -72,11 +74,11 @@ const pptxeditor = ref(null);
 provide("pptxeditor", [Toolbar, ThumbnailView, Editor]);
 
 const addDefaultSlide = () => {
-    pptxeditor.value.newSlide();
+    pptxeditor.value.ej2Instances.newSlide();
 };
 
 const addTitleAndContentSlide = () => {
-    pptxeditor.value.newSlide("obj");
+    pptxeditor.value.ej2Instances.newSlide("obj");
 };
 </script>
 
@@ -117,11 +119,11 @@ export default {
 
     methods: {
         addDefaultSlide() {
-            this.$refs.pptxeditor.newSlide();
+            this.$refs.pptxeditor.ej2Instances.newSlide();
         },
 
         addTitleAndContentSlide() {
-            this.$refs.pptxeditor.newSlide('obj');
+            this.$refs.pptxeditor.ej2Instances.newSlide('obj');
         }
     }
 }
