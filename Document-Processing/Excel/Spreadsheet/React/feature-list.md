@@ -64,7 +64,7 @@ The following table shows the features available in our [React Spreadsheet Edito
 | Pivot table | No | - |
 | Sparklines | No | - |
 | Form controls | Yes | - |
-| Shapes | Yes | - |
+| Shapes and Text Boxes | Yes | - |
 | Clear | Yes | - |
 | Insert / Delete rows, columns and sheets | Yes | - |
 | Sheet Visibility | Yes | - |

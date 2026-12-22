@@ -176,7 +176,7 @@ export class App { }
 {% endhighlight %}
 {% endtabs %}
 
-> **Note:** The Spreadsheet supports built-in client-side Excel import and export without requiring Open/Save service endpoints. For server-side file processing scenarios, configure the `openUrl` and `saveUrl` properties with the appropriate service URLs. For more information, refer to the [Open and Save](./web-services/webservice-overview) section.
+> **Note:** The Spreadsheet supports built-in client-side Excel import and export without requiring Open/Save service endpoints. For server-side file processing scenarios, configure the `openUrl` and `saveUrl` properties with the appropriate service URLs.
 
 ## Run the application
 

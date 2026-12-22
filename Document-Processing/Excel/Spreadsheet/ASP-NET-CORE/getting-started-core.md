@@ -94,7 +94,7 @@ Add the ASP.NET Core Spreadsheet tag helper in `~/Pages/Index.cshtml` page.
 {% endhighlight %}
 {% endtabs %}
 
-> **Note:** The Spreadsheet supports built-in client-side Excel import and export without requiring Open/Save service endpoints. For server-side file processing scenarios, configure the `openUrl` and `saveUrl` properties with the appropriate service URLs. For more information, refer to the [Open and Save](./open-save) section.
+> **Note:** The Spreadsheet supports built-in client-side Excel import and export without requiring Open/Save service endpoints. For server-side file processing scenarios, configure the `openUrl` and `saveUrl` properties with the appropriate service URLs.
 
 Press <kbd>Ctrl</kbd>+<kbd>F5</kbd> (Windows) or <kbd>⌘</kbd>+<kbd>F5</kbd> (macOS) to run the app. Then, the ASP.NET Core Spreadsheet control will be rendered in the default web browser.
 
