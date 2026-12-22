@@ -93,10 +93,11 @@ The following code shows how to show and hide the pane with two buttons.
 
 <button id="show">Show Restrict Editing Pane</button>
 <button id="hide">Hide Restrict Editing Pane</button>
-<ejs-documenteditorcontainer id="container" enableToolbar=true enableComment=true height="590px">
+<ejs-documenteditorcontainer id="container" enableToolbar=true toolbarMode="Ribbon" enableComment=true height="590px">
 </ejs-documenteditorcontainer>
 
 <script>
+    
     document.getElementById('show').onclick = function () {
         document.getElementById('container').ej2_instances[0].documentEditor.showRestrictEditingPane(true);
     };
