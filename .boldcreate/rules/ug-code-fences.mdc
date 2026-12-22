@@ -1,0 +1,19 @@
+---
+description: Code fence languages in user guide Markdown must be ones the Jekyll highlighter accepts
+globs: "Document-Processing/**/*.md"
+alwaysApply: false
+---
+
+The user guide converts Markdown to HTML with Jekyll and Pygments. A fence whose language Pygments does not know fails the whole conversion, and the build stops on that file. Follow these rules for every fenced code block.
+
+- Label each fence with a language from the allowlist below. Match the case the repo already uses for that language.
+- Never label a fence with a framework or file-type name that Pygments does not define, such as `tsx`, `vue` or `svelte`. Use the closest supported language instead: `ts` or `js` for component code, and `html` for markup such as a Vue or Angular template.
+- Do not invent a language name for a fence. If no allowlisted language fits, use `text`.
+- Do not add a new language to a fence without checking that Pygments accepts it. Add it to the allowlist only after it builds, and state the check in the pull request.
+- Keep the language on the opening fence line only, with no extra words after it except the attributes the repo already uses.
+
+Allowlist (languages the user guide already uses; confirm with a build before adding one):
+
+`ts`, `typescript`, `js`, `javascript`, `html`, `css`, `json`, `yaml`, `xml`, `bash`, `sh`, `console`, `powershell`, `batch`, `csharp`, `cs`, `c`, `cshtml`, `java`, `dockerfile`, `text`
+
+When a change adds or edits a fence, check its language against this list before calling the change done. A fence outside the list is a finding to fix, not a style choice.
