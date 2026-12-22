@@ -61,7 +61,9 @@ The following code shows how to show and hide the pane with two buttons.
 
 import * as React from 'react';
 import { useRef } from 'react';
-import { DocumentEditorContainerComponent } from '@syncfusion/ej2-react-documenteditor';
+import { DocumentEditorContainerComponent, Ribbon } from '@syncfusion/ej2-react-documenteditor';
+
+DocumentEditorContainerComponent.Inject(Ribbon);
 
 function App() {
     const container = useRef(null);
