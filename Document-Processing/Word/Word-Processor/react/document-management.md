@@ -71,7 +71,7 @@ function App() {
         <div>
             <button onClick={() => container.current.documentEditor.showRestrictEditingPane(true)}>Show Restrict Editing Pane</button>
             <button onClick={() => container.current.documentEditor.showRestrictEditingPane(false)}>Hide Restrict Editing Pane</button>
-            <DocumentEditorContainerComponent ref={container} height="600px" enableToolbar={true} />
+            <DocumentEditorContainerComponent ref={container} height="600px" enableToolbar={true} toolbarMode={"Ribbon"} />
         </div>
     );
 }
