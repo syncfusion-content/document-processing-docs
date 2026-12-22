@@ -17,9 +17,9 @@ The `signatureDialogSettings` and `initialDialogSettings` objects support the fo
 
 - **displayMode**: Controls which tabs appear in the dialog using `ej.pdfviewer.DisplayMode` flags (`ej.pdfviewer.DisplayMode.Draw`, `ej.pdfviewer.DisplayMode.Text`, `ej.pdfviewer.DisplayMode.Upload`). Combine flags with the bitwise OR (`|`) operator, and omit any flag to hide that tab (for example, omit `ej.pdfviewer.DisplayMode.Upload` and `ej.pdfviewer.DisplayMode.Text` to show only the Draw tab).
 - **hideSaveSignature**: When set to `true`, hides the Save Signature checkbox from the dialog.
-- **saveSignature** and **enableSaveSignature**: Control the initial state and interactivity of the Save Signature checkbox, as shown in the table below.
+- **isSaveSignatureChecked** and **enableSaveSignature**: Control the initial state and interactivity of the Save Signature checkbox, as shown in the table below.
 
-| `saveSignature` | `enableSaveSignature` | Checkbox State | Saving Behavior |
+| `isSaveSignatureChecked` | `enableSaveSignature` | Checkbox State | Saving Behavior |
 |---|---|---|---|
 | `true` | `true` | Checked and enabled | Save the signature or initial |
 | `true` | `false` | Checked and disabled | Save the signature or initial |
@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function () {
       ej.pdfviewer.DisplayMode.Text |
       ej.pdfviewer.DisplayMode.Upload,
     hideSaveSignature: false,
-    saveSignature: true,
+    isSaveSignatureChecked: true,
     enableSaveSignature: false
   };
 

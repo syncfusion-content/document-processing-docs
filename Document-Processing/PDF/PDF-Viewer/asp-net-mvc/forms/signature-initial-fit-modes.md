@@ -53,3 +53,4 @@ Get the viewer instance in a script and set both properties.
 - [Fill form fields](./form-filling)
 - [Form Designer and Toolbar](./form-designer)
 - [Form field events](./form-field-events)
+- [Signature and initial dialog settings](../how-to/signature-dialog-settings)
