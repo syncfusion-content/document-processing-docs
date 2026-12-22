@@ -62,8 +62,8 @@ When you invoke a WebMCP tool, the following happens behind the scenes:
 1. **Tool Discovery** — Retrieve available tool schemas
 2. **Tool Registration** — Register tools with unique prefixes
 3. **Tool Invocation** — AI Agent calls available tools
-4. **Adapter Routing** — WebMcpAdapter strips prefix and fires `beforeWebMcpToolExecute` event
-5. **Confirmation & Execution** — Write tools are confirmed through `beforeWebMcpToolExecute`, while read tools execute immediately
+4. **Adapter Routing** — WebMCP strips the prefix and routes the call to the matching Spreadsheet tool
+5. **Confirmation & Execution** — Write tools are confirmed through `onApprove`, while read tools execute immediately
 6. **Response Formatting** — Returns structured response with success or error
 
 ## Integration
@@ -72,7 +72,11 @@ WebMCP integrates seamlessly into Syncfusion Spreadsheet applications across all
 
 ### Supported Platforms
 
-- **[WebMCP Integration for Spreadsheet](https://ej2.syncfusion.com/documentation/webmcp/controls/spreadsheet)** — React-based, Angular-based, Vue.js-based, TypeScript/ES6 and Vanilla JavaScript/ES5 Spreadsheet Editor
+- **[WebMCP Integration for React Spreadsheet](https://ej2.syncfusion.com/react/documentation/webmcp/controls/spreadsheet)** — React-based Spreadsheet Editor
+- **[WebMCP Integration for Angular Spreadsheet](https://ej2.syncfusion.com/angular/documentation/webmcp/controls/spreadsheet)** — Angular-based Spreadsheet Editor
+- **[WebMCP Integration for Vue Spreadsheet](https://ej2.syncfusion.com/vue/documentation/webmcp/controls/spreadsheet)** — Vue.js-based Spreadsheet Editor
+- **[WebMCP Integration for TypeScript Spreadsheet](https://ej2.syncfusion.com/documentation/webmcp/controls/spreadsheet)** — TypeScript/ES6 Spreadsheet Editor
+- **[WebMCP Integration for JavaScript Spreadsheet](https://ej2.syncfusion.com/javascript/documentation/webmcp/controls/spreadsheet)** — Vanilla JavaScript/ES5 Spreadsheet Editor
 - **[WebMCP Integration for Blazor Spreadsheet](https://help.syncfusion.com/document-processing/excel/spreadsheet/blazor/webmcp)** - Blazor Spreadsheet Editor
 
 
