@@ -45,6 +45,7 @@ The [ASP.NET MVC Spreadsheet](https://www.syncfusion.com/spreadsheet-editor-sdk/
 * [Picture](illustrations#image): Allows you to insert, view, resize, and reposition images in the Spreadsheet.
 * [Chart](illustrations#chart): Transforms your Spreadsheet data to an intuitive overview for better understanding and to make smart business decisions.
 * [Shapes and Text Boxes](shapes-and-text-boxes/overview): Insert, format, and manage Shapes and Text Boxes over the worksheet, and keep them when opening and saving Excel files.
+* Form controls: Insert and manage interactive form controls, such as checkboxes, radio buttons, and dropdown lists, within the worksheet.
 * [Freeze panes](freeze-pane): Allows you to keep the specified rows and columns always visible at the top and left side of the sheet while scrolling through the sheet.
 * [Password protection](protect-sheet#protect-workbook): Allows you to protect the workbook with a password.
 * [Multi-line editing](editing): Allows you to insert a line break between paragraphs of the text within a cell in a Spreadsheet.
