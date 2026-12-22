@@ -7,7 +7,7 @@ control: Feature list
 documentation: ug
 ---
 
-# Feature list in Javascript Spreadsheet
+# Feature list in JavaScript Spreadsheet
 
 The following table compares Excel functionality with the availability of EJ1 and EJ2 Spreadsheet features.
 
