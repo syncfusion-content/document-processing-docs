@@ -31,6 +31,12 @@ The document Processing API provides following capabilities
 - [HTML to Markdown](https://help.syncfusion.com/document-processing/web-apis/consume-apis/html-to-markdown)
 - [PDF to Markdown](https://help.syncfusion.com/document-processing/web-apis/consume-apis/pdf-to-markdown)
 - [Word to Markdown](https://help.syncfusion.com/document-processing/web-apis/consume-apis/word-to-markdown)
+- [Excel to Markdown](https://help.syncfusion.com/document-processing/web-apis/consume-apis/excel-to-markdown)
+- [PowerPoint to Markdown](https://help.syncfusion.com/document-processing/web-apis/consume-apis/powerpoint-to-markdown)
+- [PDF to Excel](https://help.syncfusion.com/document-processing/web-apis/consume-apis/pdf-to-excel)
+- [PDF to HTML](https://help.syncfusion.com/document-processing/web-apis/consume-apis/pdf-to-html)
+- [PDF to PowerPoint](https://help.syncfusion.com/document-processing/web-apis/consume-apis/pdf-to-powerpoint)
+- [Word Compare](https://help.syncfusion.com/document-processing/web-apis/consume-apis/word-compare)
 - [Markdown to PDF](https://help.syncfusion.com/document-processing/web-apis/consume-apis/markdown-to-pdf)
 
 N> The Syncfusion Document Processing API is now available as a Docker-based solution. [Try it out](https://hub.docker.com/r/syncfusion/document-processing-apis)
