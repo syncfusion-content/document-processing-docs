@@ -318,7 +318,7 @@ No<br/><br/></td><td>
 Yes<br/><br/></td></tr>
 <tr>
 <td>
-<a id="pictures"></a>Pictures (*.bmp, *.jpg, *.png, *.emf, *.tif, and *.gif)<br/><br/></td><td>
+<a id="pictures" aria-label="Pictures"></a>Pictures (*.bmp, *.jpg, *.png, *.emf, *.tif, and *.gif)<br/><br/></td><td>
 Yes<br/><br/></td><td>
 Yes<br/><br/></td><td>
 Yes<br/><br/></td><td>

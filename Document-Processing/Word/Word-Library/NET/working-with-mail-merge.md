@@ -304,14 +304,6 @@ You can restart the list numbering in a Word document during Mail merge. For fur
 
 * Explore how to generate a letter using mail merge functionality using the [.NET Word Library](https://www.syncfusion.com/document-sdk/net-word-library) (DocIO) in a live demo [here](https://document.syncfusion.com/demos/word/letterformat#/tailwind).
 
-## Frequently Asked Questions
-
-### Can I generate Word reports without Microsoft Word or VBA macros?
-
-Yes. The Syncfusion .NET Word Library supports generating reports from Word templates using mail merge, table insertion, and document formatting APIs without requiring Microsoft Word or Office Interop. Report generation logic implemented using VBA macros can be rewritten in C# or VB.NET using the corresponding Word Library APIs.
-
-Refer to [Migration from Microsoft Office Automation to DocIO](https://help.syncfusion.com/document-processing/word/word-library/net/faqs/migration-from-microsoft-office-automation-to-docio#mail-merge) for implementation examples.
-
 ## See Also
 
 * [How to mail merge Word document in Azure functions v1](https://support.syncfusion.com/kb/article/9196/how-to-mail-merge-word-document-in-azure-functions-v1)
