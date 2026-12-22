@@ -18,7 +18,7 @@ The Slide Show tab allows you to present the loaded presentation in full-screen 
 
 These options are also available from the Present dropdown.
 
-Slide Show functionality is available only when the `SlideShow` module is injected and [enableSlideShow](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enableslideshow) is set to `true`. The default value of [enableSlideShow](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enableslideshow) is `true`. If the module is not injected or [enableSlideShow](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enableslideshow) is set to `false`, Slide Show commands are unavailable. These commands also have no effect when no presentation is loaded.
+Slide Show functionality is available only when the `SlideShowService` module is injected and [enableSlideShow](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enableslideshow) is set to `true`. The default value of [enableSlideShow](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enableslideshow) is `true`. If the module is not injected or [enableSlideShow](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enableslideshow) is set to `false`, Slide Show commands are unavailable. These commands also have no effect when no presentation is loaded.
 
 N> Slides are rendered using HTML, CSS, and SVG. PowerPoint slide transitions and animations are currently not supported during Slide Show playback.
 
@@ -26,7 +26,9 @@ N> Slides are rendered using HTML, CSS, and SVG. PowerPoint slide transitions an
 
 **From Beginning** starts the presentation at the first slide.
 
-The following example injects the `SlideShow` module and starts the presentation from the first slide after the presentation is created.
+![SlideShow View](../images/SlideShowView.png)
+
+The following example injects the `SlideShowService` module and starts the presentation from the first slide after the presentation is created.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -75,6 +77,8 @@ bootstrapApplication(AppComponent).catch((err) => console.error(err));
 ## From Current Slide
 
 **From Current Slide** starts the presentation at the slide that is currently selected in the editor.
+
+The following example injects the `SlideShowService` module and starts the presentation from the current slide after the presentation is created.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -135,6 +139,10 @@ Presenter View provides the following information and controls:
 * Next slide navigation
 * Jump-to-slide navigation
 
+![Slide Presenter View](../images/SlidePresenterView.png)
+
+The following example injects the `SlideShowService` module and starts the presentation in Presenter View from the first slide after the presentation is created.
+
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
 
@@ -184,9 +192,11 @@ bootstrapApplication(AppComponent).catch((err) => console.error(err));
 
 The **Present** dropdown in the Slide Show toolbar provides the same three options: **From Beginning**, **From Current Slide**, and **Presenter View**.
 
+![Presenter Dropdown](../images/PresenterDropdown.png)
+
 ## Enable or Disable Slide Show
 
-The following example demonstrates how to disable the slide show. [enableSlideShow](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enableslideshow) controls whether Slide Show is available. The default value is `true`, so Slide Show works when the `SlideShow` module is injected. Set [enableSlideShow](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enableslideshow) to `false` to disable it. Slide Show actions then have no effect.
+The following example demonstrates how to disable the slide show. [enableSlideShow](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enableslideshow) controls whether Slide Show is available. The default value is `true`, so Slide Show works when the `SlideShowService` module is injected. Set [enableSlideShow](https://ej2.syncfusion.com/angular/documentation/api/pptxeditor/index-default#enableslideshow) to `false` to disable it. Slide Show actions then have no effect.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
