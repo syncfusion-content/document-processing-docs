@@ -63,8 +63,8 @@ The following table shows the features available in our [React Spreadsheet Edito
 | Comments | Yes | - |
 | Pivot table | No | - |
 | Sparklines | No | - |
-| Form controls | No | - |
-| Shapes | No | - |
+| Form controls | Yes | - |
+| Shapes | Yes | - |
 | Clear | Yes | - |
 | Insert / Delete rows, columns and sheets | Yes | - |
 | Sheet Visibility | Yes | - |

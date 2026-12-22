@@ -94,7 +94,7 @@ Add the ASP.NET Core Spreadsheet tag helper in `~/Pages/Index.cshtml` page.
 {% endhighlight %}
 {% endtabs %}
 
-> **Note:** The [`openUrl`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Spreadsheet.Spreadsheet.html#Syncfusion_EJ2_Spreadsheet_Spreadsheet_OpenUrl) and [`saveUrl`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Spreadsheet.Spreadsheet.html#Syncfusion_EJ2_Spreadsheet_Spreadsheet_SaveUrl) endpoints used in this example are provided only for demonstration purposes. For development and production use, we strongly recommend configuring your own local or hosted web service for the Open and Save actions instead of relying on the online demo service. For more information, refer to the [`Open and Save`](https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-core/open-save) section.
+> **Note:** The Spreadsheet supports built-in client-side Excel import and export without requiring Open/Save service endpoints. For server-side file processing scenarios, configure the `openUrl` and `saveUrl` properties with the appropriate service URLs. For more information, refer to the [Open and Save](./open-save) section.
 
 Press <kbd>Ctrl</kbd>+<kbd>F5</kbd> (Windows) or <kbd>⌘</kbd>+<kbd>F5</kbd> (macOS) to run the app. Then, the ASP.NET Core Spreadsheet control will be rendered in the default web browser.
 
@@ -114,7 +114,7 @@ If the Spreadsheet control does not render as expected, use the following checkl
 - Rebuild the project after installing the `Syncfusion.EJ2.AspNet.Core` NuGet package.
 
 **3. Open/Save requests fail**
-- The sample uses the online demo service for `openUrl` and `saveUrl`. For local development, configure your own backend service. Refer to [Open and Save](./open-save) for setup details.
+- Open and Save actions need a backend service. For local development, configure your own backend service. Refer to [Open and Save](./open-save) for setup details.
 
 ## See also
 
