@@ -169,4 +169,4 @@ N> On Mac Catalyst, add the `com.apple.security.files.user-selected.read-write` 
 
 A live sample for the Getting Started scenario will be available at the following link.
 
-[.NET MAUI Docx editor getting started sample](https://github.com/SyncfusionExamples/Getting-Started-with-the-Syncfusion-.NET-MAUI-Document-Editor)
+[.NET MAUI DOCX Editor getting started sample](https://github.com/SyncfusionExamples/Getting-Started-with-the-Syncfusion-.NET-MAUI-Document-Editor)
