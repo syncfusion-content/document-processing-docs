@@ -97,6 +97,7 @@ The interfaces below represent the public API exposed by the Collaboration Serve
 | ConnectionString | localhost:6379 | Redis connection string used for storage and pub/sub. |
 | ConnectionType | CollaborationConnectionType.SignalR | ConnectionType is a single enum choice — set it to SignalR or WebSocket. |
 | SaveThreshold | 100 | The save threshold (in actions) after which a pending save is flushed to the document. |
+| SaveIdleTimeout | 180 | The idle timeout, in seconds, for collaborative editing rooms. When a room receives no editing operations for this period, all pending operations are automatically saved to the master document. Set the value to `0` to disable idle-based automatic save. |
 
 **Configuration**
 
@@ -117,6 +118,18 @@ builder.Services.AddCollaborationServer(options =>
     options.ConnectionType = CollaborationConnectionType.WebSocket;
 });
 ```
+**Idle save timeout**
+
+Set `SaveIdleTimeout` to the number of seconds a collaborative editing room can stay idle before its pending operations are saved to the master document. The default value is 180 seconds (3 minutes).
+```c#
+builder.Services.AddCollaborationServer(options =>
+{
+    options.ConnectionString = "localhost:6379";
+    options.SaveIdleTimeout = 300;
+});
+```
+When `SaveIdleTimeout` is set to `0`, idle-based automatic save is disabled, and pending operations are saved only by the other save triggers, such as `SaveThreshold`.
+
 ### Adapter Integration
 
 Register a control\-specific adapter to translate between the EJ2 component and the Common Collaborator framework. Refer to the [getting started with ASP.NET Core page](./getting-started/getting-started-with-core) for more details.
