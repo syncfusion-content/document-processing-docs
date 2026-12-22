@@ -10,13 +10,13 @@ domainurl: ##DomainURL##
 
 # JavaScript Actions in React PDF Viewer
 
-The Syncfusion React PDF Viewer supports Adobe AcroForm text field format actions. Number, Percentage, Special, and Arbitrary Mask formatting behaviors can be applied to PDF form fields so that values are formatted and validated as users type and when a field loses focus.
+The Syncfusion React PDF Viewer supports Adobe AcroForm text box and drop-down field format actions. Number, Percentage, Special, and Arbitrary Mask formatting behaviors can be applied to PDF form fields so that values are formatted and validated as users type and when a field loses focus.
 
 The feature introduces a typed JavaScript action model for format actions, a `keyPressed` event for handling text field input, and support for parsing and applying Adobe Form Helper scripts. Only supported Adobe helper functions are parsed and executed.
 
 ## Key features
 
-- Support for Adobe AcroForm text field format actions.
+- Support for Adobe AcroForm text box and drop-down field format actions.
 - A typed JavaScript action model for PDF form fields.
 - A `keyPressed` event for validating and masking user input while typing.
 - Automatic parsing and application of supported Adobe Form Helper scripts.
@@ -272,7 +272,8 @@ N> `AFSpecial_KeystrokeEx` does not provide a corresponding format action. The v
 Inject the `FormFields` and `FormDesigner` modules, then pass an `actions` object when adding a text box or drop-down field. The following example adds Number, Percentage, Special, and Arbitrary Mask text boxes and drop-down fields. Both field types use the same `actions` object, so the drop-down fields reuse the scripts of the text boxes. A drop-down field also needs an `options` array.
 
 {% tabs %}
-{% highlight js tabtitle="index.js" %}
+{% highlight js tabtitle="Standalone" %}
+{% raw %}
 import * as ReactDOM from 'react-dom/client';
 import * as React from 'react';
 import {
@@ -373,6 +374,7 @@ function App() {
 
 const root = ReactDOM.createRoot(document.getElementById('sample'));
 root.render(<App />);
+{% endraw %}
 {% endhighlight %}
 {% endtabs %}
 
