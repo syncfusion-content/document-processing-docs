@@ -79,6 +79,8 @@ N>To enable Word export for a DOCX Editor instance, set [`enableWordExport`](htt
 
 The following example shows how to export the document as a Word Template (.dotx).
 
+N>The Syncfusion<sup style="font-size:70%">&reg;</sup> DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all the Word documents to match the pagination of Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
+
 
 
 {% tabs %}

@@ -51,6 +51,8 @@ The following example shows how to export documents in the DOCX Editor as Syncfu
 
 The following example shows how to export the document as a Word document (.docx).
 
+N> The JavaScript DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all the Word documents to match the pagination of the Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
+
  
 
 {% tabs %}
@@ -78,6 +80,8 @@ The following example shows how to export the document as a Word document (.docx
 ## Word Template Export 
 
 The following example shows how to export the document as Word Template (.dotx).
+
+>Note: The JavaScript DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all the Word documents to match the pagination of Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
 
  
 
