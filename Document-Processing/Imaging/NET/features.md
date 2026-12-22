@@ -176,6 +176,36 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
 
 To edit an image, call the `ProcessImage` method with an `ImageProcessingOptions` object. Set options only for the operations you need and leave the other options unset. The method returns a new output stream and does not dispose the input stream. The examples use `using` statements to dispose of the input and output streams after processing.
 
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+//Load the input file.
+FileStream docStream = new FileStream("Input.png", FileMode.Open, FileAccess.Read);
+//Create a new instance for the ImagePreprocessor
+ImagePreprocessor processor = new ImagePreprocessor();
+Stream outputStream = processor.ProcessImage(docStream, options);
+FileStream fileStream = new FileStream("output.png", FileMode.Create, FileAccess.Write);
+outputStream.CopyTo(fileStream);
+fileStream.Close();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+//Load the input file.
+FileStream docStream = new FileStream("Input.png", FileMode.Open, FileAccess.Read);
+//Create a new instance for the ImagePreprocessor
+ImagePreprocessor processor = new ImagePreprocessor();
+Stream outputStream = processor.ProcessImage(docStream, options);
+FileStream fileStream = new FileStream("output.png", FileMode.Create, FileAccess.Write);
+outputStream.CopyTo(fileStream);
+fileStream.Close();
+
+{% endhighlight %}
+
+{% endtabs %}
+
 ### Image Processing Order
 
 When you set multiple options, `ProcessImage` applies them in the following order. Each operation uses the result of the preceding operation:
