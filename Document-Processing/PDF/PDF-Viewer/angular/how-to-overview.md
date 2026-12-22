@@ -45,7 +45,6 @@ The frequently asked questions in Essential<sup>&reg;</sup> PDF Viewer are liste
 * [Minimum and Maximum Zoom Properties](./how-to/min-max-zoom)
 * [Restrict Zoom Percentage on Mobile Devices](./how-to/restricting-zoom-in-mobile-mode)
 * [Custom fonts for Signature and Initial fields](./how-to/custom-font-signature-field)
-* [How to configure the signature and initial dialog settings?](./how-to/signature-dialog-settings)
 * [Export As Image in Angular PDF Viewer component](./how-to/export-as-image)
 * [Add custom fonts to the PDF Viewer using the PDF document](./how-to/custom-fonts)
 * [Create a Standalone PDF Viewer in Angular 17 and above with --no-standalone flag](./how-to/create-a-standalone-pdf-viewer-in-angular-17-and-above-with-no-standalone-flag)

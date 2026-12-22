@@ -24,7 +24,6 @@ The following how-to articles and frequently asked questions for the Syncfusion 
 * [How to convert the PDF library bounds to PDF Viewer bounds?](./how-to/convert-pdf-library-bounds-to-pdf-viewer-bounds)
 
 * [How to add custom font in handwritten signature?](./how-to/custom-font-signature-field)
-* [How to configure the signature and initial dialog settings?](./how-to/signature-dialog-settings)
 * [How to add custom fonts for form fields and free text annotations?](./how-to/custom-fonts)
 * [How to delete a specific annotation from the PDF document?](./how-to/delete-annotation)
 * [How to get the download start event?](./how-to/download-start-event)

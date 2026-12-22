@@ -20,7 +20,6 @@ The frequently asked questions in Essential<sup>&reg;</sup> PDF Viewer are liste
 * [How to convert the PDF library bounds to PDF viewer bounds?](./how-to/convert-pdf-library-bounds-to-pdf-viewer-bounds)
 * [How to customize the context menu in PDF Viewer?](./how-to/custom-context-menu)
 * [How to add custom font in handwritten signature?](./how-to/custom-font-signature-field)
-* [How to configure the signature and initial dialog settings?](./how-to/signature-dialog-settings)
 * [How to add custom fonts for form fields and free text annotations?](./how-to/custom-fonts)
 * [How to customize text search highlight color in PDF Viewer?](./how-to/customize-text-search-color)
 * [How to disable the context menu?](./how-to/disable-context-menu)
