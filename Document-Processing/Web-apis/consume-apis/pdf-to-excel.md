@@ -1,6 +1,6 @@
 ---
 title: Convert PDF to Excel Using Web API | Syncfusion
-description: Convert PDF documents to Excel (XLSX) workbooks using the Syncfusion Document Processing Web API.
+description: Convert PDF documents to Excel (XLSX) workbooks using the Syncfusion Document Processing Web API. Extract PDF content into an editable spreadsheet.
 platform: document-processing
 control: general
 documentation: UG

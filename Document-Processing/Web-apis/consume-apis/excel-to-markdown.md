@@ -1,6 +1,6 @@
 ﻿---
 title: Convert Excel to Markdown Using Web API | Syncfusion
-description: Convert Excel workbooks to Markdown using the Syncfusion Document Processing Web API.
+description: Convert Excel workbooks (XLSX, XLS, CSV) to Markdown using the Syncfusion Web API. Each worksheet is converted into a heading followed by a Markdown table.
 platform: document-processing
 control: general
 documentation: UG
@@ -169,4 +169,3 @@ You will receive one of the following statuses until the job is completed. Upon 
 ```
 
 N> The Syncfusion Document Processing API is now available as a Docker-based solution. [Try it out](https://hub.docker.com/r/syncfusion/document-processing-apis)
-

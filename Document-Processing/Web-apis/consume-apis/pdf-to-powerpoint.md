@@ -1,6 +1,6 @@
 ﻿---
 title: Convert PDF to PowerPoint Using Web API | Syncfusion
-description: Convert PDF documents to PowerPoint using the Syncfusion Document Processing Web API.
+description: Convert PDF documents to PowerPoint (PPTX) presentations using the Syncfusion Document Processing Web API. Each PDF page is converted into a slide.
 platform: document-processing
 control: general
 documentation: UG
@@ -162,4 +162,3 @@ You will receive one of the following statuses until the job is completed. Upon 
 ```
 
 N> The Syncfusion Document Processing API is now available as a Docker-based solution. [Try it out](https://hub.docker.com/r/syncfusion/document-processing-apis)
-
