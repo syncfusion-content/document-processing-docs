@@ -129,3 +129,4 @@ The flag applies only to the event where you set it. You can cancel opening, clo
 - [Form field events](./form-field-events)
 - [Fill form fields](./form-filling)
 - [Events in ASP.NET Core PDF Viewer](../event)
+- [Signature and initial dialog settings](../how-to/signature-dialog-settings)
