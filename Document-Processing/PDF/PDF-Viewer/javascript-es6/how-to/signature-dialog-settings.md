@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Configure Signature and Initial Dialog Settings in TypeScript | Syncfusion
+title: Signature and Initial Dialog Settings in TypeScript | Syncfusion
 description: Configure dialog tabs and save signature checkbox behavior for signature fields, initial fields, and handwritten signatures in JavaScript (ES6) PDF Viewer.
 platform: document-processing
 control: PDF Viewer
@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# How to Configure Signature and Initial Dialog Settings in JavaScript (ES6) PDF Viewer
+# Signature and Initial Dialog Settings in JavaScript (ES6)
 
 You can customize the signature and initial dialogs for signature fields, initial fields, and handwritten signatures in the Syncfusion<sup style="font-size:70%">&reg;</sup> JavaScript (ES6) PDF Viewer. Use [signatureDialogSettings](https://ej2.syncfusion.com/javascript/documentation/api/pdfviewer/index-default#signaturedialogsettings) and [initialDialogSettings](https://ej2.syncfusion.com/javascript/documentation/api/pdfviewer/index-default#initialdialogsettings) to control the visible tabs and the Save Signature checkbox behavior.
 
@@ -99,7 +99,7 @@ pdfviewer.appendTo('#PdfViewer');
 
 ## See also
 
-- [Signature Dialog events](/document-processing/pdf/pdf-viewer/javascript-es6/forms/signature-dialog-events)
-- [Signature and initial fit modes](/document-processing/pdf/pdf-viewer/javascript-es6/forms/signature-initial-fit-modes)
-- [Forms overview](/document-processing/pdf/pdf-viewer/javascript-es6/forms/overview)
-- [Handwritten Signature](/document-processing/pdf/pdf-viewer/javascript-es6/annotations/signature-annotation)
+- [Signature Dialog events](../forms/signature-dialog-events)
+- [Signature and initial fit modes](../forms/signature-initial-fit-modes)
+- [Forms overview](../forms/overview)
+- [Handwritten Signature](../annotations/signature-annotation)
