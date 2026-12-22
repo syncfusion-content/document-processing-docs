@@ -72,11 +72,7 @@ WebMCP integrates seamlessly into Syncfusion Spreadsheet applications across all
 
 ### Supported Platforms
 
-- **WebMCP Integration for React Spreadsheet** — React-based Spreadsheet Editor
-- **WebMCP Integration for Angular Spreadsheet** — Angular-based Spreadsheet Editor
-- **WebMCP Integration for Vue Spreadsheet** — Vue.js-based Spreadsheet Editor
-- **WebMCP Integration for TypeScript Spreadsheet** — TypeScript/ES6 Spreadsheet Editor
-- **WebMCP Integration for JavaScript Spreadsheet** — Vanilla JavaScript/ES5 Spreadsheet Editor
+- **[WebMCP Integration for Spreadsheet](https://ej2.syncfusion.com/documentation/webmcp/controls/spreadsheet)** — React-based, Angular-based, Vue.js-based, TypeScript/ES6 and Vanilla JavaScript/ES5 Spreadsheet Editor
 - **[WebMCP Integration for Blazor Spreadsheet](https://help.syncfusion.com/document-processing/excel/spreadsheet/blazor/webmcp)** - Blazor Spreadsheet Editor
 
 
