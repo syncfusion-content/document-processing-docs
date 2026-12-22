@@ -39,8 +39,6 @@ The following example shows how to export documents in the DOCX Editor as Syncfu
 
 The following example shows how to export the document as a Word document (.docx).
 
-N> The Syncfusion<sup style="font-size:70%">&reg;</sup> DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all Word documents to match the pagination of the Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
-
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
 {% include code-snippet/document-editor/angular/export-cs2/src/app.component.ts %}
@@ -56,8 +54,6 @@ N> The Syncfusion<sup style="font-size:70%">&reg;</sup> DOCX Editor component's 
 ## Template export
 
 The following example shows how to export the document as a Word Template (.dotx).
-
-N> The Syncfusion<sup style="font-size:70%">&reg;</sup> DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all Word documents to match the pagination of the Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -90,8 +86,6 @@ The following example shows how to export the document as a text document (.txt)
 ## PDF export
 
 The following example shows how to export the document as a PDF document (.pdf).
-
-N> The Angular DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all Word documents to match the pagination of the Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
 
 ```typescript
 import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';

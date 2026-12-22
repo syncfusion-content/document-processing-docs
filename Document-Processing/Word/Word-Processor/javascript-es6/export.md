@@ -51,8 +51,6 @@ The following example shows how to export documents in the DOCX Editor as Syncfu
 
 The following example shows how to export the document as a Word document (.docx).
 
-N> The JavaScript DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all the Word documents to match the pagination of the Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
-
  
 
 {% tabs %}
@@ -80,8 +78,6 @@ N> The JavaScript DOCX Editor component's document pagination (page-by-page disp
 ## Word Template Export 
 
 The following example shows how to export the document as Word Template (.dotx).
-
->Note: The JavaScript DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all the Word documents to match the pagination of Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
 
  
 
@@ -138,8 +134,6 @@ The following example shows how to export document as text document (.txt).
 ## PDF export
 
 The following example shows how to export the document as a PDF document (.pdf).
-
-N> The DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all Word documents to match the pagination of the Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
 
 ```ts
 import { DocumentEditorContainer, Toolbar, Ribbon } from '@syncfusion/ej2-documenteditor';

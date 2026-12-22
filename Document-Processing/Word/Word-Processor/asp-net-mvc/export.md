@@ -79,8 +79,6 @@ N>To enable Word export for a DOCX Editor instance, set [`enableWordExport`](htt
 
 The following example shows how to export the document as a Word Template (.dotx).
 
-N>The Syncfusion<sup style="font-size:70%">&reg;</sup> DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all the Word documents to match the pagination of Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
-
 
 
 {% tabs %}
@@ -134,8 +132,6 @@ N>To enable text export for a DOCX Editor instance, set [`enableTextExport`](htt
 ## PDF export
 
 The following example shows how to export the document as a PDF document (.pdf).
-
-N> The ASP.NET MVC DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all Word documents to match the pagination of the Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
 
 {% highlight cshtml tabtitle="CSHTML" %}
 {% raw %}
