@@ -11,11 +11,11 @@ documentation: ug
 
 ## Get form fields
 
-Use the `GetFormFieldsAsync` method to get all form fields in the document with their types and values. Each `FormFieldInfo` provides `Name`, `HelpText`, and `FieldType` (`Text`, `CheckBox`, or `DropDown`). The derived types add the following members:
+Use the [`GetFormFieldsAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_GetFormFieldsAsync) method to get all form fields in the document with their types and values. Each [`FormFieldInfo`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.FormFieldInfo.html) provides [`Name`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.FormFieldInfo.html#Syncfusion_Maui_DocumentEditor_FormFieldInfo_Name), [`HelpText`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.FormFieldInfo.html#Syncfusion_Maui_DocumentEditor_FormFieldInfo_HelpText), and [`FieldType`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.FormFieldInfo.html#Syncfusion_Maui_DocumentEditor_FormFieldInfo_FieldType) (`Text`, `CheckBox`, or `DropDown`). The derived types add the following members:
 
-* `TextFormFieldInfo` – `Value`, `DefaultValue`, `MaxLength`, and `Format`.
-* `CheckBoxFormFieldInfo` – `IsChecked`.
-* `DropDownFormFieldInfo` – `Items` and `SelectedIndex`.
+* [`TextFormFieldInfo`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TextFormFieldInfo.html) – [`Value`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TextFormFieldInfo.html#Syncfusion_Maui_DocumentEditor_TextFormFieldInfo_Value), [`DefaultValue`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TextFormFieldInfo.html#Syncfusion_Maui_DocumentEditor_TextFormFieldInfo_DefaultValue), [`MaxLength`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TextFormFieldInfo.html#Syncfusion_Maui_DocumentEditor_TextFormFieldInfo_MaxLength), and [`Format`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.TextFormFieldInfo.html#Syncfusion_Maui_DocumentEditor_TextFormFieldInfo_Format).
+* [`CheckBoxFormFieldInfo`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CheckBoxFormFieldInfo.html) – [`IsChecked`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.CheckBoxFormFieldInfo.html#Syncfusion_Maui_DocumentEditor_CheckBoxFormFieldInfo_IsChecked).
+* [`DropDownFormFieldInfo`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.DropDownFormFieldInfo.html) – [`Items`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.DropDownFormFieldInfo.html#Syncfusion_Maui_DocumentEditor_DropDownFormFieldInfo_Items) and [`SelectedIndex`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.DropDownFormFieldInfo.html#Syncfusion_Maui_DocumentEditor_DropDownFormFieldInfo_SelectedIndex).
 
 {% tabs %}
 {% highlight XAML %}
@@ -48,7 +48,7 @@ private async void OnGetFormFieldsClicked(object? sender, EventArgs e)
 
 ## Restrict editing pane
 
-Use the `ShowRestrictEditingPaneAsync` method to show or hide the restrict editing pane. The `show` parameter defaults to `true`.
+Use the [`ShowRestrictEditingPaneAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_ShowRestrictEditingPaneAsync_System_Boolean_) method to show or hide the restrict editing pane. The `show` parameter defaults to `true`.
 
 {% tabs %}
 {% highlight XAML %}
@@ -74,7 +74,7 @@ private async void OnRestrictEditingClicked(object? sender, EventArgs e)
 
 ## Insert editing region
 
-Use the `InsertEditingRegionAsync` method to insert an editable region at the current selection. The region can be assigned to a specific user or to everyone when the user parameter is `null`.
+Use the [`InsertEditingRegionAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_InsertEditingRegionAsync_System_String_) method to insert an editable region at the current selection. The region can be assigned to a specific user or to everyone when the user parameter is `null`.
 
 {% tabs %}
 {% highlight XAML %}
@@ -100,7 +100,7 @@ private async void OnInsertEditingRegionClicked(object? sender, EventArgs e)
 
 ## Remove editing region
 
-Use the `RemoveEditingRegionAsync` method to remove the editing region at the current selection.
+Use the [`RemoveEditingRegionAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_RemoveEditingRegionAsync_System_String_) method to remove the editing region at the current selection.
 
 {% tabs %}
 {% highlight XAML %}
@@ -126,7 +126,7 @@ private async void OnRemoveEditingRegionClicked(object? sender, EventArgs e)
 
 ## Navigate to next editing region
 
-Use the `NavigateToNextEditingRegionAsync` method to move the selection to the next editable region available to the current user.
+Use the [`NavigateToNextEditingRegionAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_NavigateToNextEditingRegionAsync) method to move the selection to the next editable region available to the current user.
 
 {% tabs %}
 {% highlight XAML %}
@@ -153,7 +153,7 @@ private async void OnNextEditingRegionClicked(object? sender, EventArgs e)
 
 ## Toggle editing region highlight
 
-Use the `ToggleEditingRegionHighlightAsync` method to turn the highlighting of editable regions on or off.
+Use the [`ToggleEditingRegionHighlightAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_ToggleEditingRegionHighlightAsync) method to turn the highlighting of editable regions on or off.
 
 {% tabs %}
 {% highlight XAML %}
@@ -179,7 +179,7 @@ private async void OnToggleEditingRegionHighlightClicked(object? sender, EventAr
 
 ## Check selection in editing region
 
-Use the `IsSelectionInEditingRegionAsync` method to determine whether the current selection is within an editable region. The method returns `true` if the selection is inside an editing region; otherwise, it returns `false`.
+Use the [`IsSelectionInEditingRegionAsync`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_IsSelectionInEditingRegionAsync) method to determine whether the current selection is within an editable region. The method returns `true` if the selection is inside an editing region; otherwise, it returns `false`.
 
 {% tabs %}
 {% highlight XAML %}

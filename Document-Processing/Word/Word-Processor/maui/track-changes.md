@@ -9,14 +9,14 @@ documentation: ug
 
 # Track Changes in .NET MAUI DOCX Editor
 
-The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) can track edits as revisions and lets you list, accept, or reject them.
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) can track edits as revisions and lets you list, accept, or reject them.
 
 ## Enable track changes
 
-Set the `EnableTrackChanges` property to `true` to track edits as revisions. The default value is `false`. The value is also updated when the user turns track changes on or off in the UI. Set the `ShowRevisions` property (default `false`) to `true` to show the tracked changes in the review pane.
+Set the [EnableTrackChanges](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_EnableTrackChanges) property to `true` to track edits as revisions. The default value is `false`. The value is also updated when the user turns track changes on or off in the UI. Set the [ShowRevisions](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_ShowRevisions) property (default `false`) to `true` to show the tracked changes in the review pane.
 
 {% tabs %}
-{% highlight XAML hl_lines="2 3" %}
+{% highlight XAML  %}
 
 <editor:SfDocumentEditor x:Name="documentEditor"
                          EnableTrackChanges="True"
@@ -24,7 +24,7 @@ Set the `EnableTrackChanges` property to `true` to track edits as revisions. The
 
 {% endhighlight %}
 
-{% highlight C# hl_lines="3 4" %}
+{% highlight C# %}
 
 using Syncfusion.Maui.DocumentEditor;
 
@@ -40,7 +40,7 @@ this.Content = documentEditor;
 
 ## Get the revisions
 
-Use the `GetRevisionsAsync` method to get the tracked changes. Each `RevisionInfo` provides `Index`, `Author`, `Type`, `Text`, and `Date`.
+Use the [GetRevisionsAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_GetRevisionsAsync) method to get the tracked changes. Each [RevisionInfo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.RevisionInfo.html) provides [Index](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.RevisionInfo.html#Syncfusion_Maui_DocumentEditor_RevisionInfo_Index), [Author](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.RevisionInfo.html#Syncfusion_Maui_DocumentEditor_RevisionInfo_Author), [Type](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.RevisionInfo.html#Syncfusion_Maui_DocumentEditor_RevisionInfo_Type), [Text](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.RevisionInfo.html#Syncfusion_Maui_DocumentEditor_RevisionInfo_Text), and [Date](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.RevisionInfo.html#Syncfusion_Maui_DocumentEditor_RevisionInfo_Date).
 
 {% tabs %}
 {% highlight XAML %}
@@ -76,9 +76,9 @@ private async void OnGetRevisionsClicked(object? sender, EventArgs e)
 
 ## Accept changes
 
-Use the `AcceptChangeAsync` method with `RevisionInfo.Index` to accept a specific tracked change. Retrieve the revisions again after modifying the document because revision indices may change.
+Use the [AcceptChangeAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_AcceptChangeAsync_System_Int32_) method with [RevisionInfo.Index](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.RevisionInfo.html#Syncfusion_Maui_DocumentEditor_RevisionInfo_Index) to accept a specific tracked change. Retrieve the revisions again after modifying the document because revision indices may change.
 
-The `BeforeAcceptRejectChanges` event is raised first and can cancel the operation .
+The [BeforeAcceptRejectChanges](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_BeforeAcceptRejectChanges) event is raised first and can cancel the operation .
 
 {% tabs %}
 {% highlight XAML %}
@@ -109,9 +109,9 @@ private async void OnAcceptChangeClicked(object? sender, EventArgs e)
 
 ## Reject changes
 
-Use the `RejectChangeAsync` method with `RevisionInfo.Index` to reject a specific tracked change.
+Use the [RejectChangeAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_RejectChangeAsync_System_Int32_) method with [RevisionInfo.Index](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.RevisionInfo.html#Syncfusion_Maui_DocumentEditor_RevisionInfo_Index) to reject a specific tracked change.
 
-The `BeforeAcceptRejectChanges` event is raised first and can cancel the operation.
+The [BeforeAcceptRejectChanges](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_BeforeAcceptRejectChanges) event is raised first and can cancel the operation.
 
 {% tabs %}
 {% highlight XAML %}
