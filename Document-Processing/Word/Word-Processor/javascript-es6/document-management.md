@@ -68,10 +68,10 @@ The following code shows how to show and hide the pane with two buttons.
 {% endhighlight %}
 {% highlight js tabtitle="index.js" %}
 
-import { DocumentEditorContainer, Toolbar } from '@syncfusion/ej2-documenteditor';
-DocumentEditorContainer.Inject(Toolbar);
+import { DocumentEditorContainer, Toolbar,Ribbon } from '@syncfusion/ej2-documenteditor';
+DocumentEditorContainer.Inject(Toolbar, Ribbon);
 
-let container = new DocumentEditorContainer({ height: '600px', enableToolbar: true });
+let container = new DocumentEditorContainer({ height: '600px', enableToolbar: true, toolbarMode: 'Ribbon' });
 container.appendTo('#container');
 
 document.getElementById('show').onclick = () => container.documentEditor.showRestrictEditingPane(true);
