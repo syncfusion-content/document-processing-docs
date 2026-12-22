@@ -445,9 +445,9 @@ The following code shows how to show and hide the pane with two buttons.
 {% endhighlight %}
 {% highlight js tabtitle="index.js" %}
 
-ej.documenteditor.DocumentEditorContainer.Inject(ej.documenteditor.Toolbar);
+ej.documenteditor.DocumentEditorContainer.Inject(ej.documenteditor.Toolbar, ej.documenteditor.Ribbon);
 
-var container = new ej.documenteditor.DocumentEditorContainer({ height: '600px', enableToolbar: true });
+var container = new ej.documenteditor.DocumentEditorContainer({ height: '600px', enableToolbar: true, toolbarMode: 'Ribbon' });
 container.appendTo('#container');
 
 document.getElementById('show').onclick = function () {
