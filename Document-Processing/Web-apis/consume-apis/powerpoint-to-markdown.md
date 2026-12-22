@@ -1,4 +1,4 @@
-﻿---
+---
 title: Convert PowerPoint to Markdown Using Web API | Syncfusion
 description: Convert PowerPoint presentations (PPTX) to Markdown using the Syncfusion Document Processing Web API. Each slide is converted into a section of the output.
 platform: document-processing
