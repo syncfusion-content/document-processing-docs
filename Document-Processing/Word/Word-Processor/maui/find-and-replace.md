@@ -61,7 +61,7 @@ Use the [`FindOptions`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Docu
 * [`WholeWord`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.FindOptions.html#Syncfusion_Maui_DocumentEditor_FindOptions_WholeWord) – Matches whole words only when `true`. The default value is `false`.
 
 {% tabs %}
-{% highlight C# hl_lines="3 4 5 6" %}
+{% highlight C#  %}
 
 using Syncfusion.Maui.DocumentEditor;
 
@@ -99,14 +99,14 @@ int replacedAll = await documentEditor.ReplaceAllAsync("Hello", "Hi", new FindOp
 Use the [`SearchHighlightColor`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_SearchHighlightColor) property to set the color used to highlight the matches. The default value is `#FFE97F`.
 
 {% tabs %}
-{% highlight XAML hl_lines="2" %}
+{% highlight XAML  %}
 
 <editor:SfDocumentEditor x:Name="documentEditor"
                          SearchHighlightColor="LightGreen" />
 
 {% endhighlight %}
 
-{% highlight C# hl_lines="3" %}
+{% highlight C#  %}
 
 using Syncfusion.Maui.DocumentEditor;
 
