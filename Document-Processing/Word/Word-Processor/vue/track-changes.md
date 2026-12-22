@@ -68,40 +68,17 @@ The revisions pane lists the tracked changes in the document. Use the [showRevis
 
 `showRevisions` only shows or hides the pane. It does not turn tracking on; use [enableTrackChanges](https://ej2.syncfusion.com/vue/documentation/api/document-editor/index-default#enabletrackchanges) for that. When `showRevisions` is set to `false` while the comments pane is open and the document has comments, the comments pane is shown instead. The revisions pane is also hidden when the editor is read-only or the document is protected.
 
-The following example shows the revisions pane when the editor is initialized.
+The following example enables track changes in the Document Editor Container.
 
 ```html
-<ejs-documenteditor :enableTrackChanges="true" :showRevisions="true" height="330px"></ejs-documenteditor>
+<ejs-documenteditorcontainer ref="container" :enableTrackChanges="true" :enableToolbar="true" height="590px" :serviceUrl="serviceUrl"></ejs-documenteditorcontainer>
 ```
 
-The following example code toggles the revisions pane at runtime.
+The following example shows or hides the revisions pane.
 
 ```ts
-<template>
-    <div id="app">
-      <ejs-documenteditorcontainer ref='container' :serviceUrl='serviceUrl' height="590px" id='container' :enableToolbar='true' :enableTrackChanges='true'></ejs-documenteditorcontainer>
-    </div>
-</template>
-<script>
-  import Vue from 'vue';
-  import { DocumentEditorContainerPlugin, DocumentEditorContainerComponent,Toolbar} from '@syncfusion/ej2-vue-documenteditor';
-
-  Vue.use(DocumentEditorContainerPlugin);
-
-  export default {
-    data() {
-      return { serviceUrl:'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/'};
-    },
-    provide: {
-      //Inject require modules.
-      DocumentEditorContainer: [Toolbar]
-    },
-    mounted(){
-    this.$refs.container.documentEditor.showRevisions = true; // To show revisions pane
-    this.$refs.container.documentEditor.showRevisions = false; // To hide revisions pane
-    }
-  }
-</script>
+this.$refs.container.documentEditor.showRevisions = true;
+this.$refs.container.documentEditor.showRevisions = false;
 ```
 
 > The Web API hosted link `https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/` utilized in the DOCX Editor's serviceUrl property is intended solely for demonstration and evaluation purposes. For production deployment, please host your own web service with your required server configurations. You can refer and reuse the [GitHub Web Service example](https://github.com/SyncfusionExamples/EJ2-DocumentEditor-WebServices) or [Docker image](https://hub.docker.com/r/syncfusion/word-processor-server) for hosting your own web service and use for the serviceUrl property.

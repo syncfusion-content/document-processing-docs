@@ -47,22 +47,18 @@ The revisions pane lists the tracked changes in the document. Use the [showRevis
 
 `showRevisions` only shows or hides the pane. It does not turn tracking on; use [enableTrackChanges](https://ej2.syncfusion.com/javascript/documentation/api/document-editor/index-default#enabletrackchanges) for that. When `showRevisions` is set to `false` while the comments pane is open and the document has comments, the comments pane is shown instead. The revisions pane is also hidden when the editor is read-only or the document is protected.
 
-The following example shows the revisions pane when the editor is initialized.
+The following example enables track changes in the Document Editor Container.
 
 ```js
-var documentEditor = new ej.documenteditor.DocumentEditor({ enableTrackChanges: true, showRevisions: true });
-documentEditor.appendTo('#DocumentEditor');
+var container = new ej.documenteditor.DocumentEditorContainer({ enableTrackChanges: true, enableToolbar: true, height: '590px' });
+container.appendTo('#container');
 ```
 
-The following example code toggles the revisions pane at runtime.
+The following example shows or hides the revisions pane.
 
 ```js
-var container = new ej.documenteditor.DocumentEditorContainer({ enableTrackChanges: true });
-ej.documenteditor.DocumentEditorContainer.Inject(ej.documenteditor.Toolbar);
-container.appendTo('#container');
-container.serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
-container.documentEditor.showRevisions = true; // To show the revisions pane.
-container.documentEditor.showRevisions = false; // To hide the revisions pane.
+container.documentEditor.showRevisions = true;
+container.documentEditor.showRevisions = false;
 ```
 
 N> The Web API hosted link `https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/` utilized in the DOCX Editor's serviceUrl property is intended solely for demonstration and evaluation purposes. For production deployment, please host your own web service with your required server configurations. You can refer and reuse the [GitHub Web Service example](https://github.com/SyncfusionExamples/EJ2-DocumentEditor-WebServices) or [Docker image](https://hub.docker.com/r/syncfusion/word-processor-server) for hosting your own web service and use for the serviceUrl property.

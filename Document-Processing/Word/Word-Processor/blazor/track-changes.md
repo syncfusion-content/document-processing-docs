@@ -55,30 +55,18 @@ The revisions pane lists the tracked changes in the document. Use the `ShowRevis
 
 `ShowRevisions` only shows or hides the pane. It does not turn tracking on; use `EnableTrackChanges` for that. When `ShowRevisions` is set to `false` while the comments pane is open and the document has comments, the comments pane is shown instead. The revisions pane is also hidden when the editor is read-only or the document is protected.
 
-The following example shows the revisions pane when the editor is initialized.
+The following example enables track changes in the Document Editor Container.
 
 ```cshtml
-<SfDocumentEditor EnableTrackChanges="true" ShowRevisions="true" Height="330px"></SfDocumentEditor>
+<SfDocumentEditorContainer @ref="container" EnableTrackChanges="true" EnableToolbar="true" Height="590px"></SfDocumentEditorContainer>
 ```
 
-The following example code toggles the revisions pane at runtime.
+The following example shows or hides the revisions pane.
 
 ```csharp
-@using Syncfusion.Blazor.DocumentEditor
-<SfDocumentEditorContainer @ref="container" EnableToolbar=true EnableTrackChanges=true>
-    <DocumentEditorContainerEvents Created="OnLoad"></DocumentEditorContainerEvents>
-</SfDocumentEditorContainer>
-
-@code {
-    SfDocumentEditorContainer container;
-    public async void OnLoad(object args)
-    {
-        container.DocumentEditor.ShowRevisions=true; // To show revisions pane
-        container.DocumentEditor.ShowRevisions=false; // To hide revisions pane
-    }
-}
+container.DocumentEditor.ShowRevisions = true;
+container.DocumentEditor.ShowRevisions = false;
 ```
-
 
 ## Navigate between tracked changes
 

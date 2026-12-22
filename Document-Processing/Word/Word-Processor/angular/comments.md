@@ -237,17 +237,26 @@ The comments pane lists the comments in the document. Use the [showComments](htt
 
 The comments pane is shown only while [enableComment](https://ej2.syncfusion.com/angular/documentation/api/document-editor/index-default#enablecomment) is `true`. Adding a reply to a comment, or selecting a comment in the editor, sets `showComments` to `true`.
 
-The following example shows the comments pane when the editor is initialized.
+The following example enables comments in the Document Editor Container.
 
 ```typescript
-<ejs-documenteditor [enableComment]="true" [showComments]="true" height="330px" style="display:block"></ejs-documenteditor>
+<!-- Use the following service URL only for demo purposes -->
+<ejs-documenteditorcontainer
+    #container
+    serviceUrl="https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/"
+    height="590px"
+    style="width:100%;display:block"
+    [enableToolbar]="true"
+    [enableComment]="true"
+    [toolbarMode]="'Ribbon'">
+</ejs-documenteditorcontainer>
 ```
 
-The following example toggles the comments pane at runtime.
+The following example shows or hides the comments pane. Setting showComments to true shows the pane, and false hides it.
 
 ```typescript
-this.documentEditor.showComments = true;  // Show the comments pane
-this.documentEditor.showComments = false; // Hide the comments pane
+this.container.documentEditor.showComments = true; // Show the comments pane
+this.container.documentEditor.showComments = false; // Hide the comments pane
 ```
 
 ## Events

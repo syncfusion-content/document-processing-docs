@@ -180,17 +180,18 @@ The comments pane lists the comments in the document. Use the `ShowComments` pro
 
 The comments pane is shown only while `EnableComment` is `true`. Adding a reply to a comment, or selecting a comment in the editor, sets `ShowComments` to `true`.
 
-The following example shows the comments pane when the editor is initialized.
+The following example enables comments in the Document Editor Container.
 
 ```cshtml
-@(Html.EJS().DocumentEditor("documenteditor").EnableComment(true).ShowComments(true).Height("330px").Render())
+@(Html.EJS().DocumentEditorContainer("container").EnableComment(true).EnableToolbar(true).Height("590px").Render())
 ```
 
-The following example toggles the comments pane at runtime.
+The following example shows or hides the comments pane. Setting showComments to true shows the pane, and false hides it.
 
 ```javascript
-documentEditor.showComments = true;  // Show the comments pane
-documentEditor.showComments = false; // Hide the comments pane
+var container = document.getElementById('container').ej2_instances[0];
+container.documentEditor.showComments = true;
+container.documentEditor.showComments = false;
 ```
 
 ## Events

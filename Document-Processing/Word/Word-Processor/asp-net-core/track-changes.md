@@ -56,14 +56,19 @@ The revisions pane lists the tracked changes in the document. Use the `showRevis
 
 `showRevisions` only shows or hides the pane. It does not turn tracking on; use `enableTrackChanges` for that. When `showRevisions` is set to `false` while the comments pane is open and the document has comments, the comments pane is shown instead. The revisions pane is also hidden when the editor is read-only or the document is protected.
 
-The following example shows the revisions pane when the editor is initialized.
+The following example enables track changes in the Document Editor Container.
 
 ```cshtml
-<e-documenteditor enable-track-changes="true" show-revisions="true" height="330px"></e-documenteditor>
+<e-documenteditorcontainer id="container" enable-track-changes="true" enable-toolbar="true" height="590px"></e-documenteditorcontainer>
 ```
 
-The following example code toggles the revisions pane at runtime.
+The following example shows or hides the revisions pane.
 
+```javascript
+var container = document.getElementById('container').ej2_instances[0];
+container.documentEditor.showRevisions = true;
+container.documentEditor.showRevisions = false;
+```
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
