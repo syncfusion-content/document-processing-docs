@@ -37,6 +37,14 @@ If your running web service Url is `http://localhost:62869/`, set the serviceUrl
 this.container.serviceUrl = "http://localhost:62869/api/documenteditor/";
 ```
 
+## Integrating with a Python backend
+
+The DOCX Editor can be integrated with a Python backend using a .NET Standard wrapper library. The Python web service handles document processing requests from the DOCX Editor and accesses the required .NET APIs through the wrapper library.
+
+Configure the serviceUrl property of the DOCX Editor to point to the Python web service.
+
+Refer to the [Python backend example](https://github.com/SyncfusionExamples/EJ2-Document-Editor-Web-Services/tree/master/Python) for backend configuration and implementation details.
+
 ## Required Web API structure
 
 Please check the table below for the expected web API structure.
