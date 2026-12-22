@@ -10,7 +10,9 @@ The user guide converts Markdown to HTML with Jekyll and Pygments. A fence whose
 - Never label a fence with a framework or file-type name that Pygments does not define, such as `tsx`, `vue` or `svelte`. Use the closest supported language instead: `ts` or `js` for component code, and `html` for markup such as a Vue or Angular template.
 - Do not invent a language name for a fence. If no allowlisted language fits, use `text`.
 - Do not add a new language to a fence without checking that Pygments accepts it. Add it to the allowlist only after it builds, and state the check in the pull request.
-- Keep the language on the opening fence line only, with no extra words after it except the attributes the repo already uses.
+- Use only the standard CommonMark fenced form: an opening line of exactly three backticks (```` ``` ````) followed by the language name, and a closing line of three backticks. Do not use tildes (`~~~`), four or more backticks, or any other fence character.
+- The info string after the opening fence is the language name only. Do not add attributes, braces, classes, line-highlight ranges, filenames or Liquid/Jekyll tags such as `{% highlight %}` to a fence.
+- Close every fence you open.
 
 Allowlist (languages the user guide already uses; confirm with a build before adding one):
 
