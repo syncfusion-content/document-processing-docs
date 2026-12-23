@@ -59,4 +59,4 @@ This exception occurs when you open a password-protected ZIP file without a pass
 
 ## How to resolve the wrong CRC value exception after protecting an existing ZIP file?
 
-You can avoid this exception by reading every item before you call the `Protect` method. For a code example, refer to [Protect an existing ZIP file](Security).
+You can avoid this exception by reading every item before you call the `Protect` method. For more details, refer to [Protect a ZIP file](Security).

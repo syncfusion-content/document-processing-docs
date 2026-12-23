@@ -14,7 +14,7 @@ N> Use `AES256` for sensitive data. Choose `ZipCrypto` only when older tools nee
 
 ## Protect a ZIP file
 
-The following code example shows how to protect a new ZIP file with a password.
+The following code example shows how to protect a ZIP file with a password.
 
 {% tabs %}
 {% highlight c# tabtitle="C# [Cross-platform]" %}
@@ -50,81 +50,7 @@ End Module
 {% endhighlight %}
 {% endtabs %}
 
-## Protect an existing ZIP file
-
-The following code example shows how to add a password to an existing ZIP file. Read every item before you call `Protect`, as shown, so that the protected file opens correctly.
-
-{% tabs %}
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-using Syncfusion.Compression.Zip;
-
-ZipArchive zipArchive = new ZipArchive();
-zipArchive.Open("Input.zip");
-//Load the content of every item before adding protection.
-foreach (ZipArchiveItem item in zipArchive.Items)
-{
-    if (item.DataStream != null)
-        item.DataStream.Position = 0;
-}
-zipArchive.Protect("password", EncryptionAlgorithm.AES256);
-zipArchive.Save("Encrypted.zip");
-zipArchive.Close();
-
-//Verify that the protected archive can be read.
-ZipArchive check = new ZipArchive();
-check.Open("Encrypted.zip", "password");
-foreach (ZipArchiveItem item in check.Items)
-    System.Console.WriteLine($"{item.ItemName}: {item.DataStream.Length} bytes");
-check.Close();
-{% endhighlight %}
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-using Syncfusion.Compression.Zip;
-
-ZipArchive zipArchive = new ZipArchive();
-zipArchive.Open("Input.zip");
-//Load the content of every item before adding protection.
-foreach (ZipArchiveItem item in zipArchive.Items)
-{
-    if (item.DataStream != null)
-        item.DataStream.Position = 0;
-}
-zipArchive.Protect("password", EncryptionAlgorithm.AES256);
-zipArchive.Save("Encrypted.zip");
-zipArchive.Close();
-
-//Verify that the protected archive can be read.
-ZipArchive check = new ZipArchive();
-check.Open("Encrypted.zip", "password");
-foreach (ZipArchiveItem item in check.Items)
-    System.Console.WriteLine($"{item.ItemName}: {item.DataStream.Length} bytes");
-check.Close();
-{% endhighlight %}
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-Imports Syncfusion.Compression.Zip
-
-Module Program
-    Sub Main()
-        Dim zipArchive As New ZipArchive()
-        zipArchive.Open("Input.zip")
-        For Each item As ZipArchiveItem In zipArchive.Items
-            If item.DataStream IsNot Nothing Then
-                item.DataStream.Position = 0
-            End If
-        Next
-        zipArchive.Protect("password", EncryptionAlgorithm.AES256)
-        zipArchive.Save("Encrypted.zip")
-        zipArchive.Close()
-
-        Dim check As New ZipArchive()
-        check.Open("Encrypted.zip", "password")
-        For Each item As ZipArchiveItem In check.Items
-            System.Console.WriteLine($"{item.ItemName}: {item.DataStream.Length} bytes")
-        Next
-        check.Close()
-    End Sub
-End Module
-{% endhighlight %}
-{% endtabs %}
+N> To protect an existing ZIP file, open it with the `Open` method, access the `DataStream` of every item, and then call `Protect`.
 
 ## Remove the password
 
