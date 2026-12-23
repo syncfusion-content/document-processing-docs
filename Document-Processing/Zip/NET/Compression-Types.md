@@ -1,12 +1,12 @@
 ---
 title: Compression Types in .NET | Syncfusion
-description: Compression levels supported by CompressedStreamWriter in the Syncfusion .NET Compression library.
+description: Compression levels supported by CompressedStreamWriter in the Syncfusion .NET Zip library.
 platform: document-processing
-control: Compression
+control: Zip
 documentation: UG
 ---
 
-# Compression Types in .NET Compression Library
+# Compression Types in .NET Zip Library
 
 `CompressionLevel` applies to `CompressedStreamWriter`. It sets the balance between compression speed and output size.
 

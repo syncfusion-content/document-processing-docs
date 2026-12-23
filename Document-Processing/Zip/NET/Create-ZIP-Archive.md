@@ -1,12 +1,12 @@
 ---
 title: Create ZIP Archives in .NET | Syncfusion
-description: Create ZIP archives from files, streams and folders using the Syncfusion .NET Compression library.
+description: Create ZIP archives from files, streams and folders using the Syncfusion .NET Zip library.
 platform: document-processing
-control: Compression
+control: Zip
 documentation: UG
 ---
 
-# Create ZIP Files in .NET Compression Library
+# Create ZIP Files in .NET Zip Library
 
 You can create a ZIP file from files, streams, or an entire folder.
 

@@ -1,12 +1,12 @@
 ---
-title: Compression Library FAQ | Syncfusion
-description: Frequently asked questions about the Syncfusion .NET Compression library.
+title: Zip Library FAQ | Syncfusion
+description: Frequently asked questions about the Syncfusion .NET Zip library.
 platform: document-processing
-control: Compression
+control: Zip
 documentation: UG
 ---
 
-# Frequently Asked Questions About .NET Compression Library
+# Frequently Asked Questions About .NET Zip Library
 
 ## Which NuGet package should I install?
 

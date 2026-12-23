@@ -1,12 +1,12 @@
 ---
 title: Edit ZIP Archives in .NET | Syncfusion
-description: Add, update, remove and merge ZIP archive items using the Syncfusion .NET Compression library.
+description: Add, update, remove and merge ZIP archive items using the Syncfusion .NET Zip library.
 platform: document-processing
-control: Compression
+control: Zip
 documentation: UG
 ---
 
-# Edit ZIP Files in .NET Compression Library
+# Edit ZIP Files in .NET Zip Library
 
 You can change an existing ZIP file without extracting it.
 

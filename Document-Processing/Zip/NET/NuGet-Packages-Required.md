@@ -1,14 +1,14 @@
 ---
-title: NuGet Packages Required for .NET Compression Library | Syncfusion
-description: Learn about the NuGet packages required to use the Syncfusion .NET Compression Library in your application.
+title: NuGet Packages Required for .NET Zip Library | Syncfusion
+description: Learn about the NuGet packages required to use the Syncfusion .NET Zip Library in your application.
 platform: document-processing
-control: Compression
+control: Zip
 documentation: UG
 ---
 
-# NuGet Packages Required for .NET Compression Library
+# NuGet Packages Required for .NET Zip Library
 
-NuGet is one of the easiest ways to download and install the Compression library. Install the package that matches your application.
+NuGet is one of the easiest ways to download and install the Zip library. Install the package that matches your application.
 
 | Package | Use for | Target frameworks |
 |---|---|---|
