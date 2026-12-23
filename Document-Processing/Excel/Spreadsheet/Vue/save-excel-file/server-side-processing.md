@@ -87,7 +87,7 @@ Please find the below table for the [`beforeSave`](https://ej2.syncfusion.com/vu
 | ----- | ----- | ----- |
 | url | string |  Specifies the save url.  |
 | fileName | string | Specifies the file name. |
-| saveType | SaveType | Specifies the saveType like Xlsx, Xls, Csv and Pdf. |
+| saveType | SaveType | Specifies the saveType like Xlsx, Xlsb, Xls, Csv and Pdf. |
 | customParams | object | Passing the custom parameters from client to server while performing save operation. |
 | isFullPost | boolean | It sends the form data from client to server, when set to true. It fetches the data from client to server and returns the data from server to client, when set to false. |
 | needBlobData | boolean | You can get the blob data if set to true. |
@@ -135,6 +135,7 @@ const save = () => {
 The following file formats are supported when saving the Spreadsheet component:
 
 * Microsoft Excel Workbook (.xlsx)
+* Microsoft Excel Binary Workbook(.xlsb)
 * Microsoft Excel 97–2003 Workbook (.xls)
 * Comma-Separated Values (.csv)
 * Portable Document Format (.pdf)

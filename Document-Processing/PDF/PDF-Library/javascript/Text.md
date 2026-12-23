@@ -334,6 +334,47 @@ document.destroy();
 {% endhighlight %}
 {% endtabs %}
 
+### Drawing text using OpenType fonts
+
+This example shows how to draw text in a PDF document using an OpenType (`.otf`) font. Use the [`embedFont`](https://ej2.syncfusion.com/documentation/api/pdf/pdfdocument#embedfont) method of [`PdfDocument`](https://ej2.syncfusion.com/documentation/api/pdf/pdfdocument) to embed the font data and obtain a [`PdfTrueTypeFont`](https://ej2.syncfusion.com/documentation/api/pdf/pdftruetypefont) instance. Pass the embedded font to the [`drawString`](https://ej2.syncfusion.com/documentation/api/pdf/pdfgraphics#drawstring) method of [`PdfGraphics`](https://ej2.syncfusion.com/documentation/api/pdf/pdfgraphics) to render the text.
+
+Provide the font data as either a `Uint8Array` containing the raw `.otf` bytes or a base64-encoded `string`. The second argument specifies the font size in points.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { PdfDocument, PdfPage, PdfTrueTypeFont, PdfBrush } from '@syncfusion/ej2-pdf';
+
+// Create a new PDF document
+let document: PdfDocument = new PdfDocument();
+// Add a page
+let page: PdfPage = document.addPage();
+// Embed an OpenType font into the PDF — `data` holds the raw .otf bytes (Uint8Array) or a base64 string
+let font: PdfTrueTypeFont = document.embedFont(data, 14);
+// Draw text using the embedded OpenType font
+page.graphics.drawString('Hello World', font, { x: 10, y: 20, width: 200, height: 30 }, new PdfBrush({ r: 0, g: 0, b: 255 }));
+// Save the document
+document.save('Output.pdf');
+// Close the document
+document.destroy();
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+// Create a new PDF document
+var document = new ej.pdf.PdfDocument();
+// Add a page
+var page = document.addPage();
+// Embed an OpenType font into the PDF — `data` holds the raw .otf bytes (Uint8Array) or a base64 string
+var font = document.embedFont(data, 14);
+// Draw text using the embedded OpenType font
+page.graphics.drawString('Hello World', font, { x: 10, y: 20, width: 200, height: 30 }, new ej.pdf.PdfBrush({ r: 0, g: 0, b: 255 }));
+// Save the document
+document.save('Output.pdf');
+// Close the document
+document.destroy();
+{% endhighlight %}
+{% endtabs %}
+
+> **Note:** OpenType (OTF) fonts are recommended for advanced typographic requirements, such as ligatures, stylistic alternates, and extended glyph support, whereas TrueType (TTF) fonts are suitable for standard text rendering scenarios.
+
 ## Drawing right-to-left text
 
 This example demonstrates how to render right-to-left (RTL) text in a PDF document using a TrueType font that supports RTL scripts such as Hebrew or Arabic. The [PdfStringFormat](https://ej2.syncfusion.com/documentation/api/pdf/pdfstringformat) class is used to set the [textDirection](https://ej2.syncfusion.com/documentation/api/pdf/pdfstringformat#textdirection) property to [PdfTextDirection.rightToLeft](https://ej2.syncfusion.com/documentation/api/pdf/pdftextdirection).
@@ -585,7 +626,7 @@ document.destroy();
 
 ## Complex script text rendering
 
-This example shows how to draw complex-script text, such as Tamil, Hindi, Marathi, and Malayalam, in a PDF document. Set the `complexScript` property of the [`PdfStringFormat`](https://ej2.syncfusion.com/documentation/api/pdf/pdfstringformat) class to `true` and pass the format to the [`PdfGraphics.drawString()`](https://ej2.syncfusion.com/documentation/api/pdf/pdfgraphics#drawstring) method. Use a Unicode TrueType font that contains the required glyphs.
+This example shows how to draw complex-script text, such as Tamil, Hindi, Marathi, and Malayalam, in a PDF document. Set the `complexScript` property of the [`PdfStringFormat`](https://ej2.syncfusion.com/documentation/api/pdf/pdfstringformat) class to `true` and pass the format to the [`drawString`](https://ej2.syncfusion.com/documentation/api/pdf/pdfgraphics#drawstring) method of [`PdfGraphics`](https://ej2.syncfusion.com/documentation/api/pdf/pdfgraphics). Use a Unicode TrueType font that contains the required glyphs.
 
 
 {% tabs %}
@@ -764,47 +805,6 @@ document.destroy();
 {% endtabs %}
 
 > **Note:** Use a Unicode font that contains glyphs for the script being rendered. Without `complexScript` enabled, characters are not shaped or reordered.
-
-### Drawing text using OpenType fonts
-
-This example shows how to draw text in a PDF document using an OpenType (`.otf`) font. Use the [`PdfDocument.embedFont()`](https://ej2.syncfusion.com/documentation/api/pdf/pdfdocument#embedfont) method to embed the font data and obtain a [`PdfTrueTypeFont`](https://ej2.syncfusion.com/documentation/api/pdf/pdftruetypefont) instance. Pass the embedded font to the [`PdfGraphics.drawString()`](https://ej2.syncfusion.com/documentation/api/pdf/pdfgraphics#drawstring) method to render the text.
-
-Provide the font data as either a `Uint8Array` containing the raw `.otf` bytes or a base64-encoded `string`. The second argument to `embedFont()` specifies the font size in points.
-
-{% tabs %}
-{% highlight typescript tabtitle="TypeScript" %}
-import { PdfDocument, PdfPage, PdfTrueTypeFont, PdfBrush } from '@syncfusion/ej2-pdf';
-
-// Create a new PDF document
-let document: PdfDocument = new PdfDocument();
-// Add a page
-let page: PdfPage = document.addPage();
-// Embed an OpenType font into the PDF — `data` holds the raw .otf bytes (Uint8Array) or a base64 string
-let font: PdfTrueTypeFont = document.embedFont(data, 14);
-// Draw text using the embedded OpenType font
-page.graphics.drawString('Hello World', font, { x: 10, y: 20, width: 200, height: 30 }, new PdfBrush({ r: 0, g: 0, b: 255 }));
-// Save the document
-document.save('Output.pdf');
-// Close the document
-document.destroy();
-{% endhighlight %}
-{% highlight javascript tabtitle="JavaScript" %}
-// Create a new PDF document
-var document = new ej.pdf.PdfDocument();
-// Add a page
-var page = document.addPage();
-// Embed an OpenType font into the PDF — `data` holds the raw .otf bytes (Uint8Array) or a base64 string
-var font = document.embedFont(data, 14);
-// Draw text using the embedded OpenType font
-page.graphics.drawString('Hello World', font, { x: 10, y: 20, width: 200, height: 30 }, new ej.pdf.PdfBrush({ r: 0, g: 0, b: 255 }));
-// Save the document
-document.save('Output.pdf');
-// Close the document
-document.destroy();
-{% endhighlight %}
-{% endtabs %}
-
-> **Note:** OpenType (OTF) fonts are recommended for advanced typographic requirements, such as ligatures, stylistic alternates, and extended glyph support, whereas TrueType (TTF) fonts are suitable for standard text rendering scenarios.
 
 ## Additional Resources
 

@@ -29,6 +29,10 @@ For save processing, the Spreadsheet component maps its in-memory workbook model
 
 Client-side export currently supports:
 * Microsoft Excel Workbook (.xlsx)
+* Comma-Separated Values (.csv)
+* Portable Document Format (.pdf)
+
+> **Note:** The legacy Excel 97-2003 (`.xls`) and Excel Binary (`.xlsb`) formats are not supported in client-side processing. To save a workbook as `.xls`, configure [`saveUrl`](https://ej2.syncfusion.com/documentation/api/spreadsheet#saveurl) and use server-side processing.
 
 ## Configure client-side export
 
@@ -93,9 +97,39 @@ To save an Excel file as blob data, you need to set `needBlobData` to **true** a
 
 {% previewsample "/document-processing/samples/spreadsheet/angular/client-side-save-blob-cs1" %}
 
+## Export as CSV
+
+Set `saveType` to `Csv` to export the workbook as a comma-separated values file in the browser. The **File > Save As > CSV** ribbon option is also enabled when `saveUrl` is not configured. The `.csv` extension is added to the file name automatically.
+
+```ts
+this.spreadsheet.save({ fileName: 'Worksheet', saveType: 'Csv' });
+```
+
+CSV is a plain-text format, so formatting, images, charts, and other rich content are not stored in the exported file.
+
+## Export as PDF
+
+Set `saveType` to `Pdf` to export the workbook as a PDF document in the browser. The `.pdf` extension is added to the file name automatically. Use the `pdfLayoutSettings` option to customize the page layout.
+
+```ts
+this.spreadsheet.save({
+    fileName: 'Worksheet',
+    saveType: 'Pdf',
+    pdfLayoutSettings: { orientation: 'Landscape', fitSheetOnOnePage: true }
+});
+```
+
+* **No server required**: PDF export runs completely on the client side without requiring a `saveUrl` or server-side service.
+* **Visible worksheets**: All visible worksheets are exported to PDF; hidden and very hidden worksheets are skipped.
+* **Preserved workbook elements**: Cell formatting (fonts, colors, borders, fills, number formats, alignments), merged cells, images, shapes, comments, rich text, hyperlinks, and conditional formatting are preserved in the exported PDF.
+* **Page orientation**: Use `pdfLayoutSettings.orientation` to set the page orientation to `Portrait` (default) or `Landscape`.
+* **Fit to one page**: Set `pdfLayoutSettings.fitSheetOnOnePage` to **true** to scale each worksheet onto a single PDF page.
+* **Gridlines, charts, and headings**: Worksheet gridlines and charts are rendered in the PDF (`includeGridlines: true`, `renderCharts: true`), while row and column headings are turned off by default (`renderHeadings: false`).
+* **Blob output**: To get the PDF as a Blob instead of downloading it, set `needBlobData` to **true** in `beforeSave` and read the Blob in `saveComplete`.
+
 ## Considerations
 
-1. **Format Limitation**: Client-side export currently supports XLSX format only
+1. **Format Limitation**: Client-side export supports XLSX, CSV, and PDF only. The legacy `.xls` and `.xlsb` formats are not supported
 2. **No saveUrl Required**: `saveUrl` must not be configured for client-side export
 
 ## See also

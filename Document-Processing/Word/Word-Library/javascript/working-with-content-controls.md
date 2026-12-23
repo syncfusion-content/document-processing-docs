@@ -681,8 +681,8 @@ document.save('Result.docx');
 You can edit the contents of an inline content control by iterating the document and replacing the text inside the matching control. The following example walks every section, paragraph, table, and block content control in the document, looks for an inline content control with the title `ReplaceText`, and replaces its text with `Hello World` while preserving the original character format.
 
 {% tabs %}
-{% highlight typescript tabtitle="Driver" %}
-import { WordDocument, BlockContentControl, BodyItemCollection, InlineContentControl, Paragraph, ParagraphItemCollection, Table } from '@syncfusion/ej2-docx';
+{% highlight typescript tabtitle="TypeScript" %}
+import { WordDocument } from '@syncfusion/ej2-docx';
 
 // Opens an existing Word document.
 let document = WordDocument.open(data);
@@ -709,7 +709,12 @@ for (let section of document.sections) {
 // Saves the Word document.
 document.save('Result.docx');
 {% endhighlight %}
-{% highlight typescript tabtitle="iterateBodyItems" %}
+{% endtabs %}
+
+The following code example shows the `iterateBodyItems` method. It processes paragraphs, tables, and block content controls.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
 import {
   BlockContentControl,
   BodyItemCollection,
@@ -756,7 +761,12 @@ function iterateBodyItems(items) {
   }
 }
 {% endhighlight %}
-{% highlight typescript tabtitle="iterateTable" %}
+{% endtabs %}
+
+The following code example shows the `iterateTable` method. It passes the content of each table cell to `iterateBodyItems`.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
 import { BodyItemCollection, Table } from '@syncfusion/ej2-docx';
 
 // Iterates through all rows in the table.
@@ -784,7 +794,12 @@ function iterateTable(table) {
   }
 }
 {% endhighlight %}
-{% highlight typescript tabtitle="iterateParagraph" %}
+{% endtabs %}
+
+The following code example shows the `iterateParagraph` method. It finds the inline content control with the title `ReplaceText`.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
 import {
   InlineContentControl,
   Paragraph,
@@ -832,7 +847,12 @@ function iterateParagraphItems(items) {
   }
 }
 {% endhighlight %}
-{% highlight typescript tabtitle="replaceTextWithInlineContentControl" %}
+{% endtabs %}
+
+The following code example shows the `replaceTextWithInlineContentControl` method. It replaces the text and keeps the original character format.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
 import {
   CharacterFormat,
   InlineContentControl,
@@ -875,7 +895,7 @@ function replaceTextWithInlineContentControl(
 // Replaces the content of the specified inline content control with new text.
 function replaceTextWithInlineContentControl(
   text,
-  inlineContentControl: ej.docx.InlineContentControl
+  inlineContentControl
 ) {
   let characterFormat;
 

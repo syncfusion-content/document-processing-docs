@@ -39,62 +39,49 @@ import { Presentation, SlideLayoutType, OfficeChartType } from '@syncfusion/ej2-
 
 // Creates a Presentation instance.
 let pptxDoc = Presentation.create();
-
 // Adds a blank slide.
 let slide = pptxDoc.slides.add({ layout: SlideLayoutType.Blank });
-
 // Adds a chart with position and size (points).
 let chart = slide.shapes.addChart({
     bounds: { x: 100, y: 10, width: 700, height: 500 }
 });
-
 // Sets the chart title.
 chart.chartTitle = 'Sales Analysis';
-
 // Sets chart data - Row1.
 chart.chartData.setValue(1, 2, 'Jan');
 chart.chartData.setValue(1, 3, 'Feb');
 chart.chartData.setValue(1, 4, 'March');
-
 // Sets chart data - Row2.
 chart.chartData.setValue(2, 1, 2010);
 chart.chartData.setValue(2, 2, 60);
 chart.chartData.setValue(2, 3, 70);
 chart.chartData.setValue(2, 4, 80);
-
 // Sets chart data - Row3.
 chart.chartData.setValue(3, 1, 2011);
 chart.chartData.setValue(3, 2, 80);
 chart.chartData.setValue(3, 3, 70);
 chart.chartData.setValue(3, 4, 60);
-
 // Sets chart data - Row4.
 chart.chartData.setValue(4, 1, 2012);
 chart.chartData.setValue(4, 2, 60);
 chart.chartData.setValue(4, 3, 70);
 chart.chartData.setValue(4, 4, 80);
-
 // Creates a new chart series with the name.
 let seriesJan = chart.series.add('Jan');
 // Sets the data range of the chart series.
 seriesJan.values = chart.chartData.getRange(2, 2, 4, 2);
-
 // Creates a new chart series with the name.
 let seriesFeb = chart.series.add('Feb');
 // Sets the data range of the chart series.
 seriesFeb.values = chart.chartData.getRange(2, 3, 4, 3);
-
 // Creates a new chart series with the name.
 let seriesMarch = chart.series.add('March');
 // Sets the data range of the chart series.
 seriesMarch.values = chart.chartData.getRange(2, 4, 4, 4);
-
 // Sets the data range of the category axis.
 chart.primaryCategoryAxis.categoryLabels = chart.chartData.getRange(2, 1, 4, 1);
-
 // Specifies the chart type.
 chart.chartType = OfficeChartType.ColumnClustered;
-
 // Saves the presentation.
 await pptxDoc.save('Output.pptx');
 
@@ -102,62 +89,49 @@ await pptxDoc.save('Output.pptx');
 {% highlight javascript tabtitle="JavaScript" %}
 // Creates a Presentation instance.
 var pptxDoc = ej.pptx.Presentation.create();
-
 // Adds a blank slide.
 var slide = pptxDoc.slides.add({ layout: ej.pptx.SlideLayoutType.Blank });
-
 // Adds a chart with position and size (points).
 var chart = slide.shapes.addChart({
     bounds: { x: 100, y: 10, width: 700, height: 500 }
 });
-
 // Sets the chart title.
 chart.chartTitle = 'Sales Analysis';
-
 // Sets chart data - Row1.
 chart.chartData.setValue(1, 2, 'Jan');
 chart.chartData.setValue(1, 3, 'Feb');
 chart.chartData.setValue(1, 4, 'March');
-
 // Sets chart data - Row2.
 chart.chartData.setValue(2, 1, 2010);
 chart.chartData.setValue(2, 2, 60);
 chart.chartData.setValue(2, 3, 70);
 chart.chartData.setValue(2, 4, 80);
-
 // Sets chart data - Row3.
 chart.chartData.setValue(3, 1, 2011);
 chart.chartData.setValue(3, 2, 80);
 chart.chartData.setValue(3, 3, 70);
 chart.chartData.setValue(3, 4, 60);
-
 // Sets chart data - Row4.
 chart.chartData.setValue(4, 1, 2012);
 chart.chartData.setValue(4, 2, 60);
 chart.chartData.setValue(4, 3, 70);
 chart.chartData.setValue(4, 4, 80);
-
 // Creates a new chart series with the name.
 var seriesJan = chart.series.add('Jan');
 // Sets the data range of the chart series.
 seriesJan.values = chart.chartData.getRange(2, 2, 4, 2);
-
 // Creates a new chart series with the name.
 var seriesFeb = chart.series.add('Feb');
 // Sets the data range of the chart series.
 seriesFeb.values = chart.chartData.getRange(2, 3, 4, 3);
-
 // Creates a new chart series with the name.
 var seriesMarch = chart.series.add('March');
 // Sets the data range of the chart series.
 seriesMarch.values = chart.chartData.getRange(2, 4, 4, 4);
-
 // Sets the data range of the category axis.
 chart.primaryCategoryAxis.categoryLabels = chart.chartData.getRange(2, 1, 4, 1);
-
 // Specifies the chart type.
 chart.chartType = ej.pptx.OfficeChartType.ColumnClustered;
-
 // Saves the presentation.
 await pptxDoc.save('Output.pptx');
 {% endhighlight %}
@@ -359,16 +333,12 @@ import { Presentation, Chart } from '@syncfusion/ej2-pptx';
 // data is a Uint8Array or Base64 string of an existing .pptx file.
 // Opens an existing PowerPoint presentation.
 let pptxDoc = await Presentation.open(data);
-
 // Gets the first slide.
 let slide = pptxDoc.slides[0];
-
 // Gets the chart from the slide.
 let chart = slide.shapes[0] as Chart;
-
 // Rebuilds the chart part from the current embedded workbook cells.
 chart.refresh();
-
 // Saves the presentation.
 await pptxDoc.save('Output.pptx');
 
@@ -377,16 +347,12 @@ await pptxDoc.save('Output.pptx');
 // data is a Uint8Array or Base64 string of an existing .pptx file.
 // Opens an existing PowerPoint presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
-
 // Gets the first slide.
 var slide = pptxDoc.slides[0];
-
 // Gets the chart from the slide.
 var chart = slide.shapes[0];
-
 // Rebuilds the chart part from the current embedded workbook cells.
 chart.refresh();
-
 // Saves the presentation.
 await pptxDoc.save('Output.pptx');
 {% endhighlight %}
@@ -410,27 +376,21 @@ import { Presentation, Chart } from '@syncfusion/ej2-pptx';
 // data is a Uint8Array or Base64 string of an existing .pptx file with a chart on the first slide.
 // Opens an existing PowerPoint presentation.
 let pptxDoc = await Presentation.open(data);
-
 // Gets the first slide.
 let slide = pptxDoc.slides[0];
-
 // Gets the chart from the slide.
 let chart = slide.shapes[0] as Chart;
-
 // Modifies chart data - Row 1 (Category Names).
 chart.chartData.setValue(1, 2, 'Jan');
 chart.chartData.setValue(1, 3, 'Feb');
 chart.chartData.setValue(1, 4, 'March');
-
 // Modifies chart data - Row 2 (Series Data).
 chart.chartData.setValue(2, 1, 2010);
 chart.chartData.setValue(2, 2, 60);
 chart.chartData.setValue(2, 3, 70);
 chart.chartData.setValue(2, 4, 80);
-
 // Refreshes the chart after data modification.
 chart.refresh();
-
 // Saves the updated presentation.
 await pptxDoc.save('Output.pptx');
 
@@ -439,27 +399,21 @@ await pptxDoc.save('Output.pptx');
 // data is a Uint8Array or Base64 string of an existing .pptx file with a chart on the first slide.
 // Opens an existing PowerPoint presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
-
 // Gets the first slide.
 var slide = pptxDoc.slides[0];
-
 // Gets the chart from the slide.
 var chart = slide.shapes[0];
-
 // Modifies chart data - Row 1 (Category Names).
 chart.chartData.setValue(1, 2, 'Jan');
 chart.chartData.setValue(1, 3, 'Feb');
 chart.chartData.setValue(1, 4, 'March');
-
 // Modifies chart data - Row 2 (Series Data).
 chart.chartData.setValue(2, 1, 2010);
 chart.chartData.setValue(2, 2, 60);
 chart.chartData.setValue(2, 3, 70);
 chart.chartData.setValue(2, 4, 80);
-
 // Refreshes the chart after data modification.
 chart.refresh();
-
 // Saves the updated presentation.
 await pptxDoc.save('Output.pptx');
 {% endhighlight %}
@@ -473,13 +427,25 @@ N> `chart.chartData.setValue` and `chart.refresh` update a chart that was create
 
 Formatting is applied on a chart created with `slide.shapes.addChart`.
 
-See the following topics for each area:
+### Chart Title
 
-* [Chart title](./Charts/Chart-Title)
-* [Chart area](./Charts/Chart-Area)
-* [Chart plot area](./Charts/Chart-Plot-Area)
-* [Chart legend](./Charts/Chart-Legend)
-* [Chart axis](./Charts/Chart-Axis)
+Refer to [Chart Title](./Charts/Chart-Title) to set and format the chart title.
+
+### Chart Area
+
+Refer to [Chart Area](./Charts/Chart-Area) to format the chart area.
+
+### Chart Plot Area
+
+Refer to [Chart Plot Area](./Charts/Chart-Plot-Area) to format the plot area.
+
+### Chart Legend
+
+Refer to [Chart Legend](./Charts/Chart-Legend) to show, position, and format the legend.
+
+### Chart Axis
+
+Refer to [Chart Axis](./Charts/Chart-Axis) to format the category and value axes.
 
 ## Removing the chart from a slide
 
@@ -495,16 +461,12 @@ import { Presentation, Chart } from '@syncfusion/ej2-pptx';
 // data is a Uint8Array or Base64 string of an existing .pptx file.
 // Opens an existing PowerPoint presentation.
 let pptxDoc = await Presentation.open(data);
-
 // Gets the first slide.
 let slide = pptxDoc.slides[0];
-
 // Gets the chart from the slide.
 let chart = slide.shapes[0] as Chart;
-
 // Removes the chart from the slide.
 slide.shapes.remove(chart);
-
 // Saves the presentation.
 await pptxDoc.save('Output.pptx');
 
@@ -513,16 +475,12 @@ await pptxDoc.save('Output.pptx');
 // data is a Uint8Array or Base64 string of an existing .pptx file.
 // Opens an existing PowerPoint presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
-
 // Gets the first slide.
 var slide = pptxDoc.slides[0];
-
 // Gets the chart from the slide.
 var chart = slide.shapes[0];
-
 // Removes the chart from the slide.
 slide.shapes.remove(chart);
-
 // Saves the presentation.
 await pptxDoc.save('Output.pptx');
 {% endhighlight %}

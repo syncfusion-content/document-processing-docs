@@ -73,6 +73,6 @@ Follow these steps to synchronize document loading with asset readiness:
 ## See also
 
 - [Events in ASP.NET Core PDF Viewer](../event#resourcesloaded)
-- [Open PDF files](../open-pdf-files)
-- [Save PDF files](../save-pdf-files)
+- [Open PDF files](../open-pdf-file)
+- [Save PDF files](../save-pdf-file)
 - [Getting started](../getting-started)

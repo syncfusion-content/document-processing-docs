@@ -60,7 +60,7 @@ The library can be used in Windows Forms, WPF, UWP, ASP.NET Web Forms, ASP.NET M
 * CSV
 * SpreadsheetML
 * TSV
-* XLSB (Limited support)
+* XLSB
 
 N> You can also explore our [.NET Excel Framework demo](https://www.syncfusion.com/demos/fileformats/excel-library) that shows how to create and modify Excel files from C# with 5 lines of code on different platforms.
 

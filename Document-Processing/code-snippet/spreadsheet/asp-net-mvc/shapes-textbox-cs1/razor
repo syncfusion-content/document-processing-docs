@@ -1,0 +1,31 @@
+@Html.EJS().Spreadsheet("spreadsheet").Created("created").Sheets(sheet =>
+{
+    sheet.Name("Invoice").Ranges(ranges =>
+    {
+        ranges.DataSource((IEnumerable<object>)ViewBag.DefaultData).Add();
+    }).Columns(column =>
+    {
+        column.Width(200).Add();
+        column.Width(80).Add();
+        column.Width(100).Add();
+        column.Width(110).Add();
+    }).Add();
+}).Render()
+
+<script>
+    function created() {
+        this.cellFormat({ backgroundColor: '#1F4E79', color: '#FFFFFF', fontWeight: 'bold' }, 'A1:D1');
+        this.numberFormat('$#,##0.00', 'C2:D5');
+
+        // Add a payment note next to the invoice lines.
+        this.insertShape([{
+            type: 'TextBox',
+            isTextBox: true,
+            address: 'F2',
+            width: 260,
+            height: 110,
+            text: 'Payment terms\nNet 30 days from the invoice date.\nA 2% discount applies if paid within 10 days.',
+            style: { backgroundColor: '#FFF8E1', outline: '1px solid #F2B84B', color: '#3E2F00', fontSize: '11pt' }
+        }]);
+    }
+</script>

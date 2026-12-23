@@ -21,7 +21,7 @@ The [Blazor Spreadsheet Editor](https://www.syncfusion.com/spreadsheet-editor-sd
 * [Clipboard](clipboard): Powerful cut, copy, and paste with cross-platform compatibility (Excel, Google Sheets)
 * [Cell formatting](cell-range#cell-formatting): Rich cell formatting options including fonts, colors, borders, alignment, and styling
 * [Number formatting](formatting#number-formatting): Provides the option to format the cell value.
-* [Open and save](open-and-save): Seamless support for Excel files (.xlsx, .xls) with local and Base64 operations
+* [Open and save](open-and-save): Open `.xls`, `.xlsx`, `.csv`, `.xlsm`, and `.xlsb` files from local paths or Base64 strings, and save as `.xlsx`, `.xls`, `.csv`, or `.pdf`.
 * [Sorting](sorting): Efficient data sorting in ascending and descending order for quick organization
 * [Filtering](filtering): Advanced filtering with support for text, numbers, dates, and custom condition
 * [Undo Redo](undo-redo): Fast error correction with history tracking up to 25 actions

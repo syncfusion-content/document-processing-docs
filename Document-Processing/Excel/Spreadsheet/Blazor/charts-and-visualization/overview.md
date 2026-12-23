@@ -37,6 +37,7 @@ By default, charts are enabled in the Spreadsheet (via the [AllowChart](https://
 The Blazor Spreadsheet component provides a variety of features for working with charts and visualizations. Below is a quick overview of each feature, with links to their respective documentation sections:
 
 * **[Insert Charts](./insert-charts)**: Add charts to your spreadsheet to visually represent your data.
+* **Non-Contiguous Data Range Support**: Create charts by selecting multiple non-adjacent data ranges.
 * **[Customize Chart Appearance](./customize-chart-appearance)**: Change the look and feel of your charts, including styles, colors, and chart types.
 * **[Remove Charts](./remove-charts)**: Delete charts that are no longer needed from your worksheet.
 
@@ -47,7 +48,6 @@ The following features have some limitations in the Chart:
 * Insert row/delete row between the chart data source will not reflect the chart.
 * Copy/paste into the chart data source will not reflect the chart.
 * Corner resizing option in chart element.
-* Non-contiguous data range support is not available in chart data source.
 * Retaining chart theme changes after save and reopen is not supported.
 * Custom chart template as default chart style is not supported.
 

@@ -10,7 +10,7 @@ documentation: ug
 
 Worksheet and workbook protection store restrictions that control the changes users can make when the workbook is opened in a spreadsheet application. Sheet protection controls editing on a worksheet, while workbook protection can lock structure, windows, or revision tracking. Optional passwords strengthen these limits.
 
-N> Protection is **not** file encryption. It stores protection flags (and optional password hashes) so Excel enforces allowed actions. It does not encrypt package contents.
+N> Protection is **not** file encryption. To encrypt the file itself, see [Encrypt a workbook](#encrypt-a-workbook). It stores protection flags (and optional password hashes) so Excel enforces allowed actions. It does not encrypt package contents.
 
 ## Protect a worksheet
 
@@ -289,3 +289,44 @@ workbook.unprotect('wb-secret');
 await workbook.save('Unprotect.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+## Encrypt a workbook
+
+Encryption protects the whole file: it cannot be opened without the password. Set `passwordToOpen` before saving and the library writes an encrypted file (AES-256 with a SHA-512 hash). Clear the property to save a plain file.
+
+{% tabs %}
+{% highlight javascript tabtitle="JavaScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook = Workbook.create();
+workbook.sheet(0).cell('A1').value = 'Confidential';
+
+// Encrypt the file on save
+workbook.passwordToOpen = 'open-secret';
+await workbook.save('Encrypted.xlsx');
+{% endhighlight %}
+{% endtabs %}
+
+## Decrypt a workbook
+
+Pass the password as the second argument of `Workbook.open`. The data can be a file path (Node.js) or bytes. A file that is not encrypted opens normally. A missing or wrong password throws `InvalidPasswordError`.
+
+{% tabs %}
+{% highlight javascript tabtitle="JavaScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook = await Workbook.open('./Encrypted.xlsx', 'open-secret');
+const text = workbook.sheet(0).cell('A1').value;
+
+// A workbook opened with a password stays encrypted when saved
+await workbook.save('StillEncrypted.xlsx');
+
+// Remove the encryption
+workbook.passwordToOpen = undefined;
+
+// Save the workbook.
+await workbook.save('Decrypted.xlsx');
+{% endhighlight %}
+{% endtabs %}
+
+N> Legacy `.xls` files and unsupported encryption schemes throw `UnsupportedEncryptionError`.

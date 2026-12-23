@@ -825,7 +825,54 @@ Common chart types cover column, bar, line, pie, area, scatter, and related layo
 * Scatter and bubble: `ScatterMarkers`, `ScatterLine`, `Bubble`
 * Area: `Area`, `AreaStacked`, `AreaPercentStacked`
 * 3-D layouts: `Column3D`, `Pie3D`, `Line3D`, and related members
-* Extended: `Funnel`, `Waterfall`, `BoxAndWhisker`, `Pareto`, `Sunburst`, `TreeMap`
+* Radar: `Radar`, `RadarMarkers`, `RadarFilled`
+* Stock: `StockHighLowClose`, `StockOpenHighLowClose`, `StockVolumeHighLowClose`, `StockVolumeOpenHighLowClose`
+* Surface: `Surface3D`, `SurfaceNoColor3D`, `SurfaceContour`, `SurfaceNoColorContour`
+* Combination: `ColumnClusteredLine`, `ColumnClusteredLineSecondaryAxis`
+* Extended: `Funnel`, `Waterfall`, `BoxAndWhisker`, `Pareto`, `Sunburst`, `TreeMap`, `Histogram`, `FilledMap`
+
+## Radar, stock, surface, and combination charts
+
+Radar charts compare several values against a shared set of categories. Stock charts plot price data, so arrange the columns in the order the type expects (for example date, open, high, low, and close for `StockOpenHighLowClose`). Surface charts plot a three-dimensional surface over two sets of categories. Combination charts draw the first series as columns and the next as a line, optionally on a secondary axis.
+
+{% tabs %}
+{% highlight javascript tabtitle="JavaScript" %}
+import { Workbook, ChartType } from '@syncfusion/ej2-xlsx';
+
+const workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+// Sample data in A1:C5
+const rows = [
+  ['Skill', 'Team A', 'Team B'],
+  ['Speed', 80, 65],
+  ['Quality', 70, 85],
+  ['Cost', 60, 75],
+  ['Support', 90, 70],
+];
+rows.forEach((row, r) => {
+  row.forEach((value, c) => {
+    const cell = sheet.cell(r + 1, c + 1);
+    if (typeof value === 'number') {
+      cell.number = value;
+    } else {
+      cell.value = value;
+    }
+  });
+});
+
+const radar = sheet.addChart(ChartType.RadarMarkers, 7, 1, 360, 240, 'A1:C5');
+radar.chartTitle = 'Team comparison';
+
+const combo = sheet.addChart(ChartType.ColumnClusteredLineSecondaryAxis, 7, 8, 360, 240, 'A1:C5');
+combo.chartTitle = 'Columns with a line on the secondary axis';
+
+// Save the workbook.
+await workbook.save('RadarAndCombinationCharts.xlsx');
+{% endhighlight %}
+{% endtabs %}
+
+N> Create a new chart when you need a different family of chart types. Do not change a chart between a standard type and an extended type.
 
 ## Configure series, legend, and axes
 
@@ -1389,3 +1436,56 @@ sheet.removeChart(second);
 await workbook.save('ManageCharts.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+## Sparklines
+
+Sparklines are small charts that fit inside a single cell and show the trend of a row or column of data. Sparklines are organized in groups: all sparklines in a group share the same type, colors, and display settings. Add a group with `sheet.sparklineGroups.add()`, set `sparklineType` to `'line'`, `'column'`, or `'stacked100'` (win/loss), and add sparklines with `group.sparklines.add(dataRange, referenceRange)`.
+
+{% tabs %}
+{% highlight javascript tabtitle="JavaScript" %}
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+// Sample data in A1:E4
+const rows = [
+  ['Product', 'Q1', 'Q2', 'Q3', 'Trend'],
+  ['Laptops', 120, 150, 90, ''],
+  ['Phones', 80, 60, 110, ''],
+  ['Tablets', 40, 55, 70, ''],
+];
+rows.forEach((row, r) => {
+  row.forEach((value, c) => {
+    const cell = sheet.cell(r + 1, c + 1);
+    if (typeof value === 'number') {
+      cell.number = value;
+    } else if (value !== '') {
+      cell.value = value;
+    }
+  });
+});
+
+const group = sheet.sparklineGroups.add();
+group.sparklineType = 'line';
+group.showMarkers = true;
+group.showHighPoint = true;
+group.showLowPoint = true;
+group.sparklineColor = { rgbColor: '#2F5597' };
+group.highPointColor = { rgbColor: '#00B050' };
+group.lowPointColor = { rgbColor: '#C00000' };
+
+// One sparkline per row of B2:D4, placed in E2:E4
+group.sparklines.add('B2:D4', 'E2:E4');
+
+// Save the workbook.
+await workbook.save('Sparklines.xlsx');
+{% endhighlight %}
+{% endtabs %}
+
+* `add(dataRange, referenceRange)` creates one sparkline per row of the data range. Pass `true` as the third argument to create one per column.
+* `displayAxis`, `displayHiddenCells`, `plotRightToLeft`, `showFirstPoint`, `showLastPoint`, `showHighPoint`, `showLowPoint`, `showNegativePoint`, and `showMarkers` turn on axis and point highlights. Each has a matching color property such as `firstPointColor`, `negativePointColor`, or `markersColor`, and `axisColor` colors the axis.
+* `verticalAxisMinimum` and `verticalAxisMaximum` accept `{ type: 'auto' | 'same' | 'custom', customValue }`.
+* `displayEmptyCellsAs` is `'gap'`, `'zero'`, or `'span'`.
+* `lineWeight` sets the thickness of line sparklines.
+* Use `group.sparklines.count`, `get(index)`, `toArray()`, and `remove(sparkline)` to manage sparklines, and `sparklineGroups.remove(group)` or `removeAt(index)` to remove a group.

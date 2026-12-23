@@ -94,5 +94,5 @@ Controls.Add(pdfDocumentView1)
 N> You can also explore our [WinForms PDF Viewer example](https://github.com/syncfusion/pdf-viewer-sdk-winforms-demos) that shows you how to render and configure the PDF Viewer.
 
 ## See Also
-- [Getting started](./Getting-Started)
+- [Getting started](./getting-started)
 - [Working with PdfViewerControl](./working-with-pdf-viewer)

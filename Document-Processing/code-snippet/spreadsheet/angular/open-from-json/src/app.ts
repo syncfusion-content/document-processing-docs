@@ -42,7 +42,7 @@ export class AppComponent {
       saveUrl: 'https://services.syncfusion.com/angular/production/api/FileUploader/Save',
       removeUrl: 'https://services.syncfusion.com/angular/production/api/FileUploader/Remove'
   };
-  public allowedExtensions: string = '.xlsx, .xls, .csv';
+  public allowedExtensions: string = '.xlsx, .xlsb, .xls, .csv';
   public buttons: Object = { browse: 'Choose file' };
   onUploadSuccess(args: { operation: string, file: { rawFile: File } }) {
       if (args.operation == 'upload')

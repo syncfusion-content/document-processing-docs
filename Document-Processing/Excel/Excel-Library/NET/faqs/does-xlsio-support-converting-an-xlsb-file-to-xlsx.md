@@ -8,7 +8,7 @@ documentation: UG
 
 # XLSB to XLSX Conversion in .NET Excel Library
 
-Yes. XlsIO supports converting an XLSB file to XLSX; however, the conversion is limited to cell values and cell styles. 
+Yes. XlsIO supports converting an XLSB file to XLSX.
 
 The example below shows how to convert an XLSB file to an XLSX file.
 

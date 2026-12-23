@@ -199,6 +199,48 @@ document.destroy();
 {% endhighlight %}
 {% endtabs %}
 
+## Encryption Options
+
+Encryption options decide which parts of a PDF document are encrypted. Set the `encryptionOptions` field of `PdfSecurityOptions` to one of these values to choose what to encrypt: `PdfEncryptionOptions.EncryptAll` (encrypts all content in the document), `PdfEncryptionOptions.EncryptAllExceptMetadata` (encrypts all content except the metadata), or `PdfEncryptionOptions.EncryptAttachmentsOnly` (encrypts only the embedded file attachments and requires a user password). The following example encrypts an existing PDF document using AES 256-bit Revision 5 encryption with a user password.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+
+import { PdfDocument, PdfEncryptionOptions, PdfEncryptionType, PdfSecurityOptions } from '@syncfusion/ej2-pdf';
+
+// Load an existing PDF document
+const document: PdfDocument = new PdfDocument(data);
+// Configure AES 256-bit Revision 5 encryption with a user password
+const options: PdfSecurityOptions = {
+    encryptionType: PdfEncryptionType.aesBit256Rev5,
+    encryptionOptions: PdfEncryptionOptions.EncryptAllExceptMetadata,
+    userPassword: 'password'
+};
+document.setSecurity(options);
+// Save the encrypted PDF document
+document.save('Output.pdf');
+// Destroy the document and release its resources
+document.destroy();
+
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+
+// Load an existing PDF document
+const document = new ej.pdf.PdfDocument(data);
+// Configure AES 256-bit Revision 5 encryption with a user password
+document.setSecurity({
+    encryptionType: ej.pdf.PdfEncryptionType.aesBit256Rev5,
+    encryptionOptions: ej.pdf.PdfEncryptionOptions.EncryptAllExceptMetadata,
+    userPassword: 'password'
+});
+// Save the encrypted PDF document
+document.save('Output.pdf');
+// Destroy the document and release its resources
+document.destroy();
+
+{% endhighlight %}
+{% endtabs %}
+
 ## Decrypting an encrypted PDF document
 
 Decryption allows you to remove password protection from a PDF document by clearing both the user and owner passwords and restoring full permissions. This is useful when you need to access or modify a previously secured document, or when you need to change the security settings.
@@ -540,21 +582,6 @@ The following table describes the values available after loading a secured PDF d
 | PDF document secured with both owner and user passwords | Owner password | Returns the user password. **Note:** Returns null for AES 256-bit and AES 256-bit Revision 6 encryption. | Returns the owner password |
 | PDF document secured only with an owner password | Owner password | Returns null | Returns the owner password |
 | PDF document secured only with a user password | User password | Returns the user password | Returns the owner password. The owner password is the same as the user password and grants full permission to the user. |
-
-## Encryption API Reference
-
-The following table summarizes the key methods and options for encryption operations in the JavaScript PDF Library:
-
-| Operation | Method/Property | Description | Use Case |
-|-----------|-----------------|-------------|----------|
-| **Encrypt a new document with RC4** | `PdfDocument.setSecurity({ encryptionType: PdfEncryptionType.rc4Bit128, userPassword: 'password' })` | Encrypts a document using 128-bit RC4 encryption with a user password | Legacy system compatibility, backward compatibility with older PDF readers |
-| **Encrypt with permissions (RC4)** | `PdfDocument.setSecurity({ encryptionType: PdfEncryptionType.rc4Bit128, ownerPassword: 'owner', userPassword: 'user', permissions: PdfPermissionFlag.print \| ... })` | Restricts document operations using owner password and permission flags | Fine-grained access control on legacy documents |
-| **Encrypt with AES (recommended)** | `PdfDocument.setSecurity({ encryptionType: PdfEncryptionType.aesBit256Rev5, ownerPassword: 'password' })` | Encrypts a document using modern AES 256-bit encryption | Securing sensitive/confidential documents, compliance requirements |
-| **Decrypt a document** | `PdfDocument.setSecurity({ userPassword: '', ownerPassword: '', permissions: PdfPermissionFlag.default })` | Removes password protection and restores all permissions | Removing security from owned documents, unrestricted distribution |
-| **Protect existing document** | `new PdfDocument(inputData)` + `setSecurity({ encryptionType: PdfEncryptionType.aesBit256Rev5, ... })` | Adds encryption to an unencrypted PDF document | Retroactive security, batch encryption of existing files |
-| **Change password** | `new PdfDocument(inputData, 'currentPassword')` + `setSecurity({ userPassword: 'NewPassword' })` | Updates authentication credentials without changing encryption type | Credential rotation, security policy updates |
-| **View permissions** | `document.permissions` + bitwise AND checks | Retrieves permission flags from an encrypted document | Auditing security settings, verifying restrictions |
-| **Change permissions** | `PdfDocument.setSecurity({ permissions: PdfPermissionFlag.copyContent \| PdfPermissionFlag.assembleDocument })` | Modifies access restrictions on secured documents | Restricting editing, preventing copying, limiting operations |
 
 ## Additional Resources
 
