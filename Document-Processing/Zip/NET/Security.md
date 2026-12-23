@@ -8,9 +8,9 @@ documentation: UG
 
 # Security in .NET Zip Library
 
-You can prevent unauthorized users from reading the files in a ZIP file by protecting it with a password. You can choose `AES128`, `AES192`, `AES256`, or `ZipCrypto` encryption.
+You can prevent unauthorized users from reading the files in a ZIP file by protecting it with a password. You can choose `AES128`, `AES192`, or `AES256` encryption.
 
-N> Use `AES256` for sensitive data. Choose `ZipCrypto` only when older tools need to open the file, because it offers weak protection. File names remain visible in a protected ZIP file.
+N> Use `AES256` for sensitive data. File names remain visible in a protected ZIP file.
 
 ## Protect a ZIP file
 
@@ -92,7 +92,7 @@ End Module
 
 ## Use different passwords for each file
 
-You can set a password for each file by passing it to `AddFile` or `AddItem`. If you do not call `Protect`, these files are encrypted with ZipCrypto.
+You can set a password for each file by passing it to `AddFile` or `AddItem`. If you do not call `Protect`, these files use the default encryption.
 
 {% tabs %}
 {% highlight c# tabtitle="C# [Cross-platform]" %}

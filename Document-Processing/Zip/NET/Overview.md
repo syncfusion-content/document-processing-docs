@@ -19,7 +19,7 @@ The library can be used in Windows Forms, WPF, ASP.NET Core, Blazor, WinUI, and 
 * Support to [modify](Edit-ZIP-Archive) existing ZIP files by adding, updating, and removing items.
 * Ability to merge two ZIP files.
 * Support to choose the [compression level](Compression-Types) of compressed streams.
-* [Encrypt and decrypt](Security) ZIP files with AES or ZipCrypto.
+* [Encrypt and decrypt](Security) ZIP files with AES.
 * Ability to set a different password for each file in a ZIP file.
 
 ## See Also

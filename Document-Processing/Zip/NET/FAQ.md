@@ -39,7 +39,7 @@ You can extract all the files by saving each item of the ZIP file to an output f
 
 ## How to choose an encryption algorithm?
 
-The Zip library supports `AES128`, `AES192`, `AES256`, and `ZipCrypto`. We recommend `AES256` for sensitive data. For more details, refer to [Security](Security).
+The Zip library supports `AES128`, `AES192`, and `AES256`. We recommend `AES256` for sensitive data. For more details, refer to [Security](Security).
 
 ## How to set a different password for each file in a ZIP file?
 
