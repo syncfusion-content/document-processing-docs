@@ -1,6 +1,6 @@
 ---
 title: NuGet Packages Required for .NET Zip Library | Syncfusion
-description: Learn about the NuGet packages required to use the Syncfusion .NET Zip Library in your application.
+description: The NuGet packages section describes the packages required to use the Syncfusion .NET Zip Library in your applications.
 platform: document-processing
 control: Zip
 documentation: UG

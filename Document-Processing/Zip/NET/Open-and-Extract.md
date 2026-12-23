@@ -1,6 +1,6 @@
 ---
-title: Read and Extract ZIP Archives in .NET | Syncfusion
-description: Open ZIP archives, search items and extract them using the Syncfusion .NET Zip library.
+title: Open and Extract ZIP Files in .NET Zip Library | Syncfusion
+description: This section describes how to open a ZIP file, search its items, and extract them using the Syncfusion .NET Zip Library.
 platform: document-processing
 control: Zip
 documentation: UG

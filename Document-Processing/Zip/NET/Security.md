@@ -1,6 +1,6 @@
 ---
-title: Password Protect ZIP Files in .NET | Syncfusion
-description: Protect and unprotect ZIP archives with AES or ZipCrypto using the Syncfusion .NET Zip library.
+title: Security in .NET Zip Library | Syncfusion
+description: This section describes how to protect ZIP files with a password and remove the protection using the Syncfusion .NET Zip Library.
 platform: document-processing
 control: Zip
 documentation: UG
