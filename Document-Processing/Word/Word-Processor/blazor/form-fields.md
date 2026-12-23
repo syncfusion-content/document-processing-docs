@@ -65,6 +65,8 @@ formData.Add(dropdownformField);
 await container.DocumentEditor.ImportFormDataAsync(formData);
 ```
 
+Your application can retrieve form field definitions and values from external data sources, such as databases or REST APIs. Based on these definitions, place the cursor where a field is required, use `InsertFormFieldAsync` to create a text, check box or drop-down field, and configure its properties. To populate existing fields, map the retrieved values to their field names and pass them to `ImportFormDataAsync`.
+
 ## Reset form fields
 
 Reset all the form fields in the current document to their default value using [`ResetFormFieldsAsync`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.DocumentEditor.SfDocumentEditor.html#Syncfusion_Blazor_DocumentEditor_SfDocumentEditor_ResetFormFieldsAsync_System_String_).
