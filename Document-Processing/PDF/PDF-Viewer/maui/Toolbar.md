@@ -133,8 +133,8 @@ The names of these toolbars and their description are listed in the following se
 
 <table>
 <tr>
-<td>Keys</td>
-<td>Description</td>
+<th>Key</th>
+<th>Description</th>
 </tr>
 <tr>
 <td>PrimaryToolbar</td>
@@ -220,9 +220,7 @@ The names of these toolbars and their description are listed in the following se
 <td>PageOrganizerFooterToolbar</td>
 <td>The toolbar at the bottom of the Organize Pages view on desktop, which contains the page count and save buttons. A Save As button is not built in; an app adds it as a custom toolbar item.</td>
 </tr>
-<tr>
 </table>
-
 
 ### Toolbar customization
 
@@ -238,9 +236,9 @@ The names of these toolbar items, along with their descriptions and availability
 
 <table>
 <tr>
-<td>Keys</td>
-<td>Description</td>
-<td>Item available in toolbars</td>
+<th>Key</th>
+<th>Description</th>
+<th>Item available in toolbars</th>
 </tr>
 <tr>
 <td>Undo</td>
@@ -638,9 +636,9 @@ The names of these toolbar items, along with their descriptions and availability
 
 <table>
 <tr>
-<td>Keys</td>
-<td>Description</td>
-<td>Item available in toolbars</td>
+<th>Key</th>
+<th>Description</th>
+<th>Item available in toolbars</th>
 </tr>
 <tr>
 <td>Undo</td>
@@ -983,9 +981,9 @@ N> The **Undo** and **Redo** items in the Organize Pages toolbars apply to page 
 
 <table>
 <tr>
-<td>Keys</td>
-<td>Description</td>
-<td>Item available in toolbars</td>
+<th>Key</th>
+<th>Description</th>
+<th>Item available in toolbars</th>
 </tr>
 <tr>
 <td>SelectAll</td>
@@ -1069,8 +1067,8 @@ N> The **Undo** and **Redo** items in the Organize Pages toolbars apply to page 
 </tr>
 </table>
 
-
 ## See Also
+
 - [Toolbar Customization](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar-customization)
 - [UI Customization](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/ui-customization)
 - [Annotations Overview](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/annotations-overview)
