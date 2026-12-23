@@ -1954,17 +1954,14 @@ import {PdfDocument, PdfPage, PdfRectangleAnnotation, PdfPopupAnnotation, PdfAnn
 let document: PdfDocument = new PdfDocument(data);
 let page: PdfPage = document.getPage(0);
 let annotation: PdfRectangleAnnotation = page.annotations.at(0) as PdfRectangleAnnotation;
-
 // Modify an existing comment.
 let comment: PdfPopupAnnotation = annotation.comments.at(0);
 comment.text = 'Updated comment text.';
 comment.author = 'Review Editor';
-
 // Modify an existing review entry.
 let review: PdfPopupAnnotation = annotation.reviewHistory.at(0);
 review.state = PdfAnnotationState.rejected;
 review.stateModel = PdfAnnotationStateModel.review;
-
 document.save('output.pdf');
 document.destroy();
 
@@ -1973,17 +1970,14 @@ document.destroy();
 var document = new ej.pdf.PdfDocument(data);
 var page = document.getPage(0);
 var annotation = page.annotations.at(0);
-
 // Modify an existing comment.
 var comment = annotation.comments.at(0);
 comment.text = 'Updated comment text.';
 comment.author = 'Review Editor';
-
 // Modify an existing review entry.
 var review = annotation.reviewHistory.at(0);
 review.state = ej.pdf.PdfAnnotationState.rejected;
 review.stateModel = ej.pdf.PdfAnnotationStateModel.review;
-
 document.save('output.pdf');
 document.destroy();
 
