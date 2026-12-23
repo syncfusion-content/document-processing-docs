@@ -17,6 +17,12 @@ The supported encryption algorithms are:
 - Rivest Cipher 4 (RC4) - Legacy encryption standard, suitable for backward compatibility
 - Advanced Encryption Standard (AES) - Modern encryption standard, recommended for new applications
 
+## Video Tutorial
+
+Watch the following video to learn how to encrypt and secure a PDF document using the JavaScript PDF Library.
+
+{% youtube "https://www.youtube.com/watch?v=qweXbvsKpAI" %}
+
 ## Working with RC4 encryption
 
 RC4 encryption is a legacy encryption standard that provides 40-bit and 128-bit encryption strength. Use RC4 encryption when you need to maintain compatibility with older PDF readers or legacy systems that don't support AES encryption. For new applications, consider using AES encryption instead, as it offers stronger security.
