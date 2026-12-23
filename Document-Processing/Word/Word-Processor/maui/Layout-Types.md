@@ -13,7 +13,7 @@ The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx
 
 ## Change the layout type
 
-Use the [`LayoutType`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.LayoutType.html) property to choose how the document is displayed in the DOCX Editor. By default, the `LayoutType` property is set to `Pages`.
+Use the [`LayoutType`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.LayoutType.html) property to choose how the document is displayed in the DOCX Editor. By default, the `LayoutType` property is set to [`Pages`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.LayoutType.html#Syncfusion_Maui_DocumentEditor_LayoutType_Pages).
 
 The [`LayoutType`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.LayoutType.html) property supports the following values:
 
@@ -22,7 +22,7 @@ The [`LayoutType`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentE
 
 ### Print Layout
 
-Set the [`LayoutType`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.LayoutType.html) property to `Pages` to display the document as pages. This is the default layout.
+Set the [`LayoutType`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.LayoutType.html) property to [`Pages`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.LayoutType.html#Syncfusion_Maui_DocumentEditor_LayoutType_Pages) to display the document as pages. This is the default layout.
 
 {% tabs %}
 {% highlight XAML  %}
@@ -48,7 +48,7 @@ this.Content = documentEditor;
 
 ### Web Layout
 
-Set the [`LayoutType`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.LayoutType.html) property to `Continuous` to display the document as one continuous page.
+Set the [`LayoutType`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.LayoutType.html) property to [`Continuous`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.LayoutType.html#Syncfusion_Maui_DocumentEditor_LayoutType_Continuous) to display the document as one continuous page.
 
 {% tabs %}
 {% highlight XAML  %}

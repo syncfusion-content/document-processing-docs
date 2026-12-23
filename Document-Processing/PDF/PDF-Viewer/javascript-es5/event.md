@@ -10,7 +10,7 @@ domainurl: ##DomainURL##
 
 # Events in JavaScript (ES5) PDF Viewer
 
-The PDF Viewer component triggers events for creation, page navigation, document lifecycle, context menu interactions, comments, bookmarks, download and export, hyperlinks, annotation import/export, custom keyboard commands, printing, signatures, text search, and text selection. Use these events to integrate custom logic into application workflows.
+The PDF Viewer component triggers events for creation, page navigation, document life cycle, context menu interactions, comments, bookmarks, download and export, hyperlinks, annotation import/export, custom keyboard commands, printing, signatures, text search, and text selection. Use these events to integrate custom logic into application workflows.
 
 The following table lists commonly used events supported by the PDF Viewer component:
 
@@ -1295,4 +1295,5 @@ viewer.appendTo('#pdfViewer');
 
 - [Annotation events](./annotations/annotation-event)
 - [Form field events](./form-designer/form-field-events)
+- [Signature dialog events](./forms/signature-dialog-events)
 - [Organize PDF events](./organize-pdf/organize-pdf-events)
