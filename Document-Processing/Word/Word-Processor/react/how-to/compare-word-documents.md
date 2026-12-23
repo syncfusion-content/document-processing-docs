@@ -111,10 +111,10 @@ The following example code illustrates how to compare two documents (using stati
 
 {% tabs %}
 {% highlight js tabtitle="index.jsx" %}
-{% include code-snippet/document-editor/react/compare-documents-cs1/app/index.jsx %}
+{% include code-snippet/document-editor/react/compare-documents-cs1/app/sample.jsx %}
 {% endhighlight %}
 {% highlight ts tabtitle="index.tsx" %}
-{% include code-snippet/document-editor/react/compare-documents-cs1/app/index.tsx %}
+{% include code-snippet/document-editor/react/compare-documents-cs1/app/sample.tsx %}
 {% endhighlight %}
 {% endtabs %}
 
