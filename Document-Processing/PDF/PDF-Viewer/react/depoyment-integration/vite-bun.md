@@ -52,7 +52,7 @@ bun install
 
 ## Configure the dev script for Bun
 
-Update the `"dev"` script in `package.json` so Vite runs on the Bun runtime using `bunx --bun vite`:
+Update the `"dev"` script in `package.json` so Vite runs on the Bun runtime:
 
 ```json
   "scripts": {
