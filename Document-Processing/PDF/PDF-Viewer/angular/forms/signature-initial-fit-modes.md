@@ -88,3 +88,4 @@ export class AppComponent {
 - [Form Designer and Toolbar](./form-designer)
 - [Form field events](./form-field-events)
 - [Custom fonts for Signature and Initial fields](../how-to/custom-font-signature-field)
+- [Signature and initial dialog settings](../how-to/signature-dialog-settings)
