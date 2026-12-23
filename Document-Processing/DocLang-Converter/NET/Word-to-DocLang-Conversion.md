@@ -16,7 +16,9 @@ The Syncfusion<sup>®</sup> .NET DocLang Converter converts a Word document to a
 
 The following code snippet converts a Word document to DocLang.
 
-```csharp
+{% tabs %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
 using Syncfusion.DocLangConverter;
 
 DocLangConverter converter = new DocLangConverter();
@@ -27,7 +29,9 @@ using (MemoryStream output = new MemoryStream())
     DocLangDocument doclang = converter.Convert(input, SourceFormat.Word);
     doclang.Save(output, DocLangFormatType.Dclx);
 }
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 N> If you want to save the document in DCLG format, use `DocLangFormatType.Dclg` and specify the `.dclg` file extension (for example, `output.dclg`). The rest of the code remains unchanged.
 
@@ -37,7 +41,9 @@ The `converter.Settings.Word.IncludeHeaderFooter` property controls whether the 
 
 The following code snippet converts a Word document without the header and footer content.
 
-```csharp
+{% tabs %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
 using Syncfusion.DocLangConverter;
 
 DocLangConverter converter = new DocLangConverter();
@@ -50,7 +56,9 @@ using (MemoryStream output = new MemoryStream())
     DocLangDocument doclang = converter.Convert(input, SourceFormat.Word);
     doclang.Save(output, DocLangFormatType.Dclx);
 }
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 ## Supported Elements
 

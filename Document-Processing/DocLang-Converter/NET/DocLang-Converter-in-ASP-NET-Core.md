@@ -24,13 +24,19 @@ Step 2: Install the [Syncfusion.DocLangConverter.Net.Core](https://www.nuget.org
 
 Step 3: Add the following namespace to the `HomeController.cs` file.
 
-```csharp
+{% tabs %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
 using Syncfusion.DocLangConverter;
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 Step 4: Open `Views/Home/Index.cshtml` and add the following form to upload a document.
 
-```cshtml
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+
 @{
     ViewData["Title"] = "DocLang Converter";
 }
@@ -45,11 +51,15 @@ Step 4: Open `Views/Home/Index.cshtml` and add the following form to upload a do
     <br />
     <button type="submit">Convert to DocLang</button>
 </form>
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 Step 5: Add the following `ConvertToDocLang` action to the `HomeController.cs` file.
 
-```csharp
+{% tabs %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
 [HttpPost]
 public IActionResult ConvertToDocLang(IFormFile document)
 {
@@ -89,7 +99,9 @@ public IActionResult ConvertToDocLang(IFormFile document)
         return File(output, "application/octet-stream", "Output.dclx");
     }
 }
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 ## Run the Application
 

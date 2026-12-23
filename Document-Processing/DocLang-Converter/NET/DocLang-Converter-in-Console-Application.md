@@ -23,13 +23,19 @@ Step 2: Install the [Syncfusion.DocLangConverter.Net.Core](https://www.nuget.org
 
 Step 3: Add the following namespace to the `Program.cs` file.
 
-```csharp
+{% tabs %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
 using Syncfusion.DocLangConverter;
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 Step 4: Add the following code snippet to the `Program.cs` file to convert a Word document to DocLang.
 
-```csharp
+{% tabs %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
 DocLangConverter converter = new DocLangConverter();
 
 using (FileStream input = File.OpenRead("Input.docx"))
@@ -40,7 +46,9 @@ using (MemoryStream output = new MemoryStream())
 
     File.WriteAllBytes("Output.dclx", output.ToArray());
 }
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 Step 5: Copy the `Input.docx` file to the output folder of the project, such as `bin/Debug/net8.0`.
 

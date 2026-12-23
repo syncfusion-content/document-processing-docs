@@ -38,7 +38,7 @@ Call the `DocLangDocument.Save` method to write the document in the `.dclx` or `
 | Format | Extensions |
 | --- | --- |
 | Word | `.docx`, `.docm`, `.dotx`, `.dotm`, `.doc`, `.dot`, `.rtf`, `.html`, `.htm` |
-| PowerPoint | `.pptx` |
+| PowerPoint | `.ppt`, `.pptx`, `.pptm`, `.potx` |
 | Excel | `.xlsx` |
 | PDF | `.pdf` |
 

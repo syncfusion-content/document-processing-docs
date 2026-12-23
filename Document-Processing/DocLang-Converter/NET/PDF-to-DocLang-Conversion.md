@@ -16,7 +16,9 @@ The Syncfusion<sup>®</sup> .NET DocLang Converter converts a PDF document to a 
 
 The following code snippet converts a PDF document to DocLang.
 
-```csharp
+{% tabs %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
 using Syncfusion.DocLangConverter;
 
 DocLangConverter converter = new DocLangConverter();
@@ -27,6 +29,8 @@ using (MemoryStream output = new MemoryStream())
     DocLangDocument doclang = converter.Convert(input, SourceFormat.Pdf);
     doclang.Save(output, DocLangFormatType.Dclx);
 }
-```
+
+{% endhighlight %}
+{% endtabs %}
 
 N> If you want to save the document in DCLG format, use `DocLangFormatType.Dclg` and specify the `.dclg` file extension (for example, `output.dclg`). The rest of the code remains unchanged.

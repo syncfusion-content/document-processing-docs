@@ -14,7 +14,11 @@ NuGet provides a convenient way to download and install the Syncfusion<sup>®</s
 
 | Platform(s) | Package Name | Package Manager Console Command |
 | --- | --- | --- |
-| ASP.NET Core, Blazor, and Console applications | Syncfusion.DocLangConverter.Net.Core | Install-Package Syncfusion.DocLangConverter.Net.Core |
+| ASP.NET Core and Blazor | Syncfusion.DocLangConverter.Net.Core | Install-Package Syncfusion.DocLangConverter.Net.Core |
+| .NET MAUI and WinUI | Syncfusion.DocLangConverter.Net | Install-Package Syncfusion.DocLangConverter.Net |
+| Windows Forms | Syncfusion.DocLangConverter.WinForms | Install-Package Syncfusion.DocLangConverter.WinForms |
+| WPF | Syncfusion.DocLangConverter.Wpf | Install-Package Syncfusion.DocLangConverter.Wpf |
+| ASP.NET MVC | Syncfusion.DocLangConverter.AspNet.Mvc5 | Install-Package Syncfusion.DocLangConverter.AspNet.Mvc5 |
 
 N> Syncfusion<sup>®</sup> components are available on [nuget.org](https://www.nuget.org/). If you reference Syncfusion<sup>®</sup> assemblies from a trial setup or from the NuGet feed, also add the `Syncfusion.Licensing` assembly reference and register a license key in your project. Refer to the [licensing overview](https://help.syncfusion.com/common/essential-studio/licensing/overview) for details.
 
