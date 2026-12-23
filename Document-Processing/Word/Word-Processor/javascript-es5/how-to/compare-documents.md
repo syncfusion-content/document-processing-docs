@@ -112,7 +112,7 @@ The following example code illustrates how to compare two documents (using stati
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
-{% include code-snippet/document-editor/javascript-es5/compare-documents-cs1/index.js %}
+{% include code-snippet/document-editor/javascript-es5/compare-documents-cs1/sample.js %}
 {% endhighlight %}
 
 {% highlight html tabtitle="index.html" %}
