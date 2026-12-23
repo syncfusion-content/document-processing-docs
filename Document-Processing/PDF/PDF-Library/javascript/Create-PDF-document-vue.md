@@ -17,6 +17,12 @@ This guide explains how to integrate the [JavaScript PDF Library](https://www.sy
 
 > Vue 2 reached end-of-life on December 31, 2023. This guide leads with **Vue 3** (recommended) and provides a separate Vue 2 path for legacy projects.
 
+## Video Tutorial
+
+Watch the following video to learn how to create a PDF document in Vue using the JavaScript PDF Library.
+
+{% youtube "https://www.youtube.com/watch?v=Z15ltO8ic7o" %}
+
 ## Prerequisites
 
 Before you begin, make sure you have the following installed:
