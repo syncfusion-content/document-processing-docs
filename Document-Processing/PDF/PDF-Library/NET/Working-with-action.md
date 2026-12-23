@@ -1,6 +1,6 @@
 ---
 title: Actions in .NET PDF Library | Syncfusion
-description: Learn how to add document and form field actions in the .NET PDF Library, including Sound, JavaScript, URI, Launch, Named, Submit, Reset, remote GoTo, and embedded GoTo.
+description: Learn how to add document and form field actions in the .NET PDF Library, including Sound, JavaScript, URI, Launch, Named, Submit, Reset, and embedded GoTo.
 platform: document-processing
 control: PDF
 documentation: UG
