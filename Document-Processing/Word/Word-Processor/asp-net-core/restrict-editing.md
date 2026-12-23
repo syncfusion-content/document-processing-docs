@@ -82,7 +82,7 @@ The Restrict Editing Pane provides the following options to manage the document:
 * To apply the chosen editing restrictions, click the **Yes, Start Enforcing Protection** button. A dialog prompts for a password to protect the document.
 * To stop protection, click **Stop Protection**. A dialog prompts for the protection password.
 
-To show or hide the Restrict Editing Pane from code, use the [showRestrictEditingPane](https://ej2.syncfusion.com/aspnetcore/documentation/api/document-editor/index-default#showrestricteditingpane) method. The method returns `void` and takes one optional parameter:
+To show or hide the Restrict Editing Pane from code, use the [showRestrictEditingPane](https://ej2.syncfusion.com/documentation/api/document-editor/index-default#showrestricteditingpane) method. The method returns `void` and takes one optional parameter:
 
 * `show` (`boolean`, optional): Set to `true` to show the pane or `false` to hide it. When `show` is omitted, the pane is shown.
 
