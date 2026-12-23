@@ -1,6 +1,6 @@
 ---
 title: Building blocks in .NET Word library | Syncfusion
-description: Learn how to create, access, modify, and remove building blocks and insert AutoText entries in a Word document using the .NET Word library without Microsoft Word or interop dependencies.
+description: Learn how to create, access, modify, and remove building blocks and insert AutoText entries in a Word document using the .NET Word library.
 platform: document-processing
 control: DocIO
 documentation: UG
