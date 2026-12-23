@@ -78,6 +78,35 @@ DOCX Editor provides two different Ribbon layouts:
 
 By default, `ribbonLayout` is set to `Simplified`. 
 
+### Classic Ribbon
+
+The Classic Ribbon displays commands in labeled groups, providing greater command visibility and quick access to document editing features.
+
+![Classic Ribbon](images/classic-ribbon.png)
+
+### Simplified Ribbon
+
+The Simplified Ribbon reduces ribbon height and organizes items and groups into a single row, creating a more compact interface, providing more room for the document.
+
+![Simplified Ribbon](images/simplified-ribbon.png)
+
+### Ribbon Layout Comparison
+
+| Classic Ribbon | Simplified Ribbon |
+|----------------|-------------------|
+| Grouped commands with section labels. | Compact single-row command layout. |
+| Higher command visibility. | More document workspace. |
+| Best for advanced editing. | Best for focused editing. |
+
+### Choose a Layout
+
+| Scenario | Recommended Layout |
+|-----------|-------------------|
+| Advanced editing and formatting | Classic |
+| Reading and reviewing documents | Simplified |
+| Maximum command visibility | Classic |
+| Maximum document workspace | Simplified |
+
 The following code shows how to configure the ribbon layout in the DOCX Editor:
 
 {% raw %}
@@ -102,7 +131,7 @@ const Default = () => {
                         style={{ display: 'block' }}
                         height={'590px'}
                         toolbarMode="Ribbon" // Options: 'Ribbon' or 'Toolbar'
-                        ribbonLayout="Classic"
+                        ribbonLayout="Classic" // Options: 'Simplified' or 'Classic'
                         serviceUrl={hostUrl}
                         enableToolbar={true}
                         locale="en-US"

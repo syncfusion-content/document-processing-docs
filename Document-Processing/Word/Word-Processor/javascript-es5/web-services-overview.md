@@ -20,7 +20,7 @@ You can deploy web APIs for server-side dependencies of [JavaScript DOCX Editor]
 
 | Operations | When client-server communication is triggered | What type of data will be transferred between client and server? |
 |------------|--------------------------------------|------------------------|
-|[Open file formats other than SFDT](./import#convert-word-documents-into-sfdt)|When opening the document other than SFDT (JavaScript DOCX Editor's native file format), the server-side web API is invoked from client-side script.|**Client**: Sends the input file.<br>**Server**: Receives the input file and sends the converted SFDT back to the client.<br><br>The server-side web API internally extracts the content from the document (DOCX, DOC, WordML, RTF, HTML) using Word library (DocIO) and converts it into SFDT for opening the document in DOCX Editor.|
+|[Open formats other than SFDT, DOCX and HTML](./import#convert-word-documents-into-sfdt)|When opening the document other than SFDT (JavaScript DOCX Editor's native file format), DOCX and HTML, the server-side web API is invoked from client-side script.|**Client**: Sends the input file.<br>**Server**: Receives the input file and sends the converted SFDT back to the client.<br><br>The server-side web API internally extracts the content from the document (DOC, WordML, RTF) using [Word library (DocIO)](https://www.syncfusion.com/word-framework/net/word-library) and converts it into SFDT for opening the document in DOCX Editor.|
 |[Paste with formatting](./clipboard#paste-with-formatting)|When pasting the formatted content (HTML/RTF) received from system clipboard. For converting HTML/RTF to SFDT format.<br><br> **Note**: However, plain text received from the system clipboard will be pasted directly on the client side.|**Client**: Sends the input HTML or RTF string. <br>**Server**: Receives the input HTML or RTF string and sends the converted SFDT back to the client.|
 |[Restrict editing](./restrict-editing)|When protecting the document, for generating a hash.|**Client**: Sends the input data for the hashing algorithm.<br> **Server**: Receives the input data for the hashing algorithm and sends the result hash information back to the client.|
 |[Spellcheck](./spell-check) (default)|When the spellchecker is enabled on the client-side DOCX Editor, and it performs the spell check validation for words in the document.|**Client**: Sends the words (string) with their language for spelling validation.<br> **Server**: Receives the words (string) with their language for spelling validation and sends the validation result as JSON back to the client.|
@@ -36,6 +36,14 @@ If your running web service URL is `http://localhost:62869/`, set the serviceUrl
 ```ts
 container.serviceUrl = "http://localhost:62869/api/documenteditor/";
 ```
+
+## Integrating with a Python backend
+
+The DOCX Editor can be integrated with a Python backend using a .NET Standard wrapper library. The Python web service handles document processing requests from the DOCX Editor and accesses the required .NET APIs through the wrapper library.
+
+Configure the serviceUrl property of the DOCX Editor to point to the Python web service.
+
+Refer to the [Python backend example](https://github.com/SyncfusionExamples/EJ2-Document-Editor-Web-Services/tree/master/Python) for backend configuration and implementation details.
 
 ## Required Web API structure
 

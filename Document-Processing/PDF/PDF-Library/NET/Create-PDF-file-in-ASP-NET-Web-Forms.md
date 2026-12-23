@@ -16,8 +16,8 @@ N> This ASP.NET Web Forms platform is deprecated; you can use the same product f
 
 ## Prerequisites
 
-* Visual Studio 2017 or later with the **ASP.NET and web development** workload.
-* .NET Framework 4.0 or later installed on the development machine and target server.
+* Visual Studio 2022 or later with the **ASP.NET and web development** workload.
+* .NET Framework 4.6.2 or later installed on the development machine and target server.
 
 > **Platform notice:** This ASP.NET Web Forms platform is deprecated. Consider migrating to [ASP.NET Core MVC](Create-PDF-file-in-ASP-NET-Core.md) or [ASP.NET Core Razor Pages](Create-PDF-file-in-ASP-NET-MVC.md) for new development. Syncfusion<sup>&reg;</sup> continues to support the existing component on .NET Framework 4.6.2+.
 

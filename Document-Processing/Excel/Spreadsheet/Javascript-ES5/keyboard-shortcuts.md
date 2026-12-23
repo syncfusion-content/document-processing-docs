@@ -32,6 +32,7 @@ The keyboard shortcuts supported in the spreadsheet are,
 | Ctrl + F / Shift + F5 | Opens the `Find` dialog. |
 | Ctrl + H | Opens the `Find and Replace` dialog. |
 | Ctrl + G | Opens the `GoTo` dialog to navigate to a specific cell. |
+| Ctrl + A | If the active cell is within a data region, selects the current data region. if not, selects the entire worksheet. |
 | Ctrl + Shift + L | Applies filter to the first row of the selected range or used range. |
 | Alt + F | Opens the `File` menu. |
 | Alt + H | Go to `Home` tab. |

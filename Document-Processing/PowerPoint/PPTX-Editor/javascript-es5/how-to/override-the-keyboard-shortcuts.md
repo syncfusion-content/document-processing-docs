@@ -30,7 +30,7 @@ ej.pptxeditor.PptxEditor.Inject(
 
 // Initialize PPTX Editor component
 var pptxEditor = new ej.pptxeditor.PptxEditor({
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx'
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx'
 });
 
 // Render the PPTX Editor
@@ -117,7 +117,7 @@ ej.pptxeditor.PptxEditor.Inject(
 
 // Initialize PPTX Editor component
 var pptxEditor = new ej.pptxeditor.PptxEditor({
-    documentPath: 'https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx',
+    documentPath: 'https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx',
     enableSlideShow: true
 });
 

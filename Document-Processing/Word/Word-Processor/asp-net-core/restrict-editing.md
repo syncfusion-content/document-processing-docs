@@ -91,3 +91,4 @@ Explore how to restrict editing and protect Word documents using the ASP.NET Cor
 * [How to protect the document in form filling mode](./form-fields#protect-the-document-in-form-filling-mode)
 * [How to protect the document in comments only mode](./comments#protect-the-document-in-comments-only-mode)
 * [How to protect the document in track changes only mode](./track-changes#protect-the-document-in-track-changes-only-mode)
+* [How to implement user based restrict editing and approval workflow in ASP.NET CORE DOCX Editor](https://support.syncfusion.com/kb/article/26173/)

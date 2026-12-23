@@ -81,3 +81,7 @@ The following code example demonstrates how to enable or disable editable region
 ## Online Demo
 
 Explore how to restrict editing and protect Word documents using the Blazor DOCX Editor in this [live demo](https://document.syncfusion.com/demos/docx-editor/blazor-server/document-editor/document-protection?theme=fluent2).
+
+## See Also
+
+[How to implement user based restrict editing and approval workflow in Blazor DOCX Editor](https://support.syncfusion.com/kb/article/26186/)

@@ -20,6 +20,7 @@ The following code example demonstrates how to add a paragraph in a slide.
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation, SlideLayoutType } from '@syncfusion/ej2-pptx';
+
 // Creates a PowerPoint Presentation.
 let pptxDoc = Presentation.create();
 // Adds a slide to the PowerPoint.
@@ -197,7 +198,7 @@ You can modify text by accessing the existing paragraphs in a Presentation. The 
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation that contains a shape with a text body.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation that contains a shape with a text body.
 // Loads or opens a PowerPoint Presentation.
 let pptxDoc = await Presentation.open(data);
 // Retrieves the first slide from the Presentation.
@@ -216,7 +217,7 @@ await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation that contains a shape with a text body.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation that contains a shape with a text body.
 // Loads or opens a PowerPoint Presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Retrieves the first slide from the Presentation.
@@ -244,7 +245,7 @@ The following code example demonstrates how to remove a paragraph from a slide.
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation that contains a shape with at least one paragraph.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation that contains a shape with at least one paragraph.
 // Loads or opens a PowerPoint Presentation.
 let pptxDoc = await Presentation.open(data);
 // Retrieves the first slide from the Presentation.
@@ -261,7 +262,7 @@ await pptxDoc.save('Output.pptx');
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
-// data is a Uint8Array or ArrayBuffer of a PowerPoint Presentation that contains a shape with at least one paragraph.
+// data is a Uint8Array or Base64 string of a PowerPoint Presentation that contains a shape with at least one paragraph.
 // Loads or opens a PowerPoint Presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 // Retrieves the first slide from the Presentation.

@@ -584,6 +584,76 @@ Grouping is the process of categorizing data based on common characteristics or 
 
 To learn more about grouping of pivot table with the Syncfusion<sup>&reg;</sup> Excel library, [click here.](https://help.syncfusion.com/document-processing/excel/excel-library/net/pivot-table/grouping)
 
+## Pivot Slicers
+
+Slicers are visual filters that let users filter pivot table data interactively by selecting one or more items of a pivot field. XlsIO allows you to create a slicer for a pivot table field using the `Slicers.Add()` method of the worksheet.
+
+The `Slicers.Add(IPivotTable pivottable, int pivotFieldIndex, int row, int column)` method accepts the following parameters and returns the index of the created slicer.
+
+* `pivottable` - The pivot table for which the slicer is created.
+* `pivotFieldIndex` - The index of the pivot field to which the slicer is bound.
+* `row` - The top row position of the slicer.
+* `column` - The left column position of the slicer.
+
+The following code example shows how to create a slicer for a pivot table field.
+
+{% tabs %}
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+using (ExcelEngine excelEngine = new ExcelEngine())
+{
+  IApplication application = excelEngine.Excel;
+  application.DefaultVersion = ExcelVersion.Xlsx;
+  IWorkbook workbook = application.Workbooks.Open("Sample.xlsx");
+  IWorksheet worksheet = workbook.Worksheets[0];
+
+  //Access the pivot table.
+  IPivotTable pivotTable = worksheet.PivotTables[0];
+
+  //Add a slicer for the pivot field at index 1, placed at row 3 and column 5.
+  worksheet.Slicers.Add(pivotTable, 1, 3, 5);
+
+  workbook.SaveAs("Output.xlsx");
+}
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+using (ExcelEngine excelEngine = new ExcelEngine())
+{
+  IApplication application = excelEngine.Excel;
+  application.DefaultVersion = ExcelVersion.Xlsx;
+  IWorkbook workbook = application.Workbooks.Open("Sample.xlsx");
+  IWorksheet worksheet = workbook.Worksheets[0];
+
+  //Access the pivot table.
+  IPivotTable pivotTable = worksheet.PivotTables[0];
+
+  //Add a slicer for the pivot field at index 1, placed at row 3 and column 5.
+  worksheet.Slicers.Add(pivotTable, 1, 3, 5);
+
+  workbook.SaveAs("Output.xlsx");
+}
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+Using excelEngine As ExcelEngine = New ExcelEngine()
+  Dim application As IApplication = excelEngine.Excel
+  application.DefaultVersion = ExcelVersion.Xlsx
+  Dim workbook As IWorkbook = application.Workbooks.Open("Sample.xlsx")
+  Dim worksheet As IWorksheet = workbook.Worksheets(0)
+
+  'Access the pivot table.
+  Dim pivotTable As IPivotTable = worksheet.PivotTables(0)
+
+  'Add a slicer for the pivot field at index 1, placed at row 3 and column 5.
+  worksheet.Slicers.Add(pivotTable, 1, 3, 5)
+
+  workbook.SaveAs("Output.xlsx")
+End Using
+{% endhighlight %}
+{% endtabs %}
+
+To learn more about slicers, [click here.](https://help.syncfusion.com/document-processing/excel/excel-library/net/slicer)
+
 ## See Also
 
 * [How to create Pivot Table in Excel document using C#, VB.NET?](https://support.syncfusion.com/kb/article/2619/how-to-create-pivot-table-in-excel-document-using-c-vbnet)

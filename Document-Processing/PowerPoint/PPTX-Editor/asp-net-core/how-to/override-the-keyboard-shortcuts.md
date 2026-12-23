@@ -16,8 +16,8 @@ The ASP.NET Core PPTX Editor triggers the `keyDown` event every time a key is pr
 The following code shows how to prevent the `Ctrl + C` keyboard shortcut for copying selected content in the PPTX Editor.
 
 {% tabs %}
-{% highlight cshtml tabtitle="CSHTML" %}
-<ejs-pptxeditor id="pptxeditor" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"></ejs-pptxeditor>
+{% highlight cshtml tabtitle="Index.cshtml" %}
+<ejs-pptxeditor id="pptxeditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"></ejs-pptxeditor>
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.ThumbnailView, ej.pptxeditor.Magnification, ej.pptxeditor.Navigation, ej.pptxeditor.Print, ej.pptxeditor.SlideShow);
@@ -46,8 +46,8 @@ You can override or define a new keyboard shortcut behavior instead of preventin
 For example, the `F5` keyboard shortcut starts the slide show from the beginning by default, and there is no behavior for `Ctrl + Enter`. The following code demonstrates how to override the `F5` shortcut to start the slide show from the current slide and define `Ctrl + Enter` to start the slide show from the beginning.
 
 {% tabs %}
-{% highlight cshtml tabtitle="CSHTML" %}
-<ejs-pptxeditor id="pptxeditor" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"></ejs-pptxeditor>
+{% highlight cshtml tabtitle="Index.cshtml" %}
+<ejs-pptxeditor id="pptxeditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx"></ejs-pptxeditor>
 
 <script>
     ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.ThumbnailView, ej.pptxeditor.Magnification, ej.pptxeditor.Navigation, ej.pptxeditor.Print, ej.pptxeditor.SlideShow);

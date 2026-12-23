@@ -19,13 +19,13 @@ Open an existing PowerPoint presentation by passing the Presentation data to the
 
 import { Presentation } from '@syncfusion/ej2-pptx';
 
-// data is a Uint8Array or ArrayBuffer of an .pptx file
+// data is a Uint8Array or Base64 string of an .pptx file
 // Loads or opens a PowerPoint Presentation.
 let pptxDoc = await Presentation.open(data);
 
 {% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
-// data is a Uint8Array or ArrayBuffer of an .pptx file
+// data is a Uint8Array or Base64 string of an .pptx file
 // Loads or opens a PowerPoint Presentation.
 var pptxDoc = await ej.pptx.Presentation.open(data);
 {% endhighlight %}

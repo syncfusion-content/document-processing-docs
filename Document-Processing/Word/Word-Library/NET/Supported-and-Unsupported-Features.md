@@ -111,8 +111,8 @@ Yes<br/><br/></td><td>
 Yes – limited [can only accept/reject]<br/><br/></td><td>
 Yes<br/><br/></td><td>
 Yes – limited [can only accept/reject]<br/><br/></td><td>
-No<br/><br/></td><td>
-No<br/><br/></td></tr>
+Yes<br/><br/></td><td>
+Yes<br/><br/></td></tr>
 <tr>
 <td>
 Themes<br/><br/></td><td>

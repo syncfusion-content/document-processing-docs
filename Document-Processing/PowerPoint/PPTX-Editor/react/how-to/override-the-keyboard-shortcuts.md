@@ -34,7 +34,7 @@ function onKeyDown(args) {
 
 function App() {
     return (
-        <PptxEditorComponent id="pptxEditor" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx" keyDown={onKeyDown}>
+        <PptxEditorComponent id="pptxEditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" keyDown={onKeyDown}>
             <Inject services={[Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow]} />
         </PptxEditorComponent>
     );
@@ -59,7 +59,7 @@ function App() {
         }
     }
     return (
-        <PptxEditorComponent id="pptxEditor" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx" keyDown={onKeyDown}>
+        <PptxEditorComponent id="pptxEditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" keyDown={onKeyDown}>
             <Inject services={[Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow]} />
         </PptxEditorComponent>
     );
@@ -122,7 +122,7 @@ function App() {
         }
     }
     return (
-        <PptxEditorComponent id="pptxEditor" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx" enableSlideShow={true} keyDown={onKeyDown}
+        <PptxEditorComponent id="pptxEditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" enableSlideShow={true} keyDown={onKeyDown}
             ref={(scope) => { pptxEditor = scope; }}>
             <Inject services={[Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow]} />
         </PptxEditorComponent>
@@ -155,7 +155,7 @@ function App() {
         }
     }
     return (
-        <PptxEditorComponent id="pptxEditor" documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx" enableSlideShow={true} keyDown={onKeyDown}
+        <PptxEditorComponent id="pptxEditor" documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx" enableSlideShow={true} keyDown={onKeyDown}
             ref={(scope) => { pptxEditor = scope; }}>
             <Inject services={[Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow]} />
         </PptxEditorComponent>

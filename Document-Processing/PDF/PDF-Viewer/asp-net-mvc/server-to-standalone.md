@@ -242,7 +242,7 @@ Standalone mode enables you to load PDFs directly from various cloud storage ser
 
 Each guide includes authentication setup, complete code examples, and API integration patterns for seamless PDF loading from your chosen cloud provider.
 
-For additional loading methods and scenarios, refer to [Open PDF Files](./open-pdf-files).
+For additional loading methods and scenarios, refer to [Open PDF Files](./open-pdf-file).
 
 ## Next Steps
 

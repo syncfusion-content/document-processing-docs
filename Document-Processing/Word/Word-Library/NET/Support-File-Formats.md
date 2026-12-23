@@ -15,7 +15,7 @@ The following table describes the supported file formats and their conversions i
 <table>
 <tr>
 <th rowspan="2">Source Format</th>
-<th colspan="14">Destination Format</th>
+<th colspan="15">Destination Format</th>
 </tr>
 <tr>
 <th>
@@ -40,7 +40,7 @@ The following table describes the supported file formats and their conversions i
 {{'[DOTM](https://help.syncfusion.com/document-processing/word/conversions/word-file-formats-conversions#macros-docm-dotm)'| markdownify }}
 </th>
 <th>
-{{'[ODT](https://help.syncfusion.com/document-processing/word/conversions/word-to-odt-conversion)'| markdownify }}
+{{'[ODT](/document-processing/word/conversions/odt-conversions)'| markdownify }}
 </th>
 <th>
 {{'[RTF](https://help.syncfusion.com/document-processing/word/conversions/rtf-conversions)'| markdownify }}
@@ -52,7 +52,10 @@ The following table describes the supported file formats and their conversions i
 {{'[Markdown](https://help.syncfusion.com/document-processing/word/conversions/word-to-markdown-conversion)'| markdownify }}
 </th>
 <th>
-{{'[HTML](https://help.syncfusion.com/document-processing/word/conversions/html-conversions)'| markdownify }}
+{{'[HTML/MHTML](https://help.syncfusion.com/document-processing/word/conversions/html-conversions)'| markdownify }}
+</th>
+<th>
+{{'[EPUB](/document-processing/word/conversions/epub-conversions)'| markdownify }}
 </th>
 <th>
 {{'[PDF](https://help.syncfusion.com/document-processing/word/conversions/word-to-pdf/net/word-to-pdf)'| markdownify }}
@@ -63,6 +66,7 @@ The following table describes the supported file formats and their conversions i
 </tr>
 <tr>
 <th>{{'[DOC](https://help.syncfusion.com/document-processing/word/conversions/word-file-formats-conversions#word-binary-97-2003-format)'| markdownify }}</th>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -94,9 +98,11 @@ The following table describes the supported file formats and their conversions i
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>Yes</td>
 </tr>
 <tr>
 <th>{{'[Word Processing XML (2003)](https://help.syncfusion.com/document-processing/word/conversions/word-file-formats-conversions#word-processing-xml-xml)'| markdownify }}</th>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -128,9 +134,11 @@ The following table describes the supported file formats and their conversions i
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>Yes</td>
 </tr>
 <tr>
 <th>{{'[DOT](https://help.syncfusion.com/document-processing/word/conversions/word-file-formats-conversions#word-97-2003-template-dot)'| markdownify }}</th>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -162,9 +170,11 @@ The following table describes the supported file formats and their conversions i
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>Yes</td>
 </tr>
 <tr>
 <th>{{'[DOCM](https://help.syncfusion.com/document-processing/word/conversions/word-file-formats-conversions#macros-docm-dotm)'| markdownify }}</th>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -196,9 +206,11 @@ The following table describes the supported file formats and their conversions i
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>Yes</td>
 </tr>
 <tr>
 <th>{{'[RTF](https://help.syncfusion.com/document-processing/word/conversions/rtf-conversions)'| markdownify }}</th>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -230,6 +242,7 @@ The following table describes the supported file formats and their conversions i
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>Yes</td>
 </tr>
 <tr>
 <th>{{'[Markdown](https://help.syncfusion.com/document-processing/word/conversions/markdown-to-word-conversion)'| markdownify }}</th>
@@ -247,9 +260,47 @@ The following table describes the supported file formats and their conversions i
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
+<td>Yes</td>
 </tr>
 <tr>
-<th>{{'[HTML](https://help.syncfusion.com/document-processing/word/conversions/html-conversions)'| markdownify }}</th>
+<th>{{'[HTML/MHTML](https://help.syncfusion.com/document-processing/word/conversions/html-conversions)'| markdownify }}</th>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<th>{{'[ODT](/document-processing/word/conversions/odt-conversions)'| markdownify }}</th>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<th>{{'[EPUB](/document-processing/word/conversions/epub-conversions)'| markdownify }}</th>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -267,7 +318,7 @@ The following table describes the supported file formats and their conversions i
 </tr>
 </table>
 
-N> 1. Importing the ODT format is not supported; however, you can save an existing document as ODT using DocIO.
+N> 1. Importing the ODT format is supported. You can also save an existing document as ODT using DocIO.
 N> 2. Exporting to the Word Processing 2003 XML format is not supported. However, you can import Word Processing 2003 XML documents and export them to other supported file formats.
 
 ## See Also

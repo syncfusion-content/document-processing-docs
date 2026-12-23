@@ -452,3 +452,7 @@ The following code shows Restrict Editing Pane. To unprotect the document, use p
 {% previewsample "/document-processing/code-snippet/document-editor/vue/getting-started-cs6" %}
 
 N> The hosted Web API URL is for demo and evaluation purposes only. For production, host your own web service using the [GitHub Web Service example](https://github.com/SyncfusionExamples/EJ2-DocumentEditor-WebServices) or [Docker image](https://hub.docker.com/r/syncfusion/word-processor-server).
+
+## See Also
+
+[How to implement user based restrict editing and approval workflow in Vue DOCX Editor](https://support.syncfusion.com/kb/article/26172/)

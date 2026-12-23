@@ -11,7 +11,7 @@ A macro is a set of processes that can be run repeatedly in an Excel document.
 
 ## Creating a Macro
 
-XlsIO allows you to create macros in an Excel document through the [IVbaProject](https://help.syncfusion.com/cr/document-processing/Syncfusion.Office.IVbaProject.html) interface. Macro-enabled documents can be saved in different formats, such as XLS, XLTM, and XLSM.
+XlsIO allows you to create macros in an Excel document through the [IVbaProject](https://help.syncfusion.com/cr/document-processing/Syncfusion.Office.IVbaProject.html) interface. Macro-enabled documents can be saved in different formats, such as XLS, XLTM, XLSM, and XLSB.
 XlsIO supports creating macros in the following types using the [VbaModuleType](https://help.syncfusion.com/cr/document-processing/Syncfusion.Office.VbaModuleType.html) enum.
 
 * Document 

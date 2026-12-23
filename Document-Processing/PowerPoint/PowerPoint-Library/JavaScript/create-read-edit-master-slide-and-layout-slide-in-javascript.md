@@ -31,6 +31,7 @@ The following code example demonstrates how to access the master slide in a Powe
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation } from '@syncfusion/ej2-pptx';
+
 // Create a PowerPoint presentation.
 let pptxDoc = Presentation.create();
 // Access the first master slide in the PowerPoint presentation.
@@ -61,6 +62,7 @@ You can change the background of the master slide, and all slides in the present
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation, FillType, ColorObject } from '@syncfusion/ej2-pptx';
+
 // Create a PowerPoint presentation.
 let pptxDoc = Presentation.create();
 // Access the first master slide in the PowerPoint presentation.
@@ -109,6 +111,7 @@ The following code example demonstrates how to create a new custom layout slide 
 {% highlight js tabtitle="TypeScript" %}
 
 import { Presentation, SlideLayoutType, AutoShapeType, ColorObject } from '@syncfusion/ej2-pptx';
+
 // Create a PowerPoint presentation.
 let pptxDoc = Presentation.create();
 // Add a new layout slide to the PowerPoint presentation.

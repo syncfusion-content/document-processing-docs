@@ -14,6 +14,7 @@ The Spreadsheet control saves its data, style, format, and more as Excel file do
 The following list of Excel file formats are supported in Spreadsheet:
 
 * MS Excel (.xlsx)
+* MS Excel Binary Workbook (.xlsb)
 * MS Excel 97-2003 (.xls)
 * Comma Separated Values (.csv)
 

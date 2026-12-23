@@ -104,6 +104,8 @@ The following types of charts are available in the Spreadsheet.
 >* Line Chart
 >* Pie Chart
 >* Scatter Chart
+>* Funnel Chart
+>* Waterfall Chart
 
 ### Insert Chart
 

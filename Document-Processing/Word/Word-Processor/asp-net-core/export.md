@@ -124,6 +124,113 @@ The following example shows how to export document as text document (.txt).
 
 N> To enable text export for a DOCX Editor instance, set [`enableTextExport`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.DocumentEditor.DocumentEditor.html#Syncfusion_EJ2_DocumentEditor_DocumentEditor_EnableTextExport) to true.
 
+## PDF export
+
+The following example shows how to export the document as a PDF document (.pdf).
+
+{% highlight cshtml tabtitle="CSHTML" %}
+{% raw %}
+<div style="margin-bottom:10px">
+    <button class="e-btn" onclick="exportPdf()">
+        PDF Export
+    </button>
+</div>
+<div class="control-section">
+    <ejs-documenteditorcontainer id="container" serviceUrl="/api/DocumentEditor/" enableToolbar=true created="onCreated" height="590px"></ejs-documenteditorcontainer>
+</div>
+<script>
+    // Base URL where the required font files are available.
+    var FONTS_BASE_URL = '/Fonts/';
+
+    // Register the required fonts for PDF export.
+    var FONT_FILES = [
+        'calibri.ttf',
+        'calibrib.ttf',
+        'calibrii.ttf',
+        'calibril.ttf',
+        'calibrili.ttf',
+        'calibriz.ttf'
+    ];
+
+    // Loads a font file and converts it to base64 for FontManager registration.
+    function fontToBase64(fontPath) {
+        // Fetch the font file and convert its contents to base64 for registration.
+        return fetch(fontPath).then(function (response) {
+            if (!response.ok) {
+                console.warn('Font fetch failed:', fontPath, response.status);
+                return null;
+            }
+            return response.blob().then(function (blob) {
+                return new Promise(function (resolve, reject) {
+                    var reader = new FileReader();
+                    reader.onloadend = function () {
+                        var result = reader.result;
+                        if (!result || result.indexOf(',') < 0) {
+                            resolve(null);
+                            return;
+                        }
+                        resolve(result.split(',')[1]);
+                    };
+                    reader.onerror = reject;
+                    reader.readAsDataURL(blob);
+                });
+            });
+        }).catch(function (e) {
+            console.warn('Font load error:', fontPath, e);
+            return null;
+        });
+    }
+
+    // Loads the required fonts concurrently before PDF export.
+    function loadFonts() {
+        // Limit the number of simultaneous font-loading workers.
+        var concurrency = 8;
+        var base64Fonts = [];
+        var index = 0;
+        // Each worker loads fonts from the shared list until all files are processed.
+        function worker() {
+            if (index >= FONT_FILES.length) {
+                return Promise.resolve();
+            }
+            var fileName = FONT_FILES[index++];
+            return fontToBase64(FONTS_BASE_URL + fileName).then(function (base64) {
+                if (base64) {
+                    // Keep successfully loaded font data for batch registration.
+                    base64Fonts.push(base64);
+                }
+                return worker();
+            });
+        }
+        var workers = [];
+        for (var i = 0; i < concurrency; i++) {
+            workers.push(worker());
+        }
+        return Promise.all(workers).then(function () {
+            // Register all loaded font data for use by PDF export.
+            ej.fileutils.FontManager.registerFonts(base64Fonts);
+            console.log(
+                'Registered fonts (' + ej.fileutils.FontManager.registeredFontNames().length + '):',
+                ej.fileutils.FontManager.registeredFontNames()
+            );
+        });
+    }
+    
+    var container;
+    function onCreated() {
+        var documenteditorElement = document.getElementById("container");
+        container = documenteditorElement.ej2_instances[0];
+        container.toolbarMode = 'Ribbon';
+        loadFonts();
+    }
+
+    // Exports the document as a PDF file.
+    function exportPdf() {
+        container.documentEditor.exportAsPdf('Sample');
+    }
+</script>
+{% endraw %}
+{% endhighlight %}
+
 ## Export as blob
 
 DOCX Editor also supports API to store the document into a blob.

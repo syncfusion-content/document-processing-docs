@@ -1,14 +1,14 @@
 ---
 layout: post
-title: About Syncfusion .NET MAUI PDF Viewer Control | Syncfusion
-description: Learn about the introduction and overview of the Syncfusion .NET MAUI PDF Viewer control, its key features, capabilities, and usage.
+title: Annotations in .NET MAUI PDF Viewer | Syncfusion
+description: Learn how to add, edit, import, and export annotations using the Syncfusion® .NET MAUI PDF Viewer (SfPdfViewer) control.
 platform: document-processing
 control: SfPdfViewer
 documentation: ug
 keywords: .net maui pdf viewer, .net maui view pdf, pdf viewer in .net maui, .net maui open pdf, maui pdf viewer, maui pdf view
 ---
 
-# About Syncfusion .NET MAUI PDF Viewer Control
+# Annotations in .NET MAUI PDF Viewer
 
 The [SfPdfViewer](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.SfPdfViewer.html) allows you to add, remove, and modify annotations in PDF documents. Annotations are useful for marking up document content — for example, highlighting important text, drawing shapes to indicate areas of interest, adding sticky notes for reviewer comments, or stamping a document with a status indicator.
 
@@ -59,6 +59,7 @@ Use these annotations to draw freehand strokes or add rich content such as text 
 | Ink | Draws freehand strokes over the page. |
 | Ink eraser | Erases parts of existing ink annotations. |
 | Free text | Adds a text box directly on the page. |
+| Free text callout | Adds a text box with a leader line that points to a specific location on the page. |
 | Stamp | Places an image or predefined stamp on the page. |
 | Sticky notes | Attaches a pop-up note to a specific location on the page. |
 
@@ -75,6 +76,7 @@ For more information, see [Ink Annotations](https://help.syncfusion.com/document
 | [Ink Annotations](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/ink) | Draw freehand strokes over any page area. |
 | [Ink Eraser](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/ink-eraser) | Erase portions of existing ink annotations. |
 | [Free Text Annotations](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/free-text) | Place a text box directly on the page. |
+| [Free Text Callout Annotations](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/free-text-callout) | Place a text box with a leader line that points to a location on the page. |
 | [Stamps](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/stamps) | Apply predefined or custom image stamps on a page. |
 | [Sticky Notes](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/sticky-notes) | Attach pop-up notes to specific locations on a page. |
 
@@ -87,10 +89,12 @@ The following topics describe common operations that apply across annotation typ
 | [Add, Remove, and Edit Annotations](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/add-remove-modify-annotations) | Programmatically add, update, and delete any annotation type. |
 | [Annotation Collection](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/annotation-collection) | Access and iterate the full annotation collection. |
 | [Select and Deselect Annotations](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/select-deselect-annotations) | Select one or more annotations programmatically. |
+| [Copy, Cut, and Paste Annotations](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/copy-paste-annotations) | Copy, cut, and paste annotations to duplicate or move them. |
 | [Lock and Unlock Annotations](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/lock-unlock) | Prevent annotations from being edited or deleted. |
 | [Show and Hide Annotations](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/show-hide) | Toggle visibility of annotations without removing them. |
 | [Import and Export Annotations](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/import-export-annotations) | Import/export annotation data in XFDF, FDF, JSON, and XML formats. |
 | [Undo and Redo](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/undo-redo) | Reverse or reapply recent annotation changes. |
+| Annotation Appearance Rendering | Show existing annotations from the appearance stored in the PDF. |
 | [Comments](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/annotations-comment) | Add review comments and replies to annotations. |
 
 ## See Also
