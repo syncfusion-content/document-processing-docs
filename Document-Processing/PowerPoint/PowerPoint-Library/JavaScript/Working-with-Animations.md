@@ -449,164 +449,160 @@ await pptxDoc.save('Output.pptx');
 
 ## Supported Animation Effect Types
 
-The `EffectType` enumeration lists the animation effects that you can add to a shape. All members are supported except `EffectType.Custom`, which is only returned for an effect that the library does not recognize and cannot be added.
+Syncfusion<sup>&reg;</sup> JavaScript PowerPoint Library supports the following predefined animation effects, with the subtypes like Microsoft PowerPoint. Each effect name is a member of the `EffectType` enumeration, and each effect option is a member of the `EffectSubtype` enumeration.
 
-### Entrance effects
+N> `EffectType.Custom` is returned only for an effect that the library does not recognize. You cannot add it to a shape.
 
-* Appear
-* CurveUpDown
-* Ascend
-* Blinds
-* Boomerang
-* Bounce
-* Box
-* CenterRevolve
-* Checkerboard
-* Circle
-* ColorTypewriter
-* Compress
-* Crawl
-* Credits
-* Descend
-* Diamond
-* Dissolve
-* EaseInOut
-* Expand
-* Fade
-* FadedSwivel
-* FadedZoom
-* FlashOnce
-* Flip
-* Float
-* Fly
-* Fold
-* Glide
-* GrowAndTurn
-* LightSpeed
-* Peek
-* Pinwheel
-* Plus
-* RandomBars
-* RandomEffects
-* RiseUp
-* Sling
-* Spinner
-* Spiral
-* Split
-* Stretch
-* Strips
-* Swish
-* Swivel
-* Thread
-* Unfold
-* Wedge
-* Wheel
-* Whip
-* Wipe
-* Magnify
-* Zoom
-
-### Emphasis effects
-
-* Blast
-* Blink
-* BoldFlash
-* BoldReveal
-* BrushOnColor
-* BrushOnUnderline
-* ChangeFillColor
-* ChangeFont
-* ChangeFontColor
-* ChangeFontSize
-* ChangeFontStyle
-* ChangeLineColor
-* ColorBlend
-* ColorWave
-* ComplementaryColor
-* ComplementaryColor2
-* ContrastingColor
-* Darken
-* Desaturate
-* FlashBulb
-* Flicker
-* GrowShrink
-* GrowWithColor
-* Lighten
-* Shimmer
-* Spin
-* StyleEmphasis
-* Teeter
-* Transparency
-* VerticalGrow
-* Wave
-
-### Motion path effects
-
-* Path4PointStar
-* Path5PointStar
-* Path6PointStar
-* Path8PointStar
-* PathArcDown
-* PathArcLeft
-* PathArcRight
-* PathArcUp
-* PathBean
-* PathBounceLeft
-* PathBounceRight
-* PathBuzzsaw
-* PathCircle
-* PathCrescentMoon
-* PathCurvedSquare
-* PathCurvedX
-* PathCurvyLeft
-* PathCurvyRight
-* PathCurvyStar
-* PathDecayingWave
-* PathDiagonalDownRight
-* PathDiagonalUpRight
-* PathDiamond
-* PathDown
-* PathEqualTriangle
-* PathFigure8Four
-* PathFootball
-* PathFunnel
-* PathHeart
-* PathHeartbeat
-* PathHexagon
-* PathHorizontalFigure8
-* PathInvertedSquare
-* PathInvertedTriangle
-* PathLeft
-* PathLoopdeLoop
-* PathNeutron
-* PathOctagon
-* PathParallelogram
-* PathPeanut
-* PathPentagon
-* PathPlus
-* PathPointyStar
-* PathRight
-* PathRightTriangle
-* PathSCurve1
-* PathSCurve2
-* PathSineWave
-* PathSpiralLeft
-* PathSpiralRight
-* PathSpring
-* PathSquare
-* PathStairsDown
-* PathSwoosh
-* PathTeardrop
-* PathTrapezoid
-* PathTurnDown
-* PathTurnRight
-* PathTurnUp
-* PathTurnUpRight
-* PathUp
-* PathUser
-* PathVerticalFigure8
-* PathWave
-* PathZigzag
+| Effects | Entrance | Exit | Emphasis | Motion Path | Effect options |
+|---|---|---|---|---|---|
+| Appear | Yes | Yes | - | - | None |
+| CurveUpDown | Yes | - | - | - | None |
+| Ascend | Yes | - | - | - | None |
+| Blast | - | - | Yes | - | None |
+| Blinds | Yes | Yes | - | - | Horizontal, Vertical |
+| Blink | - | - | Yes | - | None |
+| BoldFlash | - | - | Yes | - | None |
+| BoldReveal | - | - | Yes | - | None |
+| Boomerang | Yes | - | - | - | None |
+| Bounce | Yes | - | - | - | None |
+| Box | Yes | Yes | - | - | In, Out |
+| BrushOnColor | - | - | Yes | - | None |
+| BrushOnUnderline | - | - | Yes | - | None |
+| CenterRevolve | Yes | - | - | - | None |
+| ChangeFillColor | - | - | Yes | - | GradualAndCycleClockwise, GradualAndCycleCounterClockwise, Gradual |
+| ChangeFont | - | - | Yes | - | None |
+| ChangeFontColor | - | - | Yes | - | GradualAndCycleClockwise, GradualAndCycleCounterClockwise, Gradual |
+| ChangeFontSize | - | - | Yes | - | Gradual, Instant |
+| ChangeFontStyle | - | - | Yes | - | FontBold, FontItalic, FontUnderline |
+| ChangeLineColor | - | - | Yes | - | GradualAndCycleClockwise, GradualAndCycleCounterClockwise, Gradual |
+| Checkerboard | Yes | Yes | - | - | Across, Vertical |
+| Circle | Yes | Yes | - | - | In, Out |
+| ColorBlend | - | - | Yes | - | None |
+| ColorTypewriter | Yes | - | - | - | None |
+| ColorWave | - | - | Yes | - | None |
+| ComplementaryColor | - | - | Yes | - | None |
+| ComplementaryColor2 | - | - | Yes | - | None |
+| Compress | Yes | - | - | - | None |
+| ContrastingColor | - | - | Yes | - | None |
+| Crawl | Yes | - | - | - | Bottom, Left, Right, Top |
+| Credits | Yes | - | - | - | None |
+| Darken | - | - | Yes | - | None |
+| Desaturate | - | - | Yes | - | None |
+| Descend | Yes | - | - | - | None |
+| Diamond | Yes | Yes | - | - | In, Out |
+| Dissolve | Yes | Yes | - | - | None |
+| EaseInOut | Yes | - | - | - | None |
+| Expand | Yes | - | - | - | None |
+| Fade | Yes | Yes | - | - | None |
+| FadedSwivel | Yes | - | - | - | None |
+| FadedZoom | Yes | - | - | - | None |
+| FlashBulb | - | - | Yes | - | None |
+| FlashOnce | Yes | Yes | - | - | None |
+| Flicker | - | - | Yes | - | None |
+| Flip | Yes | - | - | - | None |
+| Float | Yes | - | - | - | None |
+| Fly | Yes | - | - | - | Bottom, BottomLeft, BottomRight, Left, Right, Top, TopLeft, TopRight |
+| Fold | Yes | - | - | - | None |
+| Glide | Yes | - | - | - | None |
+| GrowAndTurn | Yes | - | - | - | None |
+| GrowShrink | - | - | Yes | - | None |
+| GrowWithColor | - | - | Yes | - | None |
+| Lighten | - | - | Yes | - | None |
+| LightSpeed | Yes | - | - | - | None |
+| Path4PointStar | - | - | - | Yes | None |
+| Path5PointStar | - | - | - | Yes | None |
+| Path6PointStar | - | - | - | Yes | None |
+| Path8PointStar | - | - | - | Yes | None |
+| PathArcDown | - | - | - | Yes | None |
+| PathArcLeft | - | - | - | Yes | None |
+| PathArcRight | - | - | - | Yes | None |
+| PathArcUp | - | - | - | Yes | None |
+| PathBean | - | - | - | Yes | None |
+| PathBounceLeft | - | - | - | Yes | None |
+| PathBounceRight | - | - | - | Yes | None |
+| PathBuzzsaw | - | - | - | Yes | None |
+| PathCircle | - | - | - | Yes | None |
+| PathCrescentMoon | - | - | - | Yes | None |
+| PathCurvedSquare | - | - | - | Yes | None |
+| PathCurvedX | - | - | - | Yes | None |
+| PathCurvyLeft | - | - | - | Yes | None |
+| PathCurvyRight | - | - | - | Yes | None |
+| PathCurvyStar | - | - | - | Yes | None |
+| PathDecayingWave | - | - | - | Yes | None |
+| PathDiagonalDownRight | - | - | - | Yes | None |
+| PathDiagonalUpRight | - | - | - | Yes | None |
+| PathDiamond | - | - | - | Yes | None |
+| PathDown | - | - | - | Yes | None |
+| PathEqualTriangle | - | - | - | Yes | None |
+| PathFigure8Four | - | - | - | Yes | None |
+| PathFootball | - | - | - | Yes | None |
+| PathFunnel | - | - | - | Yes | None |
+| PathHeart | - | - | - | Yes | None |
+| PathHeartbeat | - | - | - | Yes | None |
+| PathHexagon | - | - | - | Yes | None |
+| PathHorizontalFigure8 | - | - | - | Yes | None |
+| PathInvertedSquare | - | - | - | Yes | None |
+| PathInvertedTriangle | - | - | - | Yes | None |
+| PathLeft | - | - | - | Yes | None |
+| PathLoopdeLoop | - | - | - | Yes | None |
+| PathNeutron | - | - | - | Yes | None |
+| PathOctagon | - | - | - | Yes | None |
+| PathParallelogram | - | - | - | Yes | None |
+| PathPeanut | - | - | - | Yes | None |
+| PathPentagon | - | - | - | Yes | None |
+| PathPlus | - | - | - | Yes | None |
+| PathPointyStar | - | - | - | Yes | None |
+| PathRight | - | - | - | Yes | None |
+| PathRightTriangle | - | - | - | Yes | None |
+| PathSCurve1 | - | - | - | Yes | None |
+| PathSCurve2 | - | - | - | Yes | None |
+| PathSineWave | - | - | - | Yes | None |
+| PathSpiralLeft | - | - | - | Yes | None |
+| PathSpiralRight | - | - | - | Yes | None |
+| PathSpring | - | - | - | Yes | None |
+| PathSquare | - | - | - | Yes | None |
+| PathStairsDown | - | - | - | Yes | None |
+| PathSwoosh | - | - | - | Yes | None |
+| PathTeardrop | - | - | - | Yes | None |
+| PathTrapezoid | - | - | - | Yes | None |
+| PathTurnDown | - | - | - | Yes | None |
+| PathTurnRight | - | - | - | Yes | None |
+| PathTurnUp | - | - | - | Yes | None |
+| PathTurnUpRight | - | - | - | Yes | None |
+| PathUp | - | - | - | Yes | None |
+| PathUser | - | - | - | Yes | None |
+| PathVerticalFigure8 | - | - | - | Yes | None |
+| PathWave | - | - | - | Yes | None |
+| PathZigzag | - | - | - | Yes | None |
+| Peek | Yes | Yes | - | - | Bottom, Left, Right, Top |
+| Pinwheel | Yes | - | - | - | None |
+| Plus | Yes | Yes | - | - | In, Out |
+| RandomBars | Yes | Yes | - | - | Horizontal, Vertical |
+| RandomEffects | Yes | - | - | - | None |
+| RiseUp | Yes | - | - | - | None |
+| Shimmer | - | - | Yes | - | None |
+| Sling | Yes | - | - | - | None |
+| Spin | - | - | Yes | - | None |
+| Spinner | Yes | - | - | - | None |
+| Spiral | Yes | - | - | - | None |
+| Split | Yes | Yes | - | - | HorizontalIn, HorizontalOut, VerticalIn, VerticalOut |
+| Stretch | Yes | - | - | - | Across, Bottom, Left, Right, Top |
+| Strips | Yes | Yes | - | - | DownLeft, DownRight, UpLeft, UpRight |
+| StyleEmphasis | - | - | Yes | - | None |
+| Swish | Yes | - | - | - | None |
+| Swivel | Yes | - | - | - | Horizontal, Vertical |
+| Teeter | - | - | Yes | - | None |
+| Thread | Yes | - | - | - | None |
+| Transparency | - | - | Yes | - | None |
+| Unfold | Yes | - | - | - | None |
+| VerticalGrow | - | - | Yes | - | None |
+| Wave | - | - | Yes | - | None |
+| Wedge | Yes | Yes | - | - | None |
+| Wheel | Yes | Yes | - | - | Wheel1, Wheel2, Wheel3, Wheel4, Wheel8 |
+| Whip | Yes | - | - | - | None |
+| Wipe | Yes | Yes | - | - | Bottom, Left, Right, Top |
+| Magnify | Yes | - | - | - | None |
+| Zoom | Yes | - | - | - | In, InCenter, InSlightly, Out, OutBottom |
 
 ## Online Demo
 
