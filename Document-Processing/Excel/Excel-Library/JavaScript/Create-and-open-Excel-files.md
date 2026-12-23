@@ -1,18 +1,16 @@
 ---
-title: Create and Open Excel Files in JavaScript Excel Library | Syncfusion
+title: Workbooks in JavaScript Excel Library | Syncfusion
 description: Create, open, and save Excel workbooks with the Syncfusion JavaScript Excel Library in Node.js and browser environments.
 platform: document-processing
 control: Excel
 documentation: ug
 ---
 
-# Create and Open Excel Files in JavaScript Excel Library
+# Workbooks in JavaScript Excel Library
 
 The [JavaScript Excel Library](https://www.syncfusion.com/document-sdk/javascript-excel-library) creates, opens, and saves Microsoft Excel (`.xlsx`) workbooks in Node.js and browser environments. You can start from a blank workbook or load an existing file from bytes or a file path, then save the result as bytes or back to disk.
 
-N> Opening and saving with a file path require the Node.js file system module, so the snippets on this page that save to a path run only in Node.js. In a browser, open a workbook from a `Uint8Array` or `ArrayBuffer`, and save it with the parameterless `save()` overload that returns bytes.
-
-## Create a new workbook
+## Create a New Workbook
 
 A new workbook starts with one visible worksheet named Sheet1. You can write cells on that sheet immediately, then add more sheets as needed.
 
@@ -45,7 +43,9 @@ const bytes = await workbook.save();
 {% endhighlight %}
 {% endtabs %}
 
-## Open from bytes
+N> Opening and saving with a file path require the Node.js file system module, so the snippets on this page that save to a path run only in Node.js. In a browser, open a workbook from a `Uint8Array` or `ArrayBuffer`, and save it with the parameterless `save()` overload that returns bytes.
+
+## Open from Bytes
 
 Opening from bytes loads an existing .xlsx file from memory. This approach works in both browser and Node.js environments when the file is already available as binary data.
 
@@ -82,7 +82,7 @@ await workbook.save('OpenFromBytes.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Open from a file path (Node.js)
+## Open a File (Node.js)
 
 In Node.js, you can open a workbook from a path on disk and save changes to a path. The parent folder must already exist when you save to a new location.
 
@@ -113,7 +113,7 @@ await workbook.save('./data/Output.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Save as bytes
+## Save as Bytes
 
 Saving as bytes produces the complete .xlsx package in memory. Use the result for browser downloads, uploads, or any custom storage path you control.
 
@@ -138,42 +138,11 @@ const bytes = await workbook.save();
 {% endhighlight %}
 {% endtabs %}
 
-## Workbook author and document properties
+## Document Properties
 
-Document properties store workbook metadata such as author, keywords, and comments. These values travel with the file and appear in Excel document information.
+Set the workbook author, keywords, and other metadata with built-in and custom document properties. See [Document Properties](custom-properties).
 
-{% tabs %}
-{% highlight typescript tabtitle="TypeScript" %}
-import { Workbook } from '@syncfusion/ej2-xlsx';
-
-const workbook: Workbook = Workbook.create();
-workbook.author = 'Contoso';
-
-const props = workbook.builtInDocumentProperties;
-props.keywords = 'sales report';
-props.comments = 'Q1 workbook';
-
-// Save the workbook.
-await workbook.save('WorkbookAuthorAndDocumentProperties.xlsx');
-{% endhighlight %}
-{% highlight javascript tabtitle="JavaScript" %}
-import { Workbook } from '@syncfusion/ej2-xlsx';
-
-const workbook = Workbook.create();
-workbook.author = 'Contoso';
-
-const props = workbook.builtInDocumentProperties;
-props.keywords = 'sales report';
-props.comments = 'Q1 workbook';
-
-// Save the workbook.
-await workbook.save('WorkbookAuthorAndDocumentProperties.xlsx');
-{% endhighlight %}
-{% endtabs %}
-
-N> Some document-property fields are package-internal and are stripped from the shipped type definitions. Prefer the public properties documented on `BuiltInDocumentProperties` (for example `author`, `keywords`, `comments`, dates).
-
-## Date system (1904)
+## Date System (1904)
 
 Excel can interpret date serial numbers with the 1900 or 1904 date system. The 1900 system is the default; switch only when you need compatibility with workbooks that use 1904 dates.
 
@@ -198,7 +167,7 @@ await workbook.save('DateSystem.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Active sheet
+## Active Sheet
 
 The active sheet is the worksheet Excel displays first when the workbook opens. Set it when users should land on a specific tab instead of the first sheet.
 
@@ -224,3 +193,11 @@ workbook.activeSheet = sales;
 await workbook.save('ActiveSheet.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+## See Also
+
+* [Worksheets](worksheets)
+* [Document Properties](custom-properties)
+* [Security](worksheet-and-workbook-protection)
+* [Excel to CSV Conversion](csv-export)
+* [Known Exceptions](known-exceptions)

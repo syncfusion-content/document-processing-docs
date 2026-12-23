@@ -30,11 +30,11 @@ node --version
 npm --version
 ```
 
-## Project setup
+## Project Setup
 
 This guide includes all the steps needed to create and run the sample in an Angular application. You can either create a new project or use an existing one.
 
-### Option A: Create a new Angular project
+### Option A: New Project
 
 If you do not have an Angular project, create one by using the Angular CLI:
 
@@ -44,7 +44,7 @@ ng new my-excel-app
 cd my-excel-app
 ```
 
-### Option B: Use an existing Angular project
+### Option B: Existing Project
 
 If you already have an Angular project, open its root folder and continue with the package installation steps:
 
@@ -52,7 +52,7 @@ If you already have an Angular project, open its root folder and continue with t
 cd path/to/your-existing-app
 ```
 
-## Install the JavaScript Excel Library
+## Install the Library
 
 All Syncfusion<sup>&reg;</sup> JS 2 packages are published in `npmjs.com` registry. The `npm install` command below resolves `@syncfusion/ej2-xlsx` to the latest stable version that is compatible with Angular 20 or later.
 
@@ -70,7 +70,7 @@ yarn add @syncfusion/ej2-xlsx
 
 N> The JavaScript Excel Library does not require additional setup for images or other workbook content. Install only the main package `@syncfusion/ej2-xlsx` to create and edit workbooks.
 
-## Browser and environment compatibility
+## Browser and Environment Compatibility
 
 | Environment | Supported version |
 | --- | --- |
@@ -84,7 +84,7 @@ N> The JavaScript Excel Library does not require additional setup for images or 
 
 N> For server-side rendering (SSR), create the Excel document only in code that runs in the browser. The sample in this guide uses a click handler, which runs only in the browser, so no additional lifecycle handling is required.
 
-## Create an Excel document
+## Create an Excel Document
 
 Add a button to the Angular template and bind its click event to a component method that uses the [JavaScript Excel Library](https://www.syncfusion.com/document-sdk/javascript-excel-library) to create a new Excel workbook.
 
@@ -152,7 +152,7 @@ async createExcel(): Promise<void> {
 
 N> Angular 20 and later generate `app.ts` and `app.html` instead of `app.component.ts` and `app.component.html`. Use those files if your project follows the newer naming.
 
-## Code explanation
+## Code Explanation
 
 - `Workbook.create()` — creates a new workbook with one visible worksheet named `Sheet1`.
 - `workbook.sheet(0)` — returns the worksheet at the zero-based index.
@@ -164,7 +164,7 @@ N> Angular 20 and later generate `app.ts` and `app.html` instead of `app.compone
 - `anchor.remove()` — removes the temporary anchor element after the download click.
 - `URL.revokeObjectURL(url)` — releases the temporary object URL after the download starts.
 
-## Run the application
+## Run the Application
 
 Use the following command to run the application in the browser:
 

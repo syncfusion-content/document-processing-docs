@@ -10,17 +10,17 @@ documentation: ug
 
 {% doccards %}
 
-{% doccard text="Node.js" link="/document-processing/excel/excel-library/javascript/create-excel-document-node-js" icon="/document-processing/excel/excel-library/javascript/images/Node.svg" %}
+{% doccard text="Node.js" link="/document-processing/excel/excel-library/javascript/create-excel-document-node-js" icon="/document-processing/excel/excel-library/javascript/icons/Node.svg" %}
 
-{% doccard text="JavaScript" link="/document-processing/excel/excel-library/javascript/create-excel-document-javascript" icon="/document-processing/excel/excel-library/javascript/images/Javascript.svg" %}
+{% doccard text="JavaScript" link="/document-processing/excel/excel-library/javascript/create-excel-document-javascript" icon="/document-processing/excel/excel-library/javascript/icons/Javascript.svg" %}
 
-{% doccard text="TypeScript" link="/document-processing/excel/excel-library/javascript/create-excel-document-typescript" icon="/document-processing/excel/excel-library/javascript/images/TypeScript.svg" %}
+{% doccard text="TypeScript" link="/document-processing/excel/excel-library/javascript/create-excel-document-typescript" icon="/document-processing/excel/excel-library/javascript/icons/TypeScript.svg" %}
 
-{% doccard text="Angular" link="/document-processing/excel/excel-library/javascript/create-excel-document-angular" icon="/document-processing/excel/excel-library/javascript/images/Angular.svg" %}
+{% doccard text="Angular" link="/document-processing/excel/excel-library/javascript/create-excel-document-angular" icon="/document-processing/excel/excel-library/javascript/icons/Angular.svg" %}
 
-{% doccard text="React" link="/document-processing/excel/excel-library/javascript/create-excel-document-react" icon="/document-processing/excel/excel-library/javascript/images/React.svg" %}
+{% doccard text="React" link="/document-processing/excel/excel-library/javascript/create-excel-document-react" icon="/document-processing/excel/excel-library/javascript/icons/React.svg" %}
 
-{% doccard text="Vue" link="/document-processing/excel/excel-library/javascript/create-excel-document-vue" icon="/document-processing/excel/excel-library/javascript/images/Vue.svg" %}
+{% doccard text="Vue" link="/document-processing/excel/excel-library/javascript/create-excel-document-vue" icon="/document-processing/excel/excel-library/javascript/icons/Vue.svg" %}
 
 {% enddoccards %}
 
@@ -28,7 +28,7 @@ The **JavaScript Excel Library** is a robust, feature-rich solution for creating
 
 The JavaScript Excel Library can be seamlessly integrated into React, Angular, JavaScript, Vue, and TypeScript applications to automate spreadsheet-processing workflows and accelerate productivity.
 
-## Key features
+## Key Features
 
 The following are the key features of the JavaScript Excel Library:
 
@@ -50,6 +50,25 @@ The following are the key features of the JavaScript Excel Library:
 
 * [**Page setup**](page-setup): Configure page layout options for printing worksheets.
 
+## Compatible Microsoft Excel Versions
+
+Workbooks created with the JavaScript Excel Library can be opened in the following Microsoft Excel versions:
+
+* Microsoft Excel 2007
+* Microsoft Excel 2010
+* Microsoft Excel 2013
+* Microsoft Excel 2016
+* Microsoft Excel 2019
+* Microsoft Excel 2021
+* Microsoft 365
+
+## Supported File Formats
+
+* XLSX (create, open, modify, and save)
+* CSV (export a worksheet; see [Excel to CSV Conversion](csv-export))
+
+N> The library works with the Office Open XML (`.xlsx`) format. Binary formats such as XLS and XLSB are not supported.
+
 ## Licensing
 
 A valid Syncfusion license is required to use the JavaScript Excel Library in commercial applications. A free community license is available for individuals and small businesses; trial licenses are available for evaluation.
@@ -60,6 +79,8 @@ If the license is not registered, the generated workbooks include a trial waterm
 
 ## See Also
 
-* [Getting started with JavaScript Excel Library](getting-started)
-* [Create and open Excel files](create-and-open-excel-files)
-* [Working with cells](working-with-cells)
+* [Installation and Requirements](installation-and-requirements)
+* [Getting Started](getting-started)
+* [Workbooks](create-and-open-excel-files)
+* [Cells](working-with-cells)
+* [Known Exceptions](known-exceptions)

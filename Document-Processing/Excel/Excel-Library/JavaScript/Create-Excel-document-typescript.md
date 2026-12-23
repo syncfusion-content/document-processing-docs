@@ -30,7 +30,7 @@ node --version
 npm --version
 ```
 
-## Project setup
+## Project Setup
 
 Create a new project folder and initialize it:
 
@@ -68,7 +68,7 @@ The following minimal configuration is sufficient for this guide:
 
 N> The `moduleResolution: "bundler"` option requires TypeScript 5.0 or later. Vite compiles the TypeScript files itself, so you do not need to compile the files manually to start the application.
 
-## Configure the start script
+## Configure the Start Script
 
 Add a `start` script to `package.json` so you can launch the Vite development server with `npm start`:
 
@@ -82,7 +82,7 @@ Add a `start` script to `package.json` so you can launch the Vite development se
 }
 ```
 
-## Install the JavaScript Excel Library
+## Install the Library
 
 All Syncfusion<sup>&reg;</sup> JS 2 packages are published in the `npmjs.com` registry. The following `npm install` command resolves `@syncfusion/ej2-xlsx` to the latest stable version compatible with TypeScript 5.0 or later.
 
@@ -94,13 +94,16 @@ npm install @syncfusion/ej2-xlsx --save
 
 N> The JavaScript Excel Library includes TypeScript type definitions, so no additional `@types/` package is required. All types are exported from the main package.
 
-### Transitive dependencies
+### Transitive Dependencies
 
-The following package is included automatically by `@syncfusion/ej2-xlsx` and does not need to be installed separately:
+The following packages are included automatically by `@syncfusion/ej2-xlsx` and do not need to be installed separately:
 
-- `@syncfusion/ej2-base` — common utilities used by the library.
+- `@syncfusion/ej2-base`
+- `@syncfusion/ej2-calculate`
+- `@syncfusion/ej2-compression`
+- `@syncfusion/ej2-office-common`
 
-## Create an Excel document using TypeScript
+## Create an Excel Document
 
 This sample is intended for **browser-based** TypeScript applications. It does not support server-side rendering or Node.js-only execution.
 
@@ -176,7 +179,7 @@ document.getElementById('normalButton')!.onclick = async (): Promise<void> => {
 {% endhighlight %}
 {% endtabs %}
 
-## Code explanation
+## Code Explanation
 
 - `Workbook.create()` — creates a new workbook with one visible worksheet named `Sheet1`.
 - `workbook.sheet(0)` — returns the worksheet at the zero-based index.
@@ -188,7 +191,7 @@ document.getElementById('normalButton')!.onclick = async (): Promise<void> => {
 - `anchor.remove()` — removes the temporary anchor element after the download click.
 - `URL.revokeObjectURL(url)` — releases the temporary object URL after the download starts.
 
-## Run the application
+## Run the Application
 
 Run the following command from the project root to start the Vite development server:
 

@@ -8,13 +8,11 @@ documentation: ug
 
 # Cell Formatting in JavaScript Excel Library
 
-Cell formatting controls how values appear in Excel, including font, fill, borders, alignment, and number display. Apply formatting to individual cells to keep reports readable without changing the stored values.
+Cell formatting controls how values appear in Excel, including font, fill, borders, alignment, and number display. Apply formatting to individual cells to keep reports readable without changing the stored values. Using the library, you can **apply cell styles, set fonts, fills, borders, alignment, and number formats, and add rich text**.
 
 The `numberFormat` property accepts standard Excel format codes, such as `#,##0.00`, `yyyy-mm-dd`, and `0%`. Colors in style objects use `{ rgb: 'RRGGBB' }` or theme-based color objects where supported.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
-## Apply a cell style
+## Apply a Cell Style
 
 A cell style groups font, fill, border, and alignment settings so that values are presented consistently. A partial style update keeps any fields that you do not change.
 
@@ -91,7 +89,9 @@ await workbook.save('CellStyle.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Font options
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
+
+## Font Options
 
 The `font` object sets the typeface, size, emphasis, underline, strikethrough, color, and vertical position of the text. The `underline` property accepts `'single'`, `'double'`, `'singleAccounting'`, `'doubleAccounting'`, `'none'`, or a Boolean. The `vertAlign` property accepts `'baseline'`, `'superscript'`, and `'subscript'`.
 
@@ -166,7 +166,11 @@ await workbook.save('FontOptions.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Color values
+By executing the program, you will get the Excel file as shown below.
+
+![Font Options](Cell-formatting_images/font-options.png)
+
+## Color Values
 
 A `Color` object can describe a color in several ways:
 
@@ -178,7 +182,7 @@ A `Color` object can describe a color in several ways:
 | `indexed` | An index into the legacy indexed color palette. |
 | `auto` | Lets the viewer choose the color. |
 
-## Fill patterns
+## Fill Patterns
 
 A fill is a pattern. Use `patternType: 'solid'` with `fgColor` for a flat color, or choose a pattern such as `'lightGrid'` or `'darkHorizontal'`, where `fgColor` is the pattern color and `bgColor` is the background color.
 
@@ -236,6 +240,10 @@ pattern.style = {
 await workbook.save('FillPatterns.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+By executing the program, you will get the Excel file as shown below.
+
+![Fill Patterns](Cell-formatting_images/fill-patterns.png)
 
 The `patternType` property accepts the following values:
 
@@ -377,7 +385,7 @@ await workbook.save('Alignment.xlsx');
 | `horizontal` | `general`, `left`, `center`, `right`, `fill`, `justify`, `centerContinuous`, `distributed` |
 | `vertical` | `top`, `center`, `bottom`, `justify`, `distributed` |
 
-## Cell protection
+## Cell Protection
 
 The `protection` object sets whether a cell is locked or its formula is hidden. These settings take effect only when the worksheet is protected. See [Worksheet and workbook protection](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/worksheet-and-workbook-protection) for details.
 
@@ -422,7 +430,7 @@ await workbook.save('CellProtection.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Number formats
+## Number Formats
 
 Number formats control how values appear as currency, percentages, dates, or custom patterns when the workbook is opened in Excel. The stored value stays the same; only the display pattern changes.
 
@@ -459,7 +467,7 @@ await workbook.save('NumberFormats.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Common number format codes
+## Common Number Format Codes
 
 Set `numberFormat` to a format code to control how numbers, dates, and times are displayed. The cell keeps the original value.
 
@@ -539,7 +547,7 @@ await workbook.save('NumberFormatCodes.xlsx');
 | Fraction | `# ?/?` | 3/4 |
 | Text | `@` | Displays the value as text |
 
-## Clear cell formatting
+## Clear Cell Formatting
 
 Clearing formatting removes the cell style and keeps the cell value. Use this when you need a plain appearance without deleting the data.
 
@@ -576,7 +584,7 @@ await workbook.save('ClearFormatting.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Rich text
+## Rich Text
 
 Rich text applies different font settings to parts of the same cell value. Use it when a single cell needs mixed emphasis, such as bold keywords inside a longer label. The `characters(start, end)` method uses zero-based indexes, and both indexes are inclusive.
 
@@ -615,4 +623,14 @@ await workbook.save('RichText.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+By executing the program, you will get the Excel file as shown below.
+
+![Rich Text](Cell-formatting_images/rich-text.png)
+
 N> `createFont()` builds a rich-text run font. It does not insert a shared style-table font entry by itself.
+
+## See Also
+
+* [Cells](working-with-cells)
+* [Conditional Formatting](conditional-formatting)
+* [Security](worksheet-and-workbook-protection)

@@ -1,22 +1,22 @@
 ---
-title: Images in JavaScript Excel Library | Syncfusion
+title: Pictures in JavaScript Excel Library | Syncfusion
 description: Insert pictures into worksheets, set placement, and manage image collections with the Syncfusion JavaScript Excel Library.
 platform: document-processing
 control: Excel
 documentation: ug
 ---
 
-# Images in JavaScript Excel Library
+# Pictures in JavaScript Excel Library
 
-Images place floating pictures on a worksheet so logos and other visuals appear when the file opens in Excel. Provide image bytes and position the picture with row, column, width, and height.
+Pictures are images that float over the cells of a worksheet, such as logos and diagrams. Using the library, you can **add images, resize and move them, work with multiple images, remove images, and place a picture in a cell**.
+
+Provide the image bytes and position the picture with the row, column, width, and height.
 
 * `bytes` — raw image file content as a `Uint8Array`. The library detects the format from the bytes.
 * `row` / `column` — 1-based anchor cell for the top-left of the picture.
 * `width` / `height` — size in **points** (72 points = 1 inch).
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
-## Add an image
+## Add an Image
 
 Images place pictures as floating drawings on the worksheet. Embed image bytes so logos, charts exported as pictures, or other visuals appear when the file opens in Excel.
 
@@ -51,7 +51,13 @@ await workbook.save('AddAnImage.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Resize and move an image
+By executing the program, you will get the Excel file as shown below.
+
+![Add an Image](Images_images/add-an-image.png)
+
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
+
+## Resize and Move
 
 Change the position and size of a picture after you add it. Use `row` and `column` for a cell anchor, `top` and `left` for distances in points from the top-left corner of the sheet, and `width` and `height` for the size in points (72 points = 1 inch).
 
@@ -108,7 +114,7 @@ await workbook.save('ResizeAndMoveImage.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Work with multiple images
+## Work with Multiple Images
 
 Add as many pictures as you need, each with its own position. The `sheet.images` collection lists the pictures on the worksheet in the order that you added them.
 
@@ -157,9 +163,13 @@ await workbook.save('AddSeveralImages.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
+By executing the program, you will get the Excel file as shown below.
+
+![Work with Multiple Images](Images_images/work-with-multiple-images.png)
+
 The library detects the image format from the bytes. The supported formats are PNG, JPEG, GIF, BMP, TIFF, WebP, SVG, EMF, and WMF.
 
-## Remove an image
+## Remove an Image
 
 Remove an image when it is no longer needed so the worksheet layout stays clean. You can target a specific picture or remove one by its position among images on the sheet.
 
@@ -201,6 +211,25 @@ N> Drawing package parts for pictures are written when you save the workbook. Do
 A picture can be placed inside a cell instead of floating over the sheet. The picture then belongs to the cell: it is sized to the cell by Excel and moves with it when rows or columns are resized, sorted, or filtered. Set `placeInCell` to `true` on an image returned by `addImage`; the image's `row` and `column` select the host cell.
 
 {% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import { readFile } from 'node:fs/promises';
+import { Workbook } from '@syncfusion/ej2-xlsx';
+
+const workbook: Workbook = Workbook.create();
+const sheet = workbook.sheet(0);
+
+const imageBytes = await readFile('./logo.png');
+const picture = sheet.addImage(imageBytes, 2, 3, 96, 96);
+
+// Alt text is saved with the picture
+picture.description = 'Company logo';
+
+// C2 now hosts the picture
+picture.placeInCell = true;
+
+// Save the workbook.
+await workbook.save('PictureInCell.xlsx');
+{% endhighlight %}
 {% highlight javascript tabtitle="JavaScript" %}
 import { readFile } from 'node:fs/promises';
 import { Workbook } from '@syncfusion/ej2-xlsx';
@@ -225,3 +254,8 @@ await workbook.save('PictureInCell.xlsx');
 Set `placeInCell` back to `false` to clear the host cell.
 
 N> A picture placed in a cell is sized by Excel to fit the cell, so `width` and `height` are not saved. `top` and `left` cannot be set on a placed picture; use `row` and `column`. Two placed pictures cannot share one cell, and the picture is dropped when the host cell value is overwritten.
+
+## See Also
+
+* [Drawing Objects](shapes-and-text-boxes)
+* [Cells](working-with-cells)

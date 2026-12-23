@@ -27,7 +27,7 @@ Common static-server options include:
 - **Node.js** (recommended): `npx serve` (no install required)
 - **VS Code**: the [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) extension
 
-## CDN syntax
+## Use the CDN
 
 The JS 2 global scripts and styles are hosted on the Syncfusion CDN in the following format:
 
@@ -39,7 +39,7 @@ The JS 2 global scripts and styles are hosted on the Syncfusion CDN in the follo
 
 N> The example uses the all-in-one `ej2.min.js` bundle, which exposes the `ej.xlsx` namespace along with other Essential JS 2 controls. An Excel-only CDN bundle is not provided separately. Replace `31.2.15` with the latest available version when starting a new project.
 
-## Create the HTML page
+## Create the HTML Page
 
 Step 1: Create a folder named `my-app` for your project.
 
@@ -118,7 +118,7 @@ Step 3: Create `index.html` in the `my-app` folder with the following content. T
 
 N> The script tag is placed at the end of `<body>` so that `document.getElementById('createExcel')` finds the button. To put the script in `<head>` instead, wrap the listener registration in a `DOMContentLoaded` event.
 
-## Code explanation
+## Code Explanation
 
 - `ej.xlsx.Workbook.create()` — creates a new workbook with one visible worksheet named `Sheet1`.
 - `workbook.sheet(0)` — returns the worksheet at the zero-based index.
@@ -130,7 +130,7 @@ N> The script tag is placed at the end of `<body>` so that `document.getElementB
 - `anchor.remove()` — removes the temporary anchor element after the download click.
 - `URL.revokeObjectURL(url)` — releases the temporary object URL after the download starts.
 
-## Run the sample
+## Run the Sample
 
 Step 4: Open a terminal in the `my-app` folder and start a static file server.
 

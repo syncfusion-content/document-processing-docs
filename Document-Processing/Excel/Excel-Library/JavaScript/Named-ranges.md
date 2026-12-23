@@ -10,9 +10,7 @@ documentation: ug
 
 Named ranges and named formulas give friendly labels to cell areas or expressions. Names make formulas easier to read and can be scoped to the whole workbook or to one worksheet.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
-## Add a workbook-scoped name
+## Add a Workbook-Scoped Name
 
 A workbook-scoped name is a friendly label for a range or formula that every sheet can use. Named references make formulas easier to read and maintain than raw cell addresses.
 
@@ -49,7 +47,9 @@ await workbook.save('AddAWorkbookScopedName.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Sheet-scoped names
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
+
+## Sheet-Scoped Names
 
 A sheet-scoped name belongs to one worksheet only. Use it when the same label should mean different ranges on different sheets.
 
@@ -75,7 +75,7 @@ await workbook.save('SheetScopedNames.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Named constants and formulas
+## Named Constants and Formulas
 
 A name can refer to a constant value or to a formula, not only to a range. Use a named constant for a value that several formulas share, such as a tax rate.
 
@@ -122,7 +122,7 @@ await workbook.save('NamedConstantsAndFormulas.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Use a name in a formula
+## Use Names in Formulas
 
 After you define a name for a range, use it in formulas in place of the cell address.
 
@@ -167,9 +167,9 @@ await workbook.save('UseNameInFormula.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Hidden names and sheet-scoped lookups
+## Hidden Names
 
-Pass `true` as the fourth argument to hide a name from Excel's Name Manager. Pass the zero-based sheet index to `get` or `remove` to work with a sheet-scoped name. Omit the index for a workbook-wide name.
+Pass `true` as the fourth argument to hide a name from Excel's Name Manager. To get or remove a sheet-scoped name, pass its zero-based sheet index. Omit the index for a workbook-wide name.
 
 {% tabs %}
 {% highlight typescript tabtitle="TypeScript" %}
@@ -218,7 +218,7 @@ await workbook.save('HiddenAndScopedNames.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Look up and remove names
+## Manage Names
 
 After names are defined, you can look them up, list every definition, or remove outdated entries so name references stay accurate across the workbook.
 
@@ -252,3 +252,8 @@ workbook.names.remove('TaxRate');
 await workbook.save('LookUpAndRemoveNames.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+## See Also
+
+* [Formulas](formulas)
+* [Cells](working-with-cells)

@@ -13,7 +13,7 @@ The <a href="https://help.syncfusion.com/document-processing/excel/excel-library
 
 This guide explains how to integrate the <a href="https://help.syncfusion.com/document-processing/excel/excel-library/javascript/overview" aria-label="JavaScript Excel Library overview documentation on staging">JavaScript Excel Library</a> into a React application that runs in the browser. The generated workbook is downloaded directly from the browser; no server-side Excel processing is required.
 
-## Video tutorial
+## Video Tutorial
 
 Watch the following video to learn how to create an Excel workbook in a React application using the JavaScript Excel Library.
 
@@ -36,7 +36,7 @@ node --version
 npm --version
 ```
 
-## Create a React project
+## Create a React Project
 
 This guide uses <a href="https://vitejs.dev/" aria-label="Vite official website">Vite</a> to scaffold the React project. Run the following command in a terminal:
 
@@ -51,7 +51,7 @@ After the project is created, install its dependencies:
 npm install
 ```
 
-## Install the JavaScript Excel Library
+## Install the Library
 
 All Syncfusion<sup>&reg;</sup> JS 2 packages are published in the `npmjs.com` registry. The `npm install` command below resolves `@syncfusion/ej2-xlsx` to the latest stable version compatible with React 18 or later.
 
@@ -61,13 +61,16 @@ All Syncfusion<sup>&reg;</sup> JS 2 packages are published in the `npmjs.com` re
 npm install @syncfusion/ej2-xlsx --save
 ```
 
-### Transitive dependencies
+### Transitive Dependencies
 
-The following package is included automatically by `@syncfusion/ej2-xlsx` and does not need to be installed separately:
+The following packages are included automatically by `@syncfusion/ej2-xlsx` and do not need to be installed separately:
 
-- `@syncfusion/ej2-base` — common utilities used by the library.
+- `@syncfusion/ej2-base`
+- `@syncfusion/ej2-calculate`
+- `@syncfusion/ej2-compression`
+- `@syncfusion/ej2-office-common`
 
-## Create an Excel workbook
+## Create an Excel Workbook
 
 Replace the contents of `App.jsx` with the following code. The file imports `Workbook` from `@syncfusion/ej2-xlsx`, writes sample cell values, saves the workbook as bytes, and downloads the result as an `.xlsx` file from the browser.
 
@@ -134,7 +137,7 @@ N> Import `Workbook` as a named export from `@syncfusion/ej2-xlsx`.
 
 N> In the browser, call the parameterless `save()` overload, which returns a `Promise<Uint8Array>`. Saving to a file system path with `save(filePath)` requires the Node.js file system module and is not available in browser apps.
 
-## Code explanation
+## Code Explanation
 
 - `Workbook.create()` - creates a new workbook with one visible worksheet named `Sheet1`.
 - `workbook.sheet(0)` - returns the worksheet at the zero-based index.
@@ -146,7 +149,7 @@ N> In the browser, call the parameterless `save()` overload, which returns a `Pr
 - `anchor.remove()` - removes the temporary anchor element after the download click.
 - `URL.revokeObjectURL(url)` - releases the temporary object URL after the download starts.
 
-## Run the application
+## Run the Application
 
 Open a terminal in the project root and start the Vite development server:
 

@@ -10,9 +10,7 @@ documentation: ug
 
 Merging combines a rectangular block of adjacent cells into one display area. You can merge or unmerge ranges and review every merged region on the worksheet.
 
-N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
-
-## Merge and unmerge a range
+## Merge and Unmerge
 
 Merging combines adjacent cells into a single cell area. The value and formatting of the top-left cell are retained for the merged area. Unmerging restores the individual cells.
 
@@ -49,7 +47,9 @@ await workbook.save('MergeAndUnmergeARange.xlsx');
 {% endhighlight %}
 {% endtabs %}
 
-## Merges collection
+N> The snippets on this page save the workbook with `await workbook.save('<file name>.xlsx')`, which requires Node.js. In a browser, call `workbook.save()` without arguments and download the returned bytes, as shown in [Getting started](https://help.syncfusion.com/document-processing/excel/excel-library/javascript/getting-started).
+
+## Manage Merged Cells
 
 Merged cells combine two or more adjacent cells into a single area. You can inspect merged regions to understand how cells are grouped within a worksheet.
 
@@ -85,3 +85,8 @@ const areas = sheet.merges;
 await workbook.save('WorkWithTheMergesCollection.xlsx');
 {% endhighlight %}
 {% endtabs %}
+
+## See Also
+
+* [Cells](working-with-cells)
+* [Cell Formatting](cell-formatting)
