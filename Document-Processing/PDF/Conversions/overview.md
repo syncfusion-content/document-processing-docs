@@ -33,7 +33,7 @@ keywords: PDF, SDK, Automation, API, convert
 
 {% doccard text="PDF to Word" link="/document-processing/data-extraction/net/conversions/pdf-to-word" icon="./HTML-To-PDF/images/pdf-to-word.svg" %}
 
-{% doccard text="PDF to PPTX" link="/document-processing/data-extraction/net/conversions/pdf-to-pptx" icon="/document-processing/Data-Extraction/net/conversions/Images/pdf-to-ppt.svg" %}
+{% doccard text="PDF to PowerPoint" link="/document-processing/data-extraction/net/conversions/pdf-to-powerpoint" icon="/document-processing/Data-Extraction/net/conversions/Images/pdf-to-ppt.svg" %}
 
 {% doccard text="PDF to Excel" link="/document-processing/data-extraction/net/conversions/pdf-to-excel" icon="/document-processing/Data-Extraction/net/conversions/Images/pdf-to-excel.svg" %}
 

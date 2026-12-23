@@ -46,3 +46,4 @@ pdfviewer.appendTo('#PdfViewer');
 - [Fill form fields](./form-filling)
 - [Form Designer and Toolbar](./form-designer)
 - [Form field events](./form-field-events)
+- [Signature and initial dialog settings](../how-to/signature-dialog-settings)
