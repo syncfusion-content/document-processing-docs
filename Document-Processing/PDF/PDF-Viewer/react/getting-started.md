@@ -276,5 +276,6 @@ To get started quickly with React PDF Viewer, you can watch this video:
 ## See also
 
 - [Getting started with Server-Backed React PDF Viewer](./getting-started-with-server-backed)
+- [Getting Started with Vite and Bun in React PDF Viewer](./depoyment-integration/vite-bun)
 - [Open PDF Files](./open-pdf-files)
 - [Save PDF Files](./save-pdf-files)
