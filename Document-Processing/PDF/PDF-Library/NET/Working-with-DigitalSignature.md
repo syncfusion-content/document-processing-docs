@@ -6432,27 +6432,6 @@ using System.IO;
 using Syncfusion.Pdf.Parsing;
 using Syncfusion.Pdf.Security;
 
-public class RecordedResourceRetriever : IPdfValidationResourceRetriever
-{
-    private readonly Dictionary<string, string> m_files;
-
-    public RecordedResourceRetriever(Dictionary<string, string> files)
-    {
-        m_files = files;
-    }
-
-    public byte[] GetResource(Uri url, PdfValidationResourceType type)
-    {
-        string file;
-        return m_files.TryGetValue(url.AbsoluteUri, out file) ? File.ReadAllBytes(file) : null;
-    }
-
-    public byte[] GetOcspResponse(Uri url, byte[] ocspRequest)
-    {
-        return null;
-    }
-}
-
 Dictionary<string, string> files = new Dictionary<string, string>
 {
     { "http://ca.example.com/issuing-ca.cer", "recorded/issuing-ca.cer" }
@@ -6475,6 +6454,27 @@ using (PdfLoadedDocument document = new PdfLoadedDocument("signed_document.pdf")
     }
 }
 
+
+public class RecordedResourceRetriever : IPdfValidationResourceRetriever
+{
+    private readonly Dictionary<string, string> m_files;
+
+    public RecordedResourceRetriever(Dictionary<string, string> files)
+    {
+        m_files = files;
+    }
+
+    public byte[] GetResource(Uri url, PdfValidationResourceType type)
+    {
+        string file;
+        return m_files.TryGetValue(url.AbsoluteUri, out file) ? File.ReadAllBytes(file) : null;
+    }
+
+    public byte[] GetOcspResponse(Uri url, byte[] ocspRequest)
+    {
+        return null;
+    }
+}
 {% endhighlight %}
 
 {% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
