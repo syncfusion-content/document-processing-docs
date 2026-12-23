@@ -1,43 +1,32 @@
 ---
-title: PDF to DocLang Conversion in .NET | Syncfusion
-description: Learn the current status of PDF to DocLang conversion in the Syncfusion® .NET DocLang Converter.
+title: Convert PDF to DocLang in .NET | Syncfusion
+description: Learn how to convert a PDF document to DocLang using the Syncfusion® .NET DocLang Converter.
 platform: document-processing
 control: DocLangConverter
 documentation: UG
 ---
 
-# PDF to DocLang Conversion in .NET
+# Convert PDF to DocLang in .NET
 
-The Syncfusion<sup>®</sup> .NET DocLang Converter does not support PDF to DocLang conversion yet.
+## Overview
 
-The `SourceFormat` enumeration contains the `Pdf` value, but it is reserved for a later release. If you pass `SourceFormat.Pdf` to the `Convert(Stream, SourceFormat)` method, the method throws a `NotSupportedException`.
+The Syncfusion<sup>®</sup> .NET DocLang Converter converts a PDF document to a DocLang package (`.dclx`) or to DocLang XML (`.dclg`).
 
-The following code snippet shows the exception.
+## Convert a PDF File
 
-{% tabs %}
-{% highlight c# tabtitle="C# [Cross-platform]" %}
+The following code snippet converts a PDF document to DocLang.
 
-using System;
-using System.IO;
+```csharp
 using Syncfusion.DocLangConverter;
 
 DocLangConverter converter = new DocLangConverter();
-using (FileStream input = new FileStream("Data/Input.pdf", FileMode.Open, FileAccess.Read))
+
+using (FileStream input = File.OpenRead("Input.pdf"))
+using (MemoryStream output = new MemoryStream())
 {
-    try
-    {
-        converter.Convert(input, SourceFormat.Pdf);
-    }
-    catch (NotSupportedException ex)
-    {
-        Console.WriteLine("PDF conversion is not supported yet: " + ex.Message);
-    }
+    DocLangDocument doclang = converter.Convert(input, SourceFormat.Pdf);
+    doclang.Save(output, DocLangFormatType.Dclx);
 }
+```
 
-{% endhighlight %}
-{% endtabs %}
-
-The converter supports the following input formats:
-
-- [PowerPoint to DocLang](https://help.syncfusion.com/document-processing/doclang-converter/net/powerpoint-to-doclang-conversion)
-- [Word to DocLang](https://help.syncfusion.com/document-processing/doclang-converter/net/word-to-doclang-conversion)
+N> If you want to save the document in DCLG format, use `DocLangFormatType.Dclg` and specify the `.dclg` file extension (for example, `output.dclg`). The rest of the code remains unchanged.
