@@ -1852,25 +1852,14 @@ import {PdfDocument, PdfPage, PdfRectangleAnnotation, PdfPopupAnnotation} from '
 let document: PdfDocument = new PdfDocument(data);
 let page: PdfPage = document.getPage(0);
 let annotation: PdfRectangleAnnotation = page.annotations.at(0) as PdfRectangleAnnotation;
-
-// Remove a comment by object.
-let comment: PdfPopupAnnotation = annotation.comments.at(0);
-annotation.comments.remove(comment);
-
 // Remove a comment by index.
-if (annotation.comments.count > 0) {
-  annotation.comments.removeAt(0);
-}
-
-// Remove a review entry by object.
-let review: PdfPopupAnnotation = annotation.reviewHistory.at(0);
-annotation.reviewHistory.remove(review);
-
+annotation.comments.removeAt(0);
+// Remove a comment by object.
+annotation.comments.remove(annotation.comments.at(0));
 // Remove a review entry by index.
-if (annotation.reviewHistory.count > 0) {
-  annotation.reviewHistory.removeAt(0);
-}
-
+annotation.reviewHistory.removeAt(0);
+// Remove a review entry by object.
+annotation.reviewHistory.remove(annotation.reviewHistory.at(0));
 document.save('output.pdf');
 document.destroy();
 
@@ -1879,25 +1868,14 @@ document.destroy();
 var document = new ej.pdf.PdfDocument(data);
 var page = document.getPage(0);
 var annotation = page.annotations.at(0);
-
-// Remove a comment by object.
-var comment = annotation.comments.at(0);
-annotation.comments.remove(comment);
-
 // Remove a comment by index.
-if (annotation.comments.count > 0) {
-  annotation.comments.removeAt(0);
-}
-
-// Remove a review entry by object.
-var review = annotation.reviewHistory.at(0);
-annotation.reviewHistory.remove(review);
-
+annotation.comments.removeAt(0);
+// Remove a comment by object.
+annotation.comments.remove(annotation.comments.at(0));
 // Remove a review entry by index.
-if (annotation.reviewHistory.count > 0) {
-  annotation.reviewHistory.removeAt(0);
-}
-
+annotation.reviewHistory.removeAt(0);
+// Remove a review entry by object.
+annotation.reviewHistory.remove(annotation.reviewHistory.at(0));
 document.save('output.pdf');
 document.destroy();
 
@@ -1923,7 +1901,6 @@ for (let index: number = 0; index < annotation.reviewHistory.count; index++) {
   let state: PdfAnnotationState = review.state;
   let stateModel: PdfAnnotationStateModel = review.stateModel;
 }
-
 // Retrieve comments and their replies.
 for (let index: number = 0; index < annotation.comments.count; index++) {
   let comment: PdfPopupAnnotation = annotation.comments.at(index);
@@ -1935,7 +1912,6 @@ for (let index: number = 0; index < annotation.comments.count; index++) {
     let replyText: string = reply.text;
   }
 }
-
 document.destroy();
 
 {% endhighlight %}
@@ -1951,7 +1927,6 @@ for (var index = 0; index < annotation.reviewHistory.count; index++) {
   var state = review.state;
   var stateModel = review.stateModel;
 }
-
 // Retrieve comments and their replies.
 for (var index = 0; index < annotation.comments.count; index++) {
   var comment = annotation.comments.at(index);
@@ -1963,7 +1938,6 @@ for (var index = 0; index < annotation.comments.count; index++) {
     var replyText = reply.text;
   }
 }
-
 document.destroy();
 
 {% endhighlight %}
