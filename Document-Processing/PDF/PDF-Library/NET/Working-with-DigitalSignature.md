@@ -2142,7 +2142,7 @@ The following table shows the IEEE P1363 signature length returned by the signin
 </tbody>
 </table>
 
-The following code example shows how to sign the PDF document with an ECDSA key using [IPdfExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.IPdfExternalSigner.html), where the signature returned in the IEEE P1363 format is converted to the DER format by using the `EcdsaUtil` class.
+The following code example shows how to sign the PDF document with an ECDSA key using [IPdfExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.IPdfExternalSigner.html), where the signature returned in the IEEE P1363 format is converted to the DER format by using the `ECDSAUtil` class.
 
 {% tabs %}
 
@@ -2346,7 +2346,7 @@ End Class
 
 {% endtabs %}
 
-The following code example shows the `EcdsaUtil` class that converts the IEEE P1363 signature to the DER format.
+The following code example shows the `ECDSAUtil` class that converts the IEEE P1363 signature to the DER format.
 
 {% tabs %}
 
