@@ -92,7 +92,7 @@ N> The `index.css` file includes all required dependent component styles for the
 Replace the contents of `src/App.tsx` with the following code to render the `PdfViewerComponent` with its required services:
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight js tabtitle="Standalone" %}
 {% raw %}
 import {
   PdfViewerComponent,
@@ -161,9 +161,11 @@ Create a production build using Vite on Bun:
 bunx --bun vite build
 ```
 
+N> [View the Vite and Bun PDF Viewer sample in the GitHub repository](https://github.com/SyncfusionExamples/react-pdf-viewer-examples/tree/master/Environment%20Integration/Vite%20and%20Bun/bun-react-app)
+
 **See also**
 
-* [NextJS](./nextjs-getting-started)
-* [Preact](./preact)
-* [SharePoint Framework (SPFx)](./sharepoint)
-* [Tauri](./tauri)
+* [Getting Started with Next.js and React PDF Viewer](./nextjs-getting-started)
+* [Getting Started with React PDF Viewer in Preact](./preact)
+* [Deploy and Integrate React PDF Viewer in SharePoint Framework](./sharepoint)
+* [Tauri Integration for React PDF Viewer](./tauri)
