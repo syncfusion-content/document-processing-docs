@@ -4919,6 +4919,7 @@ The [PdfSignatureValidationResult](https://help.syncfusion.com/cr/document-proce
 | [TimeStampInformation](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureValidationResult.html#Syncfusion_Pdf_Security_PdfSignatureValidationResult_TimeStampInformation) | Timestamp time, policy ID, signer certificate, and validity. `null` when the signature has no timestamp. |
 | [LtvVerificationInfo](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureValidationResult.html#Syncfusion_Pdf_Security_PdfSignatureValidationResult_LtvVerificationInfo) | Whether LTV is enabled and whether OCSP and CRL data are embedded. |
 | `TrustedListResult` | EU trusted-list result. `null` when no trusted-list provider was used. See [Use trusted lists during PDF signature validation](#use-trusted-lists-during-pdf-signature-validation). |
+| `EtsiValidationResult` | ETSI EN 319 102-1 indication, sub-indication, best signature time, certificate chain, time-stamps, validation process, and coded validation log. `null` unless `EtsiValidationPolicy` is set and the field is signed. |
 
 Accept a signature only when `IsSignatureValid` is `true` and `IsDocumentModified` is `false`. When you use trusted lists, also check `TrustedListResult`.
 
@@ -4934,48 +4935,109 @@ The following example validates a signature and reads its ETSI indication and su
 
 {% highlight c# tabtitle="C# [Cross-platform]" %}
 
+using System.Security.Cryptography.X509Certificates;
 using Syncfusion.Pdf.Parsing;
 using Syncfusion.Pdf.Security;
-using System.Security.Cryptography.X509Certificates;
 
-// Load the signed PDF document
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
+using X509Certificate2 certificate = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet);
 
-// Get a signature field
-PdfLoadedSignatureField signatureField = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
-
-// Add a trusted root certificate
-X509CertificateCollection trustedRoots = new X509CertificateCollection();
-trustedRoots.Add(new X509Certificate2("Root.cer"));
-
-// Enable ETSI EN 319 102-1 validation
-PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
-options.EtsiValidationPolicy = new PdfEtsiValidationPolicy();
-
-// Validate the signature
-PdfSignatureValidationResult result = signatureField.ValidateSignature(trustedRoots, options);
-PdfEtsiValidationResult etsiResult = result.EtsiValidationResult;
-
-if (etsiResult != null)
+using (PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Etsi-Signed-Sample.pdf"))
 {
-    Console.WriteLine("ETSI indication: " + etsiResult.Indication);
-    Console.WriteLine("ETSI sub-indication: " + etsiResult.SubIndication);
-    Console.WriteLine("Best signature time: " + etsiResult.BestSignatureTime.ToString("u"));
-    Console.WriteLine("Best signature time source: " + etsiResult.BestSignatureTimeSource);
+    PdfLoadedSignatureField signatureField =
+        loadedDocument.Form.Fields["Signature1"] as PdfLoadedSignatureField;
 
-    foreach (PdfEtsiTimeStampResult timeStamp in etsiResult.TimeStamps)
+    if (signatureField == null)
     {
-        Console.WriteLine(timeStamp.Kind + ": " + timeStamp.Indication + " / " + timeStamp.SubIndication);
+        throw new InvalidOperationException("Signature1 was not found in the PDF.");
     }
 
-    foreach (string entry in etsiResult.ValidationLog)
+    X509CertificateCollection trustedRoots = new X509CertificateCollection();
+    trustedRoots.Add(certificate);
+
+    PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+    options.EtsiValidationPolicy = new PdfEtsiValidationPolicy();
+    options.ValidateRevocationStatus = false;
+
+    PdfSignatureValidationResult result =
+        signatureField.ValidateSignature(trustedRoots, options);
+    PdfEtsiValidationResult etsiResult = result.EtsiValidationResult;
+
+    if (etsiResult != null)
     {
-        Console.WriteLine(entry);
+        Console.WriteLine("ETSI indication: " + etsiResult.Indication);
+        Console.WriteLine("ETSI sub-indication: " + etsiResult.SubIndication);
+        Console.WriteLine("ETSI process: " + etsiResult.ValidationProcess);
+        Console.WriteLine("Best signature time: " + etsiResult.BestSignatureTime.ToString("u"));
+        Console.WriteLine("Best signature time source: " + etsiResult.BestSignatureTimeSource);
+
+        foreach (PdfEtsiTimeStampResult timeStamp in etsiResult.TimeStamps)
+        {
+            Console.WriteLine(timeStamp.Kind + ": " + timeStamp.Indication + " / " + timeStamp.SubIndication);
+        }
+
+        foreach (string entry in etsiResult.ValidationLog)
+        {
+            Console.WriteLine(entry);
+        }
     }
 }
 
-// Close the document
-loadedDocument.Close(true);
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+using X509Certificate2 certificate = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet);
+
+using (PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Etsi-Signed-Sample.pdf"))
+{
+    PdfLoadedSignatureField signatureField =
+        loadedDocument.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+
+    if (signatureField == null)
+    {
+        throw new InvalidOperationException("Signature1 was not found in the PDF.");
+    }
+
+    X509CertificateCollection trustedRoots = new X509CertificateCollection();
+    trustedRoots.Add(certificate);
+
+    PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+    options.EtsiValidationPolicy = new PdfEtsiValidationPolicy();
+    options.ValidateRevocationStatus = false;
+
+    PdfSignatureValidationResult result =
+        signatureField.ValidateSignature(trustedRoots, options);
+    PdfEtsiValidationResult etsiResult = result.EtsiValidationResult;
+
+    if (etsiResult != null)
+    {
+        Console.WriteLine("ETSI indication: " + etsiResult.Indication);
+        Console.WriteLine("ETSI sub-indication: " + etsiResult.SubIndication);
+        Console.WriteLine("ETSI process: " + etsiResult.ValidationProcess);
+        Console.WriteLine("Best signature time: " + etsiResult.BestSignatureTime.ToString("u"));
+        Console.WriteLine("Best signature time source: " + etsiResult.BestSignatureTimeSource);
+
+        foreach (PdfEtsiTimeStampResult timeStamp in etsiResult.TimeStamps)
+        {
+            Console.WriteLine(timeStamp.Kind + ": " + timeStamp.Indication + " / " + timeStamp.SubIndication);
+        }
+
+        foreach (string entry in etsiResult.ValidationLog)
+        {
+            Console.WriteLine(entry);
+        }
+    }
+}
 
 {% endhighlight %}
 
@@ -4985,41 +5047,47 @@ Imports Syncfusion.Pdf.Parsing
 Imports Syncfusion.Pdf.Security
 Imports System.Security.Cryptography.X509Certificates
 
-' Load the signed PDF document
-Dim loadedDocument As New PdfLoadedDocument("Input.pdf")
+Using certificate As X509Certificate2 = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet)
 
-' Get a signature field
-Dim signatureField As PdfLoadedSignatureField = TryCast(loadedDocument.Form.Fields(0), PdfLoadedSignatureField)
+    Using loadedDocument As New PdfLoadedDocument("Etsi-Signed-Sample.pdf")
+        Dim signatureField As PdfLoadedSignatureField =
+            TryCast(loadedDocument.Form.Fields("Signature1"), PdfLoadedSignatureField)
 
-' Add a trusted root certificate
-Dim trustedRoots As New X509CertificateCollection()
-trustedRoots.Add(New X509Certificate2("Root.cer"))
+        If signatureField Is Nothing Then
+            Throw New InvalidOperationException("Signature1 was not found in the PDF.")
+        End If
 
-' Enable ETSI EN 319 102-1 validation
-Dim options As New PdfSignatureValidationOptions()
-options.EtsiValidationPolicy = New PdfEtsiValidationPolicy()
+        Dim trustedRoots As New X509CertificateCollection()
+        trustedRoots.Add(certificate)
 
-' Validate the signature
-Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature(trustedRoots, options)
-Dim etsiResult As PdfEtsiValidationResult = result.EtsiValidationResult
+        Dim options As New PdfSignatureValidationOptions()
+        options.EtsiValidationPolicy = New PdfEtsiValidationPolicy()
+        options.ValidateRevocationStatus = False
 
-If etsiResult IsNot Nothing Then
-    Console.WriteLine("ETSI indication: " & etsiResult.Indication.ToString())
-    Console.WriteLine("ETSI sub-indication: " & etsiResult.SubIndication.ToString())
-    Console.WriteLine("Best signature time: " & etsiResult.BestSignatureTime.ToString("u"))
-    Console.WriteLine("Best signature time source: " & etsiResult.BestSignatureTimeSource.ToString())
+        Dim result As PdfSignatureValidationResult =
+            signatureField.ValidateSignature(trustedRoots, options)
+        Dim etsiResult As PdfEtsiValidationResult = result.EtsiValidationResult
 
-    For Each timeStamp As PdfEtsiTimeStampResult In etsiResult.TimeStamps
-        Console.WriteLine(timeStamp.Kind.ToString() & ": " & timeStamp.Indication.ToString() & " / " & timeStamp.SubIndication.ToString())
-    Next
+        If etsiResult IsNot Nothing Then
+            Console.WriteLine("ETSI indication: " & etsiResult.Indication.ToString())
+            Console.WriteLine("ETSI sub-indication: " & etsiResult.SubIndication.ToString())
+            Console.WriteLine("ETSI process: " & etsiResult.ValidationProcess.ToString())
+            Console.WriteLine("Best signature time: " & etsiResult.BestSignatureTime.ToString("u"))
+            Console.WriteLine("Best signature time source: " & etsiResult.BestSignatureTimeSource.ToString())
 
-    For Each entry As String In etsiResult.ValidationLog
-        Console.WriteLine(entry)
-    Next
-End If
+            For Each timeStamp As PdfEtsiTimeStampResult In etsiResult.TimeStamps
+                Console.WriteLine(timeStamp.Kind.ToString() & ": " & timeStamp.Indication.ToString() & " / " & timeStamp.SubIndication.ToString())
+            Next
 
-' Close the document
-loadedDocument.Close(True)
+            For Each entry As String In etsiResult.ValidationLog
+                Console.WriteLine(entry)
+            Next
+        End If
+    End Using
+End Using
 
 {% endhighlight %}
 
@@ -5058,29 +5126,95 @@ using Syncfusion.Pdf.Parsing;
 using Syncfusion.Pdf.Security;
 using System.Security.Cryptography.X509Certificates;
 
-// Load the PAdES-LTA signed PDF document
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-PdfLoadedSignatureField signatureField = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+using X509Certificate2 certificate = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet);
 
-// Add a trusted root certificate
-X509CertificateCollection trustedRoots = new X509CertificateCollection();
-trustedRoots.Add(new X509Certificate2("Root.cer"));
-
-// Enable ETSI EN 319 102-1 validation, which includes the long-term process
-PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
-options.EtsiValidationPolicy = new PdfEtsiValidationPolicy();
-
-PdfSignatureValidationResult result = signatureField.ValidateSignature(trustedRoots, options);
-PdfEtsiValidationResult etsiResult = result.EtsiValidationResult;
-
-if (etsiResult != null)
+using (PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Etsi-Signed-Sample.pdf"))
 {
-    Console.WriteLine("ETSI process: " + etsiResult.ValidationProcess);
-    Console.WriteLine("ETSI indication: " + etsiResult.Indication + " / " + etsiResult.SubIndication);
+    PdfLoadedSignatureField signatureField =
+        loadedDocument.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+
+    if (signatureField == null)
+    {
+        throw new InvalidOperationException("Signature1 was not found.");
+    }
+
+    X509CertificateCollection trustedRoots = new X509CertificateCollection();
+    trustedRoots.Add(certificate);
+
+    PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+    options.EtsiValidationPolicy = new PdfEtsiValidationPolicy();
+    options.ValidateRevocationStatus = false;
+
+    PdfSignatureValidationResult result =
+        signatureField.ValidateSignature(trustedRoots, options);
+    PdfEtsiValidationResult etsiResult = result.EtsiValidationResult;
+
+    if (etsiResult != null)
+    {
+        Console.WriteLine("ETSI process: " + etsiResult.ValidationProcess);
+        Console.WriteLine("ETSI indication: " + etsiResult.Indication + " / " + etsiResult.SubIndication);
+
+        foreach (string entry in etsiResult.ValidationLog)
+        {
+            if (entry.StartsWith("ETSI-I-LTA"))
+            {
+                Console.WriteLine(entry);
+            }
+        }
+    }
 }
 
-// Close the document
-loadedDocument.Close(true);
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using System.Security.Cryptography.X509Certificates;
+
+using X509Certificate2 certificate = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet);
+
+using (PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Etsi-Signed-Sample.pdf"))
+{
+    PdfLoadedSignatureField signatureField =
+        loadedDocument.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+
+    if (signatureField == null)
+    {
+        throw new InvalidOperationException("Signature1 was not found.");
+    }
+
+    X509CertificateCollection trustedRoots = new X509CertificateCollection();
+    trustedRoots.Add(certificate);
+
+    PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+    options.EtsiValidationPolicy = new PdfEtsiValidationPolicy();
+    options.ValidateRevocationStatus = false;
+
+    PdfSignatureValidationResult result =
+        signatureField.ValidateSignature(trustedRoots, options);
+    PdfEtsiValidationResult etsiResult = result.EtsiValidationResult;
+
+    if (etsiResult != null)
+    {
+        Console.WriteLine("ETSI process: " + etsiResult.ValidationProcess);
+        Console.WriteLine("ETSI indication: " + etsiResult.Indication + " / " + etsiResult.SubIndication);
+
+        foreach (string entry in etsiResult.ValidationLog)
+        {
+            if (entry.StartsWith("ETSI-I-LTA"))
+            {
+                Console.WriteLine(entry);
+            }
+        }
+    }
+}
 
 {% endhighlight %}
 
@@ -5090,28 +5224,42 @@ Imports Syncfusion.Pdf.Parsing
 Imports Syncfusion.Pdf.Security
 Imports System.Security.Cryptography.X509Certificates
 
-' Load the PAdES-LTA signed PDF document
-Dim loadedDocument As New PdfLoadedDocument("Input.pdf")
-Dim signatureField As PdfLoadedSignatureField = TryCast(loadedDocument.Form.Fields(0), PdfLoadedSignatureField)
+Using certificate As X509Certificate2 = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet)
 
-' Add a trusted root certificate
-Dim trustedRoots As New X509CertificateCollection()
-trustedRoots.Add(New X509Certificate2("Root.cer"))
+    Using loadedDocument As New PdfLoadedDocument("Etsi-Signed-Sample.pdf")
+        Dim signatureField As PdfLoadedSignatureField =
+            TryCast(loadedDocument.Form.Fields("Signature1"), PdfLoadedSignatureField)
 
-' Enable ETSI EN 319 102-1 validation, which includes the long-term process
-Dim options As New PdfSignatureValidationOptions()
-options.EtsiValidationPolicy = New PdfEtsiValidationPolicy()
+        If signatureField Is Nothing Then
+            Throw New InvalidOperationException("Signature1 was not found.")
+        End If
 
-Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature(trustedRoots, options)
-Dim etsiResult As PdfEtsiValidationResult = result.EtsiValidationResult
+        Dim trustedRoots As New X509CertificateCollection()
+        trustedRoots.Add(certificate)
 
-If etsiResult IsNot Nothing Then
-    Console.WriteLine("ETSI process: " & etsiResult.ValidationProcess.ToString())
-    Console.WriteLine("ETSI indication: " & etsiResult.Indication.ToString() & " / " & etsiResult.SubIndication.ToString())
-End If
+        Dim options As New PdfSignatureValidationOptions()
+        options.EtsiValidationPolicy = New PdfEtsiValidationPolicy()
+        options.ValidateRevocationStatus = False
 
-' Close the document
-loadedDocument.Close(True)
+        Dim result As PdfSignatureValidationResult =
+            signatureField.ValidateSignature(trustedRoots, options)
+        Dim etsiResult As PdfEtsiValidationResult = result.EtsiValidationResult
+
+        If etsiResult IsNot Nothing Then
+            Console.WriteLine("ETSI process: " & etsiResult.ValidationProcess.ToString())
+            Console.WriteLine("ETSI indication: " & etsiResult.Indication.ToString() & " / " & etsiResult.SubIndication.ToString())
+
+            For Each entry As String In etsiResult.ValidationLog
+                If entry.StartsWith("ETSI-I-LTA") Then
+                    Console.WriteLine(entry)
+                End If
+            Next
+        End If
+    End Using
+End Using
 
 {% endhighlight %}
 
@@ -5139,22 +5287,77 @@ policy.DigestAlgorithmExpiryDates[DigestAlgorithm.SHA1] = new DateTime(2023, 12,
 
 PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
 options.EtsiValidationPolicy = policy;
+options.ValidateRevocationStatus = false;
 
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-PdfLoadedSignatureField signatureField = loadedDocument.Form.Fields[0] as PdfLoadedSignatureField;
+using X509Certificate2 certificate = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet);
 
-X509CertificateCollection trustedRoots = new X509CertificateCollection();
-trustedRoots.Add(new X509Certificate2("Root.cer"));
-
-PdfSignatureValidationResult result = signatureField.ValidateSignature(trustedRoots, options);
-
-if (result.EtsiValidationResult != null)
+using (PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Etsi-Signed-Sample.pdf"))
 {
-    Console.WriteLine("ETSI indication: " + result.EtsiValidationResult.Indication + " / " + result.EtsiValidationResult.SubIndication);
+    PdfLoadedSignatureField signatureField =
+        loadedDocument.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+
+    if (signatureField == null)
+    {
+        throw new InvalidOperationException("Signature1 was not found.");
+    }
+
+    X509CertificateCollection trustedRoots = new X509CertificateCollection();
+    trustedRoots.Add(certificate);
+
+    PdfSignatureValidationResult result =
+        signatureField.ValidateSignature(trustedRoots, options);
+
+    if (result.EtsiValidationResult != null)
+    {
+        Console.WriteLine("ETSI indication: " + result.EtsiValidationResult.Indication + " / " + result.EtsiValidationResult.SubIndication);
+    }
 }
 
-// Close the document
-loadedDocument.Close(true);
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using System;
+using System.Security.Cryptography.X509Certificates;
+
+PdfEtsiValidationPolicy policy = new PdfEtsiValidationPolicy();
+policy.DigestAlgorithmExpiryDates[DigestAlgorithm.SHA1] = new DateTime(2023, 12, 31, 0, 0, 0, DateTimeKind.Utc);
+
+PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+options.EtsiValidationPolicy = policy;
+options.ValidateRevocationStatus = false;
+
+using X509Certificate2 certificate = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet);
+
+using (PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Etsi-Signed-Sample.pdf"))
+{
+    PdfLoadedSignatureField signatureField =
+        loadedDocument.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+
+    if (signatureField == null)
+    {
+        throw new InvalidOperationException("Signature1 was not found.");
+    }
+
+    X509CertificateCollection trustedRoots = new X509CertificateCollection();
+    trustedRoots.Add(certificate);
+
+    PdfSignatureValidationResult result =
+        signatureField.ValidateSignature(trustedRoots, options);
+
+    if (result.EtsiValidationResult != null)
+    {
+        Console.WriteLine("ETSI indication: " + result.EtsiValidationResult.Indication + " / " + result.EtsiValidationResult.SubIndication);
+    }
+}
 
 {% endhighlight %}
 
@@ -5170,21 +5373,32 @@ policy.DigestAlgorithmExpiryDates(DigestAlgorithm.SHA1) = New DateTime(2023, 12,
 
 Dim options As New PdfSignatureValidationOptions()
 options.EtsiValidationPolicy = policy
+options.ValidateRevocationStatus = False
 
-Dim loadedDocument As New PdfLoadedDocument("Input.pdf")
-Dim signatureField As PdfLoadedSignatureField = TryCast(loadedDocument.Form.Fields(0), PdfLoadedSignatureField)
+Using certificate As X509Certificate2 = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet)
 
-Dim trustedRoots As New X509CertificateCollection()
-trustedRoots.Add(New X509Certificate2("Root.cer"))
+    Using loadedDocument As New PdfLoadedDocument("Etsi-Signed-Sample.pdf")
+        Dim signatureField As PdfLoadedSignatureField =
+            TryCast(loadedDocument.Form.Fields("Signature1"), PdfLoadedSignatureField)
 
-Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature(trustedRoots, options)
+        If signatureField Is Nothing Then
+            Throw New InvalidOperationException("Signature1 was not found.")
+        End If
 
-If result.EtsiValidationResult IsNot Nothing Then
-    Console.WriteLine("ETSI indication: " & result.EtsiValidationResult.Indication.ToString() & " / " & result.EtsiValidationResult.SubIndication.ToString())
-End If
+        Dim trustedRoots As New X509CertificateCollection()
+        trustedRoots.Add(certificate)
 
-' Close the document
-loadedDocument.Close(True)
+        Dim result As PdfSignatureValidationResult =
+            signatureField.ValidateSignature(trustedRoots, options)
+
+        If result.EtsiValidationResult IsNot Nothing Then
+            Console.WriteLine("ETSI indication: " & result.EtsiValidationResult.Indication.ToString() & " / " & result.EtsiValidationResult.SubIndication.ToString())
+        End If
+    End Using
+End Using
 
 {% endhighlight %}
 
