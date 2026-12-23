@@ -70,6 +70,8 @@ Any change to a signed document after signing, other than an incremental update 
 
 Merging, splitting, or converting an already-signed PDF creates a new document, so the original signatures are not valid in the output.
 
+To merge Word documents with PDF documents, first convert the Word documents to PDF using the Word Library (DocIO). If the input PDF documents already contain digital signatures, the original signatures will not remain valid in the merged document. To digitally sign the merged document, perform the signing operation after merging.
+
 ## Adding a digital signature
 
 The Syncfusion<sup>&reg;</sup> .NET PDF Library enables you to add a [digital signature](https://www.syncfusion.com/document-processing/pdf-framework/net/pdf-library/digital-signature-pdf) to a PDF document. To add a digital signature, you need a certificate with a private key. The library supports digital signatures by using PFX files, Hardware Security Module (HSM), Online Certificate Status Protocol (OCSP), Certificate Revocation List (CRL), the Windows Certificate Store, and the Elliptic Curve Digital Signature Algorithm (ECDSA).
@@ -1897,6 +1899,10 @@ You can download a complete working sample from [GitHub](https://github.com/Sync
 
 The following code example shows how to sign the PDF document from external signature using [IPdfExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.IPdfExternalSigner.html).
 
+#### External signing with ECDSA
+
+The PDF Library supports signing with ECDSA certificates and provides an external signing interface for integrating remote cryptographic signing services. Certificate selection and private-key operations can be handled by the external signing implementation.
+
 {% tabs %}
 
 {% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Digital%20Signature/Externally-sign-the-PDF-document-using-IPdfExternalSigner/.NET/Externally-sign-the-PDF-document/Program.cs" %}
@@ -2101,6 +2107,12 @@ End Class
 N> When implementing `IPdfExternalSigner`, ensure that the hashing and signing algorithm used in the `Sign` method matches the `DigestAlgorithm` specified in `PdfSignature.Settings`; otherwise, the generated signature may be invalid or fail validation.
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Externally-sign-the-PDF-document-using-IPdfExternalSigner/).
+
+#### Integration with external signing services
+
+The external signing interface allows a PDF signing operation to use a cryptographic signature generated outside the PDF Library. The application is responsible for communicating with the signing service, providing the signing data, receiving the signature response, and supplying the required certificate information.
+
+This approach allows private-key operations to be performed by an external service rather than storing the private key within the PDF processing application.
 
 ## Adding timestamps to a PDF document using external signing
 
