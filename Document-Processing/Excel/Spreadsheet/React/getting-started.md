@@ -166,8 +166,7 @@ Import and render the `SpreadsheetComponent` in `src/App.jsx` or `src/App.tsx`. 
 import { SpreadsheetComponent } from '@syncfusion/ej2-react-spreadsheet';
 
 export default function App() {
-    return (<SpreadsheetComponent openUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open' 
-                saveUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save' />);
+    return (<SpreadsheetComponent />);
 }
 
 {% endraw %}
@@ -178,15 +177,14 @@ export default function App() {
 import { SpreadsheetComponent } from '@syncfusion/ej2-react-spreadsheet';
 
 export default function App() {
-  return (<SpreadsheetComponent openUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open' 
-            saveUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save' />);
+  return (<SpreadsheetComponent />);
 }
 
 {% endraw %}
 {% endhighlight %}
 {% endtabs %}
 
-> **Note:** The [`openUrl`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#openurl) and [`saveUrl`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#saveurl) endpoints used in this example are provided only for demonstration purposes. For development and production use, we strongly recommend configuring your own local or hosted web service for the Open and Save actions instead of relying on the online demo service. For more information, refer to the [`Web Services`](https://help.syncfusion.com/document-processing/excel/spreadsheet/react/web-services/webservice-overview) section.
+> **Note:** The Spreadsheet supports built-in client-side Excel import and export without requiring Open/Save service endpoints. For server-side file processing scenarios, configure the `openUrl` and `saveUrl` properties with the appropriate service URLs.
 
 ## Run the application
 
