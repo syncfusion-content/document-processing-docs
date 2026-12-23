@@ -1,6 +1,6 @@
 ---
-title: Create a ZIP File in C# and VB.NET | Syncfusion
-description: Create your first ZIP archive using the Syncfusion .NET Zip library.
+title: Create ZIP Files in C# and VB.NET using Zip Library | Syncfusion
+description: Learn how to create a ZIP file in C# and VB.NET with a few lines of code using the Syncfusion .NET Zip Library.
 platform: document-processing
 control: Zip
 documentation: UG
