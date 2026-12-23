@@ -1765,6 +1765,225 @@ document.destroy();
 
 > After `remove(annotation)` runs, the indices of subsequent annotations shift by one. Recompute the index passed to `removeAt()` if the collection was modified.
 
+## Adding Comments and Review Status to the PDF Annotation
+
+The PDF annotations may have an author-specific state associated with them. The state is not specified in the annotation itself, but it represents a separate text annotation.
+
+The [JavaScript PDF Library](https://www.syncfusion.com/document-sdk/javascript-pdf-library) supports adding the annotation comments and review status to the PDF document annotations.
+
+### Adding Comments to the PDF Annotation
+
+Create a `PdfPopupAnnotation` and add it to the annotation's `comments` collection. Add replies to a comment through its own `comments` collection.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import {PdfDocument, PdfPage, PdfRectangleAnnotation, PdfPopupAnnotation} from '@syncfusion/ej2-pdf';
+
+let document: PdfDocument = new PdfDocument();
+let page: PdfPage = document.addPage();
+let annotation: PdfRectangleAnnotation = new PdfRectangleAnnotation({x: 10, y: 40, width: 120, height: 60});
+page.annotations.add(annotation);
+let comment: PdfPopupAnnotation = new PdfPopupAnnotation('Please review this section.', {x: 10, y: 40, width: 30, height: 30}, {author: 'Reviewer'});
+annotation.comments.add(comment);
+let reply: PdfPopupAnnotation = new PdfPopupAnnotation('I will review it.', {x: 10, y: 40, width: 30, height: 30}, {author: 'Author'});
+comment.comments.add(reply);
+document.save('output.pdf');
+document.destroy();
+
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+var document = new ej.pdf.PdfDocument();
+var page = document.addPage();
+var annotation = new ej.pdf.PdfRectangleAnnotation({x:10,y:40,width:120,height:60});
+page.annotations.add(annotation);
+var comment = new ej.pdf.PdfPopupAnnotation('Please review this section.',{x:10,y:40,width:30,height:30},{author:'Reviewer'});
+annotation.comments.add(comment);
+var reply = new ej.pdf.PdfPopupAnnotation('I will review it.',{x:10,y:40,width:30,height:30},{author:'Author'});
+comment.comments.add(reply);
+document.save('output.pdf');
+document.destroy();
+
+{% endhighlight %}
+{% endtabs %}
+
+### Adding Review Status to the PDF Annotation
+
+Add a `PdfPopupAnnotation` to the annotation's `reviewHistory` collection. Set its `state` and `stateModel` to record the review status.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import {PdfDocument, PdfPage, PdfRectangleAnnotation, PdfPopupAnnotation, PdfAnnotationState, PdfAnnotationStateModel} from '@syncfusion/ej2-pdf';
+
+let document: PdfDocument = new PdfDocument();
+let page: PdfPage = document.addPage();
+let annotation: PdfRectangleAnnotation = new PdfRectangleAnnotation({x: 10, y: 40, width: 120, height: 60});
+page.annotations.add(annotation);
+let review: PdfPopupAnnotation = new PdfPopupAnnotation('Reviewed and accepted.', {x: 10, y: 40, width: 30, height: 30}, {author: 'Reviewer'});
+review.state = PdfAnnotationState.accepted;
+review.stateModel = PdfAnnotationStateModel.review;
+annotation.reviewHistory.add(review);
+document.save('output.pdf');
+document.destroy();
+
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+var document = new ej.pdf.PdfDocument();
+var page = document.addPage();
+var annotation = new ej.pdf.PdfRectangleAnnotation({x:10,y:40,width:120,height:60});
+page.annotations.add(annotation);
+var review = new ej.pdf.PdfPopupAnnotation('Reviewed and accepted.',{x:10,y:40,width:30,height:30},{author:'Reviewer'});
+review.state = ej.pdf.PdfAnnotationState.accepted;
+review.stateModel = ej.pdf.PdfAnnotationStateModel.review;
+annotation.reviewHistory.add(review);
+document.save('output.pdf');
+document.destroy();
+
+{% endhighlight %}
+{% endtabs %}
+
+## Removing Comments and Review Status from PDF Annotation
+
+The following code example demonstrates how to remove comments and review history entries from an existing PDF annotation using the `remove()` and `removeAt()` methods.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import {PdfDocument, PdfPage, PdfRectangleAnnotation, PdfPopupAnnotation} from '@syncfusion/ej2-pdf';
+
+let document: PdfDocument = new PdfDocument(data);
+let page: PdfPage = document.getPage(0);
+let annotation: PdfRectangleAnnotation = page.annotations.at(0) as PdfRectangleAnnotation;
+// Remove a comment by index.
+annotation.comments.removeAt(0);
+// Remove a comment by object.
+annotation.comments.remove(annotation.comments.at(0));
+// Remove a review entry by index.
+annotation.reviewHistory.removeAt(0);
+// Remove a review entry by object.
+annotation.reviewHistory.remove(annotation.reviewHistory.at(0));
+document.save('output.pdf');
+document.destroy();
+
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+var document = new ej.pdf.PdfDocument(data);
+var page = document.getPage(0);
+var annotation = page.annotations.at(0);
+// Remove a comment by index.
+annotation.comments.removeAt(0);
+// Remove a comment by object.
+annotation.comments.remove(annotation.comments.at(0));
+// Remove a review entry by index.
+annotation.reviewHistory.removeAt(0);
+// Remove a review entry by object.
+annotation.reviewHistory.remove(annotation.reviewHistory.at(0));
+document.save('output.pdf');
+document.destroy();
+
+{% endhighlight %}
+{% endtabs %}
+
+## Retrieve Review Status and Comments from PDF Annotation
+
+Use the `count` and `at(index)` members to read comment and review collections. Iterate through `reviewHistory` to read each entry's author, text, state, and state model. And iterate through `comments` to read each comment's author and text. The `comments` collection on a comment contains its replies.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import {PdfDocument, PdfPage, PdfRectangleAnnotation, PdfPopupAnnotation, PdfAnnotationState, PdfAnnotationStateModel} from '@syncfusion/ej2-pdf';
+
+let document: PdfDocument = new PdfDocument(data);
+let page: PdfPage = document.getPage(0);
+let annotation: PdfRectangleAnnotation = page.annotations.at(0) as PdfRectangleAnnotation;
+// Retrieve review history.
+for (let index: number = 0; index < annotation.reviewHistory.count; index++) {
+  let review: PdfPopupAnnotation = annotation.reviewHistory.at(index);
+  let author: string = review.author;
+  let text: string = review.text;
+  let state: PdfAnnotationState = review.state;
+  let stateModel: PdfAnnotationStateModel = review.stateModel;
+}
+// Retrieve comments and their replies.
+for (let index: number = 0; index < annotation.comments.count; index++) {
+  let comment: PdfPopupAnnotation = annotation.comments.at(index);
+  let author: string = comment.author;
+  let text: string = comment.text;
+  for (let replyIndex: number = 0; replyIndex < comment.comments.count; replyIndex++) {
+    let reply: PdfPopupAnnotation = comment.comments.at(replyIndex);
+    let replyAuthor: string = reply.author;
+    let replyText: string = reply.text;
+  }
+}
+document.destroy();
+
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+var document = new ej.pdf.PdfDocument(data);
+var page = document.getPage(0);
+var annotation = page.annotations.at(0);
+// Retrieve review history.
+for (var index = 0; index < annotation.reviewHistory.count; index++) {
+  var review = annotation.reviewHistory.at(index);
+  var author = review.author;
+  var text = review.text;
+  var state = review.state;
+  var stateModel = review.stateModel;
+}
+// Retrieve comments and their replies.
+for (var index = 0; index < annotation.comments.count; index++) {
+  var comment = annotation.comments.at(index);
+  var author = comment.author;
+  var text = comment.text;
+  for (var replyIndex = 0; replyIndex < comment.comments.count; replyIndex++) {
+    var reply = comment.comments.at(replyIndex);
+    var replyAuthor = reply.author;
+    var replyText = reply.text;
+  }
+}
+document.destroy();
+
+{% endhighlight %}
+{% endtabs %}
+
+## Modifying Comments and Review Status
+
+Update the public properties of a comment or review item to change its text, author, or status.
+
+{% tabs %}
+{% highlight typescript tabtitle="TypeScript" %}
+import {PdfDocument, PdfPage, PdfRectangleAnnotation, PdfPopupAnnotation, PdfAnnotationState, PdfAnnotationStateModel} from '@syncfusion/ej2-pdf';
+
+let document: PdfDocument = new PdfDocument(data);
+let page: PdfPage = document.getPage(0);
+let annotation: PdfRectangleAnnotation = page.annotations.at(0) as PdfRectangleAnnotation;
+// Modify an existing comment.
+let comment: PdfPopupAnnotation = annotation.comments.at(0);
+comment.text = 'Updated comment text.';
+comment.author = 'Review Editor';
+// Modify an existing review entry.
+let review: PdfPopupAnnotation = annotation.reviewHistory.at(0);
+review.state = PdfAnnotationState.rejected;
+review.stateModel = PdfAnnotationStateModel.review;
+document.save('output.pdf');
+document.destroy();
+
+{% endhighlight %}
+{% highlight javascript tabtitle="JavaScript" %}
+var document = new ej.pdf.PdfDocument(data);
+var page = document.getPage(0);
+var annotation = page.annotations.at(0);
+// Modify an existing comment.
+var comment = annotation.comments.at(0);
+comment.text = 'Updated comment text.';
+comment.author = 'Review Editor';
+// Modify an existing review entry.
+var review = annotation.reviewHistory.at(0);
+review.state = ej.pdf.PdfAnnotationState.rejected;
+review.stateModel = ej.pdf.PdfAnnotationStateModel.review;
+document.save('output.pdf');
+document.destroy();
+
+{% endhighlight %}
+{% endtabs %}
+
 ## Flattening Annotations
 
 This example demonstrates how to flatten annotations in a PDF document using the [PdfAnnotation](https://ej2.syncfusion.com/documentation/api/pdf/pdfannotation) class. Flattening annotations converts interactive elements such as comments, highlights, and shapes into static content.
