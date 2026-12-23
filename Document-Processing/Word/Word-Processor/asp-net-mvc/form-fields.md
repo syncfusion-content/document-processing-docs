@@ -91,6 +91,8 @@ var dropdownformField = {fieldName: 'Drop1', value: 1};
 documentEditor.importFormData([textformField,checkformField,dropdownformField]);
 ```
 
+Your application can retrieve form field definitions and values from external data sources, such as databases or REST APIs. Based on these definitions, place the cursor where a field is required, use `insertFormField` to create a text, check box or drop-down field, and use `setFormFieldInfo` to configure its properties. To populate existing fields, map the retrieved values to their field names and pass them to `importFormData`.
+
 ## Reset form fields
 
 Reset all the form fields in the current document to their default values using `resetFormFields`.
