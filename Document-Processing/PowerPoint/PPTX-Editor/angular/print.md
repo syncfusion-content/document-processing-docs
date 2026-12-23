@@ -18,7 +18,7 @@ N> The PPTX Editor prints slide content only. Speaker notes are not included in 
 
 ## Print a loaded presentation
 
-The following example injects the `Print` module, loads a presentation from `documentPath`, and prints it.
+The following example injects the `PrintService` module, loads a presentation from `documentPath`, and prints it.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -69,7 +69,7 @@ bootstrapApplication(AppComponent).catch((err) => console.error(err));
 {% endhighlight %}
 {% endtabs %}
 
-You can also print from the File menu. When the `Print` module is injected and `enablePrint` is `true`, the File menu includes a **Print** item that calls `print()` for the loaded presentation. The item is disabled when print is not available.
+You can also print from the File menu. When the `PrintService` module is injected and `enablePrint` is `true`, the File menu includes a **Print** item that calls `print()` for the loaded presentation. The item is disabled when print is not available.
 
 ## Disable print
 

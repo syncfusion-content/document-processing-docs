@@ -199,4 +199,6 @@ root.render(<App />);
 - [Add custom data to form fields](./custom-data)  
 - [Form Field Flags](./form-constrain) 
 - [Form validation](./form-validation)  
+- [Signature dialog events](./signature-dialog-events)
+- [Signature and initial fit modes](./signature-initial-fit-modes)
 - [Form fields API](./form-fields-api)
