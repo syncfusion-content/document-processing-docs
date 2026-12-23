@@ -110,6 +110,8 @@ export default App;
 {% endhighlight %}
 {% endtabs %}
 
+To load a presentation hosted within your application, specify the local or internally hosted file URL using the `documentPath` property. For example, place the presentation in the application's `public/presentations` directory and set `documentPath` to `/presentations/Sample.pptx`.
+
 ## Run the application
 
 Run the application using the following command:

@@ -356,6 +356,24 @@ pptxEditor.current.disableRibbonItem('custom_item');
 
 Disabling a ribbon item does not change the matching editor property. `disableRibbonItem(RibbonItemId.Download)` disables the Export menu item. Setting `enableDownload` to `false` is the editor-level gate, and the editor reapplies it to Export when that property changes.
 
+### Restrict copying and downloading presentations
+
+Set the `enableCopy` and `enableDownload` properties to `false` to disable the built-in copying and presentation download operations. Set `enableTextSelection` to `false` to disable text selection on the main slide surface.
+
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
+<PptxEditorComponent
+    enableCopy={false}
+    enableTextSelection={false}
+    enableDownload={false}
+/>
+{% endhighlight %}
+{% endtabs %}
+
+To prevent copying through keyboard shortcuts, refer to [Prevent the default keyboard shortcut](#prevent-the-default-keyboard-shortcut).
+
+These properties control the operations available within the PPTX Editor. Access to the original presentation files must be managed through application-level authorization.
+
 ### Add an item
 
 The PPTX Editor provides the `addRibbonItem` API, which allows you to add a custom ribbon item to a group using a `RibbonItemInfo` configuration. You can specify an existing item ID as the third argument to insert the new item before that item. If the third argument is not provided, the item is added to the end of the group. The new item is added to the group's first collection.
