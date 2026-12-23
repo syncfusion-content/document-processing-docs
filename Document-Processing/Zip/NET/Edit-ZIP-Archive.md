@@ -81,8 +81,6 @@ End Module
 {% endhighlight %}
 {% endtabs %}
 
-A complete working example to edit a ZIP file in C# is available on [this GitHub page](https://github.com/SyncfusionExamples/Zip-Examples/tree/master/Edit%20ZIP%20Archive/.NET/Edit%20ZIP%20Archive).
-
 ## Merge two ZIP files
 
 The following code example shows how to copy the items of one ZIP file into another. Items with the same name are skipped.
@@ -143,5 +141,3 @@ Module Program
 End Module
 {% endhighlight %}
 {% endtabs %}
-
-A complete working example to merge two ZIP files in C# is available on [this GitHub page](https://github.com/SyncfusionExamples/Zip-Examples/tree/master/Merge%20ZIP%20Archives/.NET/Merge%20ZIP%20Archives).

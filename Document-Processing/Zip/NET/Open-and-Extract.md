@@ -66,8 +66,6 @@ End Module
 {% endhighlight %}
 {% endtabs %}
 
-A complete working example to list and search the items in a ZIP file in C# is available on [this GitHub page](https://github.com/SyncfusionExamples/Zip-Examples/tree/master/Open%20ZIP%20and%20List%20Items/.NET/Open%20ZIP%20and%20List%20Items).
-
 ## Extract one item
 
 The following code example shows how to extract a single file.
@@ -115,8 +113,6 @@ Module Program
 End Module
 {% endhighlight %}
 {% endtabs %}
-
-A complete working example to extract a single item in C# is available on [this GitHub page](https://github.com/SyncfusionExamples/Zip-Examples/tree/master/Extract%20Single%20Item/.NET/Extract%20Single%20Item).
 
 ## Extract all items
 
@@ -207,5 +203,3 @@ Module Program
 End Module
 {% endhighlight %}
 {% endtabs %}
-
-A complete working example to extract all items in C# is available on [this GitHub page](https://github.com/SyncfusionExamples/Zip-Examples/tree/master/Extract%20All%20Items/.NET/Extract%20All%20Items).

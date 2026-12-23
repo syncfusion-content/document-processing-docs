@@ -56,6 +56,4 @@ End Module
 {% endhighlight %}
 {% endtabs %}
 
-A complete working example to create a ZIP file in C# is available on [this GitHub page](https://github.com/SyncfusionExamples/Zip-Examples/tree/master/Getting%20Started/Console/.NET/Create%20ZIP%20File).
-
 When you run the program, `Output.zip` is created in the output folder.

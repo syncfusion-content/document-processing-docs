@@ -57,5 +57,3 @@ Module Program
 End Module
 {% endhighlight %}
 {% endtabs %}
-
-A complete working example to set the compression level in C# is available on [this GitHub page](https://github.com/SyncfusionExamples/Zip-Examples/tree/master/Compression%20Levels/.NET/Compression%20Levels).
