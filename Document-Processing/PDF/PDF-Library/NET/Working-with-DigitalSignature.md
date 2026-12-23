@@ -2102,6 +2102,428 @@ N> When implementing `IPdfExternalSigner`, ensure that the hashing and signing a
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Externally-sign-the-PDF-document-using-IPdfExternalSigner/).
 
+### Externally sign the PDF document using ECDSA with IEEE P1363 format
+
+An ECDSA signature consists of two values, `r` and `s`, and can be represented in two formats:
+
+* **IEEE P1363 fixed-field concatenation** (`r || s`): the two values are padded to a fixed length and concatenated. This format is commonly returned by an HSM, USB token, smart card, cloud key service, and by the .NET [DSASignatureFormat.IeeeP1363FixedFieldConcatenation](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.dsasignatureformat) option.
+* **DER** (`SEQUENCE { INTEGER r, INTEGER s }`): the two values are wrapped in an ASN.1 structure.
+
+PDF signatures are based on the CMS and CAdES standards, which require the ECDSA signature value to be DER-encoded. Essential® PDF embeds the value returned by [IPdfExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.IPdfExternalSigner.html) as it is, so when your signing device returns the signature in the IEEE P1363 format, you must convert it to the DER format in the `Sign` method before returning it. Otherwise, PDF readers such as Adobe Acrobat report the signature as invalid. The conversion changes only how `r` and `s` are packaged. The signature value is not altered.
+
+The following table shows the IEEE P1363 signature length returned by the signing device for each curve.
+
+<table>
+<thead>
+<tr>
+<th>Curve</th>
+<th>Digest algorithm</th>
+<th>IEEE P1363 signature length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NIST P-256</td>
+<td>SHA256</td>
+<td>64 bytes</td>
+</tr>
+<tr>
+<td>NIST P-384</td>
+<td>SHA384</td>
+<td>96 bytes</td>
+</tr>
+<tr>
+<td>NIST P-521</td>
+<td>SHA512</td>
+<td>132 bytes</td>
+</tr>
+</tbody>
+</table>
+
+The following code example shows how to sign the PDF document with an ECDSA key using [IPdfExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.IPdfExternalSigner.html), where the signature returned in the IEEE P1363 format is converted to the DER format by using the `ECDSAUtil` class.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using Syncfusion.Drawing;
+using System.Security.Cryptography.X509Certificates;
+using System.Security.Cryptography;
+
+//Load the PDF document
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
+
+//Creates a digital signature.
+PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], null, "Signature");
+//Sets the signature information.
+signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 30));
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
+
+//Create an external signer.
+IPdfExternalSigner externalSignature = new ExternalSigner("SHA256");
+
+//Add public certificates.
+List<X509Certificate2> certificates = new List<X509Certificate2>();
+certificates.Add(new X509Certificate2(Convert.FromBase64String(PublicCert)));
+signature.AddExternalSigner(externalSignature, certificates, null);
+
+//Save the document
+loadedDocument.Save("Output.pdf");
+//Close the document.
+loadedDocument.Close(true);
+
+//Create the external signer class and sign the document hash.
+class ExternalSigner : IPdfExternalSigner
+{
+    private string _hashAlgorithm;
+    public string HashAlgorithm
+    {
+        get { return _hashAlgorithm; }
+    }
+
+    public ExternalSigner(string hashAlgorithm)
+    {
+        _hashAlgorithm = hashAlgorithm;
+    }
+    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
+    {
+        timeStampResponse = null;
+        X509Certificate2 digitalID = new X509Certificate2(File.ReadAllBytes("ECDSA.pfx"), "password123");
+        //Gets the ECDSA private key.
+        using (ECDsa ecdsa = digitalID.GetECDsaPrivateKey())
+        {
+            if (ecdsa != null)
+            {
+                //Signs the data and gets the signature in IEEE P1363 (r || s) format.
+                //Replace this call with your HSM, token or cloud service call if applicable.
+                byte[] p1363Signature = ecdsa.SignData(message, HashAlgorithmName.SHA256, DSASignatureFormat.IeeeP1363FixedFieldConcatenation);
+                //Converts the IEEE P1363 signature to the DER format required by the PDF signature.
+                return EcdsaUtil.ToDer(p1363Signature);
+            }
+        }
+        return null;
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using System.Drawing;
+using System.Security.Cryptography.X509Certificates;
+using System.Security.Cryptography;
+
+//Load an existing PDF document.
+PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
+
+//Creates a digital signature.
+PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], null, "Signature");
+//Sets the signature information.
+signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 30));
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
+
+//Create an external signer.
+IPdfExternalSigner externalSignature = new ExternalSigner("SHA256");
+
+//Add public certificates.
+List<X509Certificate2> certificates = new List<X509Certificate2>();
+certificates.Add(new X509Certificate2(Convert.FromBase64String(PublicCert)));
+signature.AddExternalSigner(externalSignature, certificates, null);
+
+//Saves the document.
+loadedDocument.Save("Output.pdf");
+//Closes the document.
+loadedDocument.Close(true);
+
+//Create the external signer class and sign the document hash.
+class ExternalSigner : IPdfExternalSigner
+{
+    private string _hashAlgorithm;
+    public string HashAlgorithm
+    {
+        get { return _hashAlgorithm; }
+    }
+
+    public ExternalSigner(string hashAlgorithm)
+    {
+        _hashAlgorithm = hashAlgorithm;
+    }
+    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
+    {
+        timeStampResponse = null;
+
+        X509Certificate2 digitalID = new X509Certificate2(Path.GetFullPath("ECDSA.pfx"), "password123");
+        //Gets the ECDSA private key.
+        using (ECDsa ecdsa = digitalID.GetECDsaPrivateKey())
+        {
+            if (ecdsa != null)
+            {
+                //Signs the data. The default output format of ECDsa is IEEE P1363 (r || s).
+                //Replace this call with your HSM, token or cloud service call if applicable.
+                byte[] p1363Signature = ecdsa.SignData(message, HashAlgorithmName.SHA256);
+                //Converts the IEEE P1363 signature to the DER format required by the PDF signature.
+                return EcdsaUtil.ToDer(p1363Signature);
+            }
+        }
+        return null;
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+Imports System.Security.Cryptography
+Imports System.Drawing
+Imports System.Security.Cryptography.X509Certificates
+
+'Load an existing PDF document.
+Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument("Input.pdf")
+
+'Creates a digital signature.
+Dim signature As PdfSignature = New PdfSignature(loadedDocument, loadedDocument.Pages(0), Nothing, "Signature")
+'Sets the signature information.
+signature.Bounds = New RectangleF(New PointF(0, 0), New SizeF(100, 30))
+signature.Settings.CryptographicStandard = CryptographicStandard.CADES
+signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256
+
+'Create an external signer.
+Dim externalSignature As IPdfExternalSigner = New ExternalSigner("SHA256")
+Dim certificates As List(Of X509Certificate2) = New List(Of X509Certificate2)()
+certificates.Add(New X509Certificate2(Convert.FromBase64String(PublicCert)))
+signature.AddExternalSigner(externalSignature, certificates, Nothing)
+
+'Saves the document.
+loadedDocument.Save("Output.pdf")
+'Closes the document.
+loadedDocument.Close(True)
+
+Class ExternalSigner
+    Implements IPdfExternalSigner
+
+    Private _hashAlgorithm As String
+
+    Public ReadOnly Property HashAlgorithm As String Implements IPdfExternalSigner.HashAlgorithm
+        Get
+            Return _hashAlgorithm
+        End Get
+    End Property
+
+    Public Sub New(ByVal hashAlgorithm As String)
+        _hashAlgorithm = hashAlgorithm
+    End Sub
+
+    Public Function Sign(message() As Byte, ByRef timeStampResponse() As Byte) As Byte() Implements IPdfExternalSigner.Sign
+        timeStampResponse = Nothing
+        Dim digitalID As X509Certificate2 = New X509Certificate2("ECDSA.pfx", "password123")
+
+        'Gets the ECDSA private key.
+        Using ecdsa As ECDsa = digitalID.GetECDsaPrivateKey()
+            If ecdsa IsNot Nothing Then
+                'Signs the data. The default output format of ECDsa is IEEE P1363 (r || s).
+                'Replace this call with your HSM, token or cloud service call if applicable.
+                Dim p1363Signature As Byte() = ecdsa.SignData(message, HashAlgorithmName.SHA256)
+                'Converts the IEEE P1363 signature to the DER format required by the PDF signature.
+                Return EcdsaUtil.ToDer(p1363Signature)
+            End If
+        End Using
+
+        Return Nothing
+    End Function
+End Class
+
+{% endhighlight %}
+
+{% endtabs %}
+
+The following code example shows the `ECDSAUtil` class that converts the IEEE P1363 signature to the DER format.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.Formats.Asn1;
+using System.Numerics;
+
+public static class EcdsaUtil
+{
+    //Converts an IEEE P1363 (r || s) signature to a DER encoded ECDSA signature.
+    public static byte[] ToDer(byte[] raw)
+    {
+        if (raw == null || raw.Length == 0 || raw.Length % 2 != 0)
+            throw new ArgumentException("Invalid IEEE P1363 signature length.");
+
+        //Splits the signature into r and s values.
+        int n = raw.Length / 2;
+        BigInteger r = new BigInteger(raw.AsSpan(0, n), isUnsigned: true, isBigEndian: true);
+        BigInteger s = new BigInteger(raw.AsSpan(n), isUnsigned: true, isBigEndian: true);
+
+        //Writes SEQUENCE { INTEGER r, INTEGER s } in the DER format.
+        AsnWriter writer = new AsnWriter(AsnEncodingRules.DER);
+        using (writer.PushSequence())
+        {
+            writer.WriteInteger(r);
+            writer.WriteInteger(s);
+        }
+        return writer.Encode();
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.IO;
+
+public static class EcdsaUtil
+{
+    //Converts an IEEE P1363 (r || s) signature to a DER encoded ECDSA signature.
+    public static byte[] ToDer(byte[] raw)
+    {
+        if (raw == null || raw.Length == 0 || raw.Length % 2 != 0)
+            throw new ArgumentException("Invalid IEEE P1363 signature length.");
+
+        //Splits the signature into r and s values.
+        int n = raw.Length / 2;
+        byte[] r = EncodeInteger(raw, 0, n);
+        byte[] s = EncodeInteger(raw, n, n);
+
+        //Writes SEQUENCE { INTEGER r, INTEGER s } in the DER format.
+        using (MemoryStream ms = new MemoryStream())
+        {
+            ms.WriteByte(0x30);
+            WriteLength(ms, r.Length + s.Length);
+            ms.Write(r, 0, r.Length);
+            ms.Write(s, 0, s.Length);
+            return ms.ToArray();
+        }
+    }
+
+    private static byte[] EncodeInteger(byte[] source, int offset, int count)
+    {
+        //Removes the leading zeros and keeps at least one byte.
+        int start = offset;
+        int end = offset + count;
+        while (start < end - 1 && source[start] == 0)
+            start++;
+
+        int length = end - start;
+        //Adds a zero byte if the high bit is set, to keep the value positive.
+        bool pad = (source[start] & 0x80) != 0;
+
+        using (MemoryStream ms = new MemoryStream())
+        {
+            ms.WriteByte(0x02);
+            WriteLength(ms, length + (pad ? 1 : 0));
+            if (pad)
+                ms.WriteByte(0x00);
+            ms.Write(source, start, length);
+            return ms.ToArray();
+        }
+    }
+
+    private static void WriteLength(Stream stream, int length)
+    {
+        if (length < 0x80)
+        {
+            stream.WriteByte((byte)length);
+        }
+        else if (length <= 0xFF)
+        {
+            stream.WriteByte(0x81);
+            stream.WriteByte((byte)length);
+        }
+        else
+        {
+            stream.WriteByte(0x82);
+            stream.WriteByte((byte)(length >> 8));
+            stream.WriteByte((byte)(length & 0xFF));
+        }
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.IO
+
+Public Class EcdsaUtil
+    'Converts an IEEE P1363 (r || s) signature to a DER encoded ECDSA signature.
+    Public Shared Function ToDer(raw As Byte()) As Byte()
+        If raw Is Nothing OrElse raw.Length = 0 OrElse raw.Length Mod 2 <> 0 Then
+            Throw New ArgumentException("Invalid IEEE P1363 signature length.")
+        End If
+
+        'Splits the signature into r and s values.
+        Dim n As Integer = raw.Length \ 2
+        Dim r As Byte() = EncodeInteger(raw, 0, n)
+        Dim s As Byte() = EncodeInteger(raw, n, n)
+
+        'Writes SEQUENCE { INTEGER r, INTEGER s } in the DER format.
+        Using ms As New MemoryStream()
+            ms.WriteByte(&H30)
+            WriteLength(ms, r.Length + s.Length)
+            ms.Write(r, 0, r.Length)
+            ms.Write(s, 0, s.Length)
+            Return ms.ToArray()
+        End Using
+    End Function
+
+    Private Shared Function EncodeInteger(source As Byte(), offset As Integer, count As Integer) As Byte()
+        'Removes the leading zeros and keeps at least one byte.
+        Dim start As Integer = offset
+        Dim [end] As Integer = offset + count
+        While start < [end] - 1 AndAlso source(start) = 0
+            start += 1
+        End While
+
+        Dim length As Integer = [end] - start
+        'Adds a zero byte if the high bit is set, to keep the value positive.
+        Dim pad As Boolean = (source(start) And &H80) <> 0
+
+        Using ms As New MemoryStream()
+            ms.WriteByte(&H2)
+            WriteLength(ms, length + If(pad, 1, 0))
+            If pad Then
+                ms.WriteByte(&H0)
+            End If
+            ms.Write(source, start, length)
+            Return ms.ToArray()
+        End Using
+    End Function
+
+    Private Shared Sub WriteLength(stream As Stream, length As Integer)
+        If length < &H80 Then
+            stream.WriteByte(CByte(length))
+        ElseIf length <= &HFF Then
+            stream.WriteByte(&H81)
+            stream.WriteByte(CByte(length))
+        Else
+            stream.WriteByte(&H82)
+            stream.WriteByte(CByte(length >> 8))
+            stream.WriteByte(CByte(length And &HFF))
+        End If
+    End Sub
+End Class
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/ExternallySignPdfEcdsa/.NET).
+
 ## Adding timestamps to a PDF document using external signing
 
 This section explains how to add a timestamp to a PDF document during the external signing process. The following solution generates a timestamp response from a timestamp server URI using the [BouncyCastle](https://www.nuget.org/packages/Portable.BouncyCastle) library. The accepted timestamp token follows the RFC3161 standard.
