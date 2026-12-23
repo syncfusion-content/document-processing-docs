@@ -78,14 +78,14 @@ await documentEditor.InsertImageAsync(stream, new ImageInsertOptions
 Use the [`EnableImageResizer`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_EnableImageResizer) property to show or hide the resize handles that users drag to resize an image. By default, `EnableImageResizer` is `true`.
 
 {% tabs %}
-{% highlight XAML hl_lines="2" %}
+{% highlight XAML  %}
 
 <editor:SfDocumentEditor x:Name="documentEditor"
                          EnableImageResizer="False" />
 
 {% endhighlight %}
 
-{% highlight C# hl_lines="3" %}
+{% highlight C#  %}
 
 using Syncfusion.Maui.DocumentEditor;
 
