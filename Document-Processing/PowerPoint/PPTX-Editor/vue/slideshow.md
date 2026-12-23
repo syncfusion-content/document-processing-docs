@@ -26,6 +26,8 @@ N> Slides are rendered using HTML, CSS, and SVG. PowerPoint slide transitions an
 
 **From Beginning** starts the presentation at the first slide.
 
+![SlideShow View](../images/SlideShowView.png)
+
 The following example injects the `SlideShow` module and starts the presentation from the first slide after the presentation is created.
 
 {% tabs %}
@@ -120,6 +122,8 @@ export default {
 ## From Current Slide
 
 **From Current Slide** starts the presentation at the slide that is currently selected in the editor.
+
+The following example injects the `SlideShow` module and starts the presentation from the current slide after the presentation is created.
 
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
@@ -225,6 +229,10 @@ Presenter View provides the following information and controls:
 * Next slide navigation
 * Jump-to-slide navigation
 
+![Slide Presenter View](../images/SlidePresenterView.png)
+
+The following example injects the `SlideShow` module and starts the presentation in Presenter View from the first slide after the presentation is created.
+
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
 
@@ -318,6 +326,8 @@ export default {
 ## Present Dropdown
 
 The **Present** dropdown in the Slide Show toolbar provides the same three options: **From Beginning**, **From Current Slide**, and **Presenter View**.
+
+![Presenter Dropdown](../images/PresenterDropdown.png)
 
 ## Enable or Disable Slide Show
 

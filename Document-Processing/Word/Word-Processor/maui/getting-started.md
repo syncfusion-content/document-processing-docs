@@ -10,7 +10,7 @@ keywords: .net maui document editor, maui word processor, maui docx editor, sfdo
 
 # Getting Started with .NET MAUI DOCX Editor
 
-This section provides a quick overview of how to get started with the `.NET MAUI DOCX Editor (SfDocumentEditor)` and a walkthrough to configure the control in a real-time scenario. Follow the steps below to add the .NET MAUI DOCX Editor control to your project.
+This section provides a quick overview of how to get started with the [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) and a walkthrough to configure the control in a real-time scenario. Follow the steps below to add the .NET MAUI DOCX Editor control to your project.
 
 {% tabcontents %}
 {% tabcontent Visual Studio %}
@@ -121,15 +121,15 @@ using Syncfusion.Maui.DocumentEditor;
 
 ## Step 5: Add the DOCX Editor component
 
-Initialize the `SfDocumentEditor` to create and edit documents. The control fills the available space and shows a built-in ribbon.
+Initialize the [`SfDocumentEditor`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html) to create and edit documents. The control fills the available space and shows a built-in ribbon.
 
 {% tabs %}
-{% highlight XAML hl_lines="1" %}
+{% highlight XAML  %}
 
 <editor:SfDocumentEditor x:Name="documentEditor" />
 
 {% endhighlight %}
-{% highlight C# hl_lines="3 4" %}
+{% highlight C#  %}
 
 using Syncfusion.Maui.DocumentEditor;
 
@@ -141,16 +141,16 @@ this.Content = documentEditor;
 
 ## Step 6: Open a document
 
-Wait for the `EditorReady` event before you call any API method. The following example opens a Word document that is added to the project's `Resources/Raw` folder.
+Wait for the [`EditorReady`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_EditorReady) event before you call any API method. The following example opens a Word document that is added to the project's `Resources/Raw` folder.
 
 {% tabs %}
-{% highlight XAML hl_lines="2" %}
+{% highlight XAML  %}
 
 <editor:SfDocumentEditor x:Name="documentEditor"
                          EditorReady="OnEditorReady" />
 
 {% endhighlight %}
-{% highlight C# hl_lines="3 4 5 6" %}
+{% highlight C#  %}
 
 private async void OnEditorReady(object sender, DocumentInitializedEventArgs e)
 {
@@ -169,4 +169,4 @@ N> On Mac Catalyst, add the `com.apple.security.files.user-selected.read-write` 
 
 A live sample for the Getting Started scenario will be available at the following link.
 
-[.NET MAUI Spreadsheet getting started sample](https://github.com/syncfusion/docx-editor-sdk-net-maui-demos)
+[.NET MAUI DOCX Editor getting started sample](https://github.com/SyncfusionExamples/Getting-Started-with-the-Syncfusion-.NET-MAUI-Document-Editor)

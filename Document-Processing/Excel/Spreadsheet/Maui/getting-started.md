@@ -9,7 +9,7 @@ documentation: ug
 
 # Getting Started with the .NET MAUI Spreadsheet
 
-This section explains how to add the [.NET MAUI Spreadsheet](https://www.syncfusioninternal.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) (`SfSpreadsheet`) to a .NET MAUI application and load an Excel workbook into it.
+This section explains how to add the [.NET MAUI Spreadsheet](https://www.syncfusion.com/spreadsheet-editor-sdk/maui-spreadsheet-editor) (`SfSpreadsheet`) to a .NET MAUI application and load an Excel workbook into it.
 
 The Spreadsheet provides an Excel-like editing surface with a ribbon, a formula bar, and worksheet tabs. It supports formulas, formatting, sorting and filtering, images and charts, and worksheet and workbook protection.
 
@@ -173,7 +173,7 @@ public partial class MainPage : ContentPage
 
 If you call `OpenAsync` before the control has initialized, the workbook is handed to the control as part of its start-up, so the control builds the workbook once instead of showing an empty sheet first.
 
-For other ways to open a workbook, see [Open Excel files from the ribbon](./open-excel-files#open-excel-files-from-the-ribbon-in-net-maui-spreadsheet) and [Open methods](./open-excel-files#open-methods-in-net-maui-spreadsheet).
+For other ways to open a workbook, see [Open Excel files from the ribbon](./open-excel-files#open-excel-files-from-the-ribbon) and [Open methods](./open-excel-files#open-methods).
 
 ## Run the application
 
@@ -197,11 +197,11 @@ After the application starts, the Spreadsheet shows the ribbon, the formula bar,
 
 A live sample for the Getting Started scenario will be available at the following link.
 
-[.NET MAUI Spreadsheet getting started sample](https://github.com/syncfusion/spreadsheet-editor-sdk-net-maui-demos)
+* [.NET MAUI Spreadsheet getting started sample](https://github.com/SyncfusionExamples/getting-started-with-.net-maui-spreadsheet)
 
 ## See also
 
-* [Open Excel files from the ribbon](./open-excel-files#open-excel-files-from-the-ribbon-in-net-maui-spreadsheet)
-* [Save Excel files from the ribbon](./save-excel-files#save-excel-files-from-the-ribbon-in-net-maui-spreadsheet)
-* [Add a worksheet](./worksheet#add-a-worksheet-in-net-maui-spreadsheet)
+* [Open Excel files from the ribbon](./open-excel-files#open-excel-files-from-the-ribbon)
+* [Save Excel files from the ribbon](./save-excel-files#save-excel-files-from-the-ribbon)
+* [Add a worksheet](./worksheet#add-a-worksheet)
 * [.NET MAUI Spreadsheet on NuGet](https://www.nuget.org/packages)

@@ -272,4 +272,6 @@ export class AppComponent implements OnInit {
 - [Form Constrain](./form-constrain)
 - [Form validation](./form-validation)
 - [Form fields API](./form-fields-api)
+- [Signature and initial fit modes](./signature-initial-fit-modes)
+- [Signature dialog events](./signature-dialog-events)
 - [Read Only mode for Annotations, Forms, and Comments](../how-to/read-only-settings)

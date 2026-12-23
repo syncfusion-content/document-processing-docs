@@ -14,6 +14,8 @@ The Vue PPTX Editor provides magnification so you can enlarge or reduce the slid
 
 Zooming is available when the `Magnification` module is provided and [enableMagnification](https://ej2.syncfusion.com/vue/documentation/api/pptxeditor/index-default#enablemagnification) is `true`. By default, [enableMagnification](https://ej2.syncfusion.com/vue/documentation/api/pptxeditor/index-default#enablemagnification) is `true` and `zoom` is `100`. The supported range is **10%** to **400%**. Values outside that range are clamped, and an invalid value is ignored.
 
+![Zooming](../images/Zooming.png)
+
 ## Public Methods
 
 * [zoomIn](https://ej2.syncfusion.com/vue/documentation/api/pptxeditor/index-default#zoomin) - Increases the current zoom level by 10 percentage points.
