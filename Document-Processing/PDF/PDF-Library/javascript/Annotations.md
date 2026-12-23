@@ -2016,8 +2016,6 @@ document.destroy();
 {% endhighlight %}
 {% endtabs %}
 
-N> `PdfPopupAnnotationCollection.at(index)` and `removeAt(index)` throw `Index out of range.` for invalid indices. Adding comments or review entries to an existing review item throws `Could not add comments/reviews to the review`.
-
 ## Flattening Annotations
 
 This example demonstrates how to flatten annotations in a PDF document using the [PdfAnnotation](https://ej2.syncfusion.com/documentation/api/pdf/pdfannotation) class. Flattening annotations converts interactive elements such as comments, highlights, and shapes into static content.
