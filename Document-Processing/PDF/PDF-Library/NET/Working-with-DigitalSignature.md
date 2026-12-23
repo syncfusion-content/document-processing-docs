@@ -1764,8 +1764,6 @@ You can sign a PDF document with an external digital signature created from vari
 
 * [ComputeHash](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignature.html#Syncfusion_Pdf_Security_PdfSignature_ComputeHash) event 
 * [IPdfExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.IPdfExternalSigner.html) interface
-* ECDSA with IEEE P1363 format
-
 
 ### Externally sign the PDF document using ComputeHash event 
 
