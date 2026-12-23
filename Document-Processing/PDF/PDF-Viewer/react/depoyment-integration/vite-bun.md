@@ -109,6 +109,7 @@ import {
   FormFields,
   FormDesigner,
   PageOrganizer,
+  LayerView,
   Inject
 } from '@syncfusion/ej2-react-pdfviewer';
 
@@ -135,7 +136,8 @@ export default function App() {
           TextSearch,
           FormFields,
           FormDesigner,
-          PageOrganizer
+          PageOrganizer,
+          LayerView
         ]}
       />
     </PdfViewerComponent>
