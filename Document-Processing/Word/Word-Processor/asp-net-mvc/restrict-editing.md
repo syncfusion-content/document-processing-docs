@@ -80,6 +80,31 @@ Restrict Editing Pane provides the following options to manage the document:
 * To apply the chosen editing restrictions, click the **YES, START ENFORCING PROTECTION** button. A dialog box displays, asking for a password to protect the document.
 * To stop protection, select the **STOP PROTECTION** button. A dialog box displays, asking for a password to stop protection.
 
+To show or hide the Restrict Editing Pane from code, use the [showRestrictEditingPane](https://ej2.syncfusion.com/documentation/api/document-editor/index-default#showrestricteditingpane) method. The method returns `void` and takes one optional parameter:
+
+* `show` (`boolean`, optional): Set to `true` to show the pane or `false` to hide it. When `show` is omitted, the pane is shown.
+
+The following code shows how to show and hide the pane with two buttons.
+
+{% tabs %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
+
+<button id="show">Show Restrict Editing Pane</button>
+<button id="hide">Hide Restrict Editing Pane</button>
+@(Html.EJS().DocumentEditorContainer("container").Height("600px").EnableToolbar(true).ToolbarMode(Syncfusion.EJ2.DocumentEditor.ToolbarMode.Ribbon).Render())
+
+<script>
+    document.getElementById('show').onclick = function () {
+        document.getElementById('container').ej2_instances[0].documentEditor.showRestrictEditingPane(true);
+    };
+    document.getElementById('hide').onclick = function () {
+        document.getElementById('container').ej2_instances[0].documentEditor.showRestrictEditingPane(false);
+    };
+</script>
+
+{% endhighlight %}
+{% endtabs %}
+
 ## Online Demo
 
 Explore how to restrict editing and protect Word documents using the ASP.NET MVC DOCX Editor in this live demo [here](https://document.syncfusion.com/demos/docx-editor/asp-net-mvc/documenteditor/documentprotection#/tailwind3).
