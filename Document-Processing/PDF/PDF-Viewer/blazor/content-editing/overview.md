@@ -13,7 +13,7 @@ The Blazor PDF Viewer (SfPdfViewer2) can edit the text and images of a loaded PD
 
 ## Key capabilities
 
-* Edit existing text, and change its font family, font size, bold, italic, strikethrough, alignment, and font color.
+* Edit existing text, and change its font family, font size, bold, italic, underline, strikethrough, alignment, and font color.
 * Move and resize existing text and images.
 * Bring overlapping text forward or send it backward.
 * Delete text and images.

@@ -67,6 +67,4 @@ Register the events in `PdfViewerEvents`. To react to entering or leaving the ed
 }
 ```
 
-![Content editing events logged in the sample](../images/content-editing-events.png)
-
 N> [View Sample in GitHub](https://github.com/SyncfusionExamples/blazor-pdf-viewer-examples/tree/master/Edit%20Text%20and%20Images).

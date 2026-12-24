@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Edit Text and Images Programmatically in Blazor PDF Viewer | Syncfusion
+title: Edit Text and Images Programmatically in Blazor PDF | Syncfusion
 description: Learn how to add, retrieve, reorder, and delete text and images programmatically, and how to load custom fonts, in the Blazor PDF Viewer.
 platform: document-processing
 control: SfPdfViewer
@@ -73,8 +73,6 @@ private async Task AddImage()
     });
 }
 ```
-
-![Text and image added programmatically](../images/content-editing-add-programmatically.png)
 
 ## Add content at a clicked position
 
