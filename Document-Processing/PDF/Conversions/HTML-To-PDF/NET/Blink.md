@@ -142,6 +142,8 @@ N> The previously mentioned NuGet packages are available in [nuget.org](https://
 	1. $ sudo apt-get update 		
 	2. $ sudo apt-get install libasound2 libatk1.0-0 libc6 libcairo2 libcups2 libdbus-1-3 libexpat1 libfontconfig1 libgcc1 libgconf-2-4 libgdk-pixbuf2.0-0 libglib2.0-0 libgtk-3-0 libnspr4 libpango-1.0-0 libpangocairo-1.0-0 libstdc++6 libx11-6 libx11-xcb1 libxcb1 libxcursor1 libxdamage1 libxext6 libxfixes3 libxi6 libxrandr2 libxrender1 libxss1 libxtst6 libnss3 libgbm1
 
+N> Linux dependency packages vary depending on the operating system distribution and version. For Ubuntu 24.04, install `libasound2t64` instead of `libasound2` and omit `libgconf-2-4`. Refer to the [Ubuntu 24.04 dependency installation instructions](https://help.syncfusion.com/document-processing/pdf/conversions/html-to-pdf/net/troubleshooting#ubuntu-2404-dependency-install-fails-libasound2-migrated-to-libasound2t64-libgconf-2-4-removed) for the updated package list.
+
 ## Prerequisites for Mac
 
 * Supports conversion from [.NET Core 2.0](https://dotnet.microsoft.com/en-us/learn/dotnet/hello-world-tutorial/intro). 
