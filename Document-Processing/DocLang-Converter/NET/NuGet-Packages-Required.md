@@ -49,4 +49,4 @@ The converter renders page images with SkiaSharp. On Linux, SkiaSharp and HarfBu
 | SkiaSharp.NativeAssets.Linux | Install-Package SkiaSharp.NativeAssets.Linux |
 | HarfBuzzSharp.NativeAssets.Linux | Install-Package HarfBuzzSharp.NativeAssets.Linux |
 
-Install the fonts that your documents use. Refer to [Why does the output differ between Windows and Linux?](/document-processing/doclang-converter/net/faq/why-does-the-output-differ-between-windows-and-linux)
+Install the fonts that your documents use. Refer to the FAQ "Why does the output differ between Windows and Linux?" for more details.
