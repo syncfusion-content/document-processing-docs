@@ -94,5 +94,6 @@ N> For nested fields, `GetFieldInfoAsync` returns the combined field code and re
 
 ## See also
 
-*   [Mail Merge with Syncfusion DocIO](https://help.syncfusion.com/file-formats/docio/working-with-mail-merge)
-*   For advanced, server-side mail merge operations to populate fields with data, consider using the Syncfusion DocIO library in your backend.
+* [How to perform mail merge in Blazor DOCX Editor](./how-to/perform-mail-merge-in-document-editor)
+* [Mail Merge with Syncfusion DocIO](https://help.syncfusion.com/file-formats/docio/working-with-mail-merge)
+* For advanced, server-side mail merge operations to populate fields with data, consider using the Syncfusion DocIO library in your backend.

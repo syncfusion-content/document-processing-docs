@@ -77,5 +77,6 @@ N> For a nested field, the entire field is replaced completely with the specifie
 
 ## See Also
 
-[Mail merge using DocIO](https://help.syncfusion.com/file-formats/docio/working-with-mail-merge)
-[Mail merge demo](https://github.com/SyncfusionExamples/EJ2-Document-Editor-Web-Services/blob/master/ASP.NET%20Core/src/Controllers/DocumentEditorController.cs#L114)
+- [How to perform mail merge in ASP.NET MVC DOCX Editor](./how-to/perform-mail-merge-in-document-editor)
+- [Mail merge using DocIO](https://help.syncfusion.com/file-formats/docio/working-with-mail-merge)
+- [Mail merge demo](https://github.com/SyncfusionExamples/EJ2-Document-Editor-Web-Services/blob/master/ASP.NET%20Core/src/Controllers/DocumentEditorController.cs#L114)
