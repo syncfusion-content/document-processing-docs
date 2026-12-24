@@ -128,7 +128,7 @@ async void Save(MemoryStream streams, string filename)
 
 {% endtabs %}
 
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/DocIO-Examples/tree/main/Word-to-EPUB-conversion/Convert-Word-to-EPUB).
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/DocIO-Examples/tree/main/Word-to-EPUB-conversion/Convert-Word-to-EPUB/.NET).
 
 ## Convert EPUB to Word Document
 
@@ -171,7 +171,7 @@ document.Close()
 
 {% endtabs %}
 
-You can download a complete working sample from GitHub.
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/DocIO-Examples/tree/main/EPUB-to-Word-conversion/Convert-EPUB-to-Word/.NET).
 
 ## Supported Document elements
 <table>
