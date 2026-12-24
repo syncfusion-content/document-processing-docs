@@ -30,4 +30,4 @@ The conversion has two steps. The `DocLangConverter.Convert` method reads the so
 Word / PowerPoint / Excel / PDF  --Convert-->  DocLangDocument  --Save-->  .dclx (package) or .dclg (XML)
 ```
 
-Learn more in the [.NET DocLang Converter documentation](/document-processing/doclang-converter/net/overview).
+Learn more in the .NET DocLang Converter documentation.
