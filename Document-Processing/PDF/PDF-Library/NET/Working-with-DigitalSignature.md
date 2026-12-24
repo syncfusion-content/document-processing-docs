@@ -5343,7 +5343,6 @@ The [PdfSignatureValidationResult](https://help.syncfusion.com/cr/document-proce
 | [TimeStampInformation](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureValidationResult.html#Syncfusion_Pdf_Security_PdfSignatureValidationResult_TimeStampInformation) | Timestamp time, policy ID, signer certificate, and validity. `null` when the signature has no timestamp. |
 | [LtvVerificationInfo](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.PdfSignatureValidationResult.html#Syncfusion_Pdf_Security_PdfSignatureValidationResult_LtvVerificationInfo) | Whether LTV is enabled and whether OCSP and CRL data are embedded. |
 | `TrustedListResult` | EU trusted-list result. `null` when no trusted-list provider was used. See [Use trusted lists during PDF signature validation](#use-trusted-lists-during-pdf-signature-validation). |
-| `EtsiValidationResult` | ETSI EN 319 102-1 indication, sub-indication, best signature time, certificate chain, time-stamps, validation process, and coded validation log. `null` unless `EtsiValidationPolicy` is set and the field is signed. |
 
 Accept a signature only when `IsSignatureValid` is `true` and `IsDocumentModified` is `false`. When you use trusted lists, also check `TrustedListResult`.
 
@@ -5682,19 +5681,7 @@ You can download a complete working sample from [GitHub](https://github.com/Sync
 
 The ETSI EN 319 102-1 validation model returns a standards-based indication separately from legacy validation properties. Enable it by assigning a `PdfEtsiValidationPolicy` to `PdfSignatureValidationOptions.EtsiValidationPolicy`, then inspect `PdfSignatureValidationResult.EtsiValidationResult` (which is `null` unless a policy is set and the field is signed).
 
-| `PdfEtsiValidationPolicy` member | Default | Notes |
-|---|---|---|
-| `AcceptedDigestAlgorithms` | `SHA256`, `SHA384`, `SHA512`, `SHAKE128`, `SHAKE256` | An empty list accepts no digest algorithms. |
-| `MinimumRsaKeySizeInBits` | `2048` | Negative values throw `ArgumentOutOfRangeException`. |
-| `MinimumEcKeySizeInBits` | `256` | Negative values throw `ArgumentOutOfRangeException`. |
-| `MaximumRevocationDataAge` | `null` | No age limit by default; negative values throw `ArgumentOutOfRangeException`. |
-| `AllowClaimedSigningTime` | `false` | Uses trusted time-stamps or current time instead of claimed signing time. |
-| `ClockSkewTolerance` | `5 minutes` | Negative values throw `ArgumentOutOfRangeException`. |
-| `DigestAlgorithmExpiryDates` | Empty | Get-only UTC expiry map for retired digest algorithms. |
-| `RsaKeySizeExpiryDates` | Empty | Get-only UTC expiry map for RSA key sizes (bits). |
-| `EcKeySizeExpiryDates` | Empty | Get-only UTC expiry map for EC key sizes (bits). |
-
-The following example validates a signed PDF using `PdfEtsiValidationPolicy` with an intermediate certificate supplied through `AdditionalCertificates`, offline revocation data, and network access disabled.
+The following example validates a signed PDF using an ETSI validation policy with an intermediate certificate supplied through `AdditionalCertificates`, offline revocation data, and network access disabled.
 
 {% tabs %}
 
@@ -5852,15 +5839,13 @@ End Using
 
 N> This and the following new samples use `X509CertificateLoader.LoadCertificateFromFile`, which requires .NET 9 or later. On .NET 8 and .NET Framework, replace it with `new X509Certificate2(path)`. The new C# samples (including the Windows-specific tabs) also use modern C# syntax such as `using` declarations, nullable annotations, switch expressions, and top-level statements with trailing helper classes.
 
-Interpret `Indication` and `SubIndication` together: `TotalPassed` means checks passed, `TotalFailed` means a conclusive check failed, and `Indeterminate` means the outcome could not be established. `BestSignatureTimeSource` reports whether time came from a trusted timestamp (`TimeStamp`), claimed signing time (`SigningTime`), or current UTC time (`CurrentTime`). `CertificateChain` is ordered leaf first and trust anchor last; `TimeStamps` contains `Signature`, `Content`, and `Document` entries (`PdfEtsiTimeStampKind`).
-
 ## ETSI long-term validation (EN 319 102-1 §5.6)
 
 After basic, timestamp, and validation-with-time (§5.2–§5.5), ETSI validation runs the long-term validation process in EN 319 102-1 §5.6 for signature fields. For a standalone document time-stamp field whose time-stamp `SubIndication` (§5.4) is resolvable and which is covered by later document time-stamps, the library runs past-signature validation and logs `ETSI-I-LTA-PERFORMED` while keeping `ValidationProcess` set to `TimeStamp`; covering document time-stamps are also resolved during a signature's LTA run.
 
 `ValidationProcess` becomes `LongTermValidation` only when both conditions hold:
 
-* Validation with time (§5.5) returned one of the resolvable `Indeterminate` sub-indications: `RevokedNoPoe`, `RevokedCaNoPoe`, `OutOfBoundsNoPoe`, `OutOfBoundsNotRevoked`, `RevocationOutOfBoundsNoPoe`, or `CryptoConstraintsFailureNoPoe`.
+* Validation with time (§5.5) returned one of the resolvable `Indeterminate` sub-indications: `RevokedNoPoe`, `RevokedCaNoPoe`, `OutOfBoundsNoPoe`, `OutOfBoundsNotRevoked`, `RevocationOutOfBoundsNoPoe`, or a cryptographic-constraints failure without proof of existence.
 * At least one document time-stamp from a later revision covers the signature.
 
 If §5.5 returned one of those six sub-indications and no covering document time-stamp exists, the result remains `Indeterminate` and `ValidationLog` includes `ETSI-I-LTA-NOT-PERFORMED`. Proofs of existence (POE) are read from signature time-stamps, later document time-stamps, the DSS, and supplied `OCSPResponseData` / `CRLResponseData`.
@@ -7653,16 +7638,6 @@ N> When `TrustedListProvider` is also set on `PdfSignatureValidationOptions`, a 
 ### Check revocation for a certificate on a trusted list
 
 Enable `CheckRevocation` on `PdfTrustedCertificateValidationOptions` to check revocation for every certificate on the trusted path below the trust anchor without a PDF.
-
-| Member of `PdfTrustedCertificateValidationOptions` | Default | Purpose |
-|---|---|---|
-| `CheckRevocation` | `false` | Enables revocation checks when the path is trusted. |
-| `RevocationCheckMode` | `RevocationValidationType.Both` | Checks OCSP, CRL, or both. |
-| `OcspResponses` | Empty | Get-only list of supplied DER `OCSPResponse` or `BasicOCSPResponse` data. |
-| `Crls` | Empty | Get-only list of supplied DER CRL data. |
-| `NetworkSettings` | `null` | Network control for this call. |
-
-On `PdfTrustedListValidationResult`, inspect `RevocationResult` (set only by `ValidateCertificate` when `CheckRevocation` is `true`; during `ValidateSignature`, `TrustedListResult.RevocationResult` is `null` and signature validation reports the aggregate outcome on `PdfSignatureValidationResult.RevocationResult`), `TimeStampRevocationResult` (`null` outside signature validation), and `CertificateRevocationResults` (leaf first). For each `PdfTrustedCertificateRevocationResult`, always check `IsStatusKnown` before reading `IsRevokedByCrl` or `OcspStatus`. When a non-revoked certificate is verified solely via CRL, `IsStatusKnown` is `true`, `IsRevokedByCrl` is `false`, and `OcspStatus` is `None`.
 
 {% tabs %}
 
@@ -9465,7 +9440,7 @@ signature.EstimatedSignatureSize = 20000
 <tr>
 <th style="font-size:14px" width="100px">Solution
 </th>
-<td>Supply revocation data with the <code>OCSPResponseData</code> and <code>CRLResponseData</code> properties, configure the proxy, or set <code>NetworkSettings.AllowNetworkAccess = false</code> / adjust <code>NetworkSettings.RequestTimeout</code>. See <a href="#configure-network-retrieval-for-signature-validation" aria-label="Configure network retrieval for signature validation">Configure network retrieval for signature validation</a> and <a href="#external-ocsp-and-crl-data-for-pdf-signature-validation" aria-label="Go to the external OCSP and CRL data section">External OCSP and CRL data for PDF signature validation</a>.
+<td>Supply revocation data with the <code>OCSPResponseData</code> and <code>CRLResponseData</code> properties, configure the proxy, or set <code>NetworkSettings.AllowNetworkAccess = false</code> / adjust <code>NetworkSettings.RequestTimeout</code>. See <a href="#configure-network-retrieval-for-signature-validation" aria-label="Network retrieval settings for signature validation section">Configure network retrieval for signature validation</a> and <a href="#external-ocsp-and-crl-data-for-pdf-signature-validation" aria-label="Go to the external OCSP and CRL data section">External OCSP and CRL data for PDF signature validation</a>.
 </td>
 </tr>
 </table>
