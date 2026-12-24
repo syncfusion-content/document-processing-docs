@@ -128,8 +128,6 @@ N> To enable text export for a DOCX Editor instance, set [`enableTextExport`](ht
 
 The following example shows how to export the document as a PDF document (.pdf).
 
-N> The ASP.NET Core DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all Word documents to match the pagination of the Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
-
 {% highlight cshtml tabtitle="CSHTML" %}
 {% raw %}
 <div style="margin-bottom:10px">
