@@ -1,15 +1,17 @@
 ---
 layout: post
-title: Edit Text and Images in the UI of Blazor PDF Viewer | Syncfusion
+title: Edit Text and Images in the Blazor PDF Viewer UI | Syncfusion
 description: Learn how to edit, move, resize, style, reorder, delete, and add text and images by using the content editor toolbar in the Blazor PDF Viewer.
 platform: document-processing
 control: SfPdfViewer
 documentation: ug
 ---
 
-# Edit Text and Images in the UI of Blazor PDF Viewer
+# Edit Text and Images in the Blazor PDF Viewer UI
 
-After you enter the editing mode, the content editor toolbar appears. Use it, or direct interaction with the page, to change the existing content or add new content.
+The Blazor PDF Viewer lets you edit the existing text and images of a PDF document and add new text and images. You can do this in the viewer interface, without writing code. This page explains how to use the content editor toolbar and direct interaction with the page for these tasks.
+
+Content editing is available only in the editing mode. When the mode opens, the content editor toolbar appears.
 
 ![Content editor toolbar in the Blazor PDF Viewer](../images/content-editing-toolbar.png)
 
