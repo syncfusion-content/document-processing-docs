@@ -5843,26 +5843,6 @@ N> This and the following new samples use `X509CertificateLoader.LoadCertificate
 
 After basic, timestamp, and validation-with-time (§5.2–§5.5), ETSI validation runs the long-term validation process in EN 319 102-1 §5.6 for signature fields. For a standalone document time-stamp field whose time-stamp `SubIndication` (§5.4) is resolvable and which is covered by later document time-stamps, the library runs past-signature validation and logs `ETSI-I-LTA-PERFORMED` while keeping `ValidationProcess` set to `TimeStamp`; covering document time-stamps are also resolved during a signature's LTA run.
 
-`ValidationProcess` becomes `LongTermValidation` only when both conditions hold:
-
-* Validation with time (§5.5) returned one of the resolvable `Indeterminate` sub-indications: `RevokedNoPoe`, `RevokedCaNoPoe`, `OutOfBoundsNoPoe`, `OutOfBoundsNotRevoked`, `RevocationOutOfBoundsNoPoe`, or a cryptographic-constraints failure without proof of existence.
-* At least one document time-stamp from a later revision covers the signature.
-
-If §5.5 returned one of those six sub-indications and no covering document time-stamp exists, the result remains `Indeterminate` and `ValidationLog` includes `ETSI-I-LTA-NOT-PERFORMED`. Proofs of existence (POE) are read from signature time-stamps, later document time-stamps, the DSS, and supplied `OCSPResponseData` / `CRLResponseData`.
-
-| Code | Meaning |
-|---|---|
-| `ETSI-I-LTA-PERFORMED` | §5.6 executed for the signature field. |
-| `ETSI-I-LTA-NOT-PERFORMED` | §5.5 returned a resolvable `Indeterminate` sub-indication, but no later covering document time-stamp exists. |
-| `ETSI-I-LTA-POE` | A proof of existence was found with its time. |
-| `ETSI-I-BST` | Best-signature-time and its proof-of-existence source. |
-| `ETSI-I-RESOLVED` | §5.6 resolved the failing check. |
-| `ETSI-I-LTA-TST` / `ETSI-I-LTA-TST-IGNORED` | A time-stamp token was used or ignored as a proof of existence. |
-| `ETSI-I-LTA-VRI-TS-IGNORED` | A VRI `/TS` entry was ignored as a proof of existence. |
-| `ETSI-I-LTA-SLIDE` | Control time moved forward (for example, due to freshness). |
-
-When §5.6 cannot resolve the failure, `ValidationLog` records `ETSI-E-LTA-*` error codes (such as `ETSI-E-LTA-NO-POE`, `ETSI-E-LTA-NOT-RESOLVED`, `ETSI-E-LTA-ALGORITHM`, `ETSI-E-LTA-CONSTRAINTS`, `ETSI-E-LTA-NO-CHAIN`, `ETSI-E-LTA-NO-COMMON-VALIDITY`, `ETSI-E-LTA-PAST-CERT`, `ETSI-E-LTA-PATH`, or `ETSI-E-LTA-REVOCATION-POE`) or `ETSI-W-LTA-HASH-UNRELIABLE`.
-
 {% tabs %}
 
 {% highlight c# tabtitle="C# [Cross-platform]" %}
@@ -6633,9 +6613,7 @@ N> When both `EtsiValidationPolicy` and `TrustedListProvider` are set, qualifica
 
 ## Validate certificate qualification under eIDAS
 
-Call `PdfTrustedListProvider.ValidateCertificate` with a `ValidationTime` to evaluate whether a certificate is qualified under Regulation (EU) No 910/2014 (eIDAS). Results are returned in `PdfTrustedListValidationResult.CertificateQualification` (`PdfQualifiedCertificateResult`), which is `null` when no trusted-list data is loaded or `Usage` is not `Signature`.
-
-The offline examples in this and the following sections use `https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026` as a placeholder matching the sample fixtures; when validating against real offline snapshots, substitute the actual EUR-Lex Official Journal URL (or omit `OfficialJournalUrl` and `OfficialJournalCertificates` when using the default live EU LOTL).
+Use `PdfTrustedListProvider.ValidateCertificate` with a `ValidationTime` to evaluate whether a certificate is qualified under Regulation (EU) No 910/2014 (eIDAS). Results are returned in `PdfTrustedListValidationResult.CertificateQualification` (`PdfQualifiedCertificateResult`), which is `null` when no trusted-list data is loaded or `Usage` is not `Signature`.
 
 {% tabs %}
 
@@ -7062,16 +7040,6 @@ End Using
 ### Cache resources and log each request
 
 Reuse one `PdfValidationNetworkSettings` instance across validations to share its cache. Cached OCSP/CRL entries are never reused past their `nextUpdate` even within `CacheLifetime`. Call `ClearCache()` to empty the cache. Exceptions thrown by `ResourceRequestCompleted` handlers propagate to the caller.
-
-| Property of `PdfValidationResourceEventArgs` | Meaning |
-|---|---|
-| `Url` | URL from the certificate. |
-| `ResourceType` | `CaIssuersCertificate`, `OcspResponse`, or `Crl`. |
-| `IsFromCache` | `true` when returned from the cache. |
-| `IsSkipped` | `true` when blocked by `AllowNetworkAccess = false` or unsupported scheme. |
-| `ElapsedTime` | Duration of the request (`TimeSpan.Zero` for cache hits and skipped requests). |
-| `HttpStatusCode` | HTTP status from the built-in retriever, or `null`. |
-| `Error` | Failure exception, or `null` on success. |
 
 {% tabs %}
 
