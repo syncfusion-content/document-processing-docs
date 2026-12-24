@@ -5852,14 +5852,6 @@ End Using
 
 N> This and the following new samples use `X509CertificateLoader.LoadCertificateFromFile`, which requires .NET 9 or later. On .NET 8 and .NET Framework, replace it with `new X509Certificate2(path)`. The new C# samples (including the Windows-specific tabs) also use modern C# syntax such as `using` declarations, nullable annotations, switch expressions, and top-level statements with trailing helper classes.
 
-Expected output:
-
-{% highlight text %}
-SignatureStatus: Valid
-Indication: TotalPassed, SubIndication: None
-ValidationProcess: Basic, ChainCount: 3
-{% endhighlight %}
-
 Interpret `Indication` and `SubIndication` together: `TotalPassed` means checks passed, `TotalFailed` means a conclusive check failed, and `Indeterminate` means the outcome could not be established. `BestSignatureTimeSource` reports whether time came from a trusted timestamp (`TimeStamp`), claimed signing time (`SigningTime`), or current UTC time (`CurrentTime`). `CertificateChain` is ordered leaf first and trust anchor last; `TimeStamps` contains `Signature`, `Content`, and `Document` entries (`PdfEtsiTimeStampKind`).
 
 ## ETSI long-term validation (EN 319 102-1 §5.6)
@@ -6048,12 +6040,6 @@ End Using
 
 {% endtabs %}
 
-Expected output (the sample PDF passes §5.5 directly and has no covering document time-stamp):
-
-{% highlight text %}
-Indication: TotalPassed, ValidationProcess: Basic, LtaLogEntries: 0
-{% endhighlight %}
-
 To preserve an expired or retired-algorithm signature for §5.6, add a document time-stamp as described in [Digitally sign a PDF document using long-term archive timestamps (LTA)](#digitally-sign-a-pdf-document-using-long-term-archive-timestamps-lta).
 
 ### Configure algorithm expiry dates
@@ -6207,12 +6193,6 @@ End Using
 {% endhighlight %}
 
 {% endtabs %}
-
-Expected output:
-
-{% highlight text %}
-Indication: TotalPassed, SubIndication: None, Process: Basic
-{% endhighlight %}
 
 ## Validate certificates using the EU List of Trusted Lists (LOTL)
 
@@ -6779,14 +6759,6 @@ End Using
 
 {% endtabs %}
 
-Expected output:
-
-{% highlight text %}
-Trusted: True, Qualified: True
-Status: Qualified (Issuance: Qualified, Validation: Qualified)
-CertificateType: ElectronicSignature, IsQscdProtected: True
-{% endhighlight %}
-
 Use the same call to evaluate electronic seals (`PdfQualifiedCertificateType.ElectronicSeal`) and other certificate types (`ElectronicSignature`, `WebsiteAuthentication`, `Unknown`). When a qualified certificate is not QSCD-protected, `IsQscdProtected` is `false` (or `null` when unknown).
 
 Key qualification rules:
@@ -6965,14 +6937,6 @@ End Using
 
 {% endtabs %}
 
-Expected output (the sample PDF is signed by a test CA not listed in `Data/trusted-lists`):
-
-{% highlight text %}
-SignatureStatus: Unknown
-Trusted: False, QualificationLevel: Indeterminate
-CertificateQualification: NotQualified
-{% endhighlight %}
-
 ## Configure network retrieval for signature validation
 
 Signature validation downloads three resource types (`PdfValidationResourceType`): issuer certificates from AIA `caIssuers` URLs (`CaIssuersCertificate`), OCSP responses (`OcspResponse`), and CRLs (`Crl`). Assign a `PdfValidationNetworkSettings` instance to `NetworkSettings` on `PdfSignatureValidationOptions`, `PdfCertificateValidationOptions`, or `PdfTrustedCertificateValidationOptions` to control those downloads.
@@ -7109,13 +7073,6 @@ End Using
 {% endhighlight %}
 
 {% endtabs %}
-
-Expected output:
-
-{% highlight text %}
-Crl skipped: True
-Trusted: True
-{% endhighlight %}
 
 ### Cache resources and log each request
 
@@ -7354,14 +7311,6 @@ End Using
 
 {% endtabs %}
 
-Expected output:
-
-{% highlight text %}
-Crl | FromCache=False, Error=none
-Crl | FromCache=True, Error=none
-Crl | FromCache=False, Error=response larger than 100 bytes
-{% endhighlight %}
-
 ### Use a custom HTTP client or resource retriever
 
 Set `HttpClient` to route built-in requests through your configured client (for example, with a proxy or custom handler). The library never disposes or reconfigures it, and `RequestTimeout` applies to the built-in retriever (including when using a caller-supplied `HttpClient`), not to a custom `ResourceRetriever`.
@@ -7559,12 +7508,6 @@ End Using
 
 {% endtabs %}
 
-Expected output:
-
-{% highlight text %}
-Crl | HttpStatus=404, Error=HTTP 404
-{% endhighlight %}
-
 ### Add missing intermediate certificates and check revocation
 
 Add missing intermediate certificates to `PdfSignatureValidationOptions.AdditionalCertificates` so validation can complete the chain. These certificates are never treated as trust anchors. Always guard `result.RevocationResult` for `null` before reading it.
@@ -7704,12 +7647,6 @@ End Using
 {% endhighlight %}
 
 {% endtabs %}
-
-Expected output:
-
-{% highlight text %}
-IsSignatureValid: True, SignatureStatus: Valid
-{% endhighlight %}
 
 N> When `TrustedListProvider` is also set on `PdfSignatureValidationOptions`, a certificate revoked at or before validation time makes the trusted-list path untrusted; revocation after validation time adds a warning, and an unknown status adds a `TL-W-REVOCATION-UNKNOWN` warning.
 
@@ -7864,15 +7801,6 @@ Next
 {% endhighlight %}
 
 {% endtabs %}
-
-Expected output:
-
-{% highlight text %}
-DemoGoodSigner.cer: Trusted=True
-  None
-DemoRevokedSigner.cer: Trusted=False
-  RevokedByCrl (keyCompromise)
-{% endhighlight %}
 
 ## Validate a certificate chain
 
