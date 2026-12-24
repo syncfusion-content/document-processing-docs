@@ -126,7 +126,6 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
         ToDeskew = true,
         ToDenoise = true,
         ToEnhanceContrast = true,
-        ToBinarize = false
     };
 
     //Enhance the image with the selected filters.
@@ -155,7 +154,6 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
         ToDeskew = true,
         ToDenoise = true,
         ToEnhanceContrast = true,
-        ToBinarize = false
     };
 
     //Enhance the image with the selected filters.
@@ -172,7 +170,7 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
 
 {% endtabs %}
 
-## Image Editing
+## Image Processing
 
 To edit an image, call the `ProcessImage` method with an `ImageProcessingOptions` object. Set options only for the operations you need and leave the other options unset. The method returns a new output stream and does not dispose the input stream. The examples use `using` statements to dispose of the input and output streams after processing.
 
@@ -206,7 +204,7 @@ fileStream.Close();
 
 {% endtabs %}
 
-### Image Processing Order
+### Image Processing Features
 
 When you set multiple options, `ProcessImage` applies them in the following order. Each operation uses the result of the preceding operation:
 
@@ -274,7 +272,7 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
 
 ### Rotate and Flip an Image
 
-To rotate or flip an image, set `ImageProcessingOptions.Transform`. You can set both `RotationDegrees` and `FlipDirection`; the method applies the rotation before the flip. The canvas expands to fit the rotated image.
+To rotate or flip an image, set `ImageProcessingOptions.Transform`. You can set both `RotationAngle` and `FlipDirection`; the method applies the rotation before the flip. The canvas expands to fit the rotated image.
 
 {% tabs %}
 
@@ -286,7 +284,7 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
     {
         Transform = new ImageTransformOptions
         {
-            RotationDegrees = 90,
+            RotationAngle = 90,
             FlipDirection = ImageFlipDirection.Horizontal
         }
     };
@@ -307,7 +305,7 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
     {
         Transform = new ImageTransformOptions
         {
-            RotationDegrees = 90,
+            RotationAngle = 90,
             FlipDirection = ImageFlipDirection.Horizontal
         }
     };
@@ -322,53 +320,6 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
 
 {% endtabs %}
 
-### Crop an Image to a Rectangle
-
-To crop an exact area in pixels, set `ImageCropOptions.Rectangle`. The rectangle specifies the X and Y coordinates of its upper-left corner, followed by its width and height, in pixels. The rectangle must lie within the image. Otherwise, `ProcessImage` throws an `ArgumentOutOfRangeException`.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
-{
-    ImagePreprocessor processor = new ImagePreprocessor();
-    ImageProcessingOptions options = new ImageProcessingOptions
-    {
-        Crop = new ImageCropOptions
-        {
-            Rectangle = new System.Drawing.Rectangle(50, 20, 400, 300)
-        }
-    };
-
-    using (Stream outputStream = processor.ProcessImage(stream, options))
-    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-    {
-        outputStream.CopyTo(fileStream);
-    }
-}
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
-{
-    ImagePreprocessor processor = new ImagePreprocessor();
-    ImageProcessingOptions options = new ImageProcessingOptions
-    {
-        Crop = new ImageCropOptions
-        {
-            Rectangle = new System.Drawing.Rectangle(50, 20, 400, 300)
-        }
-    };
-
-    using (Stream outputStream = processor.ProcessImage(stream, options))
-    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-    {
-        outputStream.CopyTo(fileStream);
-    }
-}
-{% endhighlight %}
-
-{% endtabs %}
 
 ### Crop an Image Using a Preset Aspect Ratio
 
@@ -385,7 +336,6 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
         Crop = new ImageCropOptions
         {
             Preset = ImageCropPreset.Ratio16x9,
-            Anchor = ImageCropAnchor.Top
         }
     };
 
@@ -406,7 +356,6 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
         Crop = new ImageCropOptions
         {
             Preset = ImageCropPreset.Ratio16x9,
-            Anchor = ImageCropAnchor.Top
         }
     };
 
@@ -436,7 +385,6 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
         {
             RatioWidth = 5,
             RatioHeight = 4,
-            Anchor = ImageCropAnchor.Center
         }
     };
 
@@ -458,7 +406,6 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
         {
             RatioWidth = 5,
             RatioHeight = 4,
-            Anchor = ImageCropAnchor.Center
         }
     };
 
@@ -472,9 +419,9 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
 
 {% endtabs %}
 
-### Crop an Image to a Circle
+### Crop an Image to a Shape
 
-To crop an image to a centered circle, set `ImageCropOptions.CircleCrop` to `true`. The area outside the circle is transparent in PNG output. JPEG output fills the transparent area with white.
+To crop an image into a predefined shape, set the `ImageCropOptions.Preset` property to the desired `ImageCropPreset` value. Supported shapes include Circle, Hexagon, Triangle, Pentagon, Octagon, Star5, and more. The following example demonstrates how to crop an image into a circle.
 
 {% tabs %}
 
@@ -486,7 +433,7 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
     {
         Crop = new ImageCropOptions
         {
-            CircleCrop = true
+            Preset = ImageCropPreset.Circle
         },
         OutputFormat = ImageOutputFormat.Png
     };
@@ -507,7 +454,7 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
     {
         Crop = new ImageCropOptions
         {
-            CircleCrop = true
+            Preset = ImageCropPreset.Circle
         },
         OutputFormat = ImageOutputFormat.Png
     };
