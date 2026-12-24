@@ -13,7 +13,9 @@ Zoom changes the magnification of the worksheet without changing the cell values
 
 The zoom range is **25% to 400%**. Each sheet stores its own zoom level, so changing the zoom of one sheet does not change the zoom level of the other sheets in the workbook.
 
-Use the [`allowZoom`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#allowzoom) property to enable or disable zooming. When it is `false`, the zoom controls are not added to the sheet tab or the ribbon, and the [`zoom`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#zoom) method does not apply a zoom level.
+Use the [`allowZoom`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#allowzoom) property to enable or disable zooming. When it is `false` at load time, the zoom controls are not added to the sheet tab or the ribbon, and the [`zoom`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#zoom) method does not apply a zoom level.
+
+If you change `allowZoom` at run time, the ribbon **Zoom**, **Zoom to 100%**, and **Zoom to Selection** commands are enabled or disabled. The sheet tab zoom controls are not updated, so set `allowZoom` before the Spreadsheet renders when you need to hide them.
 
 > The default value for `allowZoom` property is `true`.
 
