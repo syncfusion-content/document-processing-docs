@@ -170,13 +170,13 @@ import { Component } from '@angular/core';
   imports: [SpreadsheetAllModule],
   standalone: true,
   selector: 'app-root',
-  template: '<ejs-spreadsheet openUrl="https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open" saveUrl="https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save"></ejs-spreadsheet>'
+  template: '<ejs-spreadsheet></ejs-spreadsheet>'
 })
 export class App { }
 {% endhighlight %}
 {% endtabs %}
 
-> **Note:** The [`openUrl`](https://ej2.syncfusion.com/angular/documentation/api/spreadsheet/index-default#openurl) and [`saveUrl`](https://ej2.syncfusion.com/angular/documentation/api/spreadsheet/index-default#saveurl) endpoints used in this example are provided only for demonstration purposes. For development and production use, we strongly recommend configuring your own local or hosted web service for the Open and Save actions instead of relying on the online demo service. For more information, refer to the [`Host Spreadsheet Open and Save Services`](https://www.syncfusion.com/blogs/post/host-spreadsheet-open-and-save-services).
+> **Note:** The Spreadsheet supports built-in client-side Excel import and export without requiring Open/Save service endpoints. For server-side file processing scenarios, configure the `openUrl` and `saveUrl` properties with the appropriate service URLs.
 
 ## Run the application
 

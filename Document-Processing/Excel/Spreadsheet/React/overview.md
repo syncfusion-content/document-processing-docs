@@ -45,6 +45,7 @@ The [React Spreadsheet Editor](https://www.syncfusion.com/spreadsheet-editor-sdk
 * [Picture](images-and-illustrations/overview): Allows you to view, insert, and modify a picture in a Spreadsheet with customizing options.
 * [Chart](charts-and-visualizations/overview): Transforms your Spreadsheet data to an intuitive overview for better understanding and to make smart business decisions.
 * [Shapes and Text Boxes](shapes-and-text-boxes/overview): Insert, format, and manage Shapes and Text Boxes over the worksheet, and keep them when opening and saving Excel files.
+* [Form controls](form-controls): Insert and manage interactive form controls, such as checkboxes, radio buttons, and dropdown lists, within the worksheet.
 * [Freeze panes](rows-and-columns/freeze-pane): Allows you to keep the specified rows and columns always visible at the top and left side of the sheet while scrolling through the sheet.
 * [Password protection](protect-sheet#protect-workbook): Allows you to protect the workbook with a password.
 * [Multi-line editing](cell-ranges-and-operations/editing): Allows you to insert a line break between paragraphs of the text within a cell in a Spreadsheet.

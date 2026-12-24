@@ -7,7 +7,7 @@ control: Feature list
 documentation: ug
 ---
 
-# Feature list in Javascript Spreadsheet
+# Feature list in JavaScript Spreadsheet
 
 The following table compares Excel functionality with the availability of EJ1 and EJ2 Spreadsheet features.
 
@@ -60,8 +60,8 @@ The following table compares Excel functionality with the availability of EJ1 an
 | Comments | No | No | - |
 | Pivot table | Yes | No | - |
 | Sparklines | Yes | No | - |
-| Form controls | Yes | No | - |
-| Shapes | No | No | - |
+| Form controls | Yes | Yes | - |
+| Shapes and Text Boxes | No | Yes | - |
 | Clear | Yes | Yes | - |
 
 ## See Also
