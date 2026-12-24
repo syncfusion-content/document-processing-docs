@@ -104,14 +104,14 @@ private async Task InsertImage()
 ```csharp
 private async Task GetContents()
 {
-    var all = await Viewer.GetContentsAsync();
-    var texts = await Viewer.GetTextContentsAsync();
-    var images = await Viewer.GetImageContentsAsync();
+    List<PdfContentElement> all = await Viewer.GetContentsAsync();
+    List<PdfTextElement> texts = await Viewer.GetTextContentsAsync();
+    List<PdfImageElement> images = await Viewer.GetImageContentsAsync();
 
     int? QueryPage = 1;
-    var pageAll = await Viewer.GetContentsAsync(QueryPage);
-    var pageTexts = await Viewer.GetTextContentsAsync(QueryPage);
-    var pageImages = await Viewer.GetImageContentsAsync(QueryPage);
+    List<PdfContentElement> pageAll = await Viewer.GetContentsAsync(QueryPage);
+    List<PdfTextElement> pageTexts = await Viewer.GetTextContentsAsync(QueryPage);
+    List<PdfImageElement> pageImages = await Viewer.GetImageContentsAsync(QueryPage);
 }
 ```
 
