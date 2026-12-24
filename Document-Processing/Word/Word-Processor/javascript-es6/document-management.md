@@ -52,6 +52,34 @@ The Restrict Editing Pane provides the following options to manage the document:
 * To apply the chosen editing restrictions, click the **YES, START ENFORCING PROTECTION** button. A dialog box displays asking for a password to protect.
 * To stop protection, select the **STOP PROTECTION** button. A dialog box displays asking for a password to stop protection.
 
+To show or hide the Restrict Editing Pane from code, use the [showRestrictEditingPane](https://ej2.syncfusion.com/javascript/documentation/api/document-editor/index-default#showrestricteditingpane) method. The method returns `void` and takes one optional parameter:
+
+* `show` (`boolean`, optional): Set to `true` to show the pane or `false` to hide it. When `show` is omitted, the pane is shown.
+
+The following code shows how to show and hide the pane with two buttons.
+
+{% tabs %}
+{% highlight html tabtitle="index.html" %}
+
+<button id="show">Show Restrict Editing Pane</button>
+<button id="hide">Hide Restrict Editing Pane</button>
+<div id="container"></div>
+
+{% endhighlight %}
+{% highlight js tabtitle="index.js" %}
+
+import { DocumentEditorContainer, Toolbar,Ribbon } from '@syncfusion/ej2-documenteditor';
+DocumentEditorContainer.Inject(Toolbar, Ribbon);
+
+let container = new DocumentEditorContainer({ height: '600px', enableToolbar: true, toolbarMode: 'Ribbon' });
+container.appendTo('#container');
+
+document.getElementById('show').onclick = () => container.documentEditor.showRestrictEditingPane(true);
+document.getElementById('hide').onclick = () => container.documentEditor.showRestrictEditingPane(false);
+
+{% endhighlight %}
+{% endtabs %}
+
 The following code shows the Restrict Editing Pane. To unprotect the document, use the password '123'.
 
  
