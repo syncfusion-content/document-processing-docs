@@ -19,7 +19,7 @@ The Syncfusion<sup>®</sup> .NET DocLang Converter converts Word, PowerPoint, Ex
 
 Step 1: Create a new **Console App** project targeting **.NET 8.0** or a later version.
 
-Step 2: Install the `Syncfusion.DocLangConverter.Net.Core` NuGet package as a reference to your application. Refer to [NuGet Package Required](./NuGet-Packages-Required.md) for more details.
+Step 2: Install the `Syncfusion.DocLangConverter.Net.Core` NuGet package as a reference to your application. Refer to [NuGet Package Required](/document-processing/doclang-converter/net/nuget-packages-required) for more details.
 
 Step 3: Add the following namespace to the `Program.cs` file.
 
@@ -58,4 +58,4 @@ Build and run the application. You can also run the `dotnet run` command from th
 
 The converted DocLang document is saved as `Output.dclx` in the output folder.
 
-N> To save the document in DCLG format, use `DocLangFormatType.Dclg` and specify the `.dclg` file extension. Refer to the [Word to DocLang Conversion](./Word-to-DocLang-Conversion.md) page for more details.
+N> To save the document in DCLG format, use `DocLangFormatType.Dclg` and specify the `.dclg` file extension. Refer to the [Word to DocLang Conversion](/document-processing/doclang-converter/net/word-to-doclang-conversion) page for more details.

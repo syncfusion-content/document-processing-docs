@@ -27,7 +27,7 @@ Call the `DocLangDocument.Save` method to write the document in the `.dclx` or `
 
 ## Key Features
 
-- Converts [Word](./Word-to-DocLang-Conversion.md), [PowerPoint](./PowerPoint-to-DocLang-Conversion.md), [Excel](./Excel-to-DocLang-Conversion.md), and [PDF](./PDF-to-DocLang-Conversion.md) documents to DocLang.
+- Converts [Word](/document-processing/doclang-converter/net/word-to-doclang-conversion), [PowerPoint](/document-processing/doclang-converter/net/powerpoint-to-doclang-conversion), [Excel](/document-processing/doclang-converter/net/excel-to-doclang-conversion), and [PDF](/document-processing/doclang-converter/net/pdf-to-doclang-conversion) documents to DocLang.
 - Saves the result as a `.dclx` package or as `.dclg` XML.
 - Preserves the structure of the source document, such as headings, lists, tables, and pictures.
 - Writes the position of each element on a 1000 x 1000 grid for every page.
@@ -44,6 +44,6 @@ Call the `DocLangDocument.Save` method to write the document in the `.dclx` or `
 
 ## Next Steps
 
-- [Assemblies Required](./Assemblies-Required.md)
-- [NuGet Package Required](./NuGet-Packages-Required.md)
-- [Getting Started](./Getting-Started.md)
+- [Assemblies Required](/document-processing/doclang-converter/net/assemblies-required)
+- [NuGet Package Required](/document-processing/doclang-converter/net/nuget-packages-required)
+- [Getting Started](/document-processing/doclang-converter/net/getting-started)

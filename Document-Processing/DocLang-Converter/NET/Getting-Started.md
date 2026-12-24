@@ -29,5 +29,5 @@ using (MemoryStream output = new MemoryStream())
 
 Choose a platform to see the complete steps:
 
-- [ASP.NET Core](./DocLang-Converter-in-ASP-NET-Core.md)
-- [Console Application](./DocLang-Converter-in-Console-Application.md)
+- [ASP.NET Core](/document-processing/doclang-converter/net/doclang-converter-in-asp-net-core)
+- [Console Application](/document-processing/doclang-converter/net/doclang-converter-in-console-application)

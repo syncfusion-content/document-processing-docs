@@ -14,4 +14,4 @@ The following assembly must be referenced in your application to use the Syncfus
 | --- | --- |
 | ASP.NET Core, ASP.NET MVC, Blazor, Windows Forms, WPF, WinUI, and .NET MAUI | Syncfusion.DocLangConverter |
 
-N> Using NuGet packages provides frequent bug fixes and simplifies package upgrades. Refer to [NuGet Package Required](./NuGet-Packages-Required.md) for more information about the required NuGet package.
+N> Using NuGet packages provides frequent bug fixes and simplifies package upgrades. Refer to [NuGet Package Required](/document-processing/doclang-converter/net/nuget-packages-required) for more information about the required NuGet package.
