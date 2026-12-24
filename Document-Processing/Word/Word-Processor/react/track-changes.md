@@ -79,57 +79,28 @@ container.current.documentChange = () => {
 
 ## Show or hide revisions pane
 
-The Show or Hide Revisions Pane option allows users to toggle the visibility of the revisions pane, providing flexibility in managing tracked changes within the document.
+The revisions pane lists the tracked changes in the document. Use the [showRevisions](https://ej2.syncfusion.com/react/documentation/api/document-editor/index-default#showrevisions) property to show or hide it. It is a boolean property, and its default value is `false`.
 
-The following example code illustrates how to show or hide the revisions pane.
+`showRevisions` only shows or hides the pane. It does not turn tracking on; use [enableTrackChanges](https://ej2.syncfusion.com/react/documentation/api/document-editor/index-default#enabletrackchanges) for that. When `showRevisions` is set to `false` while the comments pane is open and the document has comments, the comments pane is shown instead. The revisions pane is also hidden when the editor is read-only or the document is protected.
 
-{% tabs %}
-{% highlight ts tabtitle="TS" %}
+The following example enables track changes in the Document Editor Container.
 
-import { createRoot } from 'react-dom/client';
-import * as React from 'react';
-import {
-    DocumentEditorContainerComponent,
-    Toolbar,
-} from '@syncfusion/ej2-react-documenteditor';
+```tsx
+<DocumentEditorContainerComponent
+    id="container"
+    ref={(scope) => { container = scope; }}
+    height={'590px'}
+    serviceUrl="https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/"
+    enableToolbar={true}
+    enableTrackChanges={true} />
+```
 
-// Inject the required modules
-DocumentEditorContainerComponent.Inject(Toolbar);
+The following example shows or hides the revisions pane.
 
-function App() {
-    let container = null;
-
-    React.useEffect(() => {
-        if (container != null) {
-            container.documentEditor.showRevisions = true; // To show revisions pane
-            container.documentEditor.showRevisions = false; // To hide revisions pane
-        }
-    }, [container]); // Re-run the effect when the container is initialized
-
-    return (
-        <div>
-            <DocumentEditorContainerComponent
-                id="container"
-                ref={(scope) => {
-                    container = scope; // Assign the container ref
-                }}
-                height={'590px'}
-                // Use the following service URL only for demo purposes
-                serviceUrl="https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/"
-                enableToolbar={true}
-                enableTrackChanges={true}
-            />
-        </div>
-    );
-}
-
-export default App;
-
-// Render the App component into the sample div
-createRoot(document.getElementById('sample')).render(<App />);
-
-{% endhighlight %}
-{% endtabs %}
+```ts
+container.documentEditor.showRevisions = true;
+container.documentEditor.showRevisions = false;
+```
 
 N> The hosted Web API URL is for demo and evaluation purposes only. For production, host your own web service using the [GitHub Web Service example](https://github.com/SyncfusionExamples/EJ2-Document-Editor-Web-Services) or the [Docker image](https://hub.docker.com/r/syncfusion/word-processor-server).
 

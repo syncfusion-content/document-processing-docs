@@ -103,6 +103,25 @@ The following example illustrates how to enable comment highlights in the DOCX E
 }
 ```
 
+## Show or hide the comments pane
+
+The comments pane lists the comments in the document. Use the `ShowComments` property to show or hide it. It is a boolean property, and its default value is `false`.
+
+The comments pane is shown only while `EnableComment` is `true`. Adding a reply to a comment, or selecting a comment in the editor, sets `ShowComments` to `true`.
+
+The following example enables comments in the Document Editor Container.
+
+```cshtml
+<SfDocumentEditorContainer @ref="container" EnableComment="true" EnableToolbar="true" Height="590px"></SfDocumentEditorContainer>
+```
+
+The following example shows or hides the comments pane. Setting showComments to true shows the pane, and false hides it.
+
+```csharp
+container.DocumentEditor.ShowComments = true;
+container.DocumentEditor.ShowComments = false;
+```
+
 ## Online demo
 
 Explore how to add, view, and manage comments in Word documents using the Blazor DOCX Editor in this [live demo](https://document.syncfusion.com/demos/docx-editor/blazor-server/document-editor/comments?theme=fluent2).
