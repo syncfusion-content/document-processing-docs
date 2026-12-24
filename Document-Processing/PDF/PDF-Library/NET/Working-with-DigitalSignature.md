@@ -54,8 +54,6 @@ The following table lists the digital signature standards and their support stat
 | X.509 / RFC 5280 | RSA, DSA, ECDSA certificates; chain validation | Signing certificates and certificate path validation to a trusted root | Supported |
 | OCSP (RFC 6960) / CRL | Online checks, embedded evidence, supplied data | Revocation checking during signing and validation, including offline | Supported |
 | EU trusted lists (ETSI TS 119 612) | EU LOTL and national trusted lists, online or offline | Checking whether a certificate comes from a listed, qualified trust service | Supported |
-| ETSI EN 319 102-1 | Signature validation procedures (§5.2–§5.5) and long-term validation (§5.6) | Standards-based indication, sub-indication, POE handling, and coded validation log | Supported |
-| eIDAS (Regulation (EU) No 910/2014) | Qualified certificate status, QSCD check, and EU qualification levels | Determining e-signature/e-seal qualification using EU trusted lists | Supported |
 | ISO 32000 (PDF 1.7 / 2.0) | Signature fields, certification, DSS, incremental updates | Core PDF signature structures | Supported |
 | ML-DSA (FIPS 204) and composite ML-DSA | ML-DSA-65, composite ML-DSA-44 with Ed25519; signing and validation | Post-quantum signatures that resist attacks from quantum computers | Supported |
 | PDF/A (ISO 19005) | Creation: 1a–4f. Conversion: 1b, 2b, 2u, 3b, 3u, 4, 4e, 4f | Archival document format to sign and preserve | Supported |
@@ -2103,428 +2101,6 @@ End Class
 N> When implementing `IPdfExternalSigner`, ensure that the hashing and signing algorithm used in the `Sign` method matches the `DigestAlgorithm` specified in `PdfSignature.Settings`; otherwise, the generated signature may be invalid or fail validation.
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Externally-sign-the-PDF-document-using-IPdfExternalSigner/).
-
-### Externally sign the PDF document using ECDSA with IEEE P1363 format
-
-An ECDSA signature consists of two values, `r` and `s`, and can be represented in two formats:
-
-* **IEEE P1363 fixed-field concatenation** (`r || s`): the two values are padded to a fixed length and concatenated. This format is commonly returned by an HSM, USB token, smart card, cloud key service, and by the .NET [DSASignatureFormat.IeeeP1363FixedFieldConcatenation](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.dsasignatureformat) option.
-* **DER** (`SEQUENCE { INTEGER r, INTEGER s }`): the two values are wrapped in an ASN.1 structure.
-
-PDF signatures are based on the CMS and CAdES standards, which require the ECDSA signature value to be DER-encoded. Essential® PDF embeds the value returned by [IPdfExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.IPdfExternalSigner.html) as it is, so when your signing device returns the signature in the IEEE P1363 format, you must convert it to the DER format in the `Sign` method before returning it. Otherwise, PDF readers such as Adobe Acrobat report the signature as invalid. The conversion changes only how `r` and `s` are packaged. The signature value is not altered.
-
-The following table shows the IEEE P1363 signature length returned by the signing device for each curve.
-
-<table>
-<thead>
-<tr>
-<th>Curve</th>
-<th>Digest algorithm</th>
-<th>IEEE P1363 signature length</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>NIST P-256</td>
-<td>SHA256</td>
-<td>64 bytes</td>
-</tr>
-<tr>
-<td>NIST P-384</td>
-<td>SHA384</td>
-<td>96 bytes</td>
-</tr>
-<tr>
-<td>NIST P-521</td>
-<td>SHA512</td>
-<td>132 bytes</td>
-</tr>
-</tbody>
-</table>
-
-The following code example shows how to sign the PDF document with an ECDSA key using [IPdfExternalSigner](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Security.IPdfExternalSigner.html), where the signature returned in the IEEE P1363 format is converted to the DER format by using the `ECDSAUtil` class.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-using Syncfusion.Drawing;
-using System.Security.Cryptography.X509Certificates;
-using System.Security.Cryptography;
-
-//Load the PDF document
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-
-//Creates a digital signature.
-PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], null, "Signature");
-//Sets the signature information.
-signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 30));
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
-
-//Create an external signer.
-IPdfExternalSigner externalSignature = new ExternalSigner("SHA256");
-
-//Add public certificates.
-List<X509Certificate2> certificates = new List<X509Certificate2>();
-certificates.Add(new X509Certificate2(Convert.FromBase64String(PublicCert)));
-signature.AddExternalSigner(externalSignature, certificates, null);
-
-//Save the document
-loadedDocument.Save("Output.pdf");
-//Close the document.
-loadedDocument.Close(true);
-
-//Create the external signer class and sign the document hash.
-class ExternalSigner : IPdfExternalSigner
-{
-    private string _hashAlgorithm;
-    public string HashAlgorithm
-    {
-        get { return _hashAlgorithm; }
-    }
-
-    public ExternalSigner(string hashAlgorithm)
-    {
-        _hashAlgorithm = hashAlgorithm;
-    }
-    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
-    {
-        timeStampResponse = null;
-        X509Certificate2 digitalID = new X509Certificate2(File.ReadAllBytes("ECDSA.pfx"), "password123");
-        //Gets the ECDSA private key.
-        using (ECDsa ecdsa = digitalID.GetECDsaPrivateKey())
-        {
-            if (ecdsa != null)
-            {
-                //Signs the data and gets the signature in IEEE P1363 (r || s) format.
-                //Replace this call with your HSM, token or cloud service call if applicable.
-                byte[] p1363Signature = ecdsa.SignData(message, HashAlgorithmName.SHA256, DSASignatureFormat.IeeeP1363FixedFieldConcatenation);
-                //Converts the IEEE P1363 signature to the DER format required by the PDF signature.
-                return EcdsaUtil.ToDer(p1363Signature);
-            }
-        }
-        return null;
-    }
-}
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-using System.Drawing;
-using System.Security.Cryptography.X509Certificates;
-using System.Security.Cryptography;
-
-//Load an existing PDF document.
-PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Input.pdf");
-
-//Creates a digital signature.
-PdfSignature signature = new PdfSignature(loadedDocument, loadedDocument.Pages[0], null, "Signature");
-//Sets the signature information.
-signature.Bounds = new RectangleF(new PointF(0, 0), new SizeF(100, 30));
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES;
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256;
-
-//Create an external signer.
-IPdfExternalSigner externalSignature = new ExternalSigner("SHA256");
-
-//Add public certificates.
-List<X509Certificate2> certificates = new List<X509Certificate2>();
-certificates.Add(new X509Certificate2(Convert.FromBase64String(PublicCert)));
-signature.AddExternalSigner(externalSignature, certificates, null);
-
-//Saves the document.
-loadedDocument.Save("Output.pdf");
-//Closes the document.
-loadedDocument.Close(true);
-
-//Create the external signer class and sign the document hash.
-class ExternalSigner : IPdfExternalSigner
-{
-    private string _hashAlgorithm;
-    public string HashAlgorithm
-    {
-        get { return _hashAlgorithm; }
-    }
-
-    public ExternalSigner(string hashAlgorithm)
-    {
-        _hashAlgorithm = hashAlgorithm;
-    }
-    public byte[] Sign(byte[] message, out byte[] timeStampResponse)
-    {
-        timeStampResponse = null;
-
-        X509Certificate2 digitalID = new X509Certificate2(Path.GetFullPath("ECDSA.pfx"), "password123");
-        //Gets the ECDSA private key.
-        using (ECDsa ecdsa = digitalID.GetECDsaPrivateKey())
-        {
-            if (ecdsa != null)
-            {
-                //Signs the data. The default output format of ECDsa is IEEE P1363 (r || s).
-                //Replace this call with your HSM, token or cloud service call if applicable.
-                byte[] p1363Signature = ecdsa.SignData(message, HashAlgorithmName.SHA256);
-                //Converts the IEEE P1363 signature to the DER format required by the PDF signature.
-                return EcdsaUtil.ToDer(p1363Signature);
-            }
-        }
-        return null;
-    }
-}
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports Syncfusion.Pdf.Parsing
-Imports Syncfusion.Pdf.Security
-Imports System.Security.Cryptography
-Imports System.Drawing
-Imports System.Security.Cryptography.X509Certificates
-
-'Load an existing PDF document.
-Dim loadedDocument As PdfLoadedDocument = New PdfLoadedDocument("Input.pdf")
-
-'Creates a digital signature.
-Dim signature As PdfSignature = New PdfSignature(loadedDocument, loadedDocument.Pages(0), Nothing, "Signature")
-'Sets the signature information.
-signature.Bounds = New RectangleF(New PointF(0, 0), New SizeF(100, 30))
-signature.Settings.CryptographicStandard = CryptographicStandard.CADES
-signature.Settings.DigestAlgorithm = DigestAlgorithm.SHA256
-
-'Create an external signer.
-Dim externalSignature As IPdfExternalSigner = New ExternalSigner("SHA256")
-Dim certificates As List(Of X509Certificate2) = New List(Of X509Certificate2)()
-certificates.Add(New X509Certificate2(Convert.FromBase64String(PublicCert)))
-signature.AddExternalSigner(externalSignature, certificates, Nothing)
-
-'Saves the document.
-loadedDocument.Save("Output.pdf")
-'Closes the document.
-loadedDocument.Close(True)
-
-Class ExternalSigner
-    Implements IPdfExternalSigner
-
-    Private _hashAlgorithm As String
-
-    Public ReadOnly Property HashAlgorithm As String Implements IPdfExternalSigner.HashAlgorithm
-        Get
-            Return _hashAlgorithm
-        End Get
-    End Property
-
-    Public Sub New(ByVal hashAlgorithm As String)
-        _hashAlgorithm = hashAlgorithm
-    End Sub
-
-    Public Function Sign(message() As Byte, ByRef timeStampResponse() As Byte) As Byte() Implements IPdfExternalSigner.Sign
-        timeStampResponse = Nothing
-        Dim digitalID As X509Certificate2 = New X509Certificate2("ECDSA.pfx", "password123")
-
-        'Gets the ECDSA private key.
-        Using ecdsa As ECDsa = digitalID.GetECDsaPrivateKey()
-            If ecdsa IsNot Nothing Then
-                'Signs the data. The default output format of ECDsa is IEEE P1363 (r || s).
-                'Replace this call with your HSM, token or cloud service call if applicable.
-                Dim p1363Signature As Byte() = ecdsa.SignData(message, HashAlgorithmName.SHA256)
-                'Converts the IEEE P1363 signature to the DER format required by the PDF signature.
-                Return EcdsaUtil.ToDer(p1363Signature)
-            End If
-        End Using
-
-        Return Nothing
-    End Function
-End Class
-
-{% endhighlight %}
-
-{% endtabs %}
-
-The following code example shows the `ECDSAUtil` class that converts the IEEE P1363 signature to the DER format.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-
-using System;
-using System.Formats.Asn1;
-using System.Numerics;
-
-public static class EcdsaUtil
-{
-    //Converts an IEEE P1363 (r || s) signature to a DER encoded ECDSA signature.
-    public static byte[] ToDer(byte[] raw)
-    {
-        if (raw == null || raw.Length == 0 || raw.Length % 2 != 0)
-            throw new ArgumentException("Invalid IEEE P1363 signature length.");
-
-        //Splits the signature into r and s values.
-        int n = raw.Length / 2;
-        BigInteger r = new BigInteger(raw.AsSpan(0, n), isUnsigned: true, isBigEndian: true);
-        BigInteger s = new BigInteger(raw.AsSpan(n), isUnsigned: true, isBigEndian: true);
-
-        //Writes SEQUENCE { INTEGER r, INTEGER s } in the DER format.
-        AsnWriter writer = new AsnWriter(AsnEncodingRules.DER);
-        using (writer.PushSequence())
-        {
-            writer.WriteInteger(r);
-            writer.WriteInteger(s);
-        }
-        return writer.Encode();
-    }
-}
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System;
-using System.IO;
-
-public static class EcdsaUtil
-{
-    //Converts an IEEE P1363 (r || s) signature to a DER encoded ECDSA signature.
-    public static byte[] ToDer(byte[] raw)
-    {
-        if (raw == null || raw.Length == 0 || raw.Length % 2 != 0)
-            throw new ArgumentException("Invalid IEEE P1363 signature length.");
-
-        //Splits the signature into r and s values.
-        int n = raw.Length / 2;
-        byte[] r = EncodeInteger(raw, 0, n);
-        byte[] s = EncodeInteger(raw, n, n);
-
-        //Writes SEQUENCE { INTEGER r, INTEGER s } in the DER format.
-        using (MemoryStream ms = new MemoryStream())
-        {
-            ms.WriteByte(0x30);
-            WriteLength(ms, r.Length + s.Length);
-            ms.Write(r, 0, r.Length);
-            ms.Write(s, 0, s.Length);
-            return ms.ToArray();
-        }
-    }
-
-    private static byte[] EncodeInteger(byte[] source, int offset, int count)
-    {
-        //Removes the leading zeros and keeps at least one byte.
-        int start = offset;
-        int end = offset + count;
-        while (start < end - 1 && source[start] == 0)
-            start++;
-
-        int length = end - start;
-        //Adds a zero byte if the high bit is set, to keep the value positive.
-        bool pad = (source[start] & 0x80) != 0;
-
-        using (MemoryStream ms = new MemoryStream())
-        {
-            ms.WriteByte(0x02);
-            WriteLength(ms, length + (pad ? 1 : 0));
-            if (pad)
-                ms.WriteByte(0x00);
-            ms.Write(source, start, length);
-            return ms.ToArray();
-        }
-    }
-
-    private static void WriteLength(Stream stream, int length)
-    {
-        if (length < 0x80)
-        {
-            stream.WriteByte((byte)length);
-        }
-        else if (length <= 0xFF)
-        {
-            stream.WriteByte(0x81);
-            stream.WriteByte((byte)length);
-        }
-        else
-        {
-            stream.WriteByte(0x82);
-            stream.WriteByte((byte)(length >> 8));
-            stream.WriteByte((byte)(length & 0xFF));
-        }
-    }
-}
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports System
-Imports System.IO
-
-Public Class EcdsaUtil
-    'Converts an IEEE P1363 (r || s) signature to a DER encoded ECDSA signature.
-    Public Shared Function ToDer(raw As Byte()) As Byte()
-        If raw Is Nothing OrElse raw.Length = 0 OrElse raw.Length Mod 2 <> 0 Then
-            Throw New ArgumentException("Invalid IEEE P1363 signature length.")
-        End If
-
-        'Splits the signature into r and s values.
-        Dim n As Integer = raw.Length \ 2
-        Dim r As Byte() = EncodeInteger(raw, 0, n)
-        Dim s As Byte() = EncodeInteger(raw, n, n)
-
-        'Writes SEQUENCE { INTEGER r, INTEGER s } in the DER format.
-        Using ms As New MemoryStream()
-            ms.WriteByte(&H30)
-            WriteLength(ms, r.Length + s.Length)
-            ms.Write(r, 0, r.Length)
-            ms.Write(s, 0, s.Length)
-            Return ms.ToArray()
-        End Using
-    End Function
-
-    Private Shared Function EncodeInteger(source As Byte(), offset As Integer, count As Integer) As Byte()
-        'Removes the leading zeros and keeps at least one byte.
-        Dim start As Integer = offset
-        Dim [end] As Integer = offset + count
-        While start < [end] - 1 AndAlso source(start) = 0
-            start += 1
-        End While
-
-        Dim length As Integer = [end] - start
-        'Adds a zero byte if the high bit is set, to keep the value positive.
-        Dim pad As Boolean = (source(start) And &H80) <> 0
-
-        Using ms As New MemoryStream()
-            ms.WriteByte(&H2)
-            WriteLength(ms, length + If(pad, 1, 0))
-            If pad Then
-                ms.WriteByte(&H0)
-            End If
-            ms.Write(source, start, length)
-            Return ms.ToArray()
-        End Using
-    End Function
-
-    Private Shared Sub WriteLength(stream As Stream, length As Integer)
-        If length < &H80 Then
-            stream.WriteByte(CByte(length))
-        ElseIf length <= &HFF Then
-            stream.WriteByte(&H81)
-            stream.WriteByte(CByte(length))
-        Else
-            stream.WriteByte(&H82)
-            stream.WriteByte(CByte(length >> 8))
-            stream.WriteByte(CByte(length And &HFF))
-        End If
-    End Sub
-End Class
-
-{% endhighlight %}
-
-{% endtabs %}
-
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/ExternallySignPdfEcdsa/.NET).
 
 ## Adding timestamps to a PDF document using external signing
 
@@ -5347,6 +4923,487 @@ The [PdfSignatureValidationResult](https://help.syncfusion.com/cr/document-proce
 
 Accept a signature only when `IsSignatureValid` is `true` and `IsDocumentModified` is `false`. When you use trusted lists, also check `TrustedListResult`.
 
+## ETSI EN 319 102-1 signature validation
+
+The ETSI EN 319 102-1 validation model provides a separate standards-based indication for a signed PDF. Enable it by assigning a `PdfEtsiValidationPolicy` to the `EtsiValidationPolicy` property of [PdfSignatureValidationOptions](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfSignatureValidationOptions.html). The existing validation result properties keep their current behavior; the ETSI indication is returned separately in `PdfSignatureValidationResult.EtsiValidationResult`.
+
+The default policy accepts SHA-256, SHA-384, SHA-512, SHAKE128, and SHAKE256 digests, with minimum RSA and EC key sizes of 2048 and 256 bits respectively. Configure the policy when your validation requirements need different constraints. ETSI validation uses the trusted roots and revocation data supplied for signature validation, including the configured network settings.
+
+The following example validates a signature and reads its ETSI indication and sub-indication.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+using X509Certificate2 certificate = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet);
+
+using (PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Etsi-Signed-Sample.pdf"))
+{
+    PdfLoadedSignatureField signatureField =
+        loadedDocument.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+
+    if (signatureField == null)
+    {
+        throw new InvalidOperationException("Signature1 was not found in the PDF.");
+    }
+
+    X509CertificateCollection trustedRoots = new X509CertificateCollection();
+    trustedRoots.Add(certificate);
+
+    PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+    options.EtsiValidationPolicy = new PdfEtsiValidationPolicy();
+    options.ValidateRevocationStatus = false;
+
+    PdfSignatureValidationResult result =
+        signatureField.ValidateSignature(trustedRoots, options);
+    PdfEtsiValidationResult etsiResult = result.EtsiValidationResult;
+
+    if (etsiResult != null)
+    {
+        Console.WriteLine("ETSI indication: " + etsiResult.Indication);
+        Console.WriteLine("ETSI sub-indication: " + etsiResult.SubIndication);
+        Console.WriteLine("ETSI process: " + etsiResult.ValidationProcess);
+        Console.WriteLine("Best signature time: " + etsiResult.BestSignatureTime.ToString("u"));
+        Console.WriteLine("Best signature time source: " + etsiResult.BestSignatureTimeSource);
+
+        foreach (PdfEtsiTimeStampResult timeStamp in etsiResult.TimeStamps)
+        {
+            Console.WriteLine(timeStamp.Kind + ": " + timeStamp.Indication + " / " + timeStamp.SubIndication);
+        }
+
+        foreach (string entry in etsiResult.ValidationLog)
+        {
+            Console.WriteLine(entry);
+        }
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+using X509Certificate2 certificate = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet);
+
+using (PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Etsi-Signed-Sample.pdf"))
+{
+    PdfLoadedSignatureField signatureField =
+        loadedDocument.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+
+    if (signatureField == null)
+    {
+        throw new InvalidOperationException("Signature1 was not found in the PDF.");
+    }
+
+    X509CertificateCollection trustedRoots = new X509CertificateCollection();
+    trustedRoots.Add(certificate);
+
+    PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+    options.EtsiValidationPolicy = new PdfEtsiValidationPolicy();
+    options.ValidateRevocationStatus = false;
+
+    PdfSignatureValidationResult result =
+        signatureField.ValidateSignature(trustedRoots, options);
+    PdfEtsiValidationResult etsiResult = result.EtsiValidationResult;
+
+    if (etsiResult != null)
+    {
+        Console.WriteLine("ETSI indication: " + etsiResult.Indication);
+        Console.WriteLine("ETSI sub-indication: " + etsiResult.SubIndication);
+        Console.WriteLine("ETSI process: " + etsiResult.ValidationProcess);
+        Console.WriteLine("Best signature time: " + etsiResult.BestSignatureTime.ToString("u"));
+        Console.WriteLine("Best signature time source: " + etsiResult.BestSignatureTimeSource);
+
+        foreach (PdfEtsiTimeStampResult timeStamp in etsiResult.TimeStamps)
+        {
+            Console.WriteLine(timeStamp.Kind + ": " + timeStamp.Indication + " / " + timeStamp.SubIndication);
+        }
+
+        foreach (string entry in etsiResult.ValidationLog)
+        {
+            Console.WriteLine(entry);
+        }
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+Imports System.Security.Cryptography.X509Certificates
+
+Using certificate As X509Certificate2 = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet)
+
+    Using loadedDocument As New PdfLoadedDocument("Etsi-Signed-Sample.pdf")
+        Dim signatureField As PdfLoadedSignatureField =
+            TryCast(loadedDocument.Form.Fields("Signature1"), PdfLoadedSignatureField)
+
+        If signatureField Is Nothing Then
+            Throw New InvalidOperationException("Signature1 was not found in the PDF.")
+        End If
+
+        Dim trustedRoots As New X509CertificateCollection()
+        trustedRoots.Add(certificate)
+
+        Dim options As New PdfSignatureValidationOptions()
+        options.EtsiValidationPolicy = New PdfEtsiValidationPolicy()
+        options.ValidateRevocationStatus = False
+
+        Dim result As PdfSignatureValidationResult =
+            signatureField.ValidateSignature(trustedRoots, options)
+        Dim etsiResult As PdfEtsiValidationResult = result.EtsiValidationResult
+
+        If etsiResult IsNot Nothing Then
+            Console.WriteLine("ETSI indication: " & etsiResult.Indication.ToString())
+            Console.WriteLine("ETSI sub-indication: " & etsiResult.SubIndication.ToString())
+            Console.WriteLine("ETSI process: " & etsiResult.ValidationProcess.ToString())
+            Console.WriteLine("Best signature time: " & etsiResult.BestSignatureTime.ToString("u"))
+            Console.WriteLine("Best signature time source: " & etsiResult.BestSignatureTimeSource.ToString())
+
+            For Each timeStamp As PdfEtsiTimeStampResult In etsiResult.TimeStamps
+                Console.WriteLine(timeStamp.Kind.ToString() & ": " & timeStamp.Indication.ToString() & " / " & timeStamp.SubIndication.ToString())
+            Next
+
+            For Each entry As String In etsiResult.ValidationLog
+                Console.WriteLine(entry)
+            Next
+        End If
+    End Using
+End Using
+
+{% endhighlight %}
+
+{% endtabs %}
+
+`EtsiValidationResult` is `null` when the policy is not set or the field is unsigned. Interpret `Indication` and `SubIndication` together: `TotalPassed` means the ETSI validation checks passed, `TotalFailed` means a conclusive check failed, and `Indeterminate` means the result could not be established. `BestSignatureTimeSource` identifies whether the time is supported by a trusted timestamp (`TimeStamp`), assumed from the claimed signing time (`SigningTime`), or falls back to the current time (`CurrentTime`). Review `ValidationLog` for coded explanations and `TimeStamps` for the individual signature, content, and document timestamp results.
+
+### Long-term validation
+
+The ETSI validation runs the basic, timestamp, and validation-with-time processes, then the long-term validation process in EN 319 102-1 §5.6. The long-term process runs for each signature field that you validate with a `PdfEtsiValidationPolicy`. It changes the result only when validation with time leaves the result `Indeterminate` for a reason that later evidence can resolve. A common case is a signer certificate that expired after the document was signed.
+
+The process looks for a proof of existence. A proof of existence shows that the signature value, or the data a document time-stamp covers, existed at a known time. The process reads these proofs from the document: the signature time-stamp, the document time-stamps added in later revisions, and the Document Security Store (DSS). It also uses the OCSP and CRL data you supply in `OCSPResponseData` and `CRLResponseData`. When the proof shows that the signature existed while the failing item was still reliable, the process resolves the result. The same process also resolves a document time-stamp that stays `Indeterminate`.
+
+When the process decides the result, `ValidationProcess` is `LongTermValidation`. When no document time-stamp from a later revision exists, the result stays `Indeterminate` and the validation log includes `ETSI-I-LTA-NOT-PERFORMED`. Add a document time-stamp to the document, as described in [Digitally sign a PDF document using long-term archive timestamps (LTA)](#digitally-sign-a-pdf-document-using-long-term-archive-timestamps-lta), and validate it again.
+
+The validation log uses these codes for the long-term process:
+
+| Code | Meaning |
+|---|---|
+| `ETSI-I-LTA-PERFORMED` | The long-term process runs for the field or the document time-stamp. |
+| `ETSI-I-LTA-NOT-PERFORMED` | No document time-stamp from a later revision exists. The result of validation with time is returned. |
+| `ETSI-I-LTA-POE` | A proof of existence was found, with its time. |
+| `ETSI-I-BST` | The best-signature-time and the proof of existence it comes from. |
+| `ETSI-I-RESOLVED` | The long-term process resolved the failing item. |
+| `ETSI-I-LTA-TST-IGNORED` | A time-stamp token gives no proof of existence, so the process does not use it. |
+| `ETSI-I-LTA-VRI-TS-IGNORED` | A VRI entry has a `/TS` time-stamp, which the process does not use as a proof of existence. |
+| `ETSI-I-LTA-SLIDE` | The control time moved to a later time for the reason given, such as freshness. |
+
+The following example validates a signature and reports whether the long-term process decided the result.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using System.Security.Cryptography.X509Certificates;
+
+using X509Certificate2 certificate = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet);
+
+using (PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Etsi-Signed-Sample.pdf"))
+{
+    PdfLoadedSignatureField signatureField =
+        loadedDocument.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+
+    if (signatureField == null)
+    {
+        throw new InvalidOperationException("Signature1 was not found.");
+    }
+
+    X509CertificateCollection trustedRoots = new X509CertificateCollection();
+    trustedRoots.Add(certificate);
+
+    PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+    options.EtsiValidationPolicy = new PdfEtsiValidationPolicy();
+    options.ValidateRevocationStatus = false;
+
+    PdfSignatureValidationResult result =
+        signatureField.ValidateSignature(trustedRoots, options);
+    PdfEtsiValidationResult etsiResult = result.EtsiValidationResult;
+
+    if (etsiResult != null)
+    {
+        Console.WriteLine("ETSI process: " + etsiResult.ValidationProcess);
+        Console.WriteLine("ETSI indication: " + etsiResult.Indication + " / " + etsiResult.SubIndication);
+
+        foreach (string entry in etsiResult.ValidationLog)
+        {
+            if (entry.StartsWith("ETSI-I-LTA"))
+            {
+                Console.WriteLine(entry);
+            }
+        }
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using System.Security.Cryptography.X509Certificates;
+
+using X509Certificate2 certificate = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet);
+
+using (PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Etsi-Signed-Sample.pdf"))
+{
+    PdfLoadedSignatureField signatureField =
+        loadedDocument.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+
+    if (signatureField == null)
+    {
+        throw new InvalidOperationException("Signature1 was not found.");
+    }
+
+    X509CertificateCollection trustedRoots = new X509CertificateCollection();
+    trustedRoots.Add(certificate);
+
+    PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+    options.EtsiValidationPolicy = new PdfEtsiValidationPolicy();
+    options.ValidateRevocationStatus = false;
+
+    PdfSignatureValidationResult result =
+        signatureField.ValidateSignature(trustedRoots, options);
+    PdfEtsiValidationResult etsiResult = result.EtsiValidationResult;
+
+    if (etsiResult != null)
+    {
+        Console.WriteLine("ETSI process: " + etsiResult.ValidationProcess);
+        Console.WriteLine("ETSI indication: " + etsiResult.Indication + " / " + etsiResult.SubIndication);
+
+        foreach (string entry in etsiResult.ValidationLog)
+        {
+            if (entry.StartsWith("ETSI-I-LTA"))
+            {
+                Console.WriteLine(entry);
+            }
+        }
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+Imports System.Security.Cryptography.X509Certificates
+
+Using certificate As X509Certificate2 = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet)
+
+    Using loadedDocument As New PdfLoadedDocument("Etsi-Signed-Sample.pdf")
+        Dim signatureField As PdfLoadedSignatureField =
+            TryCast(loadedDocument.Form.Fields("Signature1"), PdfLoadedSignatureField)
+
+        If signatureField Is Nothing Then
+            Throw New InvalidOperationException("Signature1 was not found.")
+        End If
+
+        Dim trustedRoots As New X509CertificateCollection()
+        trustedRoots.Add(certificate)
+
+        Dim options As New PdfSignatureValidationOptions()
+        options.EtsiValidationPolicy = New PdfEtsiValidationPolicy()
+        options.ValidateRevocationStatus = False
+
+        Dim result As PdfSignatureValidationResult =
+            signatureField.ValidateSignature(trustedRoots, options)
+        Dim etsiResult As PdfEtsiValidationResult = result.EtsiValidationResult
+
+        If etsiResult IsNot Nothing Then
+            Console.WriteLine("ETSI process: " & etsiResult.ValidationProcess.ToString())
+            Console.WriteLine("ETSI indication: " & etsiResult.Indication.ToString() & " / " & etsiResult.SubIndication.ToString())
+
+            For Each entry As String In etsiResult.ValidationLog
+                If entry.StartsWith("ETSI-I-LTA") Then
+                    Console.WriteLine(entry)
+                End If
+            Next
+        End If
+    End Using
+End Using
+
+{% endhighlight %}
+
+{% endtabs %}
+
+### Configure algorithm expiry dates
+
+Some digest algorithms and key sizes stop being reliable on a known date. Set that date on the policy. The long-term process then treats the algorithm or key as reliable up to that date. If the proof of existence of the signature is on or before that date, the rejected algorithm or key does not decide the result.
+
+The dates are UTC and inclusive. For RSA and EC keys, the entry with the largest size that does not exceed the key size applies. The dictionaries are empty by default.
+
+The following example treats SHA-1 as reliable until the end of 2023.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using System;
+using System.Security.Cryptography.X509Certificates;
+
+PdfEtsiValidationPolicy policy = new PdfEtsiValidationPolicy();
+policy.DigestAlgorithmExpiryDates[DigestAlgorithm.SHA1] = new DateTime(2023, 12, 31, 0, 0, 0, DateTimeKind.Utc);
+
+PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+options.EtsiValidationPolicy = policy;
+options.ValidateRevocationStatus = false;
+
+using X509Certificate2 certificate = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet);
+
+using (PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Etsi-Signed-Sample.pdf"))
+{
+    PdfLoadedSignatureField signatureField =
+        loadedDocument.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+
+    if (signatureField == null)
+    {
+        throw new InvalidOperationException("Signature1 was not found.");
+    }
+
+    X509CertificateCollection trustedRoots = new X509CertificateCollection();
+    trustedRoots.Add(certificate);
+
+    PdfSignatureValidationResult result =
+        signatureField.ValidateSignature(trustedRoots, options);
+
+    if (result.EtsiValidationResult != null)
+    {
+        Console.WriteLine("ETSI indication: " + result.EtsiValidationResult.Indication + " / " + result.EtsiValidationResult.SubIndication);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+using System;
+using System.Security.Cryptography.X509Certificates;
+
+PdfEtsiValidationPolicy policy = new PdfEtsiValidationPolicy();
+policy.DigestAlgorithmExpiryDates[DigestAlgorithm.SHA1] = new DateTime(2023, 12, 31, 0, 0, 0, DateTimeKind.Utc);
+
+PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+options.EtsiValidationPolicy = policy;
+options.ValidateRevocationStatus = false;
+
+using X509Certificate2 certificate = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet);
+
+using (PdfLoadedDocument loadedDocument = new PdfLoadedDocument("Etsi-Signed-Sample.pdf"))
+{
+    PdfLoadedSignatureField signatureField =
+        loadedDocument.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+
+    if (signatureField == null)
+    {
+        throw new InvalidOperationException("Signature1 was not found.");
+    }
+
+    X509CertificateCollection trustedRoots = new X509CertificateCollection();
+    trustedRoots.Add(certificate);
+
+    PdfSignatureValidationResult result =
+        signatureField.ValidateSignature(trustedRoots, options);
+
+    if (result.EtsiValidationResult != null)
+    {
+        Console.WriteLine("ETSI indication: " + result.EtsiValidationResult.Indication + " / " + result.EtsiValidationResult.SubIndication);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+Imports System
+Imports System.Security.Cryptography.X509Certificates
+
+Dim policy As New PdfEtsiValidationPolicy()
+policy.DigestAlgorithmExpiryDates(DigestAlgorithm.SHA1) = New DateTime(2023, 12, 31, 0, 0, 0, DateTimeKind.Utc)
+
+Dim options As New PdfSignatureValidationOptions()
+options.EtsiValidationPolicy = policy
+options.ValidateRevocationStatus = False
+
+Using certificate As X509Certificate2 = X509CertificateLoader.LoadPkcs12FromFile(
+    "PDF.pfx",
+    "password123",
+    X509KeyStorageFlags.EphemeralKeySet)
+
+    Using loadedDocument As New PdfLoadedDocument("Etsi-Signed-Sample.pdf")
+        Dim signatureField As PdfLoadedSignatureField =
+            TryCast(loadedDocument.Form.Fields("Signature1"), PdfLoadedSignatureField)
+
+        If signatureField Is Nothing Then
+            Throw New InvalidOperationException("Signature1 was not found.")
+        End If
+
+        Dim trustedRoots As New X509CertificateCollection()
+        trustedRoots.Add(certificate)
+
+        Dim result As PdfSignatureValidationResult =
+            signatureField.ValidateSignature(trustedRoots, options)
+
+        If result.EtsiValidationResult IsNot Nothing Then
+            Console.WriteLine("ETSI indication: " & result.EtsiValidationResult.Indication.ToString() & " / " & result.EtsiValidationResult.SubIndication.ToString())
+        End If
+    End Using
+End Using
+
+{% endhighlight %}
+
+{% endtabs %}
+
 ## Customized revocation validation
 
 Customize revocation validation using the [PdfSignatureValidationOptions](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.PdfSignatureValidationOptions.html) class.
@@ -5678,525 +5735,9 @@ document.Close(True)
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Digital%20Signature/Get-LTV-information/).
 
-## ETSI EN 319 102-1 signature validation
-
-The ETSI EN 319 102-1 validation model returns a standards-based indication separately from legacy validation properties. Enable it by assigning a `PdfEtsiValidationPolicy` to `PdfSignatureValidationOptions.EtsiValidationPolicy`, then inspect `PdfSignatureValidationResult.EtsiValidationResult` (which is `null` unless a policy is set and the field is signed).
-
-| `PdfEtsiValidationPolicy` member | Default | Notes |
-|---|---|---|
-| `AcceptedDigestAlgorithms` | `SHA256`, `SHA384`, `SHA512`, `SHAKE128`, `SHAKE256` | An empty list accepts no digest algorithms. |
-| `MinimumRsaKeySizeInBits` | `2048` | Negative values throw `ArgumentOutOfRangeException`. |
-| `MinimumEcKeySizeInBits` | `256` | Negative values throw `ArgumentOutOfRangeException`. |
-| `MaximumRevocationDataAge` | `null` | No age limit by default; negative values throw `ArgumentOutOfRangeException`. |
-| `AllowClaimedSigningTime` | `false` | Uses trusted time-stamps or current time instead of claimed signing time. |
-| `ClockSkewTolerance` | `5 minutes` | Negative values throw `ArgumentOutOfRangeException`. |
-| `DigestAlgorithmExpiryDates` | Empty | Get-only UTC expiry map for retired digest algorithms. |
-| `RsaKeySizeExpiryDates` | Empty | Get-only UTC expiry map for RSA key sizes (bits). |
-| `EcKeySizeExpiryDates` | Empty | Get-only UTC expiry map for EC key sizes (bits). |
-
-The following example validates a signed PDF using `PdfEtsiValidationPolicy` with an intermediate certificate supplied through `AdditionalCertificates`, offline revocation data, and network access disabled.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Security.Cryptography.X509Certificates;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-
-using FileStream stream = File.OpenRead("Data/SignedWithLtv.pdf");
-using PdfLoadedDocument document = new PdfLoadedDocument(stream);
-PdfLoadedSignatureField field = (PdfLoadedSignatureField)document.Form.Fields[0];
-
-X509Certificate2Collection roots = new X509Certificate2Collection
-{
-    X509CertificateLoader.LoadCertificateFromFile("Data/root_ca.cer")
-};
-
-PdfSignatureValidationOptions options = new PdfSignatureValidationOptions
-{
-    ValidateRevocationStatus = true,
-    RevocationValidationType = RevocationValidationType.Both,
-    OCSPResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_ocsp.der"),
-        File.ReadAllBytes("Data/intermediate_ocsp.der")
-    },
-    CRLResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_crl.der"),
-        File.ReadAllBytes("Data/intermediate_ca_crl.der")
-    },
-    NetworkSettings = new PdfValidationNetworkSettings { AllowNetworkAccess = false },
-    EtsiValidationPolicy = new PdfEtsiValidationPolicy
-    {
-        MinimumRsaKeySizeInBits = 2048,
-        MinimumEcKeySizeInBits = 256,
-        ClockSkewTolerance = TimeSpan.FromMinutes(5)
-    }
-};
-options.AdditionalCertificates.Add(X509CertificateLoader.LoadCertificateFromFile("Data/intermediate_ca.cer"));
-
-PdfSignatureValidationResult result = field.ValidateSignature(roots, options);
-PdfEtsiValidationResult etsi = result.EtsiValidationResult;
-
-Console.WriteLine("SignatureStatus: " + result.SignatureStatus);
-Console.WriteLine("Indication: " + etsi.Indication + ", SubIndication: " + etsi.SubIndication);
-Console.WriteLine("ValidationProcess: " + etsi.ValidationProcess + ", ChainCount: " + etsi.CertificateChain.Count);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Security.Cryptography.X509Certificates;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-
-using FileStream stream = File.OpenRead("Data/SignedWithLtv.pdf");
-using PdfLoadedDocument document = new PdfLoadedDocument(stream);
-PdfLoadedSignatureField field = (PdfLoadedSignatureField)document.Form.Fields[0];
-
-X509Certificate2Collection roots = new X509Certificate2Collection
-{
-    X509CertificateLoader.LoadCertificateFromFile("Data/root_ca.cer")
-};
-
-PdfSignatureValidationOptions options = new PdfSignatureValidationOptions
-{
-    ValidateRevocationStatus = true,
-    RevocationValidationType = RevocationValidationType.Both,
-    OCSPResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_ocsp.der"),
-        File.ReadAllBytes("Data/intermediate_ocsp.der")
-    },
-    CRLResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_crl.der"),
-        File.ReadAllBytes("Data/intermediate_ca_crl.der")
-    },
-    NetworkSettings = new PdfValidationNetworkSettings { AllowNetworkAccess = false },
-    EtsiValidationPolicy = new PdfEtsiValidationPolicy
-    {
-        MinimumRsaKeySizeInBits = 2048,
-        MinimumEcKeySizeInBits = 256,
-        ClockSkewTolerance = TimeSpan.FromMinutes(5)
-    }
-};
-options.AdditionalCertificates.Add(X509CertificateLoader.LoadCertificateFromFile("Data/intermediate_ca.cer"));
-
-PdfSignatureValidationResult result = field.ValidateSignature(roots, options);
-PdfEtsiValidationResult etsi = result.EtsiValidationResult;
-
-Console.WriteLine("SignatureStatus: " + result.SignatureStatus);
-Console.WriteLine("Indication: " + etsi.Indication + ", SubIndication: " + etsi.SubIndication);
-Console.WriteLine("ValidationProcess: " + etsi.ValidationProcess + ", ChainCount: " + etsi.CertificateChain.Count);
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports System
-Imports System.Collections.Generic
-Imports System.IO
-Imports System.Security.Cryptography.X509Certificates
-Imports Syncfusion.Pdf.Parsing
-Imports Syncfusion.Pdf.Security
-
-Using stream As FileStream = File.OpenRead("Data/SignedWithLtv.pdf")
-    Using document As New PdfLoadedDocument(stream)
-        Dim field As PdfLoadedSignatureField = DirectCast(document.Form.Fields(0), PdfLoadedSignatureField)
-
-        Dim roots As New X509Certificate2Collection() From {
-            X509CertificateLoader.LoadCertificateFromFile("Data/root_ca.cer")
-        }
-
-        Dim options As New PdfSignatureValidationOptions() With {
-            .ValidateRevocationStatus = True,
-            .RevocationValidationType = RevocationValidationType.Both,
-            .OCSPResponseData = New List(Of Byte()) From {
-                File.ReadAllBytes("Data/signer_ocsp.der"),
-                File.ReadAllBytes("Data/intermediate_ocsp.der")
-            },
-            .CRLResponseData = New List(Of Byte()) From {
-                File.ReadAllBytes("Data/signer_crl.der"),
-                File.ReadAllBytes("Data/intermediate_ca_crl.der")
-            },
-            .NetworkSettings = New PdfValidationNetworkSettings() With {.AllowNetworkAccess = False},
-            .EtsiValidationPolicy = New PdfEtsiValidationPolicy() With {
-                .MinimumRsaKeySizeInBits = 2048,
-                .MinimumEcKeySizeInBits = 256,
-                .ClockSkewTolerance = TimeSpan.FromMinutes(5)
-            }
-        }
-        options.AdditionalCertificates.Add(X509CertificateLoader.LoadCertificateFromFile("Data/intermediate_ca.cer"))
-
-        Dim result As PdfSignatureValidationResult = field.ValidateSignature(roots, options)
-        Dim etsi As PdfEtsiValidationResult = result.EtsiValidationResult
-
-        Console.WriteLine("SignatureStatus: " & result.SignatureStatus.ToString())
-        Console.WriteLine("Indication: " & etsi.Indication.ToString() & ", SubIndication: " & etsi.SubIndication.ToString())
-        Console.WriteLine("ValidationProcess: " & etsi.ValidationProcess.ToString() & ", ChainCount: " & etsi.CertificateChain.Count)
-    End Using
-End Using
-
-{% endhighlight %}
-
-{% endtabs %}
-
-N> This and the following new samples use `X509CertificateLoader.LoadCertificateFromFile`, which requires .NET 9 or later. On .NET 8 and .NET Framework, replace it with `new X509Certificate2(path)`. The new C# samples (including the Windows-specific tabs) also use modern C# syntax such as `using` declarations, nullable annotations, switch expressions, and top-level statements with trailing helper classes.
-
-Interpret `Indication` and `SubIndication` together: `TotalPassed` means checks passed, `TotalFailed` means a conclusive check failed, and `Indeterminate` means the outcome could not be established. `BestSignatureTimeSource` reports whether time came from a trusted timestamp (`TimeStamp`), claimed signing time (`SigningTime`), or current UTC time (`CurrentTime`). `CertificateChain` is ordered leaf first and trust anchor last; `TimeStamps` contains `Signature`, `Content`, and `Document` entries (`PdfEtsiTimeStampKind`).
-
-## ETSI long-term validation (EN 319 102-1 §5.6)
-
-After basic, timestamp, and validation-with-time (§5.2–§5.5), ETSI validation runs the long-term validation process in EN 319 102-1 §5.6 for signature fields. For a standalone document time-stamp field whose time-stamp `SubIndication` (§5.4) is resolvable and which is covered by later document time-stamps, the library runs past-signature validation and logs `ETSI-I-LTA-PERFORMED` while keeping `ValidationProcess` set to `TimeStamp`; covering document time-stamps are also resolved during a signature's LTA run.
-
-`ValidationProcess` becomes `LongTermValidation` only when both conditions hold:
-
-* Validation with time (§5.5) returned one of the resolvable `Indeterminate` sub-indications: `RevokedNoPoe`, `RevokedCaNoPoe`, `OutOfBoundsNoPoe`, `OutOfBoundsNotRevoked`, `RevocationOutOfBoundsNoPoe`, or `CryptoConstraintsFailureNoPoe`.
-* At least one document time-stamp from a later revision covers the signature.
-
-If §5.5 returned one of those six sub-indications and no covering document time-stamp exists, the result remains `Indeterminate` and `ValidationLog` includes `ETSI-I-LTA-NOT-PERFORMED`. Proofs of existence (POE) are read from signature time-stamps, later document time-stamps, the DSS, and supplied `OCSPResponseData` / `CRLResponseData`.
-
-| Code | Meaning |
-|---|---|
-| `ETSI-I-LTA-PERFORMED` | §5.6 executed for the signature field. |
-| `ETSI-I-LTA-NOT-PERFORMED` | §5.5 returned a resolvable `Indeterminate` sub-indication, but no later covering document time-stamp exists. |
-| `ETSI-I-LTA-POE` | A proof of existence was found with its time. |
-| `ETSI-I-BST` | Best-signature-time and its proof-of-existence source. |
-| `ETSI-I-RESOLVED` | §5.6 resolved the failing check. |
-| `ETSI-I-LTA-TST` / `ETSI-I-LTA-TST-IGNORED` | A time-stamp token was used or ignored as a proof of existence. |
-| `ETSI-I-LTA-VRI-TS-IGNORED` | A VRI `/TS` entry was ignored as a proof of existence. |
-| `ETSI-I-LTA-SLIDE` | Control time moved forward (for example, due to freshness). |
-
-When §5.6 cannot resolve the failure, `ValidationLog` records `ETSI-E-LTA-*` error codes (such as `ETSI-E-LTA-NO-POE`, `ETSI-E-LTA-NOT-RESOLVED`, `ETSI-E-LTA-ALGORITHM`, `ETSI-E-LTA-CONSTRAINTS`, `ETSI-E-LTA-NO-CHAIN`, `ETSI-E-LTA-NO-COMMON-VALIDITY`, `ETSI-E-LTA-PAST-CERT`, `ETSI-E-LTA-PATH`, or `ETSI-E-LTA-REVOCATION-POE`) or `ETSI-W-LTA-HASH-UNRELIABLE`.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Security.Cryptography.X509Certificates;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-
-using FileStream stream = File.OpenRead("Data/SignedWithLtv.pdf");
-using PdfLoadedDocument document = new PdfLoadedDocument(stream);
-PdfLoadedSignatureField field = (PdfLoadedSignatureField)document.Form.Fields[0];
-
-X509Certificate2Collection roots = new X509Certificate2Collection
-{
-    X509CertificateLoader.LoadCertificateFromFile("Data/root_ca.cer"),
-    X509CertificateLoader.LoadCertificateFromFile("Data/intermediate_ca.cer")
-};
-
-PdfSignatureValidationOptions options = new PdfSignatureValidationOptions
-{
-    ValidateRevocationStatus = true,
-    OCSPResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_ocsp.der"),
-        File.ReadAllBytes("Data/intermediate_ocsp.der")
-    },
-    CRLResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_crl.der"),
-        File.ReadAllBytes("Data/intermediate_ca_crl.der")
-    },
-    NetworkSettings = new PdfValidationNetworkSettings { AllowNetworkAccess = false },
-    EtsiValidationPolicy = new PdfEtsiValidationPolicy()
-};
-
-PdfSignatureValidationResult result = field.ValidateSignature(roots, options);
-PdfEtsiValidationResult etsi = result.EtsiValidationResult;
-
-int ltaEntryCount = 0;
-foreach (string entry in etsi.ValidationLog)
-{
-    if (entry.StartsWith("ETSI-I-LTA", StringComparison.Ordinal) ||
-        entry.StartsWith("ETSI-E-LTA", StringComparison.Ordinal) ||
-        entry.StartsWith("ETSI-W-LTA", StringComparison.Ordinal))
-    {
-        ltaEntryCount++;
-        Console.WriteLine(entry);
-    }
-}
-Console.WriteLine("Indication: " + etsi.Indication + ", ValidationProcess: " + etsi.ValidationProcess + ", LtaLogEntries: " + ltaEntryCount);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Security.Cryptography.X509Certificates;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-
-using FileStream stream = File.OpenRead("Data/SignedWithLtv.pdf");
-using PdfLoadedDocument document = new PdfLoadedDocument(stream);
-PdfLoadedSignatureField field = (PdfLoadedSignatureField)document.Form.Fields[0];
-
-X509Certificate2Collection roots = new X509Certificate2Collection
-{
-    X509CertificateLoader.LoadCertificateFromFile("Data/root_ca.cer"),
-    X509CertificateLoader.LoadCertificateFromFile("Data/intermediate_ca.cer")
-};
-
-PdfSignatureValidationOptions options = new PdfSignatureValidationOptions
-{
-    ValidateRevocationStatus = true,
-    OCSPResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_ocsp.der"),
-        File.ReadAllBytes("Data/intermediate_ocsp.der")
-    },
-    CRLResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_crl.der"),
-        File.ReadAllBytes("Data/intermediate_ca_crl.der")
-    },
-    NetworkSettings = new PdfValidationNetworkSettings { AllowNetworkAccess = false },
-    EtsiValidationPolicy = new PdfEtsiValidationPolicy()
-};
-
-PdfSignatureValidationResult result = field.ValidateSignature(roots, options);
-PdfEtsiValidationResult etsi = result.EtsiValidationResult;
-
-int ltaEntryCount = 0;
-foreach (string entry in etsi.ValidationLog)
-{
-    if (entry.StartsWith("ETSI-I-LTA", StringComparison.Ordinal) ||
-        entry.StartsWith("ETSI-E-LTA", StringComparison.Ordinal) ||
-        entry.StartsWith("ETSI-W-LTA", StringComparison.Ordinal))
-    {
-        ltaEntryCount++;
-        Console.WriteLine(entry);
-    }
-}
-Console.WriteLine("Indication: " + etsi.Indication + ", ValidationProcess: " + etsi.ValidationProcess + ", LtaLogEntries: " + ltaEntryCount);
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports System
-Imports System.Collections.Generic
-Imports System.IO
-Imports System.Security.Cryptography.X509Certificates
-Imports Syncfusion.Pdf.Parsing
-Imports Syncfusion.Pdf.Security
-
-Using stream As FileStream = File.OpenRead("Data/SignedWithLtv.pdf")
-    Using document As New PdfLoadedDocument(stream)
-        Dim field As PdfLoadedSignatureField = DirectCast(document.Form.Fields(0), PdfLoadedSignatureField)
-
-        Dim roots As New X509Certificate2Collection() From {
-            X509CertificateLoader.LoadCertificateFromFile("Data/root_ca.cer"),
-            X509CertificateLoader.LoadCertificateFromFile("Data/intermediate_ca.cer")
-        }
-
-        Dim options As New PdfSignatureValidationOptions() With {
-            .ValidateRevocationStatus = True,
-            .OCSPResponseData = New List(Of Byte()) From {
-                File.ReadAllBytes("Data/signer_ocsp.der"),
-                File.ReadAllBytes("Data/intermediate_ocsp.der")
-            },
-            .CRLResponseData = New List(Of Byte()) From {
-                File.ReadAllBytes("Data/signer_crl.der"),
-                File.ReadAllBytes("Data/intermediate_ca_crl.der")
-            },
-            .NetworkSettings = New PdfValidationNetworkSettings() With {.AllowNetworkAccess = False},
-            .EtsiValidationPolicy = New PdfEtsiValidationPolicy()
-        }
-
-        Dim result As PdfSignatureValidationResult = field.ValidateSignature(roots, options)
-        Dim etsi As PdfEtsiValidationResult = result.EtsiValidationResult
-
-        Dim ltaEntryCount As Integer = 0
-        For Each entry As String In etsi.ValidationLog
-            If entry.StartsWith("ETSI-I-LTA", StringComparison.Ordinal) OrElse
-               entry.StartsWith("ETSI-E-LTA", StringComparison.Ordinal) OrElse
-               entry.StartsWith("ETSI-W-LTA", StringComparison.Ordinal) Then
-                ltaEntryCount += 1
-                Console.WriteLine(entry)
-            End If
-        Next
-        Console.WriteLine("Indication: " & etsi.Indication.ToString() & ", ValidationProcess: " & etsi.ValidationProcess.ToString() & ", LtaLogEntries: " & ltaEntryCount)
-    End Using
-End Using
-
-{% endhighlight %}
-
-{% endtabs %}
-
-To preserve an expired or retired-algorithm signature for §5.6, add a document time-stamp as described in [Digitally sign a PDF document using long-term archive timestamps (LTA)](#digitally-sign-a-pdf-document-using-long-term-archive-timestamps-lta).
-
-### Configure algorithm expiry dates
-
-Configure expiry dates on `DigestAlgorithmExpiryDates`, `RsaKeySizeExpiryDates`, and `EcKeySizeExpiryDates` so §5.6 treats retired algorithms or key sizes as reliable when a proof of existence is on or before the configured date.
-
-* All three dictionaries are get-only and empty by default.
-* Dates are UTC and inclusive (`DateTimeKind.Local` is converted to UTC; `Unspecified` is treated as UTC).
-* `DigestAlgorithmExpiryDates` entries for algorithms still in `AcceptedDigestAlgorithms` are ignored.
-* For RSA and EC keys, the largest configured size less than or equal to the actual key size applies.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Security.Cryptography.X509Certificates;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-
-using FileStream stream = File.OpenRead("Data/SignedWithLtv.pdf");
-using PdfLoadedDocument document = new PdfLoadedDocument(stream);
-PdfLoadedSignatureField field = (PdfLoadedSignatureField)document.Form.Fields[0];
-
-PdfEtsiValidationPolicy policy = new PdfEtsiValidationPolicy();
-policy.DigestAlgorithmExpiryDates[DigestAlgorithm.SHA1] = new DateTime(2017, 1, 1, 0, 0, 0, DateTimeKind.Utc);
-policy.RsaKeySizeExpiryDates[1024] = new DateTime(2014, 1, 1, 0, 0, 0, DateTimeKind.Utc);
-policy.EcKeySizeExpiryDates[192] = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
-
-X509Certificate2Collection roots = new X509Certificate2Collection
-{
-    X509CertificateLoader.LoadCertificateFromFile("Data/root_ca.cer"),
-    X509CertificateLoader.LoadCertificateFromFile("Data/intermediate_ca.cer")
-};
-
-PdfSignatureValidationOptions options = new PdfSignatureValidationOptions
-{
-    ValidateRevocationStatus = true,
-    OCSPResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_ocsp.der"),
-        File.ReadAllBytes("Data/intermediate_ocsp.der")
-    },
-    CRLResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_crl.der"),
-        File.ReadAllBytes("Data/intermediate_ca_crl.der")
-    },
-    NetworkSettings = new PdfValidationNetworkSettings { AllowNetworkAccess = false },
-    EtsiValidationPolicy = policy
-};
-
-PdfSignatureValidationResult result = field.ValidateSignature(roots, options);
-PdfEtsiValidationResult etsi = result.EtsiValidationResult;
-Console.WriteLine("Indication: " + etsi.Indication + ", SubIndication: " + etsi.SubIndication + ", Process: " + etsi.ValidationProcess);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Security.Cryptography.X509Certificates;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-
-using FileStream stream = File.OpenRead("Data/SignedWithLtv.pdf");
-using PdfLoadedDocument document = new PdfLoadedDocument(stream);
-PdfLoadedSignatureField field = (PdfLoadedSignatureField)document.Form.Fields[0];
-
-PdfEtsiValidationPolicy policy = new PdfEtsiValidationPolicy();
-policy.DigestAlgorithmExpiryDates[DigestAlgorithm.SHA1] = new DateTime(2017, 1, 1, 0, 0, 0, DateTimeKind.Utc);
-policy.RsaKeySizeExpiryDates[1024] = new DateTime(2014, 1, 1, 0, 0, 0, DateTimeKind.Utc);
-policy.EcKeySizeExpiryDates[192] = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
-
-X509Certificate2Collection roots = new X509Certificate2Collection
-{
-    X509CertificateLoader.LoadCertificateFromFile("Data/root_ca.cer"),
-    X509CertificateLoader.LoadCertificateFromFile("Data/intermediate_ca.cer")
-};
-
-PdfSignatureValidationOptions options = new PdfSignatureValidationOptions
-{
-    ValidateRevocationStatus = true,
-    OCSPResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_ocsp.der"),
-        File.ReadAllBytes("Data/intermediate_ocsp.der")
-    },
-    CRLResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_crl.der"),
-        File.ReadAllBytes("Data/intermediate_ca_crl.der")
-    },
-    NetworkSettings = new PdfValidationNetworkSettings { AllowNetworkAccess = false },
-    EtsiValidationPolicy = policy
-};
-
-PdfSignatureValidationResult result = field.ValidateSignature(roots, options);
-PdfEtsiValidationResult etsi = result.EtsiValidationResult;
-Console.WriteLine("Indication: " + etsi.Indication + ", SubIndication: " + etsi.SubIndication + ", Process: " + etsi.ValidationProcess);
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports System
-Imports System.Collections.Generic
-Imports System.IO
-Imports System.Security.Cryptography.X509Certificates
-Imports Syncfusion.Pdf.Parsing
-Imports Syncfusion.Pdf.Security
-
-Using stream As FileStream = File.OpenRead("Data/SignedWithLtv.pdf")
-    Using document As New PdfLoadedDocument(stream)
-        Dim field As PdfLoadedSignatureField = DirectCast(document.Form.Fields(0), PdfLoadedSignatureField)
-
-        Dim policy As New PdfEtsiValidationPolicy()
-        policy.DigestAlgorithmExpiryDates(DigestAlgorithm.SHA1) = New DateTime(2017, 1, 1, 0, 0, 0, DateTimeKind.Utc)
-        policy.RsaKeySizeExpiryDates(1024) = New DateTime(2014, 1, 1, 0, 0, 0, DateTimeKind.Utc)
-        policy.EcKeySizeExpiryDates(192) = New DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc)
-
-        Dim roots As New X509Certificate2Collection() From {
-            X509CertificateLoader.LoadCertificateFromFile("Data/root_ca.cer"),
-            X509CertificateLoader.LoadCertificateFromFile("Data/intermediate_ca.cer")
-        }
-
-        Dim options As New PdfSignatureValidationOptions() With {
-            .ValidateRevocationStatus = True,
-            .OCSPResponseData = New List(Of Byte()) From {
-                File.ReadAllBytes("Data/signer_ocsp.der"),
-                File.ReadAllBytes("Data/intermediate_ocsp.der")
-            },
-            .CRLResponseData = New List(Of Byte()) From {
-                File.ReadAllBytes("Data/signer_crl.der"),
-                File.ReadAllBytes("Data/intermediate_ca_crl.der")
-            },
-            .NetworkSettings = New PdfValidationNetworkSettings() With {.AllowNetworkAccess = False},
-            .EtsiValidationPolicy = policy
-        }
-
-        Dim result As PdfSignatureValidationResult = field.ValidateSignature(roots, options)
-        Dim etsi As PdfEtsiValidationResult = result.EtsiValidationResult
-        Console.WriteLine("Indication: " & etsi.Indication.ToString() & ", SubIndication: " & etsi.SubIndication.ToString() & ", Process: " & etsi.ValidationProcess.ToString())
-    End Using
-End Using
-
-{% endhighlight %}
-
-{% endtabs %}
-
 ## Validate certificates using the EU List of Trusted Lists (LOTL)
 
-`PdfTrustedListProvider` in `Syncfusion.Pdf.Security` authenticates the EU LOTL and referenced national lists (ETSI TS 119 612) to evaluate certificate trust and eIDAS qualification. Accepting a PDF signature also requires revocation and signature integrity checks.
+`PdfTrustedListProvider` in `Syncfusion.Pdf.Security` authenticates the EU LOTL and referenced national lists to evaluate certificate trust under eIDAS. Accepting a PDF signature also requires revocation and signature integrity checks.
 
 ### Load trusted lists and validate a certificate
 
@@ -6502,7 +6043,7 @@ End If
 
 {% endtabs %}
 
-N> This example disables only online list fetching. Trusted-list validation checks certificate revocation when `PdfTrustedCertificateValidationOptions.CheckRevocation` is set to `true` (see [Check revocation for a certificate on a trusted list](#check-revocation-for-a-certificate-on-a-trusted-list)). To check revocation offline, use [Validate using caller-supplied certificates and revocation data](#validate-using-caller-supplied-certificates-and-revocation-data). Inspect `CertificatePath`, `Errors`, and `Warnings` before accepting the result.
+N> This example disables only online list fetching. Trusted-list validation does not check certificate revocation. To check revocation offline, use [Validate using caller-supplied certificates and revocation data](#validate-using-caller-supplied-certificates-and-revocation-data). Inspect `CertificatePath`, `Errors`, and `Warnings` before accepting the result.
 
 
 ### Use trusted lists during PDF signature validation
@@ -6644,13 +6185,11 @@ End Using
 
 N> Supplying an OCSP response does not disable network access. This example loads trusted lists using the default online settings. Check the trusted list load result before relying on its trust information.
 
-N> When both `EtsiValidationPolicy` and `TrustedListProvider` are set, qualification uses the ETSI indication (`TotalPassed` → `Valid`, `TotalFailed` → `Invalid`, `Indeterminate` → `Unknown`) without modifying `SignatureStatus`.
+### Validate Certificate Qualification Using eIDAS Standards
 
-## Validate certificate qualification under eIDAS
+Use `PdfTrustedListProvider.ValidateCertificate` to find out whether a certificate is qualified under eIDAS. Pass `PdfTrustedCertificateValidationOptions` with a `ValidationTime` to evaluate the certificate at a specific point in time. The result is available in `PdfTrustedListValidationResult.CertificateQualification`, a `PdfQualifiedCertificateResult` object.
 
-Call `PdfTrustedListProvider.ValidateCertificate` with a `ValidationTime` to evaluate whether a certificate is qualified under Regulation (EU) No 910/2014 (eIDAS). Results are returned in `PdfTrustedListValidationResult.CertificateQualification` (`PdfQualifiedCertificateResult`), which is `null` when no trusted-list data is loaded or `Usage` is not `Signature`.
-
-The offline examples in this and the following sections use `https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026` as a placeholder matching the sample fixtures; when validating against real offline snapshots, substitute the actual EUR-Lex Official Journal URL (or omit `OfficialJournalUrl` and `OfficialJournalCertificates` when using the default live EU LOTL).
+The following example checks a qualified electronic signature certificate. The provider loads the trusted lists from local files, so the example does not need network access.
 
 {% tabs %}
 
@@ -6664,28 +6203,35 @@ PdfTrustedListSettings settings = new PdfTrustedListSettings
 {
     OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
     OfficialJournalCertificates = new X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile("Data/OjSigner.cer")),
+        X509CertificateLoader.LoadCertificateFromFile("OjSigner.cer")),
     AllowOnlineFetch = false
 };
 
-PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
-provider.Load("Data/trusted-lists");
+PdfTrustedListProvider trustedLists = new PdfTrustedListProvider(settings);
+trustedLists.Load("trusted-lists");
 
-using X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile("Data/EsigSscd.cer");
+Console.WriteLine($"Load Status: {trustedLists.LoadResult.Status}");
+
+X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile("EsigSscd.cer");
+
 PdfTrustedCertificateValidationOptions options = new PdfTrustedCertificateValidationOptions
 {
-    ValidationTime = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc),
-    NetworkSettings = new PdfValidationNetworkSettings { AllowNetworkAccess = false }
+    ValidationTime = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc)
 };
 
-PdfTrustedListValidationResult trust = provider.ValidateCertificate(certificate, options);
-Console.WriteLine("Trusted: " + trust.IsTrusted + ", Qualified: " + trust.IsQualified);
-if (trust.CertificateQualification != null)
-{
-    PdfQualifiedCertificateResult q = trust.CertificateQualification;
-    Console.WriteLine("Status: " + q.Status + " (Issuance: " + q.StatusAtIssuanceTime + ", Validation: " + q.StatusAtValidationTime + ")");
-    Console.WriteLine("CertificateType: " + q.CertificateType + ", IsQscdProtected: " + q.IsQscdProtected);
-}
+PdfTrustedListValidationResult trust = trustedLists.ValidateCertificate(certificate, options);
+PdfQualifiedCertificateResult qualification = trust.CertificateQualification;
+
+Console.WriteLine($"Trusted: {trust.IsTrusted}, Qualified: {trust.IsQualified}");
+Console.WriteLine($"Status: {qualification.Status}");
+Console.WriteLine($"StatusAtIssuanceTime: {qualification.StatusAtIssuanceTime}");
+Console.WriteLine($"StatusAtValidationTime: {qualification.StatusAtValidationTime}");
+Console.WriteLine($"CertificateType: {qualification.CertificateType}");
+Console.WriteLine($"IsQscdProtected: {qualification.IsQscdProtected}");
+Console.WriteLine($"CertificateNotBefore: {qualification.CertificateNotBefore}");
+Console.WriteLine($"ValidationTime: {qualification.ValidationTime}");
+Console.WriteLine($"ValidationTimeSource: {qualification.ValidationTimeSource}");
+Console.WriteLine($"TrustedService: {qualification.TrustedService?.ServiceType}");
 
 {% endhighlight %}
 
@@ -6699,28 +6245,35 @@ PdfTrustedListSettings settings = new PdfTrustedListSettings
 {
     OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
     OfficialJournalCertificates = new X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile("Data/OjSigner.cer")),
+        X509CertificateLoader.LoadCertificateFromFile("OjSigner.cer")),
     AllowOnlineFetch = false
 };
 
-PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
-provider.Load("Data/trusted-lists");
+PdfTrustedListProvider trustedLists = new PdfTrustedListProvider(settings);
+trustedLists.Load("trusted-lists");
 
-using X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile("Data/EsigSscd.cer");
+Console.WriteLine($"Load Status: {trustedLists.LoadResult.Status}");
+
+X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile("EsigSscd.cer");
+
 PdfTrustedCertificateValidationOptions options = new PdfTrustedCertificateValidationOptions
 {
-    ValidationTime = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc),
-    NetworkSettings = new PdfValidationNetworkSettings { AllowNetworkAccess = false }
+    ValidationTime = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc)
 };
 
-PdfTrustedListValidationResult trust = provider.ValidateCertificate(certificate, options);
-Console.WriteLine("Trusted: " + trust.IsTrusted + ", Qualified: " + trust.IsQualified);
-if (trust.CertificateQualification != null)
-{
-    PdfQualifiedCertificateResult q = trust.CertificateQualification;
-    Console.WriteLine("Status: " + q.Status + " (Issuance: " + q.StatusAtIssuanceTime + ", Validation: " + q.StatusAtValidationTime + ")");
-    Console.WriteLine("CertificateType: " + q.CertificateType + ", IsQscdProtected: " + q.IsQscdProtected);
-}
+PdfTrustedListValidationResult trust = trustedLists.ValidateCertificate(certificate, options);
+PdfQualifiedCertificateResult qualification = trust.CertificateQualification;
+
+Console.WriteLine($"Trusted: {trust.IsTrusted}, Qualified: {trust.IsQualified}");
+Console.WriteLine($"Status: {qualification.Status}");
+Console.WriteLine($"StatusAtIssuanceTime: {qualification.StatusAtIssuanceTime}");
+Console.WriteLine($"StatusAtValidationTime: {qualification.StatusAtValidationTime}");
+Console.WriteLine($"CertificateType: {qualification.CertificateType}");
+Console.WriteLine($"IsQscdProtected: {qualification.IsQscdProtected}");
+Console.WriteLine($"CertificateNotBefore: {qualification.CertificateNotBefore}");
+Console.WriteLine($"ValidationTime: {qualification.ValidationTime}");
+Console.WriteLine($"ValidationTimeSource: {qualification.ValidationTimeSource}");
+Console.WriteLine($"TrustedService: {qualification.TrustedService?.ServiceType}");
 
 {% endhighlight %}
 
@@ -6730,47 +6283,201 @@ Imports System
 Imports System.Security.Cryptography.X509Certificates
 Imports Syncfusion.Pdf.Security
 
-Dim settings As New PdfTrustedListSettings() With {
-    .OfficialJournalUrl = New Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
-    .OfficialJournalCertificates = New X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile("Data/OjSigner.cer")),
-    .AllowOnlineFetch = False
-}
+Dim settings As New PdfTrustedListSettings()
+settings.OfficialJournalUrl = New Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026")
+settings.OfficialJournalCertificates = New X509Certificate2Collection(
+    X509CertificateLoader.LoadCertificateFromFile("OjSigner.cer"))
+settings.AllowOnlineFetch = False
 
-Dim provider As New PdfTrustedListProvider(settings)
-provider.Load("Data/trusted-lists")
+Dim trustedLists As New PdfTrustedListProvider(settings)
+trustedLists.Load("trusted-lists")
 
-Using certificate As X509Certificate2 = X509CertificateLoader.LoadCertificateFromFile("Data/EsigSscd.cer")
-    Dim options As New PdfTrustedCertificateValidationOptions() With {
-        .ValidationTime = New DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc),
-        .NetworkSettings = New PdfValidationNetworkSettings() With {.AllowNetworkAccess = False}
-    }
+Console.WriteLine($"Load Status: {trustedLists.LoadResult.Status}")
 
-    Dim trust As PdfTrustedListValidationResult = provider.ValidateCertificate(certificate, options)
-    Console.WriteLine("Trusted: " & trust.IsTrusted.ToString() & ", Qualified: " & trust.IsQualified.ToString())
-    If trust.CertificateQualification IsNot Nothing Then
-        Dim q As PdfQualifiedCertificateResult = trust.CertificateQualification
-        Console.WriteLine("Status: " & q.Status.ToString() & " (Issuance: " & q.StatusAtIssuanceTime.ToString() & ", Validation: " & q.StatusAtValidationTime.ToString() & ")")
-        Console.WriteLine("CertificateType: " & q.CertificateType.ToString() & ", IsQscdProtected: " & q.IsQscdProtected.ToString())
-    End If
-End Using
+Dim certificate As X509Certificate2 = X509CertificateLoader.LoadCertificateFromFile("EsigSscd.cer")
+
+Dim options As New PdfTrustedCertificateValidationOptions()
+options.ValidationTime = New DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc)
+
+Dim trust As PdfTrustedListValidationResult = trustedLists.ValidateCertificate(certificate, options)
+Dim qualification As PdfQualifiedCertificateResult = trust.CertificateQualification
+
+Console.WriteLine($"Trusted: {trust.IsTrusted}, Qualified: {trust.IsQualified}")
+Console.WriteLine($"Status: {qualification.Status}")
+Console.WriteLine($"StatusAtIssuanceTime: {qualification.StatusAtIssuanceTime}")
+Console.WriteLine($"StatusAtValidationTime: {qualification.StatusAtValidationTime}")
+Console.WriteLine($"CertificateType: {qualification.CertificateType}")
+Console.WriteLine($"IsQscdProtected: {qualification.IsQscdProtected}")
+Console.WriteLine($"CertificateNotBefore: {qualification.CertificateNotBefore}")
+Console.WriteLine($"ValidationTime: {qualification.ValidationTime}")
+Console.WriteLine($"ValidationTimeSource: {qualification.ValidationTimeSource}")
+Console.WriteLine($"TrustedService: {qualification.TrustedService?.ServiceType}")
 
 {% endhighlight %}
 
 {% endtabs %}
 
-Use the same call to evaluate electronic seals (`PdfQualifiedCertificateType.ElectronicSeal`) and other certificate types (`ElectronicSignature`, `WebsiteAuthentication`, `Unknown`). When a qualified certificate is not QSCD-protected, `IsQscdProtected` is `false` (or `null` when unknown).
+N> Read `CertificateQualification.Status`, `StatusAtIssuanceTime`, and `StatusAtValidationTime` together with `IsQualified`. A certificate can be qualified at issuance but not at the validation time, so compare both statuses. The examples use a fixed `ValidationTime` so that the results are repeatable.
 
-Key qualification rules:
+### Qualified e-seal certificate without QSCD protection
 
-* Compare `Status`, `StatusAtIssuanceTime`, and `StatusAtValidationTime`; a certificate can be qualified at issuance and differ at validation time.
-* `ValidationTimeSource` on `PdfQualifiedCertificateResult` is never `SigningTime`.
-* `PdfTrustedServiceInfo` exposes service-level `IsQualified`, `AdditionalServiceInformation`, `StatusStartingTime`, and `StatusHistory` (newest first, with `PdfTrustedServiceStatusEntry.StatusStartTime`).
-* `PdfTrustedListValidationResult.QualificationLevel` (`PdfEuQualificationLevel`) is populated only by `ValidateSignature` (default `NotApplicable` for certificate-only calls). When `SignatureStatus` is `Valid`, every advanced or qualified level (including `Advanced`, `AdvancedElectronicSignature`, and `AdvancedElectronicSeal`) requires the signer certificate to be within its validity period at qualification time, while the four qualified-certificate levels—`QualifiedElectronicSignature`, `QualifiedElectronicSeal`, `AdvancedElectronicSignatureWithQualifiedCertificate`, and `AdvancedElectronicSealWithQualifiedCertificate`—also require the signer certificate to be known non-revoked at qualification time; otherwise `QualificationLevel` is `Indeterminate`.
+A qualified electronic seal certificate can be issued for a key that is not QSCD-protected. eIDAS Articles 38 and 39 cover qualified electronic seals. Validate such a certificate the same way as a signature certificate, then check to see whether its key is QSCD-protected.
 
-### Check EU qualification level during PDF signature validation
+{% tabs %}
 
-Assign a loaded `PdfTrustedListProvider` to `PdfSignatureValidationOptions.TrustedListProvider`, then inspect `PdfSignatureValidationResult.TrustedListResult` (which is `null` when no provider is configured). Always guard `CertificateQualification` for `null` before reading its properties.
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Security;
+
+PdfTrustedListSettings settings = new PdfTrustedListSettings
+{
+    OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
+    OfficialJournalCertificates = new X509Certificate2Collection(
+        X509CertificateLoader.LoadCertificateFromFile("OjSigner.cer")),
+    AllowOnlineFetch = false
+};
+
+PdfTrustedListProvider trustedLists = new PdfTrustedListProvider(settings);
+trustedLists.Load("trusted-lists");
+
+Console.WriteLine($"Load Status: {trustedLists.LoadResult.Status}");
+
+X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile("SealNoQscd.cer");
+
+PdfTrustedCertificateValidationOptions options = new PdfTrustedCertificateValidationOptions
+{
+    ValidationTime = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc)
+};
+
+PdfTrustedListValidationResult trust = trustedLists.ValidateCertificate(certificate, options);
+PdfQualifiedCertificateResult qualification = trust.CertificateQualification;
+
+Console.WriteLine($"Trusted: {trust.IsTrusted}, Qualified: {trust.IsQualified}");
+Console.WriteLine($"Status: {qualification.Status}");
+Console.WriteLine($"StatusAtIssuanceTime: {qualification.StatusAtIssuanceTime}");
+Console.WriteLine($"StatusAtValidationTime: {qualification.StatusAtValidationTime}");
+Console.WriteLine($"CertificateType: {qualification.CertificateType}");
+Console.WriteLine($"IsQscdProtected: {qualification.IsQscdProtected}");
+Console.WriteLine($"CertificateNotBefore: {qualification.CertificateNotBefore}");
+Console.WriteLine($"ValidationTime: {qualification.ValidationTime}");
+Console.WriteLine($"ValidationTimeSource: {qualification.ValidationTimeSource}");
+Console.WriteLine($"TrustedService: {qualification.TrustedService?.ServiceType}");
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Security;
+
+PdfTrustedListSettings settings = new PdfTrustedListSettings
+{
+    OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
+    OfficialJournalCertificates = new X509Certificate2Collection(
+        X509CertificateLoader.LoadCertificateFromFile("OjSigner.cer")),
+    AllowOnlineFetch = false
+};
+
+PdfTrustedListProvider trustedLists = new PdfTrustedListProvider(settings);
+trustedLists.Load("trusted-lists");
+
+Console.WriteLine($"Load Status: {trustedLists.LoadResult.Status}");
+
+X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile("SealNoQscd.cer");
+
+PdfTrustedCertificateValidationOptions options = new PdfTrustedCertificateValidationOptions
+{
+    ValidationTime = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc)
+};
+
+PdfTrustedListValidationResult trust = trustedLists.ValidateCertificate(certificate, options);
+PdfQualifiedCertificateResult qualification = trust.CertificateQualification;
+
+Console.WriteLine($"Trusted: {trust.IsTrusted}, Qualified: {trust.IsQualified}");
+Console.WriteLine($"Status: {qualification.Status}");
+Console.WriteLine($"StatusAtIssuanceTime: {qualification.StatusAtIssuanceTime}");
+Console.WriteLine($"StatusAtValidationTime: {qualification.StatusAtValidationTime}");
+Console.WriteLine($"CertificateType: {qualification.CertificateType}");
+Console.WriteLine($"IsQscdProtected: {qualification.IsQscdProtected}");
+Console.WriteLine($"CertificateNotBefore: {qualification.CertificateNotBefore}");
+Console.WriteLine($"ValidationTime: {qualification.ValidationTime}");
+Console.WriteLine($"ValidationTimeSource: {qualification.ValidationTimeSource}");
+Console.WriteLine($"TrustedService: {qualification.TrustedService?.ServiceType}");
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.Security.Cryptography.X509Certificates
+Imports Syncfusion.Pdf.Security
+
+Dim settings As New PdfTrustedListSettings()
+settings.OfficialJournalUrl = New Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026")
+settings.OfficialJournalCertificates = New X509Certificate2Collection(
+    X509CertificateLoader.LoadCertificateFromFile("OjSigner.cer"))
+settings.AllowOnlineFetch = False
+
+Dim trustedLists As New PdfTrustedListProvider(settings)
+trustedLists.Load("trusted-lists")
+
+Console.WriteLine($"Load Status: {trustedLists.LoadResult.Status}")
+
+Dim certificate As X509Certificate2 = X509CertificateLoader.LoadCertificateFromFile("SealNoQscd.cer")
+
+Dim options As New PdfTrustedCertificateValidationOptions()
+options.ValidationTime = New DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc)
+
+Dim trust As PdfTrustedListValidationResult = trustedLists.ValidateCertificate(certificate, options)
+Dim qualification As PdfQualifiedCertificateResult = trust.CertificateQualification
+
+Console.WriteLine($"Trusted: {trust.IsTrusted}, Qualified: {trust.IsQualified}")
+Console.WriteLine($"Status: {qualification.Status}")
+Console.WriteLine($"StatusAtIssuanceTime: {qualification.StatusAtIssuanceTime}")
+Console.WriteLine($"StatusAtValidationTime: {qualification.StatusAtValidationTime}")
+Console.WriteLine($"CertificateType: {qualification.CertificateType}")
+Console.WriteLine($"IsQscdProtected: {qualification.IsQscdProtected}")
+Console.WriteLine($"CertificateNotBefore: {qualification.CertificateNotBefore}")
+Console.WriteLine($"ValidationTime: {qualification.ValidationTime}")
+Console.WriteLine($"ValidationTimeSource: {qualification.ValidationTimeSource}")
+Console.WriteLine($"TrustedService: {qualification.TrustedService?.ServiceType}")
+
+{% endhighlight %}
+
+{% endtabs %}
+
+N> `TrustedService` can be `null` when no trusted service matches the certificate. The examples use `?.` so that they do not throw in that case.
+
+## Configure network retrieval for signature validation
+
+Signature validation downloads three kinds of resource: issuer certificates from AIA caIssuers URLs, OCSP responses, and certificate revocation lists (CRLs). By default, the library downloads each resource when it needs it and does not reuse it. Use `PdfValidationNetworkSettings` to control these downloads. Assign it to `PdfSignatureValidationOptions.NetworkSettings`, and the settings apply to every download that the validation call makes.
+
+The same `NetworkSettings` property exists on `PdfCertificateValidationOptions` and `PdfTrustedCertificateValidationOptions`, so the settings also apply to direct certificate validation.
+
+| Member | Default | Purpose |
+|---|---|---|
+| `AllowNetworkAccess` | `true` | Set to `false` to make no validation-time download. |
+| `CacheLifetime` | `TimeSpan.Zero` (no cache) | How long a downloaded resource is reused. |
+| `RequestTimeout` | 30 seconds | Timeout for each request made by the built-in HTTP retriever. |
+| `MaximumResponseSizeInBytes` | 32 MB | Largest response the library accepts. Larger responses are discarded and reported as an error. |
+| `HttpClient` | Library-created client | HTTP client used by the built-in retriever. The library never disposes or reconfigures it. |
+| `ResourceRetriever` | Built-in HTTP retriever | Your own `IPdfValidationResourceRetriever` that replaces the built-in retriever. |
+| `ResourceRequestCompleted` | None | Event raised once for each resource request. |
+
+For each request, the library checks the settings in this order: the network access switch, the cache, the custom retriever, and then the built-in HTTP retriever. A request that the switch blocks is never sent, and a cached resource is returned without a request.
+
+N> The library reads the URLs from certificates and does not filter them by host or address. To restrict where validation connects, set `ResourceRetriever` or a configured `HttpClient`, or set `AllowNetworkAccess` to `false`.
+
+### Turn off network access
+
+Set `AllowNetworkAccess` to `false` when the application must not open connections. Typical cases are unit tests, air-gapped servers, and locked-down networks. The library makes no request. A certificate without supplied revocation data keeps an unknown revocation status instead of being downloaded.
+
+On `PdfCertificateValidationOptions`, `AllowNetworkAccess` = `false` also blocks requests when `AllowOnlineRevocationCheck` is `true`. The network settings take precedence.
+
+Supply the revocation data yourself with `OCSPResponseData` and `CRLResponseData`. See [External OCSP and CRL data for PDF signature validation](#external-ocsp-and-crl-data-for-pdf-signature-validation).
 
 {% tabs %}
 
@@ -6779,106 +6486,24 @@ Assign a loaded `PdfTrustedListProvider` to `PdfSignatureValidationOptions.Trust
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Security.Cryptography.X509Certificates;
 using Syncfusion.Pdf.Parsing;
 using Syncfusion.Pdf.Security;
 
-PdfTrustedListSettings settings = new PdfTrustedListSettings
+PdfValidationNetworkSettings network = new PdfValidationNetworkSettings();
+network.AllowNetworkAccess = false;
+
+PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+options.ValidateRevocationStatus = true;
+options.NetworkSettings = network;
+options.OCSPResponseData = new List<byte[]> { File.ReadAllBytes("signer_ocsp.der") };
+
+using (PdfLoadedDocument document = new PdfLoadedDocument("signed_document.pdf"))
 {
-    OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
-    OfficialJournalCertificates = new X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile("Data/OjSigner.cer")),
-    AllowOnlineFetch = false
-};
-
-PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
-provider.Load("Data/trusted-lists");
-
-using FileStream stream = File.OpenRead("Data/SignedWithLtv.pdf");
-using PdfLoadedDocument document = new PdfLoadedDocument(stream);
-PdfLoadedSignatureField field = (PdfLoadedSignatureField)document.Form.Fields[0];
-
-PdfSignatureValidationOptions options = new PdfSignatureValidationOptions
-{
-    TrustedListProvider = provider,
-    ValidateRevocationStatus = true,
-    OCSPResponseData = new List<byte[]>
+    PdfLoadedSignatureField signatureField = document.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+    if (signatureField != null)
     {
-        File.ReadAllBytes("Data/signer_ocsp.der"),
-        File.ReadAllBytes("Data/intermediate_ocsp.der")
-    },
-    CRLResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_crl.der"),
-        File.ReadAllBytes("Data/intermediate_ca_crl.der")
-    },
-    NetworkSettings = new PdfValidationNetworkSettings { AllowNetworkAccess = false }
-};
-
-PdfSignatureValidationResult result = field.ValidateSignature(options);
-PdfTrustedListValidationResult? trust = result.TrustedListResult;
-Console.WriteLine("SignatureStatus: " + result.SignatureStatus);
-if (trust != null)
-{
-    Console.WriteLine("Trusted: " + trust.IsTrusted + ", QualificationLevel: " + trust.QualificationLevel);
-    if (trust.CertificateQualification != null)
-    {
-        Console.WriteLine("CertificateQualification: " + trust.CertificateQualification.Status);
-    }
-}
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Security.Cryptography.X509Certificates;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-
-PdfTrustedListSettings settings = new PdfTrustedListSettings
-{
-    OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
-    OfficialJournalCertificates = new X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile("Data/OjSigner.cer")),
-    AllowOnlineFetch = false
-};
-
-PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
-provider.Load("Data/trusted-lists");
-
-using FileStream stream = File.OpenRead("Data/SignedWithLtv.pdf");
-using PdfLoadedDocument document = new PdfLoadedDocument(stream);
-PdfLoadedSignatureField field = (PdfLoadedSignatureField)document.Form.Fields[0];
-
-PdfSignatureValidationOptions options = new PdfSignatureValidationOptions
-{
-    TrustedListProvider = provider,
-    ValidateRevocationStatus = true,
-    OCSPResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_ocsp.der"),
-        File.ReadAllBytes("Data/intermediate_ocsp.der")
-    },
-    CRLResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_crl.der"),
-        File.ReadAllBytes("Data/intermediate_ca_crl.der")
-    },
-    NetworkSettings = new PdfValidationNetworkSettings { AllowNetworkAccess = false }
-};
-
-PdfSignatureValidationResult result = field.ValidateSignature(options);
-PdfTrustedListValidationResult? trust = result.TrustedListResult;
-Console.WriteLine("SignatureStatus: " + result.SignatureStatus);
-if (trust != null)
-{
-    Console.WriteLine("Trusted: " + trust.IsTrusted + ", QualificationLevel: " + trust.QualificationLevel);
-    if (trust.CertificateQualification != null)
-    {
-        Console.WriteLine("CertificateQualification: " + trust.CertificateQualification.Status);
+        PdfSignatureValidationResult result = signatureField.ValidateSignature(options);
+        Console.WriteLine("Signature valid: " + result.IsSignatureValid);
     }
 }
 
@@ -6889,185 +6514,26 @@ if (trust != null)
 Imports System
 Imports System.Collections.Generic
 Imports System.IO
-Imports System.Security.Cryptography.X509Certificates
 Imports Syncfusion.Pdf.Parsing
 Imports Syncfusion.Pdf.Security
 
-Dim settings As New PdfTrustedListSettings() With {
-    .OfficialJournalUrl = New Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
-    .OfficialJournalCertificates = New X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile("Data/OjSigner.cer")),
-    .AllowOnlineFetch = False
+Dim network As New PdfValidationNetworkSettings()
+network.AllowNetworkAccess = False
+
+Dim options As New PdfSignatureValidationOptions()
+options.ValidateRevocationStatus = True
+options.NetworkSettings = network
+options.OCSPResponseData = New List(Of Byte()) From {
+    File.ReadAllBytes("signer_ocsp.der")
 }
 
-Dim provider As New PdfTrustedListProvider(settings)
-provider.Load("Data/trusted-lists")
-
-Using stream As FileStream = File.OpenRead("Data/SignedWithLtv.pdf")
-    Using document As New PdfLoadedDocument(stream)
-        Dim field As PdfLoadedSignatureField = DirectCast(document.Form.Fields(0), PdfLoadedSignatureField)
-
-        Dim options As New PdfSignatureValidationOptions() With {
-            .TrustedListProvider = provider,
-            .ValidateRevocationStatus = True,
-            .OCSPResponseData = New List(Of Byte()) From {
-                File.ReadAllBytes("Data/signer_ocsp.der"),
-                File.ReadAllBytes("Data/intermediate_ocsp.der")
-            },
-            .CRLResponseData = New List(Of Byte()) From {
-                File.ReadAllBytes("Data/signer_crl.der"),
-                File.ReadAllBytes("Data/intermediate_ca_crl.der")
-            },
-            .NetworkSettings = New PdfValidationNetworkSettings() With {.AllowNetworkAccess = False}
-        }
-
-        Dim result As PdfSignatureValidationResult = field.ValidateSignature(options)
-        Dim trust As PdfTrustedListValidationResult = result.TrustedListResult
-        Console.WriteLine("SignatureStatus: " & result.SignatureStatus.ToString())
-        If trust IsNot Nothing Then
-            Console.WriteLine("Trusted: " & trust.IsTrusted.ToString() & ", QualificationLevel: " & trust.QualificationLevel.ToString())
-            If trust.CertificateQualification IsNot Nothing Then
-                Console.WriteLine("CertificateQualification: " & trust.CertificateQualification.Status.ToString())
-            End If
-        End If
-    End Using
-End Using
-
-{% endhighlight %}
-
-{% endtabs %}
-
-## Configure network retrieval for signature validation
-
-Signature validation downloads three resource types (`PdfValidationResourceType`): issuer certificates from AIA `caIssuers` URLs (`CaIssuersCertificate`), OCSP responses (`OcspResponse`), and CRLs (`Crl`). Assign a `PdfValidationNetworkSettings` instance to `NetworkSettings` on `PdfSignatureValidationOptions`, `PdfCertificateValidationOptions`, or `PdfTrustedCertificateValidationOptions` to control those downloads.
-
-| Member | Default | Purpose |
-|---|---|---|
-| `AllowNetworkAccess` | `true` | Set to `false` to block all validation-time downloads. |
-| `CacheLifetime` | `TimeSpan.Zero` | How long downloaded resources are reused (`< 0` throws). |
-| `RequestTimeout` | `30 seconds` | Timeout per built-in HTTP request (`<= 0` throws). |
-| `MaximumResponseSizeInBytes` | `33_554_432` (32 MB) | Maximum accepted response size (`<= 0` throws). Larger responses are discarded and reported as an error. |
-| `HttpClient` | `null` | Caller-supplied `HttpClient` used by the built-in retriever; never disposed or reconfigured. |
-| `ResourceRetriever` | `null` | Custom `IPdfValidationResourceRetriever`; ignores `HttpClient` when set. |
-| `ResourceRequestCompleted` | None | Event raised once per resource request before validation returns. |
-
-N> Embedded revocation data on a `PdfLoadedSignatureField` is evaluated on the first `ValidateSignature` call, so pass `NetworkSettings` on that first call. The library does not filter certificate URLs by host or address; restrict destinations using `ResourceRetriever`, a configured `HttpClient`, or `AllowNetworkAccess = false`.
-
-### Turn off network access
-
-Set `AllowNetworkAccess` to `false` when validation must not open network connections. On `PdfCertificateValidationOptions`, `AllowNetworkAccess = false` takes precedence over `AllowOnlineRevocationCheck = true`. It does not control `PdfTrustedListProvider.Load()`; use `PdfTrustedListSettings.AllowOnlineFetch = false` for offline trusted lists.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-
-using System;
-using System.Security.Cryptography.X509Certificates;
-using Syncfusion.Pdf.Security;
-
-PdfTrustedListSettings settings = new PdfTrustedListSettings
-{
-    OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
-    OfficialJournalCertificates = new X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile("Data/OjSigner.cer")),
-    AllowOnlineFetch = false
-};
-
-PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
-provider.Load("Data/trusted-lists");
-
-using X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile("Data/EsigSscd.cer");
-
-PdfValidationNetworkSettings networkSettings = new PdfValidationNetworkSettings
-{
-    AllowNetworkAccess = false
-};
-networkSettings.ResourceRequestCompleted += (sender, e) =>
-{
-    Console.WriteLine(e.ResourceType + " skipped: " + e.IsSkipped);
-};
-
-PdfTrustedListValidationResult result = provider.ValidateCertificate(certificate, new PdfTrustedCertificateValidationOptions
-{
-    ValidationTime = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc),
-    CheckRevocation = true,
-    NetworkSettings = networkSettings
-});
-Console.WriteLine("Trusted: " + result.IsTrusted);
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System;
-using System.Security.Cryptography.X509Certificates;
-using Syncfusion.Pdf.Security;
-
-PdfTrustedListSettings settings = new PdfTrustedListSettings
-{
-    OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
-    OfficialJournalCertificates = new X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile("Data/OjSigner.cer")),
-    AllowOnlineFetch = false
-};
-
-PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
-provider.Load("Data/trusted-lists");
-
-using X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile("Data/EsigSscd.cer");
-
-PdfValidationNetworkSettings networkSettings = new PdfValidationNetworkSettings
-{
-    AllowNetworkAccess = false
-};
-networkSettings.ResourceRequestCompleted += (sender, e) =>
-{
-    Console.WriteLine(e.ResourceType + " skipped: " + e.IsSkipped);
-};
-
-PdfTrustedListValidationResult result = provider.ValidateCertificate(certificate, new PdfTrustedCertificateValidationOptions
-{
-    ValidationTime = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc),
-    CheckRevocation = true,
-    NetworkSettings = networkSettings
-});
-Console.WriteLine("Trusted: " + result.IsTrusted);
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports System
-Imports System.Security.Cryptography.X509Certificates
-Imports Syncfusion.Pdf.Security
-
-Dim settings As New PdfTrustedListSettings() With {
-    .OfficialJournalUrl = New Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
-    .OfficialJournalCertificates = New X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile("Data/OjSigner.cer")),
-    .AllowOnlineFetch = False
-}
-
-Dim provider As New PdfTrustedListProvider(settings)
-provider.Load("Data/trusted-lists")
-
-Using certificate As X509Certificate2 = X509CertificateLoader.LoadCertificateFromFile("Data/EsigSscd.cer")
-    Dim networkSettings As New PdfValidationNetworkSettings() With {
-        .AllowNetworkAccess = False
-    }
-    AddHandler networkSettings.ResourceRequestCompleted,
-        Sub(sender, e)
-            Console.WriteLine(e.ResourceType.ToString() & " skipped: " & e.IsSkipped.ToString())
-        End Sub
-
-    Dim result As PdfTrustedListValidationResult = provider.ValidateCertificate(
-        certificate,
-        New PdfTrustedCertificateValidationOptions() With {
-            .ValidationTime = New DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc),
-            .CheckRevocation = True,
-            .NetworkSettings = networkSettings
-        })
-    Console.WriteLine("Trusted: " & result.IsTrusted.ToString())
+Using document As New PdfLoadedDocument("signed_document.pdf")
+    Dim signatureField As PdfLoadedSignatureField =
+        TryCast(document.Form.Fields("Signature1"), PdfLoadedSignatureField)
+    If signatureField IsNot Nothing Then
+        Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature(options)
+        Console.WriteLine("Signature valid: " & result.IsSignatureValid.ToString())
+    End If
 End Using
 
 {% endhighlight %}
@@ -7076,441 +6542,99 @@ End Using
 
 ### Cache resources and log each request
 
-Reuse one `PdfValidationNetworkSettings` instance across validations to share its cache. Cached OCSP/CRL entries are never reused past their `nextUpdate` even within `CacheLifetime`. Call `ClearCache()` to empty the cache. Exceptions thrown by `ResourceRequestCompleted` handlers propagate to the caller.
+Reuse one `PdfValidationNetworkSettings` instance across validations. The instance holds the cache, so a second validation can reuse resources that the first one downloaded. Set `CacheLifetime` to control how long a resource stays in the cache. A cached entry is returned only while it is younger than `CacheLifetime`, and only while the validation time is not after the `nextUpdate` time of the OCSP response or CRL. Call `ClearCache()` to empty the cache.
+
+The `ResourceRequestCompleted` event reports every resource request. It fires for downloads, cache hits, and requests that `AllowNetworkAccess` blocks. Use it to trace which URLs the validation contacts and how long each request takes. The event fires before the validation call returns. An exception thrown by a handler propagates to the code that started the validation.
 
 | Property of `PdfValidationResourceEventArgs` | Meaning |
 |---|---|
-| `Url` | URL from the certificate. |
-| `ResourceType` | `CaIssuersCertificate`, `OcspResponse`, or `Crl`. |
-| `IsFromCache` | `true` when returned from the cache. |
-| `IsSkipped` | `true` when blocked by `AllowNetworkAccess = false` or unsupported scheme. |
-| `ElapsedTime` | Duration of the request (`TimeSpan.Zero` for cache hits and skipped requests). |
+| `Url` | The URL from the certificate. |
+| `IsFromCache` | `true` when the resource came from the cache. |
+| `IsSkipped` | `true` when the request was not attempted, because network access is off or the URL scheme is not supported. |
+| `ElapsedTime` | Time spent on the request. `TimeSpan.Zero` for cache hits and skipped requests. |
 | `HttpStatusCode` | HTTP status from the built-in retriever, or `null`. |
-| `Error` | Failure exception, or `null` on success. |
+| `Error` | The failure, or `null` when the request succeeded. |
 
 {% tabs %}
 
 {% highlight c# tabtitle="C# [Cross-platform]" %}
 
 using System;
-using System.IO;
-using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Parsing;
 using Syncfusion.Pdf.Security;
 
-PdfTrustedListSettings settings = new PdfTrustedListSettings
+PdfValidationNetworkSettings network = new PdfValidationNetworkSettings();
+network.CacheLifetime = TimeSpan.FromMinutes(10);
+network.RequestTimeout = TimeSpan.FromSeconds(15);
+network.MaximumResponseSizeInBytes = 8 * 1024 * 1024;
+network.ResourceRequestCompleted += (sender, e) =>
+    Console.WriteLine(e.ResourceType + " " + e.Url + " cache=" + e.IsFromCache + " skipped=" + e.IsSkipped
+        + " status=" + e.HttpStatusCode + " elapsed=" + e.ElapsedTime.TotalMilliseconds.ToString("F0") + " ms"
+        + (e.Error != null ? " error=" + e.Error.Message : ""));
+
+PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+options.ValidateRevocationStatus = true;
+options.NetworkSettings = network;
+
+using (PdfLoadedDocument document = new PdfLoadedDocument("signed_document.pdf"))
 {
-    OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
-    OfficialJournalCertificates = new X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile("Data/OjSigner.cer")),
-    AllowOnlineFetch = false
-};
-
-PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
-provider.Load("Data/trusted-lists");
-
-using X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile("Data/EsigSscd.cer");
-
-PdfValidationNetworkSettings networkSettings = new PdfValidationNetworkSettings
-{
-    CacheLifetime = TimeSpan.FromMinutes(10),
-    RequestTimeout = TimeSpan.FromSeconds(10),
-    MaximumResponseSizeInBytes = 1024 * 1024,
-    // Local retriever keeps this sample deterministic without live HTTP calls.
-    ResourceRetriever = new LocalSampleRetriever(
-        File.ReadAllBytes("Data/signer_crl.der"),
-        File.ReadAllBytes("Data/signer_ocsp.der"))
-};
-networkSettings.ResourceRequestCompleted += (sender, e) =>
-{
-    Console.WriteLine(e.ResourceType + " | FromCache=" + e.IsFromCache + ", Error=" + (e.Error != null ? e.Error.Message : "none"));
-};
-
-PdfTrustedCertificateValidationOptions options = new PdfTrustedCertificateValidationOptions
-{
-    ValidationTime = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc),
-    CheckRevocation = true,
-    NetworkSettings = networkSettings
-};
-
-provider.ValidateCertificate(certificate, options);
-provider.ValidateCertificate(certificate, options);
-
-networkSettings.ClearCache();
-networkSettings.MaximumResponseSizeInBytes = 100;
-provider.ValidateCertificate(certificate, options);
-
-sealed class LocalSampleRetriever : IPdfValidationResourceRetriever
-{
-    private readonly byte[] _crlBytes;
-    private readonly byte[] _ocspBytes;
-
-    public LocalSampleRetriever(byte[] crlBytes, byte[] ocspBytes)
+    PdfLoadedSignatureField signatureField = document.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+    if (signatureField != null)
     {
-        _crlBytes = crlBytes;
-        _ocspBytes = ocspBytes;
+        PdfSignatureValidationResult result = signatureField.ValidateSignature(options);
+        Console.WriteLine("Signature valid: " + result.IsSignatureValid);
     }
-
-    public byte[]? GetResource(Uri url, PdfValidationResourceType type) => type switch
-    {
-        PdfValidationResourceType.Crl => _crlBytes,
-        PdfValidationResourceType.OcspResponse => _ocspBytes,
-        _ => null
-    };
-
-    public byte[]? GetOcspResponse(Uri url, byte[] ocspRequest) => _ocspBytes;
 }
 
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System;
-using System.IO;
-using System.Security.Cryptography.X509Certificates;
-using Syncfusion.Pdf.Security;
-
-PdfTrustedListSettings settings = new PdfTrustedListSettings
-{
-    OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
-    OfficialJournalCertificates = new X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile("Data/OjSigner.cer")),
-    AllowOnlineFetch = false
-};
-
-PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
-provider.Load("Data/trusted-lists");
-
-using X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile("Data/EsigSscd.cer");
-
-PdfValidationNetworkSettings networkSettings = new PdfValidationNetworkSettings
-{
-    CacheLifetime = TimeSpan.FromMinutes(10),
-    RequestTimeout = TimeSpan.FromSeconds(10),
-    MaximumResponseSizeInBytes = 1024 * 1024,
-    // Local retriever keeps this sample deterministic without live HTTP calls.
-    ResourceRetriever = new LocalSampleRetriever(
-        File.ReadAllBytes("Data/signer_crl.der"),
-        File.ReadAllBytes("Data/signer_ocsp.der"))
-};
-networkSettings.ResourceRequestCompleted += (sender, e) =>
-{
-    Console.WriteLine(e.ResourceType + " | FromCache=" + e.IsFromCache + ", Error=" + (e.Error != null ? e.Error.Message : "none"));
-};
-
-PdfTrustedCertificateValidationOptions options = new PdfTrustedCertificateValidationOptions
-{
-    ValidationTime = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc),
-    CheckRevocation = true,
-    NetworkSettings = networkSettings
-};
-
-provider.ValidateCertificate(certificate, options);
-provider.ValidateCertificate(certificate, options);
-
-networkSettings.ClearCache();
-networkSettings.MaximumResponseSizeInBytes = 100;
-provider.ValidateCertificate(certificate, options);
-
-sealed class LocalSampleRetriever : IPdfValidationResourceRetriever
-{
-    private readonly byte[] _crlBytes;
-    private readonly byte[] _ocspBytes;
-
-    public LocalSampleRetriever(byte[] crlBytes, byte[] ocspBytes)
-    {
-        _crlBytes = crlBytes;
-        _ocspBytes = ocspBytes;
-    }
-
-    public byte[]? GetResource(Uri url, PdfValidationResourceType type) => type switch
-    {
-        PdfValidationResourceType.Crl => _crlBytes,
-        PdfValidationResourceType.OcspResponse => _ocspBytes,
-        _ => null
-    };
-
-    public byte[]? GetOcspResponse(Uri url, byte[] ocspRequest) => _ocspBytes;
-}
+// Empty the cache when the revocation data must be fetched again.
+network.ClearCache();
 
 {% endhighlight %}
 
 {% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
 
 Imports System
-Imports System.IO
-Imports System.Security.Cryptography.X509Certificates
+Imports Syncfusion.Pdf.Parsing
 Imports Syncfusion.Pdf.Security
 
-Private NotInheritable Class LocalSampleRetriever
-    Implements IPdfValidationResourceRetriever
+Dim network As New PdfValidationNetworkSettings()
+network.CacheLifetime = TimeSpan.FromMinutes(10)
+network.RequestTimeout = TimeSpan.FromSeconds(15)
+network.MaximumResponseSizeInBytes = 8 * 1024 * 1024
+AddHandler network.ResourceRequestCompleted, Sub(sender As Object, e As PdfValidationResourceEventArgs)
+                                                 Console.WriteLine(e.ResourceType.ToString() & " " & e.Url.ToString() & _
+                                                     " cache=" & e.IsFromCache.ToString() & " skipped=" & e.IsSkipped.ToString() & _
+                                                     " status=" & e.HttpStatusCode.ToString() & _
+                                                     If(e.Error IsNot Nothing, " error=" & e.Error.Message, ""))
+                                             End Sub
 
-    Private ReadOnly _crlBytes As Byte()
-    Private ReadOnly _ocspBytes As Byte()
+Dim options As New PdfSignatureValidationOptions()
+options.ValidateRevocationStatus = True
+options.NetworkSettings = network
 
-    Public Sub New(crlBytes As Byte(), ocspBytes As Byte())
-        _crlBytes = crlBytes
-        _ocspBytes = ocspBytes
-    End Sub
-
-    Public Function GetResource(url As Uri, type As PdfValidationResourceType) As Byte() Implements IPdfValidationResourceRetriever.GetResource
-        Select Case type
-            Case PdfValidationResourceType.Crl
-                Return _crlBytes
-            Case PdfValidationResourceType.OcspResponse
-                Return _ocspBytes
-            Case Else
-                Return Nothing
-        End Select
-    End Function
-
-    Public Function GetOcspResponse(url As Uri, ocspRequest As Byte()) As Byte() Implements IPdfValidationResourceRetriever.GetOcspResponse
-        Return _ocspBytes
-    End Function
-End Class
-
-Dim settings As New PdfTrustedListSettings() With {
-    .OfficialJournalUrl = New Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
-    .OfficialJournalCertificates = New X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile("Data/OjSigner.cer")),
-    .AllowOnlineFetch = False
-}
-
-Dim provider As New PdfTrustedListProvider(settings)
-provider.Load("Data/trusted-lists")
-
-Using certificate As X509Certificate2 = X509CertificateLoader.LoadCertificateFromFile("Data/EsigSscd.cer")
-    Dim networkSettings As New PdfValidationNetworkSettings() With {
-        .CacheLifetime = TimeSpan.FromMinutes(10),
-        .RequestTimeout = TimeSpan.FromSeconds(10),
-        .MaximumResponseSizeInBytes = 1024 * 1024,
-        .ResourceRetriever = New LocalSampleRetriever(
-            File.ReadAllBytes("Data/signer_crl.der"),
-            File.ReadAllBytes("Data/signer_ocsp.der"))
-    }
-    AddHandler networkSettings.ResourceRequestCompleted,
-        Sub(sender, e)
-            Dim errText As String = If(e.Error Is Nothing, "none", e.Error.Message)
-            Console.WriteLine(e.ResourceType.ToString() & " | FromCache=" & e.IsFromCache.ToString() & ", Error=" & errText)
-        End Sub
-
-    Dim options As New PdfTrustedCertificateValidationOptions() With {
-        .ValidationTime = New DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc),
-        .CheckRevocation = True,
-        .NetworkSettings = networkSettings
-    }
-
-    provider.ValidateCertificate(certificate, options)
-    provider.ValidateCertificate(certificate, options)
-
-    networkSettings.ClearCache()
-    networkSettings.MaximumResponseSizeInBytes = 100
-    provider.ValidateCertificate(certificate, options)
+Using document As New PdfLoadedDocument("signed_document.pdf")
+    Dim signatureField As PdfLoadedSignatureField =
+        TryCast(document.Form.Fields("Signature1"), PdfLoadedSignatureField)
+    If signatureField IsNot Nothing Then
+        Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature(options)
+        Console.WriteLine("Signature valid: " & result.IsSignatureValid.ToString())
+    End If
 End Using
+
+' Empty the cache when the revocation data must be fetched again.
+network.ClearCache()
 
 {% endhighlight %}
 
 {% endtabs %}
 
-### Use a custom HTTP client or resource retriever
+### Use your own HTTP client or custom retriever
 
-Set `HttpClient` to route built-in requests through your configured client (for example, with a proxy or custom handler). The library never disposes or reconfigures it, and `RequestTimeout` applies to the built-in retriever (including when using a caller-supplied `HttpClient`), not to a custom `ResourceRetriever`.
+Set `HttpClient` to send the built-in requests through a client that you configure, for example one with a proxy, custom handlers, or a shared connection pool. The library uses the client as it is and never disposes it. `RequestTimeout` applies only to the built-in retriever.
 
-Set `ResourceRetriever` to replace the built-in HTTP retriever entirely (`HttpClient` is ignored when set). Implementations must be thread-safe and return `null` when a resource is unavailable; exceptions are caught and reported via `ResourceRequestCompleted`, except `PdfDecompressionLimitException`.
+Set `ResourceRetriever` to replace the built-in HTTP retriever completely. When it is set, the library ignores `HttpClient`. A custom retriever is useful for test fixtures that return recorded responses, or for a company transport with its own logging. Return `null` when a resource is not available.
 
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-
-using System;
-using System.Net;
-using System.Net.Http;
-using System.Security.Cryptography.X509Certificates;
-using System.Threading;
-using System.Threading.Tasks;
-using Syncfusion.Pdf.Security;
-
-PdfTrustedListSettings settings = new PdfTrustedListSettings
-{
-    OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
-    OfficialJournalCertificates = new X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile("Data/OjSigner.cer")),
-    AllowOnlineFetch = false
-};
-
-PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
-provider.Load("Data/trusted-lists");
-
-using X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile("Data/EsigSscd.cer");
-using HttpClient httpClient = new HttpClient(new StubHttpMessageHandler(HttpStatusCode.NotFound));
-
-PdfValidationNetworkSettings networkSettings = new PdfValidationNetworkSettings
-{
-    RequestTimeout = TimeSpan.FromSeconds(10),
-    HttpClient = httpClient
-};
-networkSettings.ResourceRequestCompleted += (sender, e) =>
-{
-    string statusText = e.HttpStatusCode.HasValue ? e.HttpStatusCode.Value.ToString() : "none";
-    string errorText = e.Error != null ? e.Error.Message : "none";
-    Console.WriteLine(e.ResourceType + " | HttpStatus=" + statusText + ", Error=" + errorText);
-};
-
-provider.ValidateCertificate(certificate, new PdfTrustedCertificateValidationOptions
-{
-    ValidationTime = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc),
-    CheckRevocation = true,
-    NetworkSettings = networkSettings
-});
-
-sealed class StubHttpMessageHandler : HttpMessageHandler
-{
-    private readonly HttpStatusCode _statusCode;
-
-    public StubHttpMessageHandler(HttpStatusCode statusCode)
-    {
-        _statusCode = statusCode;
-    }
-
-    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
-        Task.FromResult(new HttpResponseMessage(_statusCode)
-        {
-            RequestMessage = request,
-            Content = new ByteArrayContent(Array.Empty<byte>())
-        });
-}
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System;
-using System.Net;
-using System.Net.Http;
-using System.Security.Cryptography.X509Certificates;
-using System.Threading;
-using System.Threading.Tasks;
-using Syncfusion.Pdf.Security;
-
-PdfTrustedListSettings settings = new PdfTrustedListSettings
-{
-    OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
-    OfficialJournalCertificates = new X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile("Data/OjSigner.cer")),
-    AllowOnlineFetch = false
-};
-
-PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
-provider.Load("Data/trusted-lists");
-
-using X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile("Data/EsigSscd.cer");
-using HttpClient httpClient = new HttpClient(new StubHttpMessageHandler(HttpStatusCode.NotFound));
-
-PdfValidationNetworkSettings networkSettings = new PdfValidationNetworkSettings
-{
-    RequestTimeout = TimeSpan.FromSeconds(10),
-    HttpClient = httpClient
-};
-networkSettings.ResourceRequestCompleted += (sender, e) =>
-{
-    string statusText = e.HttpStatusCode.HasValue ? e.HttpStatusCode.Value.ToString() : "none";
-    string errorText = e.Error != null ? e.Error.Message : "none";
-    Console.WriteLine(e.ResourceType + " | HttpStatus=" + statusText + ", Error=" + errorText);
-};
-
-provider.ValidateCertificate(certificate, new PdfTrustedCertificateValidationOptions
-{
-    ValidationTime = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc),
-    CheckRevocation = true,
-    NetworkSettings = networkSettings
-});
-
-sealed class StubHttpMessageHandler : HttpMessageHandler
-{
-    private readonly HttpStatusCode _statusCode;
-
-    public StubHttpMessageHandler(HttpStatusCode statusCode)
-    {
-        _statusCode = statusCode;
-    }
-
-    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
-        Task.FromResult(new HttpResponseMessage(_statusCode)
-        {
-            RequestMessage = request,
-            Content = new ByteArrayContent(Array.Empty<byte>())
-        });
-}
-
-{% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-
-Imports System
-Imports System.Net
-Imports System.Net.Http
-Imports System.Security.Cryptography.X509Certificates
-Imports System.Threading
-Imports System.Threading.Tasks
-Imports Syncfusion.Pdf.Security
-
-Private NotInheritable Class StubHttpMessageHandler
-    Inherits HttpMessageHandler
-
-    Private ReadOnly _statusCode As HttpStatusCode
-
-    Public Sub New(statusCode As HttpStatusCode)
-        _statusCode = statusCode
-    End Sub
-
-    Protected Overrides Function SendAsync(request As HttpRequestMessage, cancellationToken As CancellationToken) As Task(Of HttpResponseMessage)
-        Dim response As New HttpResponseMessage(_statusCode) With {
-            .RequestMessage = request,
-            .Content = New ByteArrayContent(Array.Empty(Of Byte)())
-        }
-        Return Task.FromResult(response)
-    End Function
-End Class
-
-Dim settings As New PdfTrustedListSettings() With {
-    .OfficialJournalUrl = New Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
-    .OfficialJournalCertificates = New X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile("Data/OjSigner.cer")),
-    .AllowOnlineFetch = False
-}
-
-Dim provider As New PdfTrustedListProvider(settings)
-provider.Load("Data/trusted-lists")
-
-Using certificate As X509Certificate2 = X509CertificateLoader.LoadCertificateFromFile("Data/EsigSscd.cer")
-    Using httpClient As New HttpClient(New StubHttpMessageHandler(HttpStatusCode.NotFound))
-        Dim networkSettings As New PdfValidationNetworkSettings() With {
-            .RequestTimeout = TimeSpan.FromSeconds(10),
-            .HttpClient = httpClient
-        }
-        AddHandler networkSettings.ResourceRequestCompleted,
-            Sub(sender, e)
-                Dim statusText As String = If(e.HttpStatusCode.HasValue, e.HttpStatusCode.Value.ToString(), "none")
-                Dim errText As String = If(e.Error Is Nothing, "none", e.Error.Message)
-                Console.WriteLine(e.ResourceType.ToString() & " | HttpStatus=" & statusText & ", Error=" & errText)
-            End Sub
-
-        provider.ValidateCertificate(
-            certificate,
-            New PdfTrustedCertificateValidationOptions() With {
-                .ValidationTime = New DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc),
-                .CheckRevocation = True,
-                .NetworkSettings = networkSettings
-            })
-    End Using
-End Using
-
-{% endhighlight %}
-
-{% endtabs %}
-
-### Add missing intermediate certificates and check revocation
-
-Add missing intermediate certificates to `PdfSignatureValidationOptions.AdditionalCertificates` so validation can complete the chain. These certificates are never treated as trust anchors. Always guard `result.RevocationResult` for `null` before reading it.
+The library calls a retriever from several validations at once, so the implementation must be thread-safe. An exception thrown by a retriever is reported through `ResourceRequestCompleted` and treated as "not available", so validation continues. The exception `PdfDecompressionLimitException` is the one exception that is not caught. A response larger than `MaximumResponseSizeInBytes` is discarded and reported as an error, for both the built-in and a custom retriever.
 
 {% tabs %}
 
@@ -7519,89 +6643,52 @@ Add missing intermediate certificates to `PdfSignatureValidationOptions.Addition
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Security.Cryptography.X509Certificates;
 using Syncfusion.Pdf.Parsing;
 using Syncfusion.Pdf.Security;
 
-using FileStream stream = File.OpenRead("Data/SignedWithLtv.pdf");
-using PdfLoadedDocument document = new PdfLoadedDocument(stream);
-PdfLoadedSignatureField field = (PdfLoadedSignatureField)document.Form.Fields[0];
-
-X509Certificate2Collection rootOnly = new X509Certificate2Collection
+Dictionary<string, string> files = new Dictionary<string, string>
 {
-    X509CertificateLoader.LoadCertificateFromFile("Data/root_ca.cer")
+    { "http://ca.example.com/issuing-ca.cer", "recorded/issuing-ca.cer" }
 };
 
-PdfSignatureValidationOptions options = new PdfSignatureValidationOptions
-{
-    ValidateRevocationStatus = true,
-    RevocationValidationType = RevocationValidationType.Both,
-    OCSPResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_ocsp.der"),
-        File.ReadAllBytes("Data/intermediate_ocsp.der")
-    },
-    CRLResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_crl.der"),
-        File.ReadAllBytes("Data/intermediate_ca_crl.der")
-    },
-    NetworkSettings = new PdfValidationNetworkSettings { AllowNetworkAccess = false }
-};
-options.AdditionalCertificates.Add(X509CertificateLoader.LoadCertificateFromFile("Data/intermediate_ca.cer"));
+PdfValidationNetworkSettings network = new PdfValidationNetworkSettings();
+network.ResourceRetriever = new RecordedResourceRetriever(files);
 
-PdfSignatureValidationResult result = field.ValidateSignature(rootOnly, options);
-Console.WriteLine("IsSignatureValid: " + result.IsSignatureValid + ", SignatureStatus: " + result.SignatureStatus);
-if (result.RevocationResult != null)
+PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+options.ValidateRevocationStatus = true;
+options.NetworkSettings = network;
+
+using (PdfLoadedDocument document = new PdfLoadedDocument("signed_document.pdf"))
 {
-    Console.WriteLine("OCSP: " + result.RevocationResult.OcspRevocationStatus + ", IsRevokedCRL: " + result.RevocationResult.IsRevokedCRL);
+    PdfLoadedSignatureField signatureField = document.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+    if (signatureField != null)
+    {
+        PdfSignatureValidationResult result = signatureField.ValidateSignature(options);
+        Console.WriteLine("Signature valid: " + result.IsSignatureValid);
+    }
 }
 
-{% endhighlight %}
 
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Security.Cryptography.X509Certificates;
-using Syncfusion.Pdf.Parsing;
-using Syncfusion.Pdf.Security;
-
-using FileStream stream = File.OpenRead("Data/SignedWithLtv.pdf");
-using PdfLoadedDocument document = new PdfLoadedDocument(stream);
-PdfLoadedSignatureField field = (PdfLoadedSignatureField)document.Form.Fields[0];
-
-X509Certificate2Collection rootOnly = new X509Certificate2Collection
+public class RecordedResourceRetriever : IPdfValidationResourceRetriever
 {
-    X509CertificateLoader.LoadCertificateFromFile("Data/root_ca.cer")
-};
+    private readonly Dictionary<string, string> m_files;
 
-PdfSignatureValidationOptions options = new PdfSignatureValidationOptions
-{
-    ValidateRevocationStatus = true,
-    RevocationValidationType = RevocationValidationType.Both,
-    OCSPResponseData = new List<byte[]>
+    public RecordedResourceRetriever(Dictionary<string, string> files)
     {
-        File.ReadAllBytes("Data/signer_ocsp.der"),
-        File.ReadAllBytes("Data/intermediate_ocsp.der")
-    },
-    CRLResponseData = new List<byte[]>
-    {
-        File.ReadAllBytes("Data/signer_crl.der"),
-        File.ReadAllBytes("Data/intermediate_ca_crl.der")
-    },
-    NetworkSettings = new PdfValidationNetworkSettings { AllowNetworkAccess = false }
-};
-options.AdditionalCertificates.Add(X509CertificateLoader.LoadCertificateFromFile("Data/intermediate_ca.cer"));
+        m_files = files;
+    }
 
-PdfSignatureValidationResult result = field.ValidateSignature(rootOnly, options);
-Console.WriteLine("IsSignatureValid: " + result.IsSignatureValid + ", SignatureStatus: " + result.SignatureStatus);
-if (result.RevocationResult != null)
-{
-    Console.WriteLine("OCSP: " + result.RevocationResult.OcspRevocationStatus + ", IsRevokedCRL: " + result.RevocationResult.IsRevokedCRL);
+    public byte[] GetResource(Uri url, PdfValidationResourceType type)
+    {
+        string file;
+        return m_files.TryGetValue(url.AbsoluteUri, out file) ? File.ReadAllBytes(file) : null;
+    }
+
+    public byte[] GetOcspResponse(Uri url, byte[] ocspRequest)
+    {
+        return null;
+    }
 }
-
 {% endhighlight %}
 
 {% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
@@ -7609,60 +6696,176 @@ if (result.RevocationResult != null)
 Imports System
 Imports System.Collections.Generic
 Imports System.IO
-Imports System.Security.Cryptography.X509Certificates
 Imports Syncfusion.Pdf.Parsing
 Imports Syncfusion.Pdf.Security
 
-Using stream As FileStream = File.OpenRead("Data/SignedWithLtv.pdf")
-    Using document As New PdfLoadedDocument(stream)
-        Dim field As PdfLoadedSignatureField = DirectCast(document.Form.Fields(0), PdfLoadedSignatureField)
+Public Class RecordedResourceRetriever
+    Implements IPdfValidationResourceRetriever
 
-        Dim rootOnly As New X509Certificate2Collection() From {
-            X509CertificateLoader.LoadCertificateFromFile("Data/root_ca.cer")
-        }
+    Private ReadOnly m_files As Dictionary(Of String, String)
 
-        Dim options As New PdfSignatureValidationOptions() With {
-            .ValidateRevocationStatus = True,
-            .RevocationValidationType = RevocationValidationType.Both,
-            .OCSPResponseData = New List(Of Byte()) From {
-                File.ReadAllBytes("Data/signer_ocsp.der"),
-                File.ReadAllBytes("Data/intermediate_ocsp.der")
-            },
-            .CRLResponseData = New List(Of Byte()) From {
-                File.ReadAllBytes("Data/signer_crl.der"),
-                File.ReadAllBytes("Data/intermediate_ca_crl.der")
-            },
-            .NetworkSettings = New PdfValidationNetworkSettings() With {.AllowNetworkAccess = False}
-        }
-        options.AdditionalCertificates.Add(X509CertificateLoader.LoadCertificateFromFile("Data/intermediate_ca.cer"))
+    Public Sub New(files As Dictionary(Of String, String))
+        m_files = files
+    End Sub
 
-        Dim result As PdfSignatureValidationResult = field.ValidateSignature(rootOnly, options)
-        Console.WriteLine("IsSignatureValid: " & result.IsSignatureValid.ToString() & ", SignatureStatus: " & result.SignatureStatus.ToString())
-        If result.RevocationResult IsNot Nothing Then
-            Console.WriteLine("OCSP: " & result.RevocationResult.OcspRevocationStatus.ToString() & ", IsRevokedCRL: " & result.RevocationResult.IsRevokedCRL.ToString())
+    Public Function GetResource(url As Uri, type As PdfValidationResourceType) As Byte() Implements IPdfValidationResourceRetriever.GetResource
+        Dim filePath As String = Nothing
+        If m_files.TryGetValue(url.AbsoluteUri, filePath) Then
+            Return File.ReadAllBytes(filePath)
         End If
-    End Using
+        Return Nothing
+    End Function
+
+    Public Function GetOcspResponse(url As Uri, ocspRequest As Byte()) As Byte() Implements IPdfValidationResourceRetriever.GetOcspResponse
+        Return Nothing
+    End Function
+End Class
+
+Dim files As New Dictionary(Of String, String) From {
+    {"http://ca.example.com/issuing-ca.cer", "recorded/issuing-ca.cer"}
+}
+
+Dim network As New PdfValidationNetworkSettings()
+network.ResourceRetriever = New RecordedResourceRetriever(files)
+
+Dim options As New PdfSignatureValidationOptions()
+options.ValidateRevocationStatus = True
+options.NetworkSettings = network
+
+Using document As New PdfLoadedDocument("signed_document.pdf")
+    Dim signatureField As PdfLoadedSignatureField =
+        TryCast(document.Form.Fields("Signature1"), PdfLoadedSignatureField)
+    If signatureField IsNot Nothing Then
+        Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature(options)
+        Console.WriteLine("Signature valid: " & result.IsSignatureValid.ToString())
+    End If
 End Using
 
 {% endhighlight %}
 
 {% endtabs %}
 
-N> When `TrustedListProvider` is also set on `PdfSignatureValidationOptions`, a certificate revoked at or before validation time makes the trusted-list path untrusted; revocation after validation time adds a warning, and an unknown status adds a `TL-W-REVOCATION-UNKNOWN` warning.
+### Check revocation on a repaired certificate path
+
+A signer certificate can chain to a trusted-list service only through an intermediate certificate that the signature does not embed. Add that certificate to `AdditionalCertificates`, and the library builds the path with it. `AdditionalCertificates` only helps build the path. The supplied certificates are never trust anchors, so a trust anchor still comes from the trusted lists.
+
+Keep `ValidateRevocationStatus` set to `true` (the default). The library then checks the revocation status of each certificate on the path below the trust anchor. The trust anchor itself is not checked. Certificates that you supplied in `AdditionalCertificates` are checked like any other certificate on the path.
+
+The results appear in `PdfSignatureValidationResult.TrustedListResult`:
+
+* A certificate that is revoked at or before the validation time makes the path untrusted.
+* A certificate that is revoked after the validation time adds a warning, and the trust decision does not change.
+* When no usable OCSP response or CRL gives a definitive status, the trust decision does not change, and the result contains a `TL-W-REVOCATION-UNKNOWN` warning.
+
+N> `PdfTrustedListProvider.Load()` downloads the trusted lists when they are not cached. Load the trusted lists offline by following [Load trusted lists offline](#load-trusted-lists-offline).
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.Security.Cryptography.X509Certificates;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Security;
+
+PdfTrustedListProvider trustedLists = new PdfTrustedListProvider();
+trustedLists.Load();
+
+PdfSignatureValidationOptions options = new PdfSignatureValidationOptions();
+options.TrustedListProvider = trustedLists;
+options.ValidateRevocationStatus = true;
+options.AdditionalCertificates.Add(new X509Certificate2("issuing-ca.cer"));
+
+using (PdfLoadedDocument document = new PdfLoadedDocument("signed_document.pdf"))
+{
+    PdfLoadedSignatureField signatureField = document.Form.Fields["Signature1"] as PdfLoadedSignatureField;
+    if (signatureField != null)
+    {
+        PdfSignatureValidationResult result = signatureField.ValidateSignature(options);
+        Console.WriteLine("Signature valid: " + result.IsSignatureValid);
+
+        if (result.TrustedListResult != null)
+        {
+            foreach (PdfTrustedCertificateRevocationResult entry in result.TrustedListResult.CertificateRevocationResults)
+            {
+                string status = entry.IsStatusKnown ? entry.OcspStatus.ToString() : "unknown";
+                Console.WriteLine(entry.Certificate.Subject + ": " + status);
+            }
+        }
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.Security.Cryptography.X509Certificates
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Security
+
+Dim trustedLists As New PdfTrustedListProvider()
+trustedLists.Load()
+
+Dim options As New PdfSignatureValidationOptions()
+options.TrustedListProvider = trustedLists
+options.ValidateRevocationStatus = True
+options.AdditionalCertificates.Add(New X509Certificate2("issuing-ca.cer"))
+
+Using document As New PdfLoadedDocument("signed_document.pdf")
+    Dim signatureField As PdfLoadedSignatureField =
+        TryCast(document.Form.Fields("Signature1"), PdfLoadedSignatureField)
+    If signatureField IsNot Nothing Then
+        Dim result As PdfSignatureValidationResult = signatureField.ValidateSignature(options)
+        Console.WriteLine("Signature valid: " & result.IsSignatureValid.ToString())
+
+        If result.TrustedListResult IsNot Nothing Then
+            For Each entry As PdfTrustedCertificateRevocationResult In result.TrustedListResult.CertificateRevocationResults
+                Dim status As String = If(entry.IsStatusKnown, entry.OcspStatus.ToString(), "unknown")
+                Console.WriteLine(entry.Certificate.Subject & ": " & status)
+            Next
+        End If
+    End If
+End Using
+
+{% endhighlight %}
+
+{% endtabs %}
 
 ### Check revocation for a certificate on a trusted list
 
-Enable `CheckRevocation` on `PdfTrustedCertificateValidationOptions` to check revocation for every certificate on the trusted path below the trust anchor without a PDF.
+Use `PdfTrustedListProvider.ValidateCertificate` to check a certificate against the trusted lists without a PDF. Set `CheckRevocation` to `true` to check OCSP and CRL revocation for every certificate on the trusted path below the anchor. Certificates in `AdditionalCertificates` are included.
 
 | Member of `PdfTrustedCertificateValidationOptions` | Default | Purpose |
 |---|---|---|
-| `CheckRevocation` | `false` | Enables revocation checks when the path is trusted. |
-| `RevocationCheckMode` | `RevocationValidationType.Both` | Checks OCSP, CRL, or both. |
-| `OcspResponses` | Empty | Get-only list of supplied DER `OCSPResponse` or `BasicOCSPResponse` data. |
-| `Crls` | Empty | Get-only list of supplied DER CRL data. |
-| `NetworkSettings` | `null` | Network control for this call. |
+| `CheckRevocation` | `false` | Checks revocation when the path is trusted. |
+| `RevocationCheckMode` | `RevocationValidationType.Both` | Uses OCSP, CRL, or both. |
+| `OcspResponses` | Empty | Supplied DER OCSP data. It is used before any request. Unusable items are ignored with a warning. |
+| `Crls` | Empty | Supplied DER CRL data. It is used before any request. Unusable items are ignored with a warning. |
+| `NetworkSettings` | `null` | Network behaviour for the downloads of this call. |
 
-On `PdfTrustedListValidationResult`, inspect `RevocationResult` (set only by `ValidateCertificate` when `CheckRevocation` is `true`; during `ValidateSignature`, `TrustedListResult.RevocationResult` is `null` and signature validation reports the aggregate outcome on `PdfSignatureValidationResult.RevocationResult`), `TimeStampRevocationResult` (`null` outside signature validation), and `CertificateRevocationResults` (leaf first). For each `PdfTrustedCertificateRevocationResult`, always check `IsStatusKnown` before reading `IsRevokedByCrl` or `OcspStatus`. When a non-revoked certificate is verified solely via CRL, `IsStatusKnown` is `true`, `IsRevokedByCrl` is `false`, and `OcspStatus` is `None`.
+`OcspResponses` and `Crls` are never `null`. Each OCSP item can be a full `OCSPResponse` or a `BasicOCSPResponse`. Use `OcspResponses` when the response comes from a PDF DSS or from an earlier request.
+
+The result is a `PdfTrustedListValidationResult`. Its members describe the revocation outcome:
+
+| Member | Meaning |
+|---|---|
+| `RevocationResult` | The aggregated outcome of the path, or `null` when revocation was not checked. |
+| `TimeStampRevocationResult` | The outcome for the time-stamp authority path. It is `null` outside signature validation. |
+| `CertificateRevocationResults` | One entry per checked certificate, leaf first. Never `null`; empty when nothing was checked. |
+
+Each `PdfTrustedCertificateRevocationResult` in `CertificateRevocationResults` has these members:
+
+| Member | Meaning |
+|---|---|
+| `Certificate` | The checked certificate. |
+| `OcspStatus` | `Good`, `Revoked`, `Unknown`, or `None` when OCSP did not check the certificate. |
+| `IsRevokedByCrl` | `true` when a usable CRL lists the certificate. `false` does not prove that the certificate is not revoked. Check `IsStatusKnown`. |
+| `RevocationTime` | The UTC revocation time when the certificate is revoked, or `null`. |
+| `RevocationReason` | The reason, such as `keyCompromise`, or `null`. |
+| `IsStatusKnown` | `true` when a usable OCSP response or CRL gave a definitive status. |
+
+Read `IsStatusKnown` before you read `IsRevokedByCrl` or `OcspStatus`. A `false` value in `IsRevokedByCrl` can also mean that no CRL was checked.
 
 {% tabs %}
 
@@ -7673,88 +6876,21 @@ using System.IO;
 using System.Security.Cryptography.X509Certificates;
 using Syncfusion.Pdf.Security;
 
-string demoFolder = "Data/revocation-demo";
-PdfTrustedListSettings settings = new PdfTrustedListSettings
-{
-    OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
-    OfficialJournalCertificates = new X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile(Path.Combine(demoFolder, "DemoOjSigner.cer"))),
-    AllowOnlineFetch = false
-};
+PdfTrustedListProvider trustedLists = new PdfTrustedListProvider();
+trustedLists.Load();
 
-PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
-provider.Load(Path.Combine(demoFolder, "trusted-lists"));
+PdfTrustedCertificateValidationOptions options = new PdfTrustedCertificateValidationOptions();
+options.AdditionalCertificates.Add(new X509Certificate2("issuing-ca.cer"));
+options.CheckRevocation = true;
+options.RevocationCheckMode = RevocationValidationType.Both;
+options.OcspResponses.Add(File.ReadAllBytes("signer.ocsp"));
+options.NetworkSettings = new PdfValidationNetworkSettings();
+options.NetworkSettings.AllowNetworkAccess = false;   // supplied data only
 
-PdfTrustedCertificateValidationOptions options = new PdfTrustedCertificateValidationOptions
-{
-    CheckRevocation = true,
-    RevocationCheckMode = RevocationValidationType.Both,
-    NetworkSettings = new PdfValidationNetworkSettings { AllowNetworkAccess = false }
-};
-options.AdditionalCertificates.Add(X509CertificateLoader.LoadCertificateFromFile(Path.Combine(demoFolder, "DemoTestCA.cer")));
-options.Crls.Add(File.ReadAllBytes(Path.Combine(demoFolder, "DemoTestCA.crl")));
-
-foreach (string fileName in new[] { "DemoGoodSigner.cer", "DemoRevokedSigner.cer" })
-{
-    using X509Certificate2 signer = X509CertificateLoader.LoadCertificateFromFile(Path.Combine(demoFolder, fileName));
-    PdfTrustedListValidationResult result = provider.ValidateCertificate(signer, options);
-    Console.WriteLine(fileName + ": Trusted=" + result.IsTrusted);
-    foreach (PdfTrustedCertificateRevocationResult entry in result.CertificateRevocationResults)
-    {
-        if (entry.IsStatusKnown)
-        {
-            string status = entry.IsRevokedByCrl ? "RevokedByCrl" : entry.OcspStatus.ToString();
-            string reason = entry.RevocationReason != null ? " (" + entry.RevocationReason + ")" : string.Empty;
-            Console.WriteLine("  " + status + reason);
-        }
-    }
-}
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-
-using System;
-using System.IO;
-using System.Security.Cryptography.X509Certificates;
-using Syncfusion.Pdf.Security;
-
-string demoFolder = "Data/revocation-demo";
-PdfTrustedListSettings settings = new PdfTrustedListSettings
-{
-    OfficialJournalUrl = new Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
-    OfficialJournalCertificates = new X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile(Path.Combine(demoFolder, "DemoOjSigner.cer"))),
-    AllowOnlineFetch = false
-};
-
-PdfTrustedListProvider provider = new PdfTrustedListProvider(settings);
-provider.Load(Path.Combine(demoFolder, "trusted-lists"));
-
-PdfTrustedCertificateValidationOptions options = new PdfTrustedCertificateValidationOptions
-{
-    CheckRevocation = true,
-    RevocationCheckMode = RevocationValidationType.Both,
-    NetworkSettings = new PdfValidationNetworkSettings { AllowNetworkAccess = false }
-};
-options.AdditionalCertificates.Add(X509CertificateLoader.LoadCertificateFromFile(Path.Combine(demoFolder, "DemoTestCA.cer")));
-options.Crls.Add(File.ReadAllBytes(Path.Combine(demoFolder, "DemoTestCA.crl")));
-
-foreach (string fileName in new[] { "DemoGoodSigner.cer", "DemoRevokedSigner.cer" })
-{
-    using X509Certificate2 signer = X509CertificateLoader.LoadCertificateFromFile(Path.Combine(demoFolder, fileName));
-    PdfTrustedListValidationResult result = provider.ValidateCertificate(signer, options);
-    Console.WriteLine(fileName + ": Trusted=" + result.IsTrusted);
-    foreach (PdfTrustedCertificateRevocationResult entry in result.CertificateRevocationResults)
-    {
-        if (entry.IsStatusKnown)
-        {
-            string status = entry.IsRevokedByCrl ? "RevokedByCrl" : entry.OcspStatus.ToString();
-            string reason = entry.RevocationReason != null ? " (" + entry.RevocationReason + ")" : string.Empty;
-            Console.WriteLine("  " + status + reason);
-        }
-    }
-}
+PdfTrustedListValidationResult result = trustedLists.ValidateCertificate(new X509Certificate2("signer.cer"), options);
+Console.WriteLine("Trusted: " + result.IsTrusted);
+foreach (PdfTrustedCertificateRevocationResult entry in result.CertificateRevocationResults)
+    Console.WriteLine(entry.Certificate.Subject + ": " + (entry.IsStatusKnown ? entry.OcspStatus.ToString() : "unknown"));
 
 {% endhighlight %}
 
@@ -7765,37 +6901,21 @@ Imports System.IO
 Imports System.Security.Cryptography.X509Certificates
 Imports Syncfusion.Pdf.Security
 
-Dim demoFolder As String = "Data/revocation-demo"
-Dim settings As New PdfTrustedListSettings() With {
-    .OfficialJournalUrl = New Uri("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_SAMPLE_2026"),
-    .OfficialJournalCertificates = New X509Certificate2Collection(
-        X509CertificateLoader.LoadCertificateFromFile(Path.Combine(demoFolder, "DemoOjSigner.cer"))),
-    .AllowOnlineFetch = False
-}
+Dim trustedLists As New PdfTrustedListProvider()
+trustedLists.Load()
 
-Dim provider As New PdfTrustedListProvider(settings)
-provider.Load(Path.Combine(demoFolder, "trusted-lists"))
+Dim options As New PdfTrustedCertificateValidationOptions()
+options.AdditionalCertificates.Add(New X509Certificate2("issuing-ca.cer"))
+options.CheckRevocation = True
+options.RevocationCheckMode = RevocationValidationType.Both
+options.OcspResponses.Add(File.ReadAllBytes("signer.ocsp"))
+options.NetworkSettings = New PdfValidationNetworkSettings()
+options.NetworkSettings.AllowNetworkAccess = False   ' supplied data only
 
-Dim options As New PdfTrustedCertificateValidationOptions() With {
-    .CheckRevocation = True,
-    .RevocationCheckMode = RevocationValidationType.Both,
-    .NetworkSettings = New PdfValidationNetworkSettings() With {.AllowNetworkAccess = False}
-}
-options.AdditionalCertificates.Add(X509CertificateLoader.LoadCertificateFromFile(Path.Combine(demoFolder, "DemoTestCA.cer")))
-options.Crls.Add(File.ReadAllBytes(Path.Combine(demoFolder, "DemoTestCA.crl")))
-
-For Each fileName As String In New String() {"DemoGoodSigner.cer", "DemoRevokedSigner.cer"}
-    Using signer As X509Certificate2 = X509CertificateLoader.LoadCertificateFromFile(Path.Combine(demoFolder, fileName))
-        Dim result As PdfTrustedListValidationResult = provider.ValidateCertificate(signer, options)
-        Console.WriteLine(fileName & ": Trusted=" & result.IsTrusted.ToString())
-        For Each entry As PdfTrustedCertificateRevocationResult In result.CertificateRevocationResults
-            If entry.IsStatusKnown Then
-                Dim status As String = If(entry.IsRevokedByCrl, "RevokedByCrl", entry.OcspStatus.ToString())
-                Dim reason As String = If(entry.RevocationReason IsNot Nothing, " (" & entry.RevocationReason & ")", String.Empty)
-                Console.WriteLine("  " & status & reason)
-            End If
-        Next
-    End Using
+Dim result As PdfTrustedListValidationResult = trustedLists.ValidateCertificate(New X509Certificate2("signer.cer"), options)
+Console.WriteLine("Trusted: " & result.IsTrusted.ToString())
+For Each entry As PdfTrustedCertificateRevocationResult In result.CertificateRevocationResults
+    Console.WriteLine(entry.Certificate.Subject & ": " & If(entry.IsStatusKnown, entry.OcspStatus.ToString(), "unknown"))
 Next
 
 {% endhighlight %}
@@ -9465,7 +8585,7 @@ signature.EstimatedSignatureSize = 20000
 <tr>
 <th style="font-size:14px" width="100px">Solution
 </th>
-<td>Supply revocation data with the <code>OCSPResponseData</code> and <code>CRLResponseData</code> properties, configure the proxy, or set <code>NetworkSettings.AllowNetworkAccess = false</code> / adjust <code>NetworkSettings.RequestTimeout</code>. See <a href="#configure-network-retrieval-for-signature-validation" aria-label="Configure network retrieval for signature validation">Configure network retrieval for signature validation</a> and <a href="#external-ocsp-and-crl-data-for-pdf-signature-validation" aria-label="Go to the external OCSP and CRL data section">External OCSP and CRL data for PDF signature validation</a>.
+<td>Supply revocation data with the <code>OCSPResponseData</code> and <code>CRLResponseData</code> properties, or configure the proxy. See <a href="#external-ocsp-and-crl-data-for-pdf-signature-validation" aria-label="Go to the external OCSP and CRL data section">External OCSP and CRL data for PDF signature validation</a>.
 </td>
 </tr>
 </table>
