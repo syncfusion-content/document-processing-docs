@@ -42,7 +42,7 @@ N> * Place the license key between double quotes.  Also, ensure that Syncfusion.
 
 I> Syncfusion<sup>&reg;</sup> license keys can be validated during the Continuous Integration (CI) processes to ensure proper licensing and prevent licensing errors during deployment. Refer to the [CI License Validation](https://help.syncfusion.com/document-processing/licensing/licensing-faq/ci-license-validation) section for detailed instructions on how to implement it.
 
-> **Note:** License-key registration is not required for Syncfusion Flutter PDF Library and PDF Viewer packages obtained from pub.dev from version 18.3.0.x onwards. The applicable Syncfusion licensing terms still apply.
+> **Note:** License-key registration is not required for Syncfusion Flutter PDF Library and PDF Viewer packages obtained from `pub.dev` from version 18.3.0.x onwards. The applicable Syncfusion licensing terms still apply.
 
 The Flutter PDF Library is available through the Document SDK, and the Flutter PDF Viewer is available through the PDF Viewer SDK.
 
