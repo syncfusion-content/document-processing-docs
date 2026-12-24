@@ -1,6 +1,6 @@
 ---
 title: Syncfusion DocLang Converter Overview | Syncfusion
-description: Learn about the Syncfusion® DocLang Converter, which converts Word, PowerPoint, Excel, and PDF documents to the DocLang format for search, retrieval, and AI workflows.
+description: Learn about the Syncfusion® DocLang Converter, which converts Word, PowerPoint, Excel, and PDF documents to DocLang for search and AI workflows.
 platform: document-processing
 control: DocLangConverter
 documentation: UG
@@ -30,4 +30,4 @@ The conversion has two steps. The `DocLangConverter.Convert` method reads the so
 Word / PowerPoint / Excel / PDF  --Convert-->  DocLangDocument  --Save-->  .dclx (package) or .dclg (XML)
 ```
 
-Learn more in the [.NET DocLang Converter documentation](https://help.syncfusion.com/document-processing/doclang-converter/net/overview).
+Learn more in the [.NET DocLang Converter documentation](./NET/Overview.md).

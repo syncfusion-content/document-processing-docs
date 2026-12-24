@@ -20,7 +20,7 @@ The Syncfusion<sup>®</sup> .NET DocLang Converter converts Word, PowerPoint, Ex
 
 Step 1: Create a new **ASP.NET Core Web App (Model-View-Controller)** project targeting **.NET 8.0** or a later version.
 
-Step 2: Install the [Syncfusion.DocLangConverter.Net.Core](https://www.nuget.org/packages/Syncfusion.DocLangConverter.Net.Core) NuGet package as a reference to your application from [NuGet.org](https://www.nuget.org/).
+Step 2: Install the `Syncfusion.DocLangConverter.Net.Core` NuGet package as a reference to your application. Refer to [NuGet Package Required](./NuGet-Packages-Required.md) for more details.
 
 Step 3: Add the following namespace to the `HomeController.cs` file.
 

@@ -1,5 +1,5 @@
 ---
-title: Why DocLang Output Differs Between Windows and Linux in .NET | Syncfusion
+title: Why DocLang Output Differs Between Windows and Linux | Syncfusion
 description: Learn why the DocLang output of the Syncfusion® .NET DocLang Converter can differ between Windows and Linux machines.
 platform: document-processing
 control: DocLangConverter

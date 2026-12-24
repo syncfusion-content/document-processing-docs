@@ -1,6 +1,6 @@
 ---
 title: Convert Excel to DocLang in .NET | Syncfusion
-description: Learn how to convert an Excel workbook to DocLang using the Syncfusion® .NET DocLang Converter.
+description: Learn how to convert an Excel workbook to DocLang in .NET using the Syncfusion® .NET DocLang Converter and save it as DCLX or DCLG.
 platform: document-processing
 control: DocLangConverter
 documentation: UG
