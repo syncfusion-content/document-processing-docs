@@ -13,7 +13,9 @@ Zoom changes the magnification of the worksheet without changing the cell values
 
 The zoom range is **25% to 400%**. Each sheet stores its own zoom level, so changing the zoom of one sheet does not change the zoom level of the other sheets in the workbook.
 
-Use the [`allowZoom`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#allowzoom) property to enable or disable zooming. The default value is **true**. When it is **false**, the zoom controls are not added to the sheet tab or the ribbon, and the [`zoom`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#zoom) method does not apply a zoom level.
+Use the [`allowZoom`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#allowzoom) property to enable or disable zooming. When it is `false`, the zoom controls are not added to the sheet tab or the ribbon, and the [`zoom`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#zoom) method does not apply a zoom level.
+
+> The default value for `allowZoom` property is `true`.
 
 ## Zoom In
 
@@ -130,6 +132,10 @@ The programmatic `zoom` method applies the zoom level directly and is not added 
 * Zoom is stored per sheet and is not included in the Excel file. Saving and reopening a workbook does not restore the zoom level.
 * Zoom does not change the worksheet data, formulas, or print layout.
 * There is no Zoom-specific keyboard shortcut.
+
+## Note
+
+You can refer to our [React Spreadsheet Editor](https://www.syncfusion.com/spreadsheet-editor-sdk/react-spreadsheet-editor) feature tour page to see Spreadsheet features in use.
 
 ## See Also
 
