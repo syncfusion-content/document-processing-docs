@@ -1,6 +1,6 @@
 ---
 title: Convert PPT Files to DocLang in .NET | Syncfusion
-description: Learn which PowerPoint file formats the Syncfusion® .NET DocLang Converter accepts.
+description: Learn which PowerPoint file formats the Syncfusion® .NET DocLang Converter accepts and how to convert them to DocLang in .NET.
 platform: document-processing
 control: DocLangConverter
 documentation: UG

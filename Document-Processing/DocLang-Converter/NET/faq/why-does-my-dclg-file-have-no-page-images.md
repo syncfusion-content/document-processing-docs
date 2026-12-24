@@ -31,4 +31,4 @@ document.Save("Output.dclg");
 {% endhighlight %}
 {% endtabs %}
 
-If a `.dclx` package has no image for a page, the converter could not render that page and continued the conversion. On Linux, check that the [native asset packages](https://help.syncfusion.com/document-processing/doclang-converter/net/nuget-packages-required#additional-nuget-packages-required-for-linux) are installed.
+If a `.dclx` package has no image for a page, the converter could not render that page and continued the conversion. On Linux, check that the [native asset packages](/document-processing/doclang-converter/net/nuget-packages-required#additional-nuget-packages-required-for-linux) are installed.
