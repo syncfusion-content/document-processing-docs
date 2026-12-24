@@ -323,7 +323,7 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
 
 ### Crop an Image Using a Preset Aspect Ratio
 
-To crop an image to a common aspect ratio, set `ImageCropOptions.Preset`. Use `Anchor` to choose which part of the image to keep; the default is `Center`. Available presets are `Square`, `Ratio4x3`, `Ratio3x2`, `Ratio16x9`, `Ratio9x16`, `Ratio2x3`, and `Ratio5x4`.
+To crop an image to a predefined aspect ratio, set the `ImageCropOptions.Preset` property to the desired `ImageCropPreset` value. Available presets include `Square`, `Ratio4x3`, `Ratio3x2`, `Ratio16x9`, `Ratio9x16`, `Ratio2x3`, and `Ratio5x4`. The following example demonstrates how to crop an image to a 16:9 aspect ratio.
 
 {% tabs %}
 
@@ -681,7 +681,7 @@ using (FileStream logo = new FileStream("Logo.png", FileMode.Open, FileAccess.Re
 
 ### Redact Sensitive Areas
 
-To blur or pixelate sensitive areas, set `ImageProcessingOptions.Redaction` and specify the areas in `ImageRedactionOptions.Rectangles` using pixel coordinates. Each rectangle must lie fully inside the image. For blur, `Strength` is the blur sigma (12 to 50, default 18). For pixelation, it is the block size (12 to 64).
+To blur or pixelate sensitive areas, set `ImageProcessingOptions.Redaction` and specify the areas in `ImageRedactionOptions.Rectangles` using pixel coordinates. Each rectangle must lie fully inside the image. Set the `Mode` property to `Blur` or `Pixelate` to apply the desired redaction effect.
 
 N> **Caution:** Blurring and pixelation may obscure sensitive content, but they may not securely remove it. Do not rely on these effects to protect information that must be permanently removed.
 
@@ -700,8 +700,7 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
                 new System.Drawing.Rectangle(120, 80, 300, 40),
                 new System.Drawing.Rectangle(120, 200, 300, 40)
             },
-            Mode = ImageRedactionMode.Blur,
-            Strength = 18
+            Mode = ImageRedactionMode.Blur,  
         }
     };
 
@@ -727,7 +726,6 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
                 new System.Drawing.Rectangle(120, 200, 300, 40)
             },
             Mode = ImageRedactionMode.Blur,
-            Strength = 18
         }
     };
 
