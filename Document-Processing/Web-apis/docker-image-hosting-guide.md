@@ -73,7 +73,7 @@ services:
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_DB=documentprocessing
     volumes:
-      - ./.containers/products-db:/var/lib/postgresql/data
+      - ./.containers/products-db:/var/lib/postgresql
     networks:
       - network
     ports:
