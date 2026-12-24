@@ -49,10 +49,23 @@ N> Track changes are document-level settings. When opening a document, if the do
 {% endtabs %}
 ## Show/Hide revisions pane
 
-The Show/Hide Revisions Pane feature in the DOCX Editor allows users to toggle the visibility of the revisions pane, providing flexibility in reviewing tracked changes in the document.
- 
-The following example code illustrates how to show/hide the revisions pane.
+The revisions pane lists the tracked changes in the document. Use the `ShowRevisions` property to show or hide it. It is a boolean property, and its default value is `false`.
 
+`ShowRevisions` only shows or hides the pane. It does not turn tracking on; use `EnableTrackChanges` for that. When `ShowRevisions` is set to `false` while the comments pane is open and the document has comments, the comments pane is shown instead. The revisions pane is also hidden when the editor is read-only or the document is protected.
+
+The following example enables track changes in the Document Editor Container.
+
+```cshtml
+@(Html.EJS().DocumentEditorContainer("container").EnableTrackChanges(true).EnableToolbar(true).Height("590px").Render())
+```
+
+The following example shows or hides the revisions pane.
+
+```javascript
+var container = document.getElementById('container').ej2_instances[0];
+container.documentEditor.showRevisions = true;
+container.documentEditor.showRevisions = false;
+```
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
