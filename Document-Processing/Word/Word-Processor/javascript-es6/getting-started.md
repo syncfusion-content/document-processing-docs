@@ -47,6 +47,7 @@ To install only the DOCX Editor component, replace the dependency with [@syncfus
 {% highlight json tabtitle="~/package.json" %}
 
 "dependencies": {
+  "@syncfusion/ej2-docx-renderer": "*",
   "@syncfusion/ej2-documenteditor": "*"
 }
 
