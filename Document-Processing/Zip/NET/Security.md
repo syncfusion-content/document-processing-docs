@@ -50,6 +50,8 @@ End Module
 {% endhighlight %}
 {% endtabs %}
 
+A complete working example to protect a ZIP file in C# is available on [this GitHub page](https://github.com/SyncfusionExamples/Zip-Examples/tree/master/Protect%20ZIP%20File/.NET/Protect%20ZIP%20File).
+
 N> To protect an existing ZIP file, open it with the `Open` method, access the `DataStream` of every item, and then call `Protect`.
 
 ## Remove the password
@@ -90,6 +92,8 @@ End Module
 {% endhighlight %}
 {% endtabs %}
 
+An example to remove the password from a ZIP file in C# is available on [this GitHub page](https://github.com/SyncfusionExamples/Zip-Examples/tree/master/Unprotect%20ZIP%20File/.NET/Unprotect%20ZIP%20File).
+
 ## Use different passwords for each file
 
 You can set a password for each file by passing it to `AddFile` or `AddItem`. If you do not call `Protect`, these files use the default encryption.
@@ -127,6 +131,8 @@ Module Program
 End Module
 {% endhighlight %}
 {% endtabs %}
+
+A complete working example to use different passwords for each file in C# is available on [this GitHub page](https://github.com/SyncfusionExamples/Zip-Examples/tree/master/Protect%20Items%20Individually/.NET/Protect%20Items%20Individually).
 
 ## Open a ZIP file with different passwords
 
@@ -181,3 +187,5 @@ Module Program
 End Module
 {% endhighlight %}
 {% endtabs %}
+
+An example to open a ZIP file with different passwords in C# is available on [this GitHub page](https://github.com/SyncfusionExamples/Zip-Examples/tree/master/Open%20Item%20Protected%20ZIP/.NET/Open%20Item%20Protected%20ZIP).
