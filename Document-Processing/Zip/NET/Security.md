@@ -10,8 +10,6 @@ documentation: UG
 
 You can prevent unauthorized users from reading the files in a ZIP file by protecting it with a password. You can choose `AES128`, `AES192`, or `AES256` encryption.
 
-N> Use `AES256` for sensitive data. File names remain visible in a protected ZIP file.
-
 ## Protect a ZIP file
 
 The following code example shows how to protect a ZIP file with a password.
