@@ -32,7 +32,7 @@ Before getting started, ensure you have:
    ![Oracle APEX App Builder with create page](./images/oracle-apex-create_page.png)
 
 
-4. Choose **Blank Page**, enter a page name (for example, `EJ2 Spreadsheet Page`), and click **Next**.
+4. Choose **Blank Page**, enter a page name (for example, `Syncfusion Spreadsheet`), and click **Next**.
 5. Open the newly created page in **Page Designer**.
 
 ## Add Syncfusion® Spreadsheet resources
