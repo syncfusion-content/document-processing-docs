@@ -89,9 +89,7 @@ var spreadsheet = new ej.spreadsheet.Spreadsheet({
     height: '600px',
     width: '100%',
     showRibbon: true,
-    showFormulaBar: true,
-    openUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open',
-    saveUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save',
+    showFormulaBar: true
 });
 
 spreadsheet.appendTo('#spreadsheet');
@@ -104,14 +102,6 @@ spreadsheet.appendTo('#spreadsheet');
 Once the Spreadsheet configuration is complete, click Save in Oracle APEX Page Designer, then click the Run Page button (▶) at the top of the workspace. The Syncfusion® JavaScript Spreadsheet Editor will be rendered in the Oracle APEX application page, as shown below.
 
 ![Rendered spreadsheet in browser](./images/oracle-apex-spreadsheet-output.png)
-
-## Open and save Excel files
-
-To test import, select **File > Open**, choose a nonconfidential `.xlsx` workbook, and verify that the workbook loads. To test export, edit a cell and select **File > Save As > Microsoft Excel (.xlsx)**. Open the downloaded workbook to verify the change.
-
-These actions depend on the configured web service endpoints being reachable and accepting requests from the APEX application's origin. Displaying the Open or Save As menu alone does not confirm successful import or export.
-
-For a self-hosted service, see the [Syncfusion Spreadsheet WebServices examples](https://github.com/SyncfusionExamples/EJ2-Spreadsheet-WebServices/).
 
 ## Troubleshooting
 
@@ -126,7 +116,10 @@ For a self-hosted service, see the [Syncfusion Spreadsheet WebServices examples]
 
 ## See also
 
-- [JavaScript Spreadsheet Open and Save](https://ej2.syncfusion.com/javascript/documentation/spreadsheet/open-save/)
-- [Syncfusion JavaScript license registration](https://ej2.syncfusion.com/javascript/documentation/licensing/license-key-registration)
-- [Syncfusion Spreadsheet WebServices examples](https://github.com/SyncfusionExamples/EJ2-Spreadsheet-WebServices/)
-- [Oracle APEX Static Application Files](https://docs.oracle.com/en/database/oracle/apex/23.1/htmdb/managing-static-application-files.html)
+* [Client-Side Import](./open-excel-file/pure-client-side)
+* [Server-Side Import](./open-excel-file/server-side-processing)
+* [Client-Side Export](./save-excel-file/pure-client-side)
+* [Server-Side Export](./save-excel-file/server-side-processing)
+* [Getting Started](./getting-started)
+* [Syncfusion Spreadsheet WebServices examples](https://github.com/SyncfusionExamples/EJ2-Spreadsheet-WebServices/)
+* [Oracle APEX Static Application Files](https://docs.oracle.com/en/database/oracle/apex/23.1/htmdb/managing-static-application-files.html)
