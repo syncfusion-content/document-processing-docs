@@ -52,10 +52,23 @@ N> Track changes are document-level settings. When opening a document, if the do
 
 ## Show or hide revisions pane
 
-This feature lets users toggle the visibility of the revisions pane, providing flexibility in managing tracked changes within the document.
+The revisions pane lists the tracked changes in the document. Use the `showRevisions` property to show or hide it. It is a boolean property, and its default value is `false`.
 
-The following example code illustrates how to show or hide the revisions pane.
+`showRevisions` only shows or hides the pane. It does not turn tracking on; use `enableTrackChanges` for that. When `showRevisions` is set to `false` while the comments pane is open and the document has comments, the comments pane is shown instead. The revisions pane is also hidden when the editor is read-only or the document is protected.
 
+The following example enables track changes in the Document Editor Container.
+
+```cshtml
+<e-documenteditorcontainer id="container" enable-track-changes="true" enable-toolbar="true" height="590px"></e-documenteditorcontainer>
+```
+
+The following example shows or hides the revisions pane.
+
+```javascript
+var container = document.getElementById('container').ej2_instances[0];
+container.documentEditor.showRevisions = true;
+container.documentEditor.showRevisions = false;
+```
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
@@ -213,7 +226,7 @@ The following example code illustrates how to enforce and stop protection in the
 {% endtabs %}
 
 
-Tracked changes only protection can be enabled in UI by using [Restrict Editing pane](https://ej2.syncfusion.com/aspnetcore/documentation/document-editor/document-management#restrict-editing-pane)
+Tracked changes only protection can be enabled in UI by using [Restrict Editing pane](https://help.syncfusion.com/document-processing/word/word-processor/asp-net-core/restrict-editing#restrict-editing-pane)
 
 ![Enable track changes only protection](images/tracked-changes.png)
 
