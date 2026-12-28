@@ -33,6 +33,30 @@ The following code example shows how to restrict or protect editing for the enti
 }
 ```
 
+## Set current user
+
+The [`CurrentUser`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.DocumentEditor.SfDocumentEditorContainer.html#Syncfusion_Blazor_DocumentEditor_SfDocumentEditorContainer_CurrentUser) property can be used to authorize the current document user by name, email, or user group.
+
+The following code example demonstrates how to set the `CurrentUser`.
+
+```cshtml
+@using Syncfusion.Blazor.DocumentEditor
+
+<button @onclick="ChangeCurrentUser">Modify Current User</button>
+<SfDocumentEditorContainer @ref="container" CurrentUser="@currentUser" EnableToolbar="true" Height="890px">
+</SfDocumentEditorContainer>
+
+@code {
+    SfDocumentEditorContainer container;
+    string currentUser = "Guest User";
+
+    public void ChangeCurrentUser()
+    {
+        currentUser = "Andrew";
+    }
+}
+```
+
 ## Protect document with editable region
 
 Users can select a specific section and mark it as an editable region, allowing modification only in that part. The rest of the document remains protected from any changes.

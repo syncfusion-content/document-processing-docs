@@ -12,7 +12,7 @@ keywords: Detect Document Type, Document Classification, Document Detection
 
 ## Detect Document Type from PDF or Image
 
-The Syncfusion<sup>&reg;</sup> Smart Data Extractor library supports document type detection for PDF documents and images. The `DetectDocumentType` API analyzes document content and identifies the document type. Use the basic overload to get the document type as a string, or use the overload with `includeDetectionDetails` set to `true` to retrieve additional information such as confidence score, matched keywords, and candidate document type scores.
+The Syncfusion<sup>&reg;</sup> Smart Data Extractor library supports document type detection for PDF documents and images. The `DetectDocumentType` API analyzes document content and identifies the document type. Use the basic overload to get the document type as a string, or use the overload with `includeDetectionDetails` set to `true` to retrieve additional information such as confidence score, matched keywords, and all document type scores.
 
 This feature is useful for automated document processing workflows where you need to classify incoming documents before extracting specific data or routing them to appropriate processing pipelines.
 
@@ -82,26 +82,6 @@ using (FileStream stream = new FileStream("Input.pdf", FileMode.Open, FileAccess
     DataExtractor extractor = new DataExtractor();
     //Detect the document type with details.
     DocumentTypeResult result = extractor.DetectDocumentType(stream, true);
-    if (result.DocumentType == "Unknown")
-    {
-        //No document type matched. Handle the file manually.
-    }
-    else
-    {
-        string docType = result.DocumentType;
-        double confidence = result.Confidence;
-        //Keywords that matched the detected type.
-        foreach (string keyword in result.MatchedKeywords)
-        {
-            //Use the keyword for validation or logging.
-        }
-        //Scores of all checked document types.
-        foreach (KeyValuePair<string, double> score in result.Scores)
-        {
-            string typeName = score.Key;
-            double typeScore = score.Value;
-        }
-    }
 }
 
 {% endhighlight %}
@@ -118,26 +98,6 @@ using (FileStream stream = new FileStream("Input.pdf", FileMode.Open, FileAccess
     DataExtractor extractor = new DataExtractor();
     //Detect the document type with details.
     DocumentTypeResult result = extractor.DetectDocumentType(stream, true);
-    if (result.DocumentType == "Unknown")
-    {
-        //No document type matched. Handle the file manually.
-    }
-    else
-    {
-        string docType = result.DocumentType;
-        double confidence = result.Confidence;
-        //Keywords that matched the detected type.
-        foreach (string keyword in result.MatchedKeywords)
-        {
-            //Use the keyword for validation or logging.
-        }
-        //Scores of all checked document types.
-        foreach (KeyValuePair<string, double> score in result.Scores)
-        {
-            string typeName = score.Key;
-            double typeScore = score.Value;
-        }
-    }
 }
 
 {% endhighlight %}

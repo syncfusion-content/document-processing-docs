@@ -17,7 +17,7 @@ keywords: SmartDataExtractor, PDF to JSON, PDF to Markdown
 
 {% doccard text="PDF to Word" link="/document-processing/data-extraction/net/conversions/pdf-to-word" icon="/document-processing/Data-Extraction/net/conversions/Images/pdf-to-word.svg" %}
 
-{% doccard text="PDF to PPTX" link="/document-processing/data-extraction/net/conversions/pdf-to-pptx" icon="/document-processing/Data-Extraction/net/conversions/Images/pdf-to-ppt.svg" %}
+{% doccard text="PDF to PowerPoint" link="/document-processing/data-extraction/net/conversions/pdf-to-powerpoint" icon="/document-processing/Data-Extraction/net/conversions/Images/pdf-to-ppt.svg" %}
 
 {% doccard text="PDF to Excel" link="/document-processing/data-extraction/net/conversions/pdf-to-excel" icon="/document-processing/Data-Extraction/net/conversions/Images/pdf-to-excel.svg" %}
 
@@ -29,7 +29,7 @@ keywords: SmartDataExtractor, PDF to JSON, PDF to Markdown
 
 {% doccard text="Image to Word" link="/document-processing/data-extraction/net/conversions/pdf-to-word" icon="/document-processing/Data-Extraction/net/conversions/Images/image-to-word.svg" %}
 
-{% doccard text="Image to PPTX" link="/document-processing/data-extraction/net/conversions/pdf-to-pptx" icon="/document-processing/Data-Extraction/net/conversions/Images/image-to-ppt.svg" %}
+{% doccard text="Image to PowerPoint" link="/document-processing/data-extraction/net/conversions/pdf-to-powerpoint" icon="/document-processing/Data-Extraction/net/conversions/Images/image-to-ppt.svg" %}
 
 {% doccard text="Image to Excel" link="/document-processing/data-extraction/net/conversions/pdf-to-excel" icon="/document-processing/Data-Extraction/net/conversions/Images/image-to-excel.svg" %}
 
@@ -37,5 +37,5 @@ keywords: SmartDataExtractor, PDF to JSON, PDF to Markdown
 
 {% enddoccards %}
  
-Syncfusion<sup>&reg;</sup> Smart Data Extractor Library extracts structured information from PDF documents and scanned images. It supports conversions such as **PDF to JSON**, **PDF to Markdown (MD)**,  **PDF to Word**,  **PDF to HTML**,  and generating **PDF output** by analyzing visual layout patterns like text blocks, barcodes, tables, headers, and form fields. This helps developers easily integrate the extractor to achieve required data conversions while focusing on the core logic of their applications.
+Syncfusion<sup>&reg;</sup> Smart Data Extractor Library extracts structured information from PDF documents and scanned images. It supports conversions such as **PDF to JSON**, **PDF to Markdown (MD)**,  **PDF to Word**, **PDF to Excel**, **PDF to PowerPoint**, **PDF to HTML**,  and generating **PDF output** by analyzing visual layout patterns like text blocks, barcodes, tables, headers, and form fields. This helps developers easily integrate the extractor to achieve required data conversions while focusing on the core logic of their applications.
 
