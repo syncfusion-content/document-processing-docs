@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Full-Row and Full-Column References in React Spreadsheet | Syncfusion
-description: Learn how to use full-row and full-column references in formulas, including different reference types and automatic recalculation in the Syncfusion React Spreadsheet.
+description: Learn how to use full-row and full-column references in formulas, including different reference types in the Syncfusion React Spreadsheet.
 control: Formulas
 platform: document-processing
 documentation: ug
