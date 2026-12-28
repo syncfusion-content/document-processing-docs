@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Content Editing Events in Blazor PDF Viewer | Syncfusion
-description: Learn about the ContentAdded, ContentDeleted, ContentPropertiesChanged, and TextContentEdited events of the content editing feature in the Blazor PDF Viewer.
+description: Learn how to handle ContentAdded, ContentDeleted, ContentPropertiesChanged, TextContentEdited, and IsContentEditorModeChanged events in the Blazor PDF Viewer.
 platform: document-processing
 control: SfPdfViewer
 documentation: ug
@@ -9,62 +9,172 @@ documentation: ug
 
 # Content Editing Events in Blazor PDF Viewer
 
-The content editing feature raises events when content is added, deleted, or changed. The events fire for changes made in the user interface and for changes made through the API.
+The content editing feature in the Blazor PDF Viewer provides events to track additions, deletions, property changes, and text edits. These events help applications monitor changes made through the user interface or content editing APIs.
 
-| Event | Raised when | Argument |
-|---|---|---|
-| `ContentAdded` | Text or an image is added | `ContentAddedEventArgs` (`Content`, `PageNumber`) |
-| `ContentDeleted` | Text or an image is deleted | `ContentDeletedEventArgs` (`Content`, `PageNumber`) |
-| `ContentPropertiesChanged` | A property such as position, size, or font style changes | `ContentPropertiesChangedEventArgs` (`ChangedProperties`, `OldValue`, `NewValue`) |
-| `TextContentEdited` | The text of a block is edited | `TextContentEditedEventArgs` (`OldText`, `NewText`, `PageNumber`) |
+## Event list
 
-Register the events in `PdfViewerEvents`. To react to entering or leaving the editing mode, handle `IsContentEditorModeChanged`.
+| Event name | Description |
+|---|---|
+| **ContentAdded** | Triggered when text or image content is added to a PDF page. |
+| **ContentDeleted** | Triggered when text or image content is deleted from a PDF page. |
+| **ContentPropertiesChanged** | Triggered when properties of existing content, such as position, size, or font style, change. |
+| **TextContentEdited** | Triggered when the text of an existing content block is edited. |
+| **IsContentEditorModeChanged** | Triggered when the content editing mode is enabled or disabled. |
 
-```cshtml
+### ContentAdded Event
+
+The `ContentAdded` event is triggered after text or image content is added to the PDF document. Use this event to track newly inserted content and update application state.
+
+#### Event Arguments
+
+The event provides `ContentAddedEventArgs`. Its `Content` property identifies the added content, including its `Id`, and `PageNumber` identifies the page where it was added.
+
+{% tabs %}
+{% highlight razor %}
 @using Syncfusion.Blazor.SfPdfViewer
 
 <SfPdfViewer2 DocumentPath="https://cdn.syncfusion.com/content/pdf/pdf-succinctly.pdf"
               Height="100%"
+              Width="100%" >
+    <PdfViewerEvents ContentAdded="@OnContentAdded"></PdfViewerEvents>
+</SfPdfViewer2>
+
+@code {
+    private void OnContentAdded(ContentAddedEventArgs args)
+    {
+        Console.WriteLine($"Content {args.Content?.Id} added on page {args.PageNumber}.");
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+Add text or an image in content editing mode to trigger this event.
+
+### ContentDeleted Event
+
+The `ContentDeleted` event is triggered when text or image content is removed from the PDF document. Use it to record deletions or synchronize related application data.
+
+#### Event Arguments
+
+The event provides `ContentDeletedEventArgs`. Its `Content` property identifies the deleted content, including its `Id`, and `PageNumber` identifies the page from which it was removed.
+
+{% tabs %}
+{% highlight razor %}
+@using Syncfusion.Blazor.SfPdfViewer
+
+<SfPdfViewer2 DocumentPath="https://cdn.syncfusion.com/content/pdf/pdf-succinctly.pdf"
+              Height="100%"
+              Width="100%">
+    <PdfViewerEvents ContentDeleted="@OnContentDeleted"></PdfViewerEvents>
+</SfPdfViewer2>
+
+@code {
+    private void OnContentDeleted(ContentDeletedEventArgs args)
+    {
+        Console.WriteLine($"Content {args.Content?.Id} deleted from page {args.PageNumber}.");
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+Delete a text or image content block in content editing mode to trigger this event.
+
+### ContentPropertiesChanged Event
+
+The `ContentPropertiesChanged` event is triggered when properties of a content block are changed, such as its position, size, or text formatting. Use it to track content formatting and layout updates.
+
+#### Event Arguments
+
+The event provides `ContentPropertiesChangedEventArgs`. `ChangedProperties` identifies the modified properties, while `OldValue` and `NewValue` provide information about the values before and after the change.
+
+{% tabs %}
+{% highlight razor %}
+@using Syncfusion.Blazor.SfPdfViewer
+
+<SfPdfViewer2 DocumentPath="https://cdn.syncfusion.com/content/pdf/pdf-succinctly.pdf"
+              Height="100%"
+              Width="100%">
+    <PdfViewerEvents ContentPropertiesChanged="@OnContentPropertiesChanged"></PdfViewerEvents>
+</SfPdfViewer2>
+
+@code {
+    private void OnContentPropertiesChanged(ContentPropertiesChangedEventArgs args)
+    {
+        var changed = args.ChangedProperties == null ? string.Empty : string.Join(", ", args.ChangedProperties);
+        Console.WriteLine($"Content properties changed: {changed}");
+        Console.WriteLine($"Old value: {args.OldValue}; New value: {args.NewValue}");
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+Select a content block and change a supported property in content editing mode to trigger this event.
+
+### TextContentEdited Event
+
+The `TextContentEdited` event is triggered when the text in an existing content block is edited. Use it to compare the previous and updated text or track text revisions.
+
+#### Event Arguments
+
+The event provides `TextContentEditedEventArgs`. `OldText` contains the previous text, `NewText` contains the updated text, and `PageNumber` identifies the affected page.
+
+{% tabs %}
+{% highlight razor %}
+@using Syncfusion.Blazor.SfPdfViewer
+
+<SfPdfViewer2 DocumentPath="https://cdn.syncfusion.com/content/pdf/pdf-succinctly.pdf"
+              Height="100%"
+              Width="100%">
+    <PdfViewerEvents TextContentEdited="@OnTextContentEdited"></PdfViewerEvents>
+</SfPdfViewer2>
+
+@code {
+    private void OnTextContentEdited(TextContentEditedEventArgs args)
+    {
+        Console.WriteLine($"Text on page {args.PageNumber} changed from '{args.OldText}' to '{args.NewText}'.");
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+Edit the text in an existing content block to trigger this event.
+
+### IsContentEditorModeChanged Event
+
+The `IsContentEditorModeChanged` callback is triggered when the content editing mode is enabled or disabled. Use it to keep application controls synchronized with the current editing mode.
+
+#### Event Arguments
+
+The callback receives a `bool` value. `true` indicates that content editing mode is enabled, while `false` indicates that it is disabled. Unlike the four content change events, this callback is configured directly on `SfPdfViewer2`.
+
+{% tabs %}
+{% highlight razor %}
+@using Syncfusion.Blazor.SfPdfViewer
+
+<p>Content editing mode: @(IsContentEditorMode ? "Enabled" : "Disabled")</p>
+
+<SfPdfViewer2 DocumentPath="https://cdn.syncfusion.com/content/pdf/pdf-succinctly.pdf"
+              Height="100%"
               Width="100%"
-              EnableContentEditor="true"
               IsContentEditorMode="@IsContentEditorMode"
-              IsContentEditorModeChanged="OnModeChanged">
-    <PdfViewerEvents ContentAdded="OnAdded"
-                     ContentDeleted="OnDeleted"
-                     ContentPropertiesChanged="OnPropertiesChanged"
-                     TextContentEdited="OnTextEdited">
-    </PdfViewerEvents>
+              IsContentEditorModeChanged="@OnContentEditorModeChanged">
 </SfPdfViewer2>
 
 @code {
     private bool IsContentEditorMode { get; set; }
 
-    private void OnModeChanged(bool value)
+    private void OnContentEditorModeChanged(bool value)
     {
         IsContentEditorMode = value;
-    }
-
-    private void OnAdded(ContentAddedEventArgs args)
-    {
-        Console.WriteLine($"Content {args.Content?.Id} added on page {args.PageNumber}.");
-    }
-
-    private void OnDeleted(ContentDeletedEventArgs args)
-    {
-        Console.WriteLine($"Content {args.Content?.Id} deleted from page {args.PageNumber}.");
-    }
-
-    private void OnPropertiesChanged(ContentPropertiesChangedEventArgs args)
-    {
-        var changed = args.ChangedProperties == null ? "" : string.Join(", ", args.ChangedProperties);
-        Console.WriteLine($"Properties changed: {changed}");
-    }
-
-    private void OnTextEdited(TextContentEditedEventArgs args)
-    {
-        Console.WriteLine($"Text on page {args.PageNumber} changed from '{args.OldText}' to '{args.NewText}'.");
+        Console.WriteLine($"Content editing mode is {(value ? "enabled" : "disabled") }.");
     }
 }
-```
+{% endhighlight %}
+{% endtabs %}
 
-N> [View Sample in GitHub](https://github.com/SyncfusionExamples/blazor-pdf-viewer-examples/tree/master/Edit%20Text%20and%20Images).
+Enable or disable content editing mode in the viewer to trigger the callback. The displayed status updates to reflect the current mode.
+
+## See also
+
+- [Blazor PDF Viewer documentation](https://blazor.syncfusion.com/documentation/pdfviewer/getting-started/web-app)
+- [PdfViewerEvents API reference](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.SfPdfViewer.PdfViewerEvents.html)
