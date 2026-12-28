@@ -17,10 +17,10 @@ The library can be used in Windows Forms, WPF, ASP.NET Core, Blazor, WinUI, and 
 * Support to [create ZIP files](Create-ZIP-Archive) from files, streams, and folders.
 * Support to [open and extract](Open-and-Extract) existing ZIP files.
 * Support to [modify](Edit-ZIP-Archive) existing ZIP files by adding, updating, and removing items.
-* Ability to merge two ZIP files.
+* Ability to [merge two ZIP files](Edit-ZIP-Archive#merge-two-zip-files).
 * Support to choose the [compression level](Compression-Types) of compressed streams.
 * [Encrypt and decrypt](Security) ZIP files with AES.
-* Ability to set a different password for each file in a ZIP file.
+* Ability to set a [different password for each file](Security#use-different-passwords-for-each-file) in a ZIP file.
 
 ## See Also
 
