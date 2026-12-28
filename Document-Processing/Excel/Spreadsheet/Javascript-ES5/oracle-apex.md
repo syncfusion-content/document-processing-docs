@@ -9,7 +9,7 @@ documentation: ug
 
 # Getting Started with JavaScript Spreadsheet in Oracle APEX
 
-This guide explains how to integrate the Syncfusion® JavaScript Spreadsheet Editor into an Oracle APEX application using Page Designer.You can render an Excel-like worksheet, edit cells, and open and save Excel files within your Oracle APEX application without setting up a local JavaScript build environment.
+This guide explains how to integrate the Syncfusion® JavaScript Spreadsheet Editor into an Oracle APEX application using Page Designer. You can render an Excel-like worksheet, edit cells, and open and save Excel files within your Oracle APEX application without setting up a local JavaScript build environment.
 
 ## Prerequisites
 
@@ -18,7 +18,7 @@ Before getting started, ensure you have:
 - An active Oracle APEX workspace with permission to create and edit applications.
 - A valid [Syncfusion license key](https://help.syncfusion.com/document-processing/licensing/overview) (licensed or trial).
 
-> **Note:** The example was validated with Syncfusion EJ2 latest version(36.1.30) and the Tailwind3 theme. No local Node.js or npm installation is required.
+> **Note:** The example was validated with Syncfusion latest version(36.1.30) and the Tailwind3 theme. No local Node.js or npm installation is required.
 
 ## Create an Oracle APEX application and page
 
@@ -33,7 +33,7 @@ Before getting started, ensure you have:
 
 
 4. Choose **Blank Page**, enter a page name (for example, `Syncfusion Spreadsheet`), and click **Next**.
-5. Open the newly created page in **Page Designer**.
+5. Now, Open the newly created page in **Page Designer**.
 
 ## Add Syncfusion® Spreadsheet resources
 
@@ -45,23 +45,19 @@ You can generate the required Spreadsheet JavaScript and CSS resources using the
 
 1. Open the [Syncfusion Custom Resource Generator](https://crg.syncfusion.com).
 2. Search for **Spreadsheet** and select the component.
-3. Under **Select Themes**, choose **Tailwind3**.
-4. Choose the required EJ2 version (for example, `36.1.30` latest version) and enable **Minified** for a smaller production bundle.
+3. Under **Select Themes**, choose your preferred theme.
+4. Choose the required spreadsheet version (for example, `36.1.30` latest version) and enable **Minified** for a smaller production bundle.
 5. Click **Download**.
 
 ![Generate Spreadsheet resources in Syncfusion CRG](./images/oracle-apex-crg-generate.png)
 
-6.Enter the requested file name and email address, and click **Generate**.
+6. Enter the requested file name and email address, and click **Generate**.
+
 7. Use the download link sent to your email, then extract the ZIP package. Locate the generated JavaScript and CSS files. Keep the generated `import.json` file if you want to reuse the CRG settings later.
-
-> **Note:** Generate the required components together as one CRG export to avoid dependency and bundle conflicts. The filenames below are examples; use the names in your downloaded package.
-
 
 #### Upload the generated files to Oracle APEX
 
-1. In **App Builder**, open your application in left-side panel.
-
-![Open Your Application in Application](./images/oracle-apex-application.png)
+1. In **App Builder**, open your application dashboard.
 
 2. Select **Shared Components**.
 
@@ -70,14 +66,18 @@ You can generate the required Spreadsheet JavaScript and CSS resources using the
 3. Under **Files and Reports** section, select **Static Application Files**.
 
 ![Static Application Files](./images/oracle-apex-static-applications.png)
+
 4. Click **Create File**.
 
-5. Enter `js` in **Directory**, upload the generated JavaScript file using **Content**, and click **Create and Create Another**. For example, the generated filename might be `ej2-spreadsheet.min.js`.
-6. Enter `css` in **Directory**, upload the generated stylesheet (for example, `tailwind3.css`), and click **Create**.
+5. Enter `js` in **Directory**, upload the generated JavaScript file in the **Content** section. For example, the generated filename might be `ej2-spreadsheet.min.js`.
+
+6. click **Create and Create Another**
+
+7. Enter `css` in **Directory**, upload the generated stylesheet (for example, `tailwind3.css`), and click **Create**.
 
  ![Upload CRG resources to Static Application Files](./images/oracle-apex-static-files.png)
 
-7. On the Static Application Files list, check the **Reference** value for each uploaded file. If the CSS references separate fonts or images, upload those assets too, preserving their relative paths.
+8. On the Static Application Files list, check the **Reference** value for each uploaded file.
 
  ![Static Application Files list](./images/oracle-apex-static-files-list.png)
 
@@ -85,12 +85,12 @@ You can generate the required Spreadsheet JavaScript and CSS resources using the
 
 #### Reference the local resources in Page Designer
 
-In **Page Designer**, select the **page node** in the left-side panel **Rendering** tab. The **Page** properties panel appears on the right side panel.
+You can click your application and select your project page (example, Syncfusion Spreadsheet) in report tab, Inside **Page Designer**, the select the **page node** in the left-side panel **Rendering** tab. The **Page** properties panel appears on the right side panel.
 
 1. Expand **JavaScript** and enter the generated script's reference in **File URLs**. For example:
 
 ```text
-#APP_FILES#js/ej2-spreadsheet.min.js
+#APP_FILES#js/ej2-spreadsheet.js
 ```
 
 ![Configure local JavaScript in Oracle APEX](./images/oracle-apex-local-javascript.png)
@@ -98,7 +98,7 @@ In **Page Designer**, select the **page node** in the left-side panel **Renderin
 2. In the same panel, expand **CSS** and enter the generated stylesheet's reference in **File URLs**. For example:
 
 ```text
-#APP_FILES#css/material.css
+#APP_FILES#css/tailwind3#MIN#.css
 ```
 
 ![Configure local CSS in Oracle APEX](./images/oracle-apex-local-styles.png)
@@ -128,7 +128,8 @@ https://cdn.syncfusion.com/ej2/{VERSION}/{PACKAGE_NAME}/styles/{THEME_NAME}.css
 
 ![Oracle APEX Static Content region with Spreadsheet container](./images/oracle-apex-create-region.png)
 
-3. In the right-side panel region properties, enter `Spreadsheet` (or another descriptive name) for **Name** and choose **Static Content** for **Type**.
+3. In the right-side panel region properties, enter region ** Name** `Spreadsheet` (or another descriptive name) and choose **Static Content** for **Type**.
+
 4. Under **Source > HTML Code**, enter:
 
 ```html
@@ -182,8 +183,8 @@ Once the Spreadsheet configuration is complete, click **Save** in Oracle APEX Pa
 
 ## See also
 
-* [Open Excel Files](./open-excel-file/pure-client-side)
-* [Save Excel FIles](./open-excel-file/server-side-processing)
 * [Getting Started](./getting-started)
 * [Syncfusion Custom Resource Generator](https://ej2.syncfusion.com/javascript/documentation/common/custom-resource-generator)
+* [Open Excel Files](./open-excel-file/pure-client-side)
+* [Save Excel FIles](./open-excel-file/server-side-processing)
 * [Oracle APEX Static Application Files](https://docs.oracle.com/en/database/oracle/apex/26.1/htmdb/managing-static-application-files-in-the-database.html)
