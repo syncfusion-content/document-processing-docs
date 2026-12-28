@@ -39,7 +39,11 @@ Before getting started, ensure you have:
 
 You can generate the required Spreadsheet JavaScript and CSS resources using the **Syncfusion® Custom Resource Generator (CRG)** and add them as local resources to your Oracle APEX application.
 
+This allows the application to load the required resources locally without depending on external access, ensuring better control over resource availability and version management.
+
 ### Using local resources from CRG
+
+Using local resources allows your Oracle APEX application to load the required JavaScript and CSS files directly from the application without relying on external access. This provides better control over resource availability and version management.
 
 #### Generate the Spreadsheet resources
 
