@@ -49,17 +49,6 @@ Install-Package Syncfusion.DocIO.Wpf
 </tr>
 <tr>
 <td>
-.NET Framework 4.0 Client Profile
-</td>
-<td>
-Syncfusion.DocIO.ClientProfile.nupkg
-</td>
-<td>
-Install-Package Syncfusion.DocIO.ClientProfile
-</td>
-</tr>
-<tr>
-<td>
 {{'[ASP.NET MVC4](https://help.syncfusion.com/document-processing/word/word-library/net/create-word-document-in-asp-net-mvc)'| markdownify }}
 </td>
 <td>
@@ -155,6 +144,17 @@ Syncfusion.Xamarin.DocIO.nupkg
 Install-Package Syncfusion.Xamarin.DocIO
 </td>
 </tr>
+<tr>
+<td>
+.NET Framework 4.0 Client Profile
+</td>
+<td>
+Syncfusion.DocIO.ClientProfile.nupkg
+</td>
+<td>
+Install-Package Syncfusion.DocIO.ClientProfile
+</td>
+</tr>
 </table>
 
 N> 1. Starting with v16.2.0.x, if you reference Syncfusion<sup>&reg;</sup> assemblies from trial setup or from the NuGet feed, you also have to add the "Syncfusion.Licensing" assembly reference and include a license key in your project. Refer to this [link](https://help.syncfusion.com/common/essential-studio/licensing/overview) to learn about registering the Syncfusion<sup>&reg;</sup> license key in your application to use our components.
@@ -200,17 +200,6 @@ Syncfusion.DocToPdfConverter.Wpf.nupkg
 </td>
 <td>
 Install-Package Syncfusion.DocToPdfConverter.Wpf
-</td>
-</tr>
-<tr>
-<td>
-.NET Framework 3.5 or 4.0 Client Profile
-</td>
-<td>
-Syncfusion.DocToPdfConverter.ClientProfile.nupkg
-</td>
-<td>
-Install-Package Syncfusion.DocToPdfConverter.ClientProfile
 </td>
 </tr>
 <tr>
@@ -304,6 +293,17 @@ Syncfusion.Xamarin.DocIORenderer.nupkg
 Install-Package Syncfusion.Xamarin.DocIORenderer
 </td>
 </tr>
+<tr>
+<td>
+.NET Framework 3.5 or 4.0 Client Profile
+</td>
+<td>
+Syncfusion.DocToPdfConverter.ClientProfile.nupkg
+</td>
+<td>
+Install-Package Syncfusion.DocToPdfConverter.ClientProfile
+</td>
+</tr>
 </table>
 
 N> 1. Please refer to the procedure to deploy your .NET Core application in Linux OS from [here](https://support.syncfusion.com/kb/article/7626/how-to-deploy-net-core-application-with-word-to-pdf-conversion-capabilities-in-linux-os).
@@ -393,17 +393,6 @@ Install-Package Syncfusion.DocIO.Wpf
 </tr>
 <tr>
 <td>
-.NET Framework 3.5 or 4.0 Client Profile
-</td>
-<td>
-Syncfusion.DocIO.ClientProfile.nupkg
-</td>
-<td>
-Install-Package Syncfusion.DocIO.ClientProfile
-</td>
-</tr>
-<tr>
-<td>
 ASP.NET MVC4
 </td>
 <td>
@@ -489,6 +478,17 @@ Syncfusion.Xamarin.DocIORenderer.nupkg
 </td>
 <td>
 Install-Package Syncfusion.Xamarin.DocIORenderer
+</td>
+</tr>
+<tr>
+<td>
+.NET Framework 3.5 or 4.0 Client Profile
+</td>
+<td>
+Syncfusion.DocIO.ClientProfile.nupkg
+</td>
+<td>
+Install-Package Syncfusion.DocIO.ClientProfile
 </td>
 </tr>
 </table>

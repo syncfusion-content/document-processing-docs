@@ -22,7 +22,7 @@ When a viewer ignores the stored appearance, it rebuilds the annotation from its
 
 The custom appearance of an annotation is stored in the `/AP` entry of the PDF annotation. An annotation that carries this entry contains graphics that are defined only inside the appearance. For example, a stamp annotation may embed a company logo, a border, and a signature line that are not described by any annotation property.
 
-When `RenderAnnotationAppearance` is `true`, the viewer displays that custom appearance, so the annotation is shown with the logo, border, and signature line as they were authored. When it is `false`, which is the default, the viewer draws the annotation from its properties.
+When [RenderAnnotationAppearance](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.AnnotationSettings.html#Syncfusion_Maui_PdfViewer_AnnotationSettings_RenderAnnotationAppearance) is `true`, the viewer displays that custom appearance, so the annotation is shown with the logo, border, and signature line as they were authored. When it is `false`, which is the default, the viewer draws the annotation from its properties.
 
 ## Default rendering behavior
 
@@ -48,7 +48,7 @@ void LoadWithAppearanceRendering(Stream pdfDocumentStream)
 
 To return to the default behavior, set the property to `false` before you load the document.
 
-N> Changing `RenderAnnotationAppearance` after a document is loaded does not update the annotations that are already on the pages. The new value applies the next time a document is loaded.
+N> Changing [RenderAnnotationAppearance](https://help.syncfusion.com/cr/document-processing/Syncfusion.Maui.PdfViewer.AnnotationSettings.html#Syncfusion_Maui_PdfViewer_AnnotationSettings_RenderAnnotationAppearance) after a document is loaded does not update the annotations that are already on the pages. The new value applies the next time a document is loaded.
 
 ## Usage notes
 

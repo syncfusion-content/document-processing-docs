@@ -1,6 +1,6 @@
 ---
 title: Actions in .NET PDF Library | Syncfusion
-description: Learn how to add document and form field actions in the .NET PDF Library, including Sound, JavaScript, URI, Launch, Named, Submit, and Reset.
+description: Learn how to add document and form field actions in the .NET PDF Library, including Sound, JavaScript, URI, Launch, Named, Submit, Reset, and embedded GoTo.
 platform: document-processing
 control: PDF
 documentation: UG
@@ -91,6 +91,7 @@ Essential<sup>&reg;</sup> PDF supports the following types of actions. See the s
 * [PdfSubmitAction](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Interactive.PdfSubmitAction.html)
 * [PdfResetAction](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Interactive.PdfResetAction.html)
 * [PdfRemoteGoToAction](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Interactive.PdfRemoteGoToAction.html)
+* [PdfEmbeddedGoToAction](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Interactive.PdfEmbeddedGoToAction.html)
 
 ### Sound action
 
@@ -928,6 +929,915 @@ document.Close(true)
 {% endtabs %}
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Actions/Add-GoTo-action-to-the-PDF-document/.NET).
+
+## Embedded GoTo action
+
+The [PdfEmbeddedGoToAction](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Interactive.PdfEmbeddedGoToAction.html) class navigates from a PDF document to a destination in an embedded PDF document. Use [PdfEmbeddedGoToTarget](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Interactive.PdfEmbeddedGoToTarget.html) to specify the target relationship and location. The target can be identified by an attachment, by the key of an entry in the document's `EmbeddedFiles` name tree, or by a file attachment annotation.
+
+The relationship is defined by [PdfEmbeddedTargetRelationship](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Interactive.PdfEmbeddedTargetRelationship.html):
+
+* `Child` targets a document embedded in the current document.
+* `Parent` targets the document that contains the current embedded document.
+
+The following example adds a PDF file as an attachment and adds a link annotation that opens the first page of the attached document.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Interactive;
+
+//Create a new PDF document
+PdfDocument document = new PdfDocument();
+PdfPage page = document.Pages.Add();
+
+PdfFont font = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+page.Graphics.DrawString(
+    "Embedded Go-To: Open the attached Child PDF",
+    font,
+    PdfBrushes.Black,
+    new PointF(20, 20));
+RectangleF actionBounds = new RectangleF(20, 50, 180, 30);
+page.Graphics.DrawRectangle(PdfPens.DarkBlue, actionBounds);
+page.Graphics.DrawString("Open Child PDF", font, PdfBrushes.DarkBlue, new PointF(28, 58));
+
+//Add the PDF file as an attachment
+PdfAttachment attachment = new PdfAttachment("Child.pdf", File.ReadAllBytes("Data/Child.pdf"));
+document.Attachments.Add(attachment);
+
+//Set the destination in the embedded document
+PdfRemoteDestination destination = new PdfRemoteDestination();
+destination.RemotePageNumber = 0;
+destination.Mode = PdfDestinationMode.FitToPage;
+
+//Create the embedded GoTo target and action
+PdfEmbeddedGoToTarget target = new PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Child,
+    attachment);
+PdfEmbeddedGoToAction action = new PdfEmbeddedGoToAction(destination, target);
+action.IsNewWindow = true;
+
+//Add the action to a link annotation
+PdfActionAnnotation link = new PdfActionAnnotation(
+    actionBounds,
+    action);
+page.Annotations.Add(link);
+
+//Save the PDF document to a stream
+MemoryStream stream = new MemoryStream();
+document.Save(stream);
+stream.Position = 0;
+
+//Close the PDF document
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using System.IO;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Interactive;
+
+//Create a new PDF document
+PdfDocument document = new PdfDocument();
+PdfPage page = document.Pages.Add();
+
+PdfFont font = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+page.Graphics.DrawString(
+    "Embedded Go-To: Open the attached Child PDF",
+    font,
+    PdfBrushes.Black,
+    new PointF(20, 20));
+RectangleF actionBounds = new RectangleF(20, 50, 180, 30);
+page.Graphics.DrawRectangle(PdfPens.DarkBlue, actionBounds);
+page.Graphics.DrawString("Open Child PDF", font, PdfBrushes.DarkBlue, new PointF(28, 58));
+
+//Add the PDF file as an attachment
+PdfAttachment attachment = new PdfAttachment("Child.pdf", File.ReadAllBytes(@"Data\Child.pdf"));
+document.Attachments.Add(attachment);
+
+//Set the destination in the embedded document
+PdfRemoteDestination destination = new PdfRemoteDestination();
+destination.RemotePageNumber = 0;
+destination.Mode = PdfDestinationMode.FitToPage;
+
+//Create the embedded GoTo target and action
+PdfEmbeddedGoToTarget target = new PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Child,
+    attachment);
+PdfEmbeddedGoToAction action = new PdfEmbeddedGoToAction(destination, target);
+action.IsNewWindow = true;
+
+//Add the action to a link annotation
+PdfActionAnnotation link = new PdfActionAnnotation(
+    actionBounds,
+    action);
+page.Annotations.Add(link);
+
+//Save and close the PDF document
+document.Save("Output.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports System.IO
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Interactive
+
+'Create a new PDF document
+Dim document As New PdfDocument()
+Dim page As PdfPage = document.Pages.Add()
+
+Dim font As PdfFont = New PdfStandardFont(PdfFontFamily.Helvetica, 12)
+page.Graphics.DrawString(
+    "Embedded Go-To: Open the attached Child PDF",
+    font,
+    PdfBrushes.Black,
+    New PointF(20, 20))
+Dim actionBounds As New RectangleF(20, 50, 180, 30)
+page.Graphics.DrawRectangle(PdfPens.DarkBlue, actionBounds)
+page.Graphics.DrawString("Open Child PDF", font, PdfBrushes.DarkBlue, New PointF(28, 58))
+
+'Add the PDF file as an attachment
+Dim attachment As New PdfAttachment("Child.pdf", File.ReadAllBytes("Data\Child.pdf"))
+document.Attachments.Add(attachment)
+
+'Set the destination in the embedded document
+Dim destination As New PdfRemoteDestination()
+destination.RemotePageNumber = 0
+destination.Mode = PdfDestinationMode.FitToPage
+
+'Create the embedded GoTo target and action
+Dim target As New PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Child,
+    attachment)
+Dim action As New PdfEmbeddedGoToAction(destination, target)
+action.IsNewWindow = True
+
+'Add the action to a link annotation
+Dim link As New PdfActionAnnotation(
+    actionBounds,
+    action)
+page.Annotations.Add(link)
+
+'Save and close the PDF document
+document.Save("Output.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+`RemotePageNumber` is zero-based.
+
+### Targeting an embedded file by name
+
+When the child attachment is known by its key in the PDF name tree, pass the key directly to the target constructor. The attachment key can differ from the attachment file name.
+For this example, `RemotePageNumber = 2` requires `Child.pdf` to contain at least three pages.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Interactive;
+
+PdfDocument document = new PdfDocument();
+PdfPage page = document.Pages.Add();
+
+PdfFont font = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+page.Graphics.DrawString(
+    "Embedded Go-To: Target by attachment key",
+    font,
+    PdfBrushes.Black,
+    new PointF(20, 20));
+RectangleF actionBounds = new RectangleF(20, 50, 180, 30);
+page.Graphics.DrawRectangle(PdfPens.DarkBlue, actionBounds);
+page.Graphics.DrawString("Open Child PDF", font, PdfBrushes.DarkBlue, new PointF(28, 58));
+
+PdfAttachment attachment = new PdfAttachment("Child.pdf", File.ReadAllBytes("Data/Child.pdf"));
+document.Attachments.Add(attachment);
+
+PdfEmbeddedGoToTarget target = new PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Child,
+    attachment.Key);
+
+PdfRemoteDestination destination = new PdfRemoteDestination();
+destination.RemotePageNumber = 2;
+destination.Mode = PdfDestinationMode.FitToPage;
+
+PdfEmbeddedGoToAction action = new PdfEmbeddedGoToAction(destination, target);
+
+PdfActionAnnotation link = new PdfActionAnnotation(
+    actionBounds,
+    action);
+page.Annotations.Add(link);
+
+MemoryStream stream = new MemoryStream();
+document.Save(stream);
+stream.Position = 0;
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using System.IO;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Interactive;
+
+PdfDocument document = new PdfDocument();
+PdfPage page = document.Pages.Add();
+
+PdfFont font = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+page.Graphics.DrawString(
+    "Embedded Go-To: Target by attachment key",
+    font,
+    PdfBrushes.Black,
+    new PointF(20, 20));
+RectangleF actionBounds = new RectangleF(20, 50, 180, 30);
+page.Graphics.DrawRectangle(PdfPens.DarkBlue, actionBounds);
+page.Graphics.DrawString("Open Child PDF", font, PdfBrushes.DarkBlue, new PointF(28, 58));
+
+PdfAttachment attachment = new PdfAttachment("Child.pdf", File.ReadAllBytes(@"Data\Child.pdf"));
+document.Attachments.Add(attachment);
+
+PdfEmbeddedGoToTarget target = new PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Child,
+    attachment.Key);
+
+PdfRemoteDestination destination = new PdfRemoteDestination();
+destination.RemotePageNumber = 2;
+destination.Mode = PdfDestinationMode.FitToPage;
+
+PdfEmbeddedGoToAction action = new PdfEmbeddedGoToAction(destination, target);
+
+PdfActionAnnotation link = new PdfActionAnnotation(
+    actionBounds,
+    action);
+page.Annotations.Add(link);
+
+document.Save("Output.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports System.IO
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Interactive
+
+Dim document As New PdfDocument()
+Dim page As PdfPage = document.Pages.Add()
+
+Dim font As PdfFont = New PdfStandardFont(PdfFontFamily.Helvetica, 12)
+page.Graphics.DrawString(
+    "Embedded Go-To: Target by attachment key",
+    font,
+    PdfBrushes.Black,
+    New PointF(20, 20))
+Dim actionBounds As New RectangleF(20, 50, 180, 30)
+page.Graphics.DrawRectangle(PdfPens.DarkBlue, actionBounds)
+page.Graphics.DrawString("Open Child PDF", font, PdfBrushes.DarkBlue, New PointF(28, 58))
+
+Dim attachment As New PdfAttachment("Child.pdf", File.ReadAllBytes("Data\Child.pdf"))
+document.Attachments.Add(attachment)
+
+Dim target As New PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Child,
+    attachment.Key)
+
+Dim destination As New PdfRemoteDestination()
+destination.RemotePageNumber = 2
+destination.Mode = PdfDestinationMode.FitToPage
+
+Dim action As New PdfEmbeddedGoToAction(destination, target)
+
+Dim link As New PdfActionAnnotation(
+    actionBounds,
+    action)
+page.Annotations.Add(link)
+
+document.Save("Output.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+### Targeting a file attachment annotation
+
+Use [PdfAttachmentAnnotation](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Interactive.PdfAttachmentAnnotation.html) when the child document is referenced by an attachment annotation. A target can identify the annotation by the zero-based page and annotation indices or by its page and annotation names.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Interactive;
+
+PdfDocument document = new PdfDocument();
+PdfPage page = document.Pages.Add();
+
+PdfFont font = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+page.Graphics.DrawString(
+    "Embedded Go-To: Target by attachment annotation",
+    font,
+    PdfBrushes.Black,
+    new PointF(20, 20));
+RectangleF actionBounds = new RectangleF(20, 95, 180, 30);
+page.Graphics.DrawRectangle(PdfPens.DarkBlue, actionBounds);
+page.Graphics.DrawString("Open Child PDF", font, PdfBrushes.DarkBlue, new PointF(28, 103));
+
+PdfAttachmentAnnotation attachmentAnnotation = new PdfAttachmentAnnotation(
+    new RectangleF(20, 50, 30, 30),
+    "Child.pdf",
+    File.ReadAllBytes("Data/Child.pdf"));
+attachmentAnnotation.Name = "ChildAttachment";
+page.Annotations.Add(attachmentAnnotation);
+
+PdfEmbeddedGoToTarget target = new PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Child,
+    pageIndex: 0,
+    annotationName: "ChildAttachment");
+
+PdfRemoteDestination destination = new PdfRemoteDestination();
+destination.RemotePageNumber = 0;
+destination.Mode = PdfDestinationMode.FitToPage;
+
+PdfEmbeddedGoToAction action = new PdfEmbeddedGoToAction(destination, target);
+
+PdfActionAnnotation link = new PdfActionAnnotation(
+    actionBounds,
+    action);
+page.Annotations.Add(link);
+
+MemoryStream stream = new MemoryStream();
+document.Save(stream);
+stream.Position = 0;
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using System.IO;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Interactive;
+
+PdfDocument document = new PdfDocument();
+PdfPage page = document.Pages.Add();
+
+PdfFont font = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+page.Graphics.DrawString(
+    "Embedded Go-To: Target by attachment annotation",
+    font,
+    PdfBrushes.Black,
+    new PointF(20, 20));
+RectangleF actionBounds = new RectangleF(20, 95, 180, 30);
+page.Graphics.DrawRectangle(PdfPens.DarkBlue, actionBounds);
+page.Graphics.DrawString("Open Child PDF", font, PdfBrushes.DarkBlue, new PointF(28, 103));
+
+PdfAttachmentAnnotation attachmentAnnotation = new PdfAttachmentAnnotation(
+    new RectangleF(20, 50, 30, 30),
+    "Child.pdf",
+    File.ReadAllBytes(@"Data\Child.pdf"));
+attachmentAnnotation.Name = "ChildAttachment";
+page.Annotations.Add(attachmentAnnotation);
+
+PdfEmbeddedGoToTarget target = new PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Child,
+    pageIndex: 0,
+    annotationName: "ChildAttachment");
+
+PdfRemoteDestination destination = new PdfRemoteDestination();
+destination.RemotePageNumber = 0;
+destination.Mode = PdfDestinationMode.FitToPage;
+
+PdfEmbeddedGoToAction action = new PdfEmbeddedGoToAction(destination, target);
+
+PdfActionAnnotation link = new PdfActionAnnotation(
+    actionBounds,
+    action);
+page.Annotations.Add(link);
+
+document.Save("Output.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports System.IO
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Interactive
+
+Dim document As New PdfDocument()
+Dim page As PdfPage = document.Pages.Add()
+
+Dim font As PdfFont = New PdfStandardFont(PdfFontFamily.Helvetica, 12)
+page.Graphics.DrawString(
+    "Embedded Go-To: Target by attachment annotation",
+    font,
+    PdfBrushes.Black,
+    New PointF(20, 20))
+Dim actionBounds As New RectangleF(20, 95, 180, 30)
+page.Graphics.DrawRectangle(PdfPens.DarkBlue, actionBounds)
+page.Graphics.DrawString("Open Child PDF", font, PdfBrushes.DarkBlue, New PointF(28, 103))
+
+Dim attachmentAnnotation As New PdfAttachmentAnnotation(
+    New RectangleF(20, 50, 30, 30),
+    "Child.pdf",
+    File.ReadAllBytes("Data\Child.pdf"))
+attachmentAnnotation.Name = "ChildAttachment"
+page.Annotations.Add(attachmentAnnotation)
+
+Dim target As New PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Child,
+    pageIndex:=0,
+    annotationName:="ChildAttachment")
+
+Dim destination As New PdfRemoteDestination()
+destination.RemotePageNumber = 0
+destination.Mode = PdfDestinationMode.FitToPage
+
+Dim action As New PdfEmbeddedGoToAction(destination, target)
+
+Dim link As New PdfActionAnnotation(
+    actionBounds,
+    action)
+page.Annotations.Add(link)
+
+document.Save("Output.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+The target constructor also accepts a named destination for the page. Use a named page destination together with either `annotationIndex` or `annotationName`. A child target must identify either an embedded-file key or both a page locater and an attachment-annotation locater. A parent target cannot contain an embedded-file key, page locater, or annotation locater.
+
+### Targeting a parent or sibling document
+
+Use `Parent` to navigate from an embedded document back to the document that contains it. Add `NextTarget` to continue through the target chain to a sibling document embedded in that parent.
+
+A parent/sibling target chain must be placed inside the child document. A top-level PDF cannot trigger this chain because it has no parent document.
+
+The following example creates a parent PDF with `Child.pdf` and `Sibling.pdf` attachments. It adds the link action to `Child.pdf`. Open `Child.pdf` from the parent PDF's attachments panel, and then click the **Open Sibling PDF** rectangle to navigate to the sibling document.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Interactive;
+
+PdfDocument parentDocument = new PdfDocument();
+PdfPage parentPage = parentDocument.Pages.Add();
+PdfFont instructionFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+parentPage.Graphics.DrawString(
+    "Open Child.pdf from the Attachments panel.",
+    instructionFont,
+    PdfBrushes.Black,
+    new PointF(20, 20));
+
+PdfAttachment siblingAttachment = new PdfAttachment(
+    "Sibling.pdf",
+    File.ReadAllBytes("Data/Sibling.pdf"));
+parentDocument.Attachments.Add(siblingAttachment);
+
+PdfEmbeddedGoToTarget target = new PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Parent);
+target.NextTarget = new PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Child,
+    siblingAttachment.Key);
+
+PdfRemoteDestination destination = new PdfRemoteDestination();
+destination.RemotePageNumber = 0;
+destination.Mode = PdfDestinationMode.FitToPage;
+
+PdfEmbeddedGoToAction action = new PdfEmbeddedGoToAction(destination, target);
+
+PdfDocument childDocument = new PdfDocument();
+PdfPage childPage = childDocument.Pages.Add();
+PdfFont childFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+childPage.Graphics.DrawString(
+    "Go to the sibling document",
+    childFont,
+    PdfBrushes.Black,
+    new PointF(20, 20));
+RectangleF actionBounds = new RectangleF(20, 50, 180, 30);
+childPage.Graphics.DrawRectangle(PdfPens.DarkBlue, actionBounds);
+childPage.Graphics.DrawString(
+    "Open Sibling PDF",
+    childFont,
+    PdfBrushes.DarkBlue,
+    new PointF(28, 58));
+childPage.Annotations.Add(new PdfActionAnnotation(
+    actionBounds,
+    action));
+
+MemoryStream childStream = new MemoryStream();
+childDocument.Save(childStream);
+parentDocument.Attachments.Add(
+    new PdfAttachment("Child.pdf", childStream.ToArray()));
+
+parentDocument.Save("Parent-Sibling-Sample.pdf");
+parentDocument.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using System.IO;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Interactive;
+
+PdfDocument parentDocument = new PdfDocument();
+PdfPage parentPage = parentDocument.Pages.Add();
+PdfFont instructionFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+parentPage.Graphics.DrawString(
+    "Open Child.pdf from the Attachments panel.",
+    instructionFont,
+    PdfBrushes.Black,
+    new PointF(20, 20));
+
+PdfAttachment siblingAttachment = new PdfAttachment(
+    "Sibling.pdf",
+    File.ReadAllBytes(@"Data\Sibling.pdf"));
+parentDocument.Attachments.Add(siblingAttachment);
+
+PdfEmbeddedGoToTarget target = new PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Parent);
+target.NextTarget = new PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Child,
+    siblingAttachment.Key);
+
+PdfRemoteDestination destination = new PdfRemoteDestination();
+destination.RemotePageNumber = 0;
+destination.Mode = PdfDestinationMode.FitToPage;
+
+PdfEmbeddedGoToAction action = new PdfEmbeddedGoToAction(destination, target);
+
+PdfDocument childDocument = new PdfDocument();
+PdfPage childPage = childDocument.Pages.Add();
+PdfFont childFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+childPage.Graphics.DrawString(
+    "Go to the sibling document",
+    childFont,
+    PdfBrushes.Black,
+    new PointF(20, 20));
+RectangleF actionBounds = new RectangleF(20, 50, 180, 30);
+childPage.Graphics.DrawRectangle(PdfPens.DarkBlue, actionBounds);
+childPage.Graphics.DrawString(
+    "Open Sibling PDF",
+    childFont,
+    PdfBrushes.DarkBlue,
+    new PointF(28, 58));
+childPage.Annotations.Add(new PdfActionAnnotation(
+    actionBounds,
+    action));
+
+MemoryStream childStream = new MemoryStream();
+childDocument.Save(childStream);
+parentDocument.Attachments.Add(
+    new PdfAttachment("Child.pdf", childStream.ToArray()));
+
+parentDocument.Save("Parent-Sibling-Sample.pdf");
+parentDocument.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports System.IO
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Interactive
+
+Dim parentDocument As New PdfDocument()
+Dim parentPage As PdfPage = parentDocument.Pages.Add()
+Dim instructionFont As PdfFont = New PdfStandardFont(PdfFontFamily.Helvetica, 12)
+parentPage.Graphics.DrawString(
+    "Open Child.pdf from the Attachments panel.",
+    instructionFont,
+    PdfBrushes.Black,
+    New PointF(20, 20))
+
+Dim siblingAttachment As New PdfAttachment(
+    "Sibling.pdf",
+    File.ReadAllBytes("Data\Sibling.pdf"))
+parentDocument.Attachments.Add(siblingAttachment)
+
+Dim target As New PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Parent)
+target.NextTarget = New PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Child,
+    siblingAttachment.Key)
+
+Dim destination As New PdfRemoteDestination()
+destination.RemotePageNumber = 0
+destination.Mode = PdfDestinationMode.FitToPage
+
+Dim action As New PdfEmbeddedGoToAction(destination, target)
+
+Dim childDocument As New PdfDocument()
+Dim childPage As PdfPage = childDocument.Pages.Add()
+Dim childFont As PdfFont = New PdfStandardFont(PdfFontFamily.Helvetica, 12)
+childPage.Graphics.DrawString(
+    "Go to the sibling document",
+    childFont,
+    PdfBrushes.Black,
+    New PointF(20, 20))
+Dim actionBounds As New RectangleF(20, 50, 180, 30)
+childPage.Graphics.DrawRectangle(PdfPens.DarkBlue, actionBounds)
+childPage.Graphics.DrawString(
+    "Open Sibling PDF",
+    childFont,
+    PdfBrushes.DarkBlue,
+    New PointF(28, 58))
+childPage.Annotations.Add(New PdfActionAnnotation(
+    actionBounds,
+    action))
+
+Dim childStream As New MemoryStream()
+childDocument.Save(childStream)
+parentDocument.Attachments.Add(
+    New PdfAttachment("Child.pdf", childStream.ToArray()))
+
+parentDocument.Save("Parent-Sibling-Sample.pdf")
+parentDocument.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+The destination applies to the final document in the target chain. Target chains support up to 64 levels and cannot contain cycles.
+
+### Using named destinations and file references
+
+Use [PdfRemoteDestination](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Interactive.PdfRemoteDestination.html) for an explicit destination, or pass a destination name to the action constructor. `PdfRemoteDestination` supports `Location`, `FitToPage`, `FitR`, `FitH`, `FitV`, `FitB`, `FitBH`, and `FitBV`.
+
+The action can also refer to a file through `FilePath` or [PdfFileSpecificationBase](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Interactive.PdfFileSpecificationBase.html). `FilePath` and `FileSpecification` are alternatives. An action must contain a destination and at least one target or file reference.
+
+When using a destination name, the name must already exist as a named destination in the target PDF.
+
+The first action uses a named destination and a child target to open the embedded `Child.pdf`. The second action demonstrates an external file reference. It uses `/F` with an explicit destination and does not use `/T`, because `/T` identifies a target inside the current embedded-document hierarchy.
+
+When testing a file reference, keep `External.pdf` beside the generated PDF. The viewer must permit opening a referenced external file.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Interactive;
+
+PdfDocument document = new PdfDocument();
+PdfPage page = document.Pages.Add();
+
+PdfDocument externalDocument = new PdfDocument();
+PdfPage externalPage = externalDocument.Pages.Add();
+externalPage.Graphics.DrawString(
+    "External PDF",
+    new PdfStandardFont(PdfFontFamily.Helvetica, 18),
+    PdfBrushes.DarkGreen,
+    new PointF(20, 20));
+externalDocument.Save("External.pdf");
+externalDocument.Close(true);
+
+PdfDocument childDocument = new PdfDocument();
+PdfPage childPage = childDocument.Pages.Add();
+childPage.Graphics.DrawString(
+    "Chapter 1",
+    new PdfStandardFont(PdfFontFamily.Helvetica, 18),
+    PdfBrushes.Black,
+    new PointF(20, 20));
+PdfNamedDestination chapterOne = new PdfNamedDestination("Chapter 1");
+chapterOne.Destination = new PdfDestination(childPage);
+chapterOne.Destination.Mode = PdfDestinationMode.FitToPage;
+childDocument.NamedDestinationCollection.Add(chapterOne);
+
+MemoryStream childStream = new MemoryStream();
+childDocument.Save(childStream);
+PdfAttachment attachment = new PdfAttachment("Child.pdf", childStream.ToArray());
+document.Attachments.Add(attachment);
+
+PdfEmbeddedGoToTarget target = new PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Child,
+    attachment);
+
+PdfEmbeddedGoToAction namedDestinationAction =
+    new PdfEmbeddedGoToAction("Chapter 1", target);
+namedDestinationAction.IsNewWindow = true;
+
+PdfRemoteDestination fileDestination = new PdfRemoteDestination();
+fileDestination.RemotePageNumber = 0;
+fileDestination.Mode = PdfDestinationMode.FitToPage;
+
+PdfEmbeddedGoToAction fileAction =
+    new PdfEmbeddedGoToAction("External.pdf", fileDestination);
+fileAction.IsNewWindow = true;
+
+PdfFont font = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+page.Graphics.DrawString("Named destination action", font, PdfBrushes.Black, new PointF(20, 20));
+RectangleF namedBounds = new RectangleF(20, 45, 180, 30);
+page.Graphics.DrawRectangle(PdfPens.DarkBlue, namedBounds);
+page.Graphics.DrawString("Open Chapter 1", font, PdfBrushes.DarkBlue, new PointF(28, 53));
+page.Annotations.Add(new PdfActionAnnotation(namedBounds, namedDestinationAction));
+
+page.Graphics.DrawString("External file reference action", font, PdfBrushes.Black, new PointF(20, 90));
+RectangleF fileBounds = new RectangleF(20, 115, 180, 30);
+page.Graphics.DrawRectangle(PdfPens.DarkGreen, fileBounds);
+page.Graphics.DrawString("Open External PDF", font, PdfBrushes.DarkGreen, new PointF(28, 123));
+page.Annotations.Add(new PdfActionAnnotation(fileBounds, fileAction));
+
+MemoryStream stream = new MemoryStream();
+document.Save(stream);
+stream.Position = 0;
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using System.IO;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using Syncfusion.Pdf.Interactive;
+
+PdfDocument document = new PdfDocument();
+PdfPage page = document.Pages.Add();
+
+PdfDocument externalDocument = new PdfDocument();
+PdfPage externalPage = externalDocument.Pages.Add();
+externalPage.Graphics.DrawString(
+    "External PDF",
+    new PdfStandardFont(PdfFontFamily.Helvetica, 18),
+    PdfBrushes.DarkGreen,
+    new PointF(20, 20));
+externalDocument.Save("External.pdf");
+externalDocument.Close(true);
+
+PdfDocument childDocument = new PdfDocument();
+PdfPage childPage = childDocument.Pages.Add();
+childPage.Graphics.DrawString(
+    "Chapter 1",
+    new PdfStandardFont(PdfFontFamily.Helvetica, 18),
+    PdfBrushes.Black,
+    new PointF(20, 20));
+PdfNamedDestination chapterOne = new PdfNamedDestination("Chapter 1");
+chapterOne.Destination = new PdfDestination(childPage);
+chapterOne.Destination.Mode = PdfDestinationMode.FitToPage;
+childDocument.NamedDestinationCollection.Add(chapterOne);
+
+MemoryStream childStream = new MemoryStream();
+childDocument.Save(childStream);
+PdfAttachment attachment = new PdfAttachment("Child.pdf", childStream.ToArray());
+document.Attachments.Add(attachment);
+
+PdfEmbeddedGoToTarget target = new PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Child,
+    attachment);
+
+PdfEmbeddedGoToAction namedDestinationAction =
+    new PdfEmbeddedGoToAction("Chapter 1", target);
+namedDestinationAction.IsNewWindow = true;
+
+PdfRemoteDestination fileDestination = new PdfRemoteDestination();
+fileDestination.RemotePageNumber = 0;
+fileDestination.Mode = PdfDestinationMode.FitToPage;
+
+PdfEmbeddedGoToAction fileAction =
+    new PdfEmbeddedGoToAction("External.pdf", fileDestination);
+fileAction.IsNewWindow = true;
+
+PdfFont font = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+page.Graphics.DrawString("Named destination action", font, PdfBrushes.Black, new PointF(20, 20));
+RectangleF namedBounds = new RectangleF(20, 45, 180, 30);
+page.Graphics.DrawRectangle(PdfPens.DarkBlue, namedBounds);
+page.Graphics.DrawString("Open Chapter 1", font, PdfBrushes.DarkBlue, new PointF(28, 53));
+page.Annotations.Add(new PdfActionAnnotation(namedBounds, namedDestinationAction));
+
+page.Graphics.DrawString("External file reference action", font, PdfBrushes.Black, new PointF(20, 90));
+RectangleF fileBounds = new RectangleF(20, 115, 180, 30);
+page.Graphics.DrawRectangle(PdfPens.DarkGreen, fileBounds);
+page.Graphics.DrawString("Open External PDF", font, PdfBrushes.DarkGreen, new PointF(28, 123));
+page.Annotations.Add(new PdfActionAnnotation(fileBounds, fileAction));
+
+document.Save("Output.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports System.IO
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+Imports Syncfusion.Pdf.Interactive
+
+Dim document As New PdfDocument()
+Dim page As PdfPage = document.Pages.Add()
+
+Dim externalDocument As New PdfDocument()
+Dim externalPage As PdfPage = externalDocument.Pages.Add()
+externalPage.Graphics.DrawString(
+    "External PDF",
+    New PdfStandardFont(PdfFontFamily.Helvetica, 18),
+    PdfBrushes.DarkGreen,
+    New PointF(20, 20))
+externalDocument.Save("External.pdf")
+externalDocument.Close(True)
+
+Dim childDocument As New PdfDocument()
+Dim childPage As PdfPage = childDocument.Pages.Add()
+childPage.Graphics.DrawString(
+    "Chapter 1",
+    New PdfStandardFont(PdfFontFamily.Helvetica, 18),
+    PdfBrushes.Black,
+    New PointF(20, 20))
+Dim chapterOne As New PdfNamedDestination("Chapter 1")
+chapterOne.Destination = New PdfDestination(childPage)
+chapterOne.Destination.Mode = PdfDestinationMode.FitToPage
+childDocument.NamedDestinationCollection.Add(chapterOne)
+
+Dim childStream As New MemoryStream()
+childDocument.Save(childStream)
+Dim attachment As New PdfAttachment("Child.pdf", childStream.ToArray())
+document.Attachments.Add(attachment)
+
+Dim target As New PdfEmbeddedGoToTarget(
+    PdfEmbeddedTargetRelationship.Child,
+    attachment)
+
+Dim namedDestinationAction As New PdfEmbeddedGoToAction("Chapter 1", target)
+namedDestinationAction.IsNewWindow = True
+
+Dim fileDestination As New PdfRemoteDestination()
+fileDestination.RemotePageNumber = 0
+fileDestination.Mode = PdfDestinationMode.FitToPage
+
+Dim fileAction As New PdfEmbeddedGoToAction("External.pdf", fileDestination)
+fileAction.IsNewWindow = True
+
+Dim font As PdfFont = New PdfStandardFont(PdfFontFamily.Helvetica, 12)
+page.Graphics.DrawString("Named destination action", font, PdfBrushes.Black, New PointF(20, 20))
+Dim namedBounds As New RectangleF(20, 45, 180, 30)
+page.Graphics.DrawRectangle(PdfPens.DarkBlue, namedBounds)
+page.Graphics.DrawString("Open Chapter 1", font, PdfBrushes.DarkBlue, New PointF(28, 53))
+page.Annotations.Add(New PdfActionAnnotation(namedBounds, namedDestinationAction))
+
+page.Graphics.DrawString("External file reference action", font, PdfBrushes.Black, New PointF(20, 90))
+Dim fileBounds As New RectangleF(20, 115, 180, 30)
+page.Graphics.DrawRectangle(PdfPens.DarkGreen, fileBounds)
+page.Graphics.DrawString("Open External PDF", font, PdfBrushes.DarkGreen, New PointF(28, 123))
+page.Annotations.Add(New PdfActionAnnotation(fileBounds, fileAction))
+
+document.Save("Output.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+`IsNewWindow` controls the optional `/NewWindow` preference. Its default value is `null`, which lets the PDF viewer choose. Set it to `true` or `false` to request opening in a new window or the current window. The PDF viewer must support embedded GoTo actions to perform the navigation.
 
 ## Adding an action to the form field
 

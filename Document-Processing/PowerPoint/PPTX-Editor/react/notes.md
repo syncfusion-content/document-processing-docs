@@ -15,6 +15,8 @@ Users can view slide-specific notes while navigating through the presentation, a
 
 If the selected slide does not contain notes, the pane displays a message indicating that no notes are available for that slide.
 
+![Notes](../images/Notes.png)
+
 ## Show or Hide Notes Pane
 
 The PPTX Editor provides the `showNotes` and `hideNotes` methods to control the visibility of the Notes pane programmatically.

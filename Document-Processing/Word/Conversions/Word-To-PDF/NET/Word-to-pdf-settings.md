@@ -845,9 +845,9 @@ DocIORenderer renderer = new DocIORenderer();
 FileStream dictionaryStream = new FileStream("hyphen_en_US.dic", FileMode.Open);
 //Adds the hyphenation dictionary of the specified language
 Hyphenator.Dictionaries.Add("en-US", dictionaryStream);
-dictionaryStream.Dispose();
 //Converts Word document into PDF document
 PdfDocument pdfDocument = renderer.ConvertToPDF(wordDocument);
+dictionaryStream.Dispose();
 //Closes the instance of Word document object
 wordDocument.Close();
 //Releases the resources occupied by DocIORenderer instance

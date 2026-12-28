@@ -179,8 +179,6 @@ The following example shows how to export the document as a text document (.txt)
 
 The following example shows how to export the document as a PDF document (.pdf).
 
-N> The React DOCX Editor component's document pagination (page-by-page display) can't be guaranteed for all Word documents to match the pagination of the Microsoft Word application. For more information about [why the document pagination (page-by-page display) differs from Microsoft Word](./import#why-the-document-pagination-differs-from-microsoft-word)
-
 
 ```ts
 import * as ReactDOM from 'react-dom';

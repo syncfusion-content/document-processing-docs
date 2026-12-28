@@ -16,6 +16,8 @@ The ribbon is available when the `Toolbar` module is injected and `enableToolbar
 
 N> Inject the `Editor` module to enable the editing-related ribbon items.
 
+![Ribbon](../images/Ribbon.png)
+
 ## Enable the ribbon
 
 The following code shows how to enable the ribbon in the PPTX Editor.

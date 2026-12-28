@@ -23,6 +23,7 @@ If you're starting to integrate the React PDF Viewer into your application, choo
 ## Related links
 
 - [PDF Viewer overview](../overview)
+- [Getting Started with Vite and Bun in React PDF Viewer](./depoyment-integration/vite-bun)
 - [Annotations overview](./annotation/overview)
 - [Form designer](./forms/form-designer)
 - [Organize pages](./organize-pages/overview)

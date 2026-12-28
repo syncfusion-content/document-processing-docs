@@ -40,7 +40,7 @@ The ScreenTips list **Ctrl+Z** for Undo and **Ctrl+Y** for Redo.
 
 ## Expected behavior
 
-* **Undo** is enabled only when there is a change to undo, and **Redo** is enabled only when there is an undone change to redo. What happens to the redo history when you make a new change after an undo could not be verified from the repository.
+* **Undo** [CanUndo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Spreadsheet.SfSpreadsheet.html#Syncfusion_Maui_Spreadsheet_SfSpreadsheet_CanUndo) is enabled only when there is a change to undo, and **Redo** [CanRedo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Spreadsheet.SfSpreadsheet.html#Syncfusion_Maui_Spreadsheet_SfSpreadsheet_CanRedo) is enabled only when there is an undone change to redo. What happens to the redo history when you make a new change after an undo could not be verified from the repository.
 * Both commands are disabled until the Spreadsheet has finished loading, while it is busy, and when the selection cannot be edited.
 * The ribbon and the code API share the same history.
 * Edits that you make in cells, and formatting changes such as bold, italic, underline, strikethrough, font family, and font size, are recorded in the history.
@@ -134,7 +134,7 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-> **Note** The sample does not verify whether a change made with `SetCellValueAsync` is added to the history. The repository documents that `UndoAsync` uses the same history as the ribbon **Undo** button, but it does not state which code operations add entries. Make a change in the worksheet by typing in a cell to test undo.
+> **Note** The sample does not verify whether a change made with `SetCellValueAsync` [SetCellValue](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Spreadsheet.SfSpreadsheet.html#Syncfusion_Maui_Spreadsheet_SfSpreadsheet_SetCellValueAsync_System_String_System_Object_System_Threading_CancellationToken_) method is added to the history. The repository documents that `UndoAsync` uses the same history as the ribbon **Undo** button, but it does not state which code operations add entries. Make a change in the worksheet by typing in a cell to test undo.
 
 ## See also
 

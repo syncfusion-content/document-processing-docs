@@ -19,7 +19,9 @@ This section describes the unsupported elements in [React DOCX Editor](https://w
 | Paragraph Properties | Shading | No |
 |  | Mirror indent | No |
 |  | Suppress line numbers | No |
-|  | Don't hyphenate | No |
+|  | Automatic hyphenation | No |
+|  | Manual hyphenation | No |
+|  | Don't hyphenate (Setting to suppress automatic hyphenation) | No |
 |  | Border styles (except dotted and dashed; other styles are rendered as solid) | Partial |
 | Text Properties | Shading | No |
 |  | Position | No |

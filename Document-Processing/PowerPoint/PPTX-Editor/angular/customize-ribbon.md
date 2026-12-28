@@ -16,6 +16,8 @@ The ribbon is available when the `ToolbarService` is provided and `enableToolbar
 
 N> Inject the `EditorService` module to enable the editing-related ribbon items.
 
+![Ribbon](../images/Ribbon.png)
+
 ## Enable the ribbon
 
 To enable the ribbon, provide `ToolbarService` and add the dependent component styles from the **../node_modules/@syncfusion** package folder. Add the style references in [src/styles.css] using the following code.

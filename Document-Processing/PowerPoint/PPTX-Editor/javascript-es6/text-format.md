@@ -12,6 +12,8 @@ domainurl: ##DomainURL##
 
 The Font group on the **Home** tab lets users change the look of the text on a slide. Users can choose the font and its size, add emphasis such as bold or italic, and change the text color. Select the text, then apply a format from the ribbon.
 
+![Text Formats](../images/TextFormats.png)
+
 ## Font Family
 
 The font family box shows the typeface of the selected text. Open the list to pick a different font, such as Calibri or Arial, so the text matches the rest of the presentation.

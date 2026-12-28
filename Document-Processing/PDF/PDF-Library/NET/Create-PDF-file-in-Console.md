@@ -42,7 +42,7 @@ The following steps illustrate creating a simple Hello World PDF document in a c
 
 **Prerequisites:**
 
-* Visual Studio 2017 or later with the **.NET desktop development** workload.
+* Visual Studio 2022 or later with the **.NET desktop development** workload.
 * .NET Framework 4.6.2 or later installed on the development machine.
 * An active Syncfusion<sup>&reg;</sup> license. If you do not have one, request a free 30-day trial at [https://www.syncfusion.com/sales/communitylicense](https://www.syncfusion.com/sales/communitylicense).
 

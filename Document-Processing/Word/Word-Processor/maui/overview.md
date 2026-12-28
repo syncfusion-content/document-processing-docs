@@ -10,7 +10,7 @@ keywords: .net maui document editor, maui word processor, maui docx editor, sfdo
 
 # About Syncfusion® .NET MAUI DOCX Editor Control
 
-The [`.NET MAUI DOCX Editor`]() lets users create, edit, format, review, and print Word documents inside .NET MAUI apps. It provides a familiar Word-style editing experience with a built-in ribbon on Android, iOS, Mac Catalyst, and Windows, making it ideal for contracts, reports, forms, and other document-centric workflows.
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) lets users create, edit, format, review, and print Word documents inside .NET MAUI apps. It provides a familiar Word-style editing experience with a built-in ribbon on Android, iOS, Mac Catalyst, and Windows, making it ideal for contracts, reports, forms, and other document-centric workflows.
 
 ## Business use cases
 

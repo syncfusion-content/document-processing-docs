@@ -1,6 +1,6 @@
 ---
 title: Building blocks in .NET Word library | Syncfusion
-description: Learn how to create, access, modify, and remove building blocks and insert AutoText entries in a Word document using the .NET Word library without Microsoft Word or interop dependencies.
+description: Learn how to create, access, modify, and remove building blocks and insert AutoText entries in a Word document using the .NET Word library.
 platform: document-processing
 control: DocIO
 documentation: UG
@@ -11,21 +11,21 @@ A building block is a piece of reusable content, such as a formatted paragraph, 
 
 N> DocIO supports building blocks only in DOCX format documents.
 
-Microsoft Word stores building blocks in a separate part of the DOCX package called the **glossary document**. The glossary document is kept apart from the main document content, so a building block does not appear in the document body until you insert it. In DocIO, the glossary document is the `GlossaryDocument` property of `WordDocument`, and each building block is a `BuildingBlock` in its `BuildingBlocks` collection.
+Microsoft Word stores building blocks in a separate part of the DOCX package called the **glossary document**. The glossary document is kept apart from the main document content, so a building block does not appear in the document body until you insert it. In DocIO, the glossary document is the [GlossaryDocument](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.WordDocument.html#Syncfusion_DocIO_DLS_WordDocument_GlossaryDocument) property of [WordDocument](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.WordDocument.html), and each building block is a [BuildingBlock](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlock.html) in its [BuildingBlocks](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.GlossaryDocument.html#Syncfusion_DocIO_DLS_GlossaryDocument_BuildingBlocks) collection.
 
 N> Refer to the appropriate tabs in the code snippets section: ***C# [Cross-platform]*** for ASP.NET Core, Blazor, Xamarin, UWP, .NET MAUI, and WinUI; ***C# [Windows-specific]*** for WinForms and WPF.
 
 ## Create Building Blocks
 
-To create a building block, create the glossary document, create a `BuildingBlock`, set its properties, add its content in a section, and then add it to the `BuildingBlocks` collection of the glossary document.
+To create a building block, create the glossary document, create a [BuildingBlock](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlock.html), set its properties, add its content in a section, and then add it to the [BuildingBlocks](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.GlossaryDocument.html#Syncfusion_DocIO_DLS_GlossaryDocument_BuildingBlocks) collection of the glossary document.
 
 A building block is identified by three properties:
 
-* `Name` - The name of the building block.
-* `Gallery` - The gallery that the building block belongs to, such as `BuildingBlockGallery.AutoText` or `BuildingBlockGallery.CoverPage`.
-* `Category` - The category that groups building blocks inside a gallery.
+* [Name](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlock.html#Syncfusion_DocIO_DLS_BuildingBlock_Name) - The name of the building block.
+* [Gallery](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlock.html#Syncfusion_DocIO_DLS_BuildingBlock_Gallery) - The gallery that the building block belongs to, such as [BuildingBlockGallery.AutoText](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlockGallery.html#Syncfusion_DocIO_DLS_BuildingBlockGallery_AutoText) or [BuildingBlockGallery.CoverPage](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlockGallery.html#Syncfusion_DocIO_DLS_BuildingBlockGallery_CoverPage).
+* [Category](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlock.html#Syncfusion_DocIO_DLS_BuildingBlock_Category) - The category that groups building blocks inside a gallery.
 
-You can also set the `Description` of a building block, and set the `Behavior` property to control how Word inserts it: at the cursor (`Content`), in its own paragraph (`Paragraph`), or on its own page (`Page`).
+You can also set the [Description](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlock.html#Syncfusion_DocIO_DLS_BuildingBlock_Description) of a building block, and set the [Behavior](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlock.html#Syncfusion_DocIO_DLS_BuildingBlock_Behavior) property to control how Word inserts it: at the cursor ([Content](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlockBehavior.html#Syncfusion_DocIO_DLS_BuildingBlockBehavior_Content)), in its own paragraph ([Paragraph](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlockBehavior.html#Syncfusion_DocIO_DLS_BuildingBlockBehavior_Paragraph)), or on its own page ([Page](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlockBehavior.html#Syncfusion_DocIO_DLS_BuildingBlockBehavior_Page)).
 
 The following code example illustrates how to create a building block with formatted paragraphs.
 
@@ -114,15 +114,15 @@ T> Give every building block a unique name within its gallery and category. You 
 
 ## Access and modify Existing Building Blocks
 
-When you open a Word document, its building blocks are loaded into the `GlossaryDocument` property. The property is `null` when the document has no glossary document, so check it before you use it.
+When you open a Word document, its building blocks are loaded into the [GlossaryDocument](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.WordDocument.html#Syncfusion_DocIO_DLS_WordDocument_GlossaryDocument) property. The property is `null` when the document has no glossary document, so check it before you use it.
 
 You can access and modify building blocks in the following ways:
 
-* Iterate through the `BuildingBlocks` collection, or use its indexer to get a building block by index.
-* Use the `FirstBuildingBlock` and `LastBuildingBlock` properties.
-* Use the `GetBuildingBlock` method to get the first building block that matches a gallery, category, and name.
-* Use the `GetText` method to read the plain text of a building block.
-* Modify the properties and content of a building block through its `Sections` collection.
+* Iterate through the [BuildingBlocks](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.GlossaryDocument.html#Syncfusion_DocIO_DLS_GlossaryDocument_BuildingBlocks) collection, or use its [indexer](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlockCollection.html#Syncfusion_DocIO_DLS_BuildingBlockCollection_Item_System_Int32_) to get a building block by index.
+* Use the [FirstBuildingBlock](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.GlossaryDocument.html#Syncfusion_DocIO_DLS_GlossaryDocument_FirstBuildingBlock) and [LastBuildingBlock](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.GlossaryDocument.html#Syncfusion_DocIO_DLS_GlossaryDocument_LastBuildingBlock) properties.
+* Use the [GetBuildingBlock](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.GlossaryDocument.html#Syncfusion_DocIO_DLS_GlossaryDocument_GetBuildingBlock_Syncfusion_DocIO_DLS_BuildingBlockGallery_System_String_System_String_) method to get the first building block that matches a gallery, category, and name.
+* Use the [GetText](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlock.html#Syncfusion_DocIO_DLS_BuildingBlock_GetText) method to read the plain text of a building block.
+* Modify the properties and content of a building block through its [Sections](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlock.html#Syncfusion_DocIO_DLS_BuildingBlock_Sections) collection.
 
 The following code example illustrates how to access and modify a building block in an existing Word document.
 
@@ -199,11 +199,11 @@ The "CompanyAddress" building block now has the new description and ends with th
 
 ## Remove Building Blocks
 
-You can remove building blocks from the `BuildingBlocks` collection of the glossary document in the following ways:
+You can remove building blocks from the [BuildingBlocks](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.GlossaryDocument.html#Syncfusion_DocIO_DLS_GlossaryDocument_BuildingBlocks) collection of the glossary document in the following ways:
 
-* `Remove` - Removes the specified building block.
-* `RemoveAt` - Removes the building block at the specified index.
-* `Clear` - Removes all the building blocks.
+* [Remove](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlockCollection.html#Syncfusion_DocIO_DLS_BuildingBlockCollection_Remove_Syncfusion_DocIO_DLS_BuildingBlock_) - Removes the specified building block.
+* [RemoveAt](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlockCollection.html#Syncfusion_DocIO_DLS_BuildingBlockCollection_RemoveAt_System_Int32_) - Removes the building block at the specified index.
+* [Clear](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.BuildingBlockCollection.html#Syncfusion_DocIO_DLS_BuildingBlockCollection_Clear) - Removes all the building blocks.
 
 Removing a building block deletes it only from the glossary document. Content that was already inserted from the building block stays in the document body.
 
@@ -256,13 +256,11 @@ document.Close();
 
 {% endtabs %}
 
-To remove every building block at once, call `glossary.BuildingBlocks.Clear()`.
-
 ## Create and Insert AutoText
 
 An AutoText entry is a building block in the AutoText gallery that can be reused throughout a document for commonly used content.
 
-To insert an AutoText entry into the document body, add an AUTOTEXT field with the `AppendField` method and `FieldType.FieldAutoText`. The method returns a `WAutoTextField`. Set its `EntryName` property to the name of the AutoText entry. When you update the fields, DocIO fills the field result with the content of the entry from the glossary document. The field keeps the entry name, so you can update it again after the entry changes.
+To insert an AutoText entry into the document body, add an AUTOTEXT field with the [AppendField](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.WParagraph.html#Syncfusion_DocIO_DLS_WParagraph_AppendField_System_String_Syncfusion_DocIO_FieldType_) method and [FieldType.FieldAutoText](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.FieldType.html#Syncfusion_DocIO_FieldType_FieldAutoText). The method returns a [WAutoTextField](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.WAutoTextField.html). Set its [EntryName](https://help.syncfusion.com/cr/document-processing/Syncfusion.DocIO.DLS.WAutoTextField.html#Syncfusion_DocIO_DLS_WAutoTextField_EntryName) property to the name of the AutoText entry. When you update the fields, DocIO fills the field result with the content of the entry from the glossary document. The field keeps the entry name, so you can update it again after the entry changes.
 
 The following code example illustrates how to create an AutoText entry and insert it into the document through an AUTOTEXT field.
 

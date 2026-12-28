@@ -14,7 +14,7 @@ To include the .NET PDF library into your ASP.NET MVC application, refer to the 
 
 ## Prerequisites
 
-* Visual Studio 2017 or later.
+* Visual Studio 2022 or later.
 * .NET Framework 4.6.2 or later.
 
 ## Steps to create PDF document in ASP.NET MVC

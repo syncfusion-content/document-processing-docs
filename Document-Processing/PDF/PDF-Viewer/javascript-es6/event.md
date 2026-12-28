@@ -1375,3 +1375,7 @@ viewer.appendTo('#pdfViewer');
 ```
 
 > Tip: For annotation and signature-specific events and arguments, see the dedicated Annotations Events topic.
+
+## See also
+
+- [Signature dialog events](./forms/signature-dialog-events)

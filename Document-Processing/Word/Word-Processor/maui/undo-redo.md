@@ -9,11 +9,11 @@ documentation: ug
 
 # Undo and Redo in .NET MAUI DOCX Editor
 
-The [`.NET MAUI DOCX Editor`](https://www.syncfusion.com/maui-controls) keeps track of the edits made to a document so that they can be reverted with undo and re-applied with redo. The editor exposes the `Undo` and `Redo` methods to run these actions programmatically, and the `CanUndo` and `CanRedo` properties to determine whether each action is available.
+The [.NET MAUI DOCX Editor](https://www.syncfusion.com/docx-editor-sdk/maui-docx-editor) keeps track of the edits made to a document so that they can be reverted with undo and re-applied with redo. The editor exposes the [Undo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_Undo) and [Redo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_Redo) methods to run these actions programmatically, and the [CanUndo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CanUndo)  and [CanRedo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CanRedo) properties to determine whether each action is available.
 
 ## Undo an edit
 
-Use the `Undo` method to revert the last edit made in the DOCX Editor. The method returns immediately and runs the command on the UI thread. Errors are not reported to the caller.
+Use the [Undo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_Undo) method to revert the last edit made in the DOCX Editor. The method returns immediately and runs the command on the UI thread. Errors are not reported to the caller.
 
 {% tabs %}
 {% highlight XAML %}
@@ -39,7 +39,7 @@ private void OnUndoClicked(object? sender, EventArgs e)
 
 ## Redo an edit
 
-Use the `Redo` method to re-apply the last undone edit. The method returns immediately and runs the command on the UI thread. Errors are not reported to the caller.
+Use the [Redo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_Redo) method to re-apply the last undone edit. The method returns immediately and runs the command on the UI thread. Errors are not reported to the caller.
 
 {% tabs %}
 {% highlight XAML %}
@@ -65,7 +65,7 @@ private void OnRedoClicked(object? sender, EventArgs e)
 
 ## Check undo and redo availability
 
-The `CanUndo` property is `true` when there is an edit that can be undone, and `CanRedo` is `true` when there is an undone edit that can be redone. Both properties are read-only and default to `false`. Use them to enable or disable undo and redo controls in your user interface.
+The [CanUndo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CanUndo) property is `true` when there is an edit that can be undone, and [CanRedo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CanRedo) is `true` when there is an undone edit that can be redone. Both properties are read-only and default to `false`. Use them to enable or disable undo and redo controls in your user interface.
 
 {% tabs %}
 {% highlight C# %}
@@ -81,11 +81,11 @@ redoButton.IsEnabled = documentEditor.CanRedo;
 {% endhighlight %}
 {% endtabs %}
 
-N> `CanUndo` and `CanRedo` are read-only bindable properties. They are updated by the editor as edits are made, undone, and redone, so they can be used in data bindings.
+N> [CanUndo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CanUndo) and [CanRedo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_CanRedo) are read-only bindable properties. They are updated by the editor as edits are made, undone, and redone, so they can be used in data bindings.
 
 ## Batch edit
 
-Use the `BeginBatchEditAsync` and `EndBatchEditAsync` methods so that the document is not laid out after each edit. Call `EndBatchEditAsync` after the edits, for example in a `finally` block.
+Use the [BeginBatchEditAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_BeginBatchEditAsync) and [EndBatchEditAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DocumentEditor.SfDocumentEditor.html#Syncfusion_Maui_DocumentEditor_SfDocumentEditor_EndBatchEditAsync) methods so that the document is not laid out after each edit. Call `EndBatchEditAsync` after the edits, for example in a `finally` block.
 
 {% tabs %}
 {% highlight C# %}

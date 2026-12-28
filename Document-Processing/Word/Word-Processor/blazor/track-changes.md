@@ -51,26 +51,22 @@ N> Track changes are document level settings. When opening a document, if the do
 
 ## Show or Hide revisions pane
 
-The Show or Hide Revisions Pane feature in the DOCX Editor allows users to toggle the visibility of the revisions pane, providing flexibility in managing tracked changes within the document.
+The revisions pane lists the tracked changes in the document. Use the `ShowRevisions` property to show or hide it. It is a boolean property, and its default value is `false`.
 
-The following example code illustrates how to show or hide the revisions pane.
+`ShowRevisions` only shows or hides the pane. It does not turn tracking on; use `EnableTrackChanges` for that. When `ShowRevisions` is set to `false` while the comments pane is open and the document has comments, the comments pane is shown instead. The revisions pane is also hidden when the editor is read-only or the document is protected.
 
-```csharp
-@using Syncfusion.Blazor.DocumentEditor
-<SfDocumentEditorContainer @ref="container" EnableToolbar=true EnableTrackChanges=true>
-    <DocumentEditorContainerEvents Created="OnLoad"></DocumentEditorContainerEvents>
-</SfDocumentEditorContainer>
+The following example enables track changes in the Document Editor Container.
 
-@code {
-    SfDocumentEditorContainer container;
-    public async void OnLoad(object args)
-    {
-        container.DocumentEditor.ShowRevisions=true; // To show revisions pane
-        container.DocumentEditor.ShowRevisions=false; // To hide revisions pane
-    }
-}
+```cshtml
+<SfDocumentEditorContainer @ref="container" EnableTrackChanges="true" EnableToolbar="true" Height="590px"></SfDocumentEditorContainer>
 ```
 
+The following example shows or hides the revisions pane.
+
+```csharp
+container.DocumentEditor.ShowRevisions = true;
+container.DocumentEditor.ShowRevisions = false;
+```
 
 ## Navigate between tracked changes
 

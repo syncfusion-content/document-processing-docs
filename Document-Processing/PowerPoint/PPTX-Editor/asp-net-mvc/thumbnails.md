@@ -30,7 +30,7 @@ You can also toggle the thumbnail pane using the Thumbnails option in the View t
 {% endhighlight %}
 {% endtabs %}
 
-## Size and scrollbar
+## Resize thumbnail panel width
 
 The [ThumbnailPanelWidth](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.PptxEditor.PptxEditor.html#Syncfusion_EJ2_PptxEditor_PptxEditor_ThumbnailPanelWidth) property controls the width of the thumbnail pane in CSS pixels. The default value is 184, and supported values range from 120 to 240. Values outside this range are automatically clamped. If a non-numeric value is provided, it is ignored and the default width is retained.
 

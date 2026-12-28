@@ -18,6 +18,8 @@ Undo takes the presentation back one step, to the state before the last change. 
 
 A new change made after an undo replaces the changes that could be redone. Make a change after undoing, and the redo steps are cleared.
 
+![Undo and Redo](../images/UndoRedo.png)
+
 ## Elements That Support Undo and Redo
 
 Undo and redo work on the content and structure of the presentation. The table below lists the elements and the changes that can be undone.

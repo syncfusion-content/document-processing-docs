@@ -46,7 +46,7 @@ N> When [CanDelete](https://help.syncfusion.com/cr/document-processing/Syncfusio
 
 ## See Also
 
-- Organize Pages in .NET MAUI PDF Viewer
-- Undo and redo pages
-- Reorder pages
-- Programmatic support for Organize Pages
+- [Organize Pages in .NET MAUI PDF Viewer](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-overview)
+- [Undo and redo pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-undo-redo)
+- [Reorder pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-reorder-pages)
+- [Programmatic support for Organize Pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-programmatic-support)

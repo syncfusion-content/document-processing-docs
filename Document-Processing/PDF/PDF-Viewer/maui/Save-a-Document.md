@@ -97,7 +97,7 @@ Currently, when saving a document by flattening that contains sticky note annota
 
 ## See Also
 
-- Save Organized Pages
+- [Save organized pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-save)
 - [Annotations Overview](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/annotations-overview)
 - [Form Filling Overview](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/form-filling-overview)
 - [Import and Export Annotations](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/import-export-annotations)

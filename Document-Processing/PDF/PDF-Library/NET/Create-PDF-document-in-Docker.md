@@ -16,7 +16,7 @@ To integrate the .NET PDF library into your Docker application, refer to the off
 ## Prerequisites
 
 - Docker Desktop installed and running ([Download Docker Desktop](https://www.docker.com/products/docker-desktop))
-- Visual Studio 2022 with the ASP.NET and web development workload installed
+- Visual Studio 2022 or later with the ASP.NET and web development workload installed
 - .NET 8.0 SDK or later
 - A valid Syncfusion license key (required for production use; a free Community License is available)
 - Ensure Docker Desktop is switched to **Linux containers** before creating the project
@@ -132,7 +132,7 @@ public ActionResult CreatePDF()
 {% endhighlight %}
 {% endtabs %}
 
-Step 8: Build and run the sample in Docker. The project uses the `mcr.microsoft.com/dotnet/aspnet` Linux base image pulled from Docker Hub. Once the container starts, the web page opens in the browser. Click the **Generate PDF Document** button to download the generated PDF document.
+Step 8: Build and run the sample in Docker. Once the container starts, the web page opens in the browser. Click the **Generate PDF Document** button to download the generated PDF document.
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Getting%20Started/Docker/Create-PDF-using-Docker).
 

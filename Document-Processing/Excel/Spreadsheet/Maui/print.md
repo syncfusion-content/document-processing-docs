@@ -100,6 +100,6 @@ public partial class MainPage : ContentPage
 
 ## See also
 
-* [Open Excel files from the ribbon](./open-excel-files#open-excel-files-from-the-ribbon-in-net-maui-spreadsheet)
-* [Save Excel files from the ribbon](./save-excel-files#save-excel-files-from-the-ribbon-in-net-maui-spreadsheet)
-* [Show or hide headers](./worksheet#show-or-hide-headers-in-net-maui-spreadsheet)
+* [Open Excel files from the ribbon](./open-excel-files#open-excel-files-from-the-ribbon)
+* [Save Excel files from the ribbon](./save-excel-files#save-excel-files-from-the-ribbon)
+* [Show or hide headers](./worksheet#show-or-hide-headers)

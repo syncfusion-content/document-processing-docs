@@ -114,7 +114,7 @@ N> A disabled operation keeps its button in the toolbar, but the button is unava
 
 ## See Also
 
-- Organize Pages in .NET MAUI PDF Viewer
-- Programmatic support for Organize Pages
-- Mobile view
+- [Organize Pages in .NET MAUI PDF Viewer](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-overview)
+- [Programmatic support for Organize Pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-programmatic-support)
+- [Mobile view](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-mobile-view)
 - [Toolbar Customization](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/toolbar-customization)

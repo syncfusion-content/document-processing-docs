@@ -16,6 +16,29 @@ This section explains how to insert tables through the editor ribbon, and how to
 
 N> Inject the `Editor` module to insert a table and edit table contents.
 
+## Insert Table
+
+Insert a table from the **Insert** tab or from code. Use the `insertTable` method with the number of rows and columns. The editor places the table on the current slide.
+
+{% tabs %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
+
+<button type="button" onclick="addTable()">Insert Table</button>
+<div id="host"></div>
+
+<script>
+    ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Editor);
+    var editor = new ej.pptxeditor.PptxEditor({}, document.getElementById('host'));
+
+    function addTable() {
+        // Insert a table with 3 rows and 4 columns.
+        editor.insertTable(3, 4);
+    }
+</script>
+
+{% endhighlight %}
+{% endtabs %}
+
 ## Insert Table Using the UI
 
 1. Open the **Insert** tab on the ribbon.
@@ -24,6 +47,8 @@ N> Inject the `Editor` module to insert a table and edit table contents.
 4. Select the desired cell to insert a table with the selected rows and columns into the current slide.
 
 The grid offers up to 10 columns and 8 rows.
+
+![Insert Table](../images/Table.png)
 
 ## Enter Text in a Table
 

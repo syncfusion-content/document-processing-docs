@@ -174,5 +174,6 @@ N> For hosting the web service on Linux, the server-side PDF rendering pipeline 
 ## See also
 
 - [Getting started with Standalone React PDF Viewer](./getting-started)
+- [Getting Started with Vite and Bun in React PDF Viewer](./depoyment-integration/vite-bun)
 - [Open PDF Files](./open-pdf-files)
 - [Save PDF Files](./save-pdf-files)

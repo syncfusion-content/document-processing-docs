@@ -89,7 +89,49 @@ dotnet add package Syncfusion.HtmlToPdfConverter.Net.Linux -v xx.x.x.xx -s https
 
 ![Convert HTMLToPDF Linux Step2](htmlconversion_images/LinuxStep2.png)
 
-Step 3: Add the following namespaces to your **Program.cs** file:
+Step 3: The Blink rendering engine requires additional system libraries to perform HTML-to-PDF conversion on Linux environments. The required packages and installation commands may vary depending on the Linux distribution and version.
+
+For Ubuntu environments, install the dependencies using the appropriate command below.
+
+**Ubuntu 20.04 and 22.04 LTS**
+
+Install the required dependencies using the following command:
+
+{% tabs %}
+{% highlight bash tabtitle="Bash" %}
+
+apt-get update && apt-get install -yq --no-install-recommends \
+  libasound2 libatk1.0-0 libc6 libcairo2 libcups2 libdbus-1-3 libexpat1 \
+  libfontconfig1 libgcc1 libgconf-2-4 libgdk-pixbuf2.0-0 libglib2.0-0 libgtk-3-0 \
+  libnspr4 libpango-1.0-0 libpangocairo-1.0-0 libstdc++6 libx11-6 libx11-xcb1 \
+  libxcb1 libxcursor1 libxdamage1 libxext6 libxfixes3 libxi6 libxrandr2 \
+  libxrender1 libxss1 libxtst6 libnss3 libgbm1
+
+{% endhighlight %}
+{% endtabs %}
+
+**Ubuntu 24.04 LTS**
+
+Ubuntu 24.04 introduces changes to certain system library package names. Therefore, dependency installation commands used for earlier Ubuntu versions may not work.
+
+For Ubuntu 24.04, use the following command:
+
+{% tabs %}
+{% highlight bash tabtitle="Bash" %}
+
+apt-get update && apt-get install -yq --no-install-recommends \
+  libasound2t64 libatk1.0-0 libc6 libcairo2 libcups2 libdbus-1-3 libexpat1 \
+  libfontconfig1 libgcc-s1 libgdk-pixbuf2.0-0 libglib2.0-0t64 libgtk-3-0t64 \
+  libnspr4 libpango-1.0-0 libpangocairo-1.0-0 libstdc++6 libx11-6 libx11-xcb1 \
+  libxcb1 libxcursor1 libxdamage1 libxext6 libxfixes3 libxi6 libxrandr2 \
+  libxrender1 libxss1 libxtst6 libnss3 libgbm1
+
+{% endhighlight %}
+{% endtabs %}
+
+N> The above commands are applicable only to the specified Ubuntu versions. For other Linux distributions or versions, package names and installation commands may vary. Install the equivalent system libraries required by the Blink rendering engine using the appropriate package manager for your Linux environment.
+
+Step 4: Add the following namespaces to your **Program.cs** file:
 
 {% tabs %}
 {% highlight c# tabtitle="C#" %}
@@ -100,7 +142,7 @@ using Syncfusion.Pdf;
 {% endhighlight %}
 {% endtabs %}
 
-Step 4: Add code to the **Program.cs** file to convert HTML to PDF using the [Convert](https://help.syncfusion.com/cr/document-processing/Syncfusion.HtmlConverter.HtmlToPdfConverter.html#Syncfusion_HtmlConverter_HtmlToPdfConverter_Convert_System_String_) method in the [HtmlToPdfConverter](https://help.syncfusion.com/cr/document-processing/Syncfusion.HtmlConverter.HtmlToPdfConverter.html) class:
+Step 5: Add code to the **Program.cs** file to convert HTML to PDF using the [Convert](https://help.syncfusion.com/cr/document-processing/Syncfusion.HtmlConverter.HtmlToPdfConverter.html#Syncfusion_HtmlConverter_HtmlToPdfConverter_Convert_System_String_) method in the [HtmlToPdfConverter](https://help.syncfusion.com/cr/document-processing/Syncfusion.HtmlConverter.HtmlToPdfConverter.html) class:
 
 {% tabs %}
 {% highlight c# tabtitle="C#" %}
@@ -123,7 +165,7 @@ document.Close(true);
 {% endhighlight %}
 {% endtabs %}
 
-Step 5: Execute the following command to restore the NuGet packages:
+Step 6: Execute the following command to restore the NuGet packages:
 
 {% tabs %}
 {% highlight bash %}
@@ -135,7 +177,7 @@ dotnet restore
 
 ![Convert HTMLToPDF Linux Step3](htmlconversion_images/LinuxStep3.png)
 
-Step 6: Execute the following command in the terminal to run the application:
+Step 7: Execute the following command in the terminal to run the application:
 
 {% tabs %}
 {% highlight bash %}

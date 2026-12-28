@@ -14,6 +14,8 @@ The ASP.NET MVC PPTX Editor provides magnification so you can enlarge or reduce 
 
 Zooming is available when the `Magnification` module is injected and [EnableMagnification](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.PptxEditor.PptxEditor.html#Syncfusion_EJ2_PptxEditor_PptxEditor_EnableMagnification) is `true`. By default, [EnableMagnification](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.PptxEditor.PptxEditor.html#Syncfusion_EJ2_PptxEditor_PptxEditor_EnableMagnification) is `true` and `zoom` is `100`. The supported range is **10%** to **400%**. Values outside that range are clamped, and an invalid value is ignored.
 
+![Zooming](../images/Zooming.png)
+
 ## Public Methods
 
 * [zoomIn](https://ej2.syncfusion.com/documentation/api/pptxeditor/index-default#zoomin) - Increases the current zoom level by 10 percentage points.

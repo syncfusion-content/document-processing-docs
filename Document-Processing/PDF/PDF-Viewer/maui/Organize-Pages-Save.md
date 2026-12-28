@@ -88,8 +88,8 @@ async void SaveAsButtonClicked(object sender, EventArgs e)
 
 ## See Also
 
-- Organize Pages in .NET MAUI PDF Viewer
-- Organize Pages events
+- [Organize Pages in .NET MAUI PDF Viewer](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-overview)
+- [Organize Pages events](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-events)
 - [Save a Document](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/save-a-document)
-- Import pages
-- Extract pages
+- [Import pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-import-pages)
+- [Extract pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-extract-pages)

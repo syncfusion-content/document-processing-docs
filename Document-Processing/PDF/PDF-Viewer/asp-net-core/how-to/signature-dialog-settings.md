@@ -1,0 +1,85 @@
+---
+layout: post
+title: Signature and Initial Dialog Settings in ASP.NET Core | Syncfusion
+description: Configure dialog tabs and save signature checkbox behavior for signature fields, initial fields, and handwritten signatures in ASP.NET Core PDF Viewer.
+platform: document-processing
+control: PDF Viewer
+documentation: ug
+---
+
+# Signature and Initial Dialog Settings in ASP.NET Core
+
+You can customize the signature and initial dialogs for signature fields, initial fields, and handwritten signatures in the Syncfusion<sup style="font-size:70%">&reg;</sup> ASP.NET Core PDF Viewer. Use [signatureDialogSettings](https://ej2.syncfusion.com/javascript/documentation/api/pdfviewer/index-default#signaturedialogsettings) and [initialDialogSettings](https://ej2.syncfusion.com/javascript/documentation/api/pdfviewer/index-default#initialdialogsettings) to control the visible tabs and the Save Signature checkbox behavior.
+
+## Dialog settings properties
+
+The `signatureDialogSettings` and `initialDialogSettings` objects support the following options:
+
+- **displayMode**: Controls which tabs appear in the dialog using `ej.pdfviewer.DisplayMode` flags (`ej.pdfviewer.DisplayMode.Draw`, `ej.pdfviewer.DisplayMode.Text`, `ej.pdfviewer.DisplayMode.Upload`). Combine flags with the bitwise OR (`|`) operator, and omit any flag to hide that tab (for example, omit `ej.pdfviewer.DisplayMode.Upload` and `ej.pdfviewer.DisplayMode.Text` to show only the Draw tab).
+- **hideSaveSignature**: When set to `true`, hides the Save Signature checkbox from the dialog.
+- **isSaveSignatureChecked** and **enableSaveSignature**: Control the initial state and interactivity of the Save Signature checkbox, as shown in the table below.
+
+| `isSaveSignatureChecked` | `enableSaveSignature` | Checkbox State | Saving Behavior |
+|---|---|---|---|
+| `true` | `true` | Checked and enabled | Save the signature or initial |
+| `true` | `false` | Checked and disabled | Save the signature or initial |
+| `false` | `true` | Unchecked and enabled | Save only if the user checks it |
+| `false` | `false` | Unchecked and disabled | Do not save |
+
+## Configure dialog settings in ASP.NET Core
+
+**Step 1:** Follow the [Getting Started](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/asp-net-core/getting-started) guide to set up an ASP.NET Core PDF Viewer application.
+
+**Step 2:** Configure `signatureFieldSettings`, `initialFieldSettings`, and `handWrittenSignatureSettings` on the viewer instance.
+
+{% tabs %}
+{% highlight cshtml tabtitle="Standalone" %}
+
+<div style="width:100%;height:100vh">
+    <ejs-pdfviewer id="pdfviewer"
+                   style="height:100vh"
+                   documentPath="https://cdn.syncfusion.com/content/pdf/pdf-succinctly.pdf"
+                   resourceUrl="https://cdn.syncfusion.com/ej2/34.1.29/dist/ej2-pdfviewer-lib">
+    </ejs-pdfviewer>
+</div>
+
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function () {
+  var viewerElement = document.getElementById('pdfviewer');
+  var pdfviewer = viewerElement && viewerElement.ej2_instances && viewerElement.ej2_instances[0];
+  if (!pdfviewer) return;
+
+  var dialogSettings = {
+    displayMode:
+      ej.pdfviewer.DisplayMode.Draw |
+      ej.pdfviewer.DisplayMode.Text |
+      ej.pdfviewer.DisplayMode.Upload,
+    hideSaveSignature: false,
+    isSaveSignatureChecked: true,
+    enableSaveSignature: false
+  };
+
+  pdfviewer.signatureFieldSettings = {
+    signatureDialogSettings: dialogSettings
+  };
+
+  pdfviewer.initialFieldSettings = {
+    initialDialogSettings: dialogSettings
+  };
+
+  pdfviewer.handWrittenSignatureSettings = {
+    signatureDialogSettings: dialogSettings,
+    initialDialogSettings: dialogSettings
+  };
+});
+</script>
+
+{% endhighlight %}
+{% endtabs %}
+
+## See also
+
+- [Signature Dialog events](../forms/signature-dialog-events)
+- [Signature and initial fit modes](../forms/signature-initial-fit-modes)
+- [Forms overview](../forms/overview)
+- [Handwritten Signature](../annotation/signature-annotation)

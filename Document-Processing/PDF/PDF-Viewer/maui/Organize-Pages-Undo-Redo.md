@@ -58,8 +58,8 @@ To tell an undo or redo apart from a new change, read the `IsUndo` or `IsRedo` p
 
 ## See Also
 
-- Organize Pages in .NET MAUI PDF Viewer
-- Reorder pages
-- Remove pages
-- Organize Pages events
+- [Organize Pages in .NET MAUI PDF Viewer](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-overview)
+- [Reorder pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-reorder-pages)
+- [Remove pages](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-remove-pages)
+- [Organize Pages events](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/organize-pages-events)
 - [Undo and Redo annotations](https://help.syncfusion.com/document-processing/pdf/pdf-viewer/maui/undo-redo)
