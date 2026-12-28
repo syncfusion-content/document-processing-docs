@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Getting Started with JavaScript Spreadsheet in Oracle APEX | Syncfusion
+title: JavaScript Spreadsheet Integration with Oracle APEX | Syncfusion
 description: Learn how to integrate the Syncfusion JavaScript Spreadsheet Editor into an Oracle APEX application using Page Designer.
 control: Spreadsheet
 platform: document-processing
