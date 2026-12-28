@@ -2018,7 +2018,7 @@ N> Element images depend on the availability of the source image and the boundin
 
 The Syncfusion OCR Processor supports exporting recognized text in hOCR format from scanned PDF documents and images. The hOCR format contains recognized text and layout information in an HTML-based structure, enabling users to analyze the content, position, and organization of recognized text elements.
 
-The following code example demonstrates how to export OCR results in hOCR format using the `ToHocr()` method and save the output as an HTML file.
+The following code example demonstrates how to export OCR results in hOCR format and save the output as an HTML file.
 
 {% tabs %}
 
@@ -2587,7 +2587,7 @@ For more details regarding quality improvement, refer to the following link.
 
 [https://tesseract-ocr.github.io/tessdoc/ImproveQuality](https://tesseract-ocr.github.io/tessdoc/ImproveQuality)
 
-**You can set the different performance level to the OCRProcessor using [Performance](https://help.syncfusion.com/cr/document-processing/Syncfusion.OCRProcessor.Performance.html) enumeration.**
+**You can set the different performance level to the OCRProcessor using Performance enumeration.**
 
 * Rapid - high speed OCR performance and provides normal OCR accuracy.
 * Fast - provides moderate OCR processing speed and accuracy.
