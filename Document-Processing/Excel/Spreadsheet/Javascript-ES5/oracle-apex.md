@@ -23,8 +23,8 @@ Before getting started, ensure you have:
 
 ## Create an Oracle APEX application and page
 
-1. Sign in to your Oracle APEX workspace.
-2. Open **App Builder** and select **Create** to create a new application (for example, `Spreadsheet App`), or select **Import** to import an existing application into the workspace.
+1. Sign in to your [Oracle APEX workspace](https://www.oracle.com/apex/).
+2. Open **App Builder** and select **Create** to create a new application and enter application name (for example, `Spreadsheet App`), or select **Import** to import an existing application into the workspace.
 
    ![Oracle APEX App Builder with Create and Import options](./images/oracle-apex-app-builder.png)
    
