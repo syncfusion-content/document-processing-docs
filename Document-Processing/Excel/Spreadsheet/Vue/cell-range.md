@@ -170,6 +170,83 @@ The following features have some limitations in Data Validation:
 * Copy/paste with data validation.
 * Delete cells between data validation applied range.
 
+## Auto Fill
+
+Auto Fill is used to fill the cells with data based on adjacent cells. It also follows a pattern from adjacent cells if available. There is no need to enter the repeated data manually. You can use `allowAutoFill` property to enable/disable the auto fill support. You can also use `showFillOptions` property to enable/disable the fill option and `fillType` property to change the default auto fill option which is available in `autoFillSettings`.
+
+You can do this by one of the following ways,
+
+* Using “AutoFillOptions” menu which is open, while drag and drop the cell using fill handle element.
+* Use the autoFill() method programmatically.
+
+The available parameters in `autoFill()` method are,
+
+| Parameter | Type | Description |
+|-----|------|----|
+| fillRange | `string` | Specifies the fill range. |
+| dataRange | `string` | Specifies the data range. |
+| direction | `AutoFillDirection` | Specifies the direction("Up","Right","Down","Left")to be filled. |
+| fillType | `AutoFillType` | Specifies the fill type("CopyCells","FillSeries","FillFormattingOnly","FillWithoutFormatting") for autofill action. |
+
+In Auto Fill we have following options,
+
+* Copy Cells
+* Fill Series
+* Fill Formatting Only
+* Fill Without Formatting
+
+>* The default auto fill option is “FillSeries” which can be referred from `fillType` property.
+
+### Copy Cells
+
+To copy the selected cell content to the adjacent cells. You can do this by one of the following ways,
+
+* Using fill handle to select the adjacent cell range and “Copy Cells” option in “AutoFillOptions” menu to fill the adjacent cells.
+* Using “CopyCells” as fill type in `autoFill` method to fill the adjacent cells.
+
+### Fill Series
+
+To fill the series of numbers, characters, or dates based on selected cell content to the adjacent cells with their formats.
+
+You can do this by one of the following ways,
+
+* Using fill handle to select the adjacent cell range and “Fill Series” option in “AutoFillOptions” menu to fill the adjacent cells.
+* Using “FillSeries” as fill type in `autoFill` method to fill the adjacent cells.
+
+### Fill Formatting Only
+
+To fill the cell style and number formatting based on the selected cell content to the adjacent cells without their content.
+
+You can do this by one of the following ways,
+
+* Using fill handle to select the adjacent cell range and “Fill Formatting Only” option in “AutoFillOptions” menu to fill the adjacent cells.
+* Using “FillFormattingOnly” as fill type in `autoFill` method to fill the adjacent cells.
+
+### Fill Without Formatting
+
+To fill series of numbers, characters, or dates based on the selected cells to the adjacent cells without their formats.
+
+You can do this by one of the following ways,
+
+* Using fill handle to select the adjacent cell range and “Fill Without Formatting” option in “AutoFillOptions” menu to fill the adjacent cells.
+* Using “FillWithoutFormatting” as fill type in `autoFill` method to fill the adjacent cells.
+
+### AutoFill by Double-Clicking
+
+To automatically fill the cells based on the adjacent column's data range by double-clicking the fill handle.
+
+You can do this by following the below steps,
+
+* Select the cell containing the data or formula to be filled.
+* Double-click the fill handle at the bottom-right corner of the selected cell to automatically fill the adjacent cells based on the data range.
+
+### Limitations of Autofill
+
+The following features have some limitations in Autofill:
+
+* Flash Fill option in Autofill feature.
+* Fill with Conditional Formatting applied cells.
+
 ## Clear
 
 Clear feature helps you to clear the cell contents (formulas and data), formats (including number formats, conditional formats, and borders) in a spreadsheet. When you apply clear all, both the contents and the formats will be cleared simultaneously.
