@@ -80,7 +80,7 @@ services:
       - "5432:5432"
 ```
 
-Step2: Run the command below, this command will start the document processing service and Postgres SQL containers and display the logs.
+Step2: Run the command below, this command will start the document processing service and PostgreSQL containers and display the logs.
 
 ```
 docker-compose up -d
