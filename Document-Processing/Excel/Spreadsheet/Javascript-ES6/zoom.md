@@ -129,10 +129,6 @@ The programmatic `zoom` method applies the zoom level directly and is not added 
 * Zoom does not change the worksheet data, formulas, or print layout.
 * There is no Zoom-specific keyboard shortcut.
 
-## Note
-
-You can refer to our [TypeScript Spreadsheet Editor](https://www.syncfusion.com/spreadsheet-editor-sdk/typescript-spreadsheet-editor) feature tour page to see Spreadsheet features in use.
-
 ## See Also
 
 * [Scrolling and Virtualization](./scrolling)
