@@ -1717,6 +1717,533 @@ End Using
 {% endhighlight %}
 {% endtabs %} 
 
+## Retrieving Paragraph-Level OCR Results
+
+The Syncfusion OCR Processor supports retrieving recognized text at the paragraph level from scanned PDF documents and images. Each recognized paragraph contains text and layout information, enabling users to identify and process individual paragraphs.
+
+The following code example demonstrates how to retrieve and display the recognized paragraphs using the `Paragraphs` property of the OCR result.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using Syncfusion.OCRProcessor;
+
+using (OCRProcessor processor = new OCRProcessor())
+{
+    processor.Settings.Language = Languages.English;
+
+    // Perform OCR on the input image.
+    var result = processor.PerformOCR("Input.png");
+
+    // Retrieve and display recognized paragraphs.
+    foreach (var paragraph in result.Paragraphs)
+    {
+        Console.WriteLine(paragraph.Text);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.OCRProcessor;
+
+using (OCRProcessor processor = new OCRProcessor())
+{
+    processor.Settings.Language = Languages.English;
+
+    // Perform OCR on the input image.
+    var result = processor.PerformOCR("Input.png");
+
+    // Retrieve and display recognized paragraphs.
+    foreach (var paragraph in result.Paragraphs)
+    {
+        Console.WriteLine(paragraph.Text);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.OCRProcessor
+
+Using processor As New OCRProcessor()
+    processor.Settings.Language = Languages.English
+
+    ' Perform OCR on the input image.
+    Dim result = processor.PerformOCR("Input.png")
+
+    ' Retrieve and display recognized paragraphs.
+    For Each paragraph In result.Paragraphs
+        Console.WriteLine(paragraph.Text)
+    Next
+End Using
+
+{% endhighlight %}
+{% endtabs %}
+
+## Retrieving Character-Level OCR Results with Bounds
+
+The Syncfusion OCR Processor supports retrieving individual recognized characters along with their bounding rectangles from scanned PDF documents and images. Each recognized character contains text and bounding information, enabling users to identify the position of individual characters within the document or image.
+
+The following code example demonstrates how to retrieve and display the recognized characters and their bounding rectangles using the `Characters` property of the OCR result.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using Syncfusion.OCRProcessor;
+
+using (OCRProcessor processor = new OCRProcessor())
+{
+    processor.Settings.Language = Languages.English;
+
+    // Perform OCR on the input image.
+    var result = processor.PerformOCR("Input.png");
+
+    // Retrieve and display recognized characters and their bounds.
+    foreach (var character in result.Characters)
+    {
+        Console.WriteLine(character.Text);
+        Console.WriteLine(character.Bounds);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.OCRProcessor;
+
+using (OCRProcessor processor = new OCRProcessor())
+{
+    processor.Settings.Language = Languages.English;
+
+    // Perform OCR on the input image.
+    var result = processor.PerformOCR("Input.png");
+
+    // Retrieve and display recognized characters and their bounds.
+    foreach (var character in result.Characters)
+    {
+        Console.WriteLine(character.Text);
+        Console.WriteLine(character.Bounds);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.OCRProcessor
+
+Using processor As New OCRProcessor()
+    processor.Settings.Language = Languages.English
+
+    ' Perform OCR on the input image.
+    Dim result = processor.PerformOCR("Input.png")
+
+    ' Retrieve and display recognized characters and their bounds.
+    For Each character In result.Characters
+        Console.WriteLine(character.Text)
+        Console.WriteLine(character.Bounds)
+    Next
+End Using
+
+{% endhighlight %}
+{% endtabs %}
+
+N> Character bounding rectangles depend on the OCR engine's recognition accuracy and layout analysis results.
+
+## Retrieving OCR Confidence Values
+
+The Syncfusion OCR Processor supports retrieving overall and word-level confidence values from scanned PDF documents and images. These confidence values indicate the OCR engine's confidence in the recognized text, enabling users to evaluate the recognition quality of the entire document or individual words.
+
+The following code example demonstrates how to retrieve and display the overall and word-level confidence values using the `Confidence` property of the OCR result and recognized words.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using Syncfusion.OCRProcessor;
+
+using (OCRProcessor processor = new OCRProcessor())
+{
+    processor.Settings.Language = Languages.English;
+
+    // Perform OCR on the input image.
+    var result = processor.PerformOCR("Input.png");
+
+    // Retrieve overall confidence.
+    Console.WriteLine(result.Confidence);
+
+    // Retrieve and display word-level confidence.
+    foreach (var word in result.Words)
+    {
+        Console.WriteLine(word.Text);
+        Console.WriteLine(word.Confidence);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.OCRProcessor;
+
+using (OCRProcessor processor = new OCRProcessor())
+{
+    processor.Settings.Language = Languages.English;
+
+    // Perform OCR on the input image.
+    var result = processor.PerformOCR("Input.png");
+
+    // Retrieve overall confidence.
+    Console.WriteLine(result.Confidence);
+
+    // Retrieve and display word-level confidence.
+    foreach (var word in result.Words)
+    {
+        Console.WriteLine(word.Text);
+        Console.WriteLine(word.Confidence);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.OCRProcessor
+
+Using processor As New OCRProcessor()
+    processor.Settings.Language = Languages.English
+
+    ' Perform OCR on the input image.
+    Dim result = processor.PerformOCR("Input.png")
+
+    ' Retrieve overall confidence.
+    Console.WriteLine(result.Confidence)
+
+    ' Retrieve and display word-level confidence.
+    For Each word In result.Words
+        Console.WriteLine(word.Text)
+        Console.WriteLine(word.Confidence)
+    Next
+End Using
+
+{% endhighlight %}
+{% endtabs %}
+
+N> Confidence values are estimates provided by the OCR engine and may vary depending on image quality, text clarity, and recognition accuracy.
+
+## Retrieving Images of Recognized OCR Elements
+
+The Syncfusion OCR Processor supports retrieving images of recognized OCR elements, such as words and lines, from scanned PDF documents and images. This functionality enables users to extract the corresponding image regions of recognized elements for further processing, analysis, or verification.
+
+The following code example demonstrates how to retrieve and save the image of a recognized word using the `GetImage()` method.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using Syncfusion.OCRProcessor;
+using System.IO;
+
+using (OCRProcessor processor = new OCRProcessor())
+{
+    processor.Settings.Language = Languages.English;
+    // Perform OCR on the input image.
+    var result = processor.PerformOCR("Input.png");
+    // Retrieve the image of a recognized word.
+    var word = result.Words[0];
+    // Save the recognized word image.
+    using (Stream image = word.GetImage())
+    using (FileStream file = File.Create("Word.png"))
+    {
+        image.CopyTo(file);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.OCRProcessor;
+using System.IO;
+
+using (OCRProcessor processor = new OCRProcessor())
+{
+    processor.Settings.Language = Languages.English;
+    // Perform OCR on the input image.
+    var result = processor.PerformOCR("Input.png");
+    // Retrieve the image of a recognized word.
+    var word = result.Words[0];
+    // Save the recognized word image.
+    using (Stream image = word.GetImage())
+    using (FileStream file = File.Create("Word.png"))
+    {
+        image.CopyTo(file);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.OCRProcessor
+Imports System.IO
+
+Using processor As New OCRProcessor()
+    processor.Settings.Language = Languages.English
+
+    ' Perform OCR on the input image.
+    Dim result = processor.PerformOCR("Input.png")
+    ' Retrieve the image of a recognized word.
+    Dim word = result.Words(0)
+    ' Save the recognized word image.
+    Using image As Stream = word.GetImage()
+        Using file As FileStream = File.Create("Word.png")
+            image.CopyTo(file)
+        End Using
+    End Using
+End Using
+
+{% endhighlight %}
+{% endtabs %}
+
+N> Element images depend on the availability of the source image and the bounding information of the recognized elements. The example assumes that at least one word has been recognized.
+
+## Exporting OCR Results in hOCR Format
+
+The Syncfusion OCR Processor supports exporting recognized text in hOCR format from scanned PDF documents and images. The hOCR format contains recognized text and layout information in an HTML-based structure, enabling users to analyze the content, position, and organization of recognized text elements.
+
+The following code example demonstrates how to export OCR results in hOCR format and save the output as an HTML file.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using Syncfusion.OCRProcessor;
+using System.IO;
+
+using (OCRProcessor processor = new OCRProcessor())
+{
+    processor.Settings.Language = Languages.English;
+
+    // Perform OCR on the input image.
+    var result = processor.PerformOCR("Input.png");
+
+    // Export OCR results in hOCR format.
+    string hocr = result.ToHocr();
+
+    // Save the hOCR output.
+    File.WriteAllText("Output.html", hocr);
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.OCRProcessor;
+using System.IO;
+
+using (OCRProcessor processor = new OCRProcessor())
+{
+    processor.Settings.Language = Languages.English;
+
+    // Perform OCR on the input image.
+    var result = processor.PerformOCR("Input.png");
+
+    // Export OCR results in hOCR format.
+    string hocr = result.ToHocr();
+
+    // Save the hOCR output.
+    File.WriteAllText("Output.html", hocr);
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.OCRProcessor
+Imports System.IO
+
+Using processor As New OCRProcessor()
+    processor.Settings.Language = Languages.English
+
+    ' Perform OCR on the input image.
+    Dim result = processor.PerformOCR("Input.png")
+
+    ' Export OCR results in hOCR format.
+    Dim hocr As String = result.ToHocr()
+
+    ' Save the hOCR output.
+    File.WriteAllText("Output.html", hocr)
+End Using
+
+{% endhighlight %}
+{% endtabs %} 
+
+## Performing Asynchronous OCR
+
+The Syncfusion OCR Processor supports performing OCR operations asynchronously on scanned PDF documents and images. This functionality enables applications to process OCR operations without blocking the calling thread, helping maintain application responsiveness while text recognition is in progress.
+
+The following code example demonstrates how to perform OCR asynchronously using the `PerformOCRAsync()` method and retrieve the recognized text.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using Syncfusion.OCRProcessor;
+using System.Threading.Tasks;
+
+public static async Task PerformAsyncOCR()
+{
+    using (OCRProcessor processor = new OCRProcessor())
+    {
+        processor.Settings.Language = Languages.English;
+
+        // Perform OCR asynchronously.
+        var result = await processor.PerformOCRAsync("Input.png");
+
+        // Display recognized text.
+        Console.WriteLine(result.Text);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.OCRProcessor;
+using System.Threading.Tasks;
+
+public static async Task PerformAsyncOCR()
+{
+    using (OCRProcessor processor = new OCRProcessor())
+    {
+        processor.Settings.Language = Languages.English;
+
+        // Perform OCR asynchronously.
+        var result = await processor.PerformOCRAsync("Input.png");
+
+        // Display recognized text.
+        Console.WriteLine(result.Text);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.OCRProcessor
+Imports System.Threading.Tasks
+
+Public Shared Async Function PerformAsyncOCR() As Task
+    Using processor As New OCRProcessor()
+        processor.Settings.Language = Languages.English
+
+        ' Perform OCR asynchronously.
+        Dim result = Await processor.PerformOCRAsync("Input.png")
+
+        ' Display recognized text.
+        Console.WriteLine(result.Text)
+    End Using
+End Function
+
+{% endhighlight %}
+{% endtabs %} 
+
+## Performing OCR with a Parallelism Limit
+
+The Syncfusion OCR Processor supports configuring the maximum degree of parallelism when performing OCR operations on multiple scanned PDF documents or images. This functionality enables applications to control the number of concurrent OCR operations, helping manage resource utilization and optimize processing performance.
+
+The following code example demonstrates how to configure the maximum degree of parallelism using the `MaxDegreeOfParallelism` property and perform OCR operations asynchronously on multiple images.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using Syncfusion.OCRProcessor;
+using System.Threading.Tasks;
+
+public static async Task PerformParallelOCR()
+{
+    using (OCRProcessor processor = new OCRProcessor())
+    {
+        processor.Settings.Language = Languages.English;
+
+        // Limit the number of concurrent OCR operations.
+        processor.Settings.MaxDegreeOfParallelism = 2;
+
+        // Process multiple images asynchronously.
+        var tasks = new[]
+        {
+            processor.PerformOCRAsync("Input1.png"),
+            processor.PerformOCRAsync("Input2.png")
+        };
+
+        await Task.WhenAll(tasks);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using Syncfusion.OCRProcessor;
+using System.Threading.Tasks;
+
+public static async Task PerformParallelOCR()
+{
+    using (OCRProcessor processor = new OCRProcessor())
+    {
+        processor.Settings.Language = Languages.English;
+
+        // Limit the number of concurrent OCR operations.
+        processor.Settings.MaxDegreeOfParallelism = 2;
+
+        // Process multiple images asynchronously.
+        var tasks = new[]
+        {
+            processor.PerformOCRAsync("Input1.png"),
+            processor.PerformOCRAsync("Input2.png")
+        };
+
+        await Task.WhenAll(tasks);
+    }
+}
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports Syncfusion.OCRProcessor
+Imports System.Threading.Tasks
+
+Public Shared Async Function PerformParallelOCR() As Task
+    Using processor As New OCRProcessor()
+        processor.Settings.Language = Languages.English
+
+        ' Limit the number of concurrent OCR operations.
+        processor.Settings.MaxDegreeOfParallelism = 2
+
+        ' Process multiple images asynchronously.
+        Dim tasks = {
+            processor.PerformOCRAsync("Input1.png"),
+            processor.PerformOCRAsync("Input2.png")
+        }
+
+        Await Task.WhenAll(tasks)
+    End Using
+End Function
+
+{% endhighlight %}
+{% endtabs %} 
+
+N> The optimal degree of parallelism depends on the available system resources, including CPU capacity and memory. Increasing the parallelism limit may improve throughput but can also increase resource consumption. 
+
 ## White List
 
 The [WhiteList](https://help.syncfusion.com/cr/document-processing/Syncfusion.OCRProcessor.OCRSettings.html#Syncfusion_OCRProcessor_OCRSettings_WhiteList) property specifies a list of characters that the OCR engine is only allowed to recognize. If a character is not on the white list, it will not be included in the output OCR results.
@@ -2060,7 +2587,7 @@ For more details regarding quality improvement, refer to the following link.
 
 [https://tesseract-ocr.github.io/tessdoc/ImproveQuality](https://tesseract-ocr.github.io/tessdoc/ImproveQuality)
 
-**You can set the different performance level to the OCRProcessor using [Performance](https://help.syncfusion.com/cr/document-processing/Syncfusion.OCRProcessor.Performance.html) enumeration.**
+**You can set the different performance level to the OCRProcessor using Performance enumeration.**
 
 * Rapid - high speed OCR performance and provides normal OCR accuracy.
 * Fast - provides moderate OCR processing speed and accuracy.

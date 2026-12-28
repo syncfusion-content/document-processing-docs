@@ -161,10 +161,7 @@ Add a container element for the Spreadsheet control in the `index.html` file and
 {% highlight js tabtitle="index.js" %}
 
 // Initialize the Spreadsheet Editor
-var spreadsheet = new ej.spreadsheet.Spreadsheet({
-    openUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open',
-    saveUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save'
-});
+var spreadsheet = new ej.spreadsheet.Spreadsheet({});
 
 // Render the Spreadsheet Editor
 spreadsheet.appendTo('#element');
@@ -172,7 +169,7 @@ spreadsheet.appendTo('#element');
 {% endhighlight %}
 {% endtabs %}
 
-> **Note:** The [openUrl](https://ej2.syncfusion.com/documentation/api/spreadsheet/index-default#openurl) and [saveUrl](https://ej2.syncfusion.com/documentation/api/spreadsheet/index-default#saveurl) properties are used to connect the Spreadsheet control to a server-side service for Excel import and export operations. For development and production use, we recommend configuring your own local or hosted service instead of relying on demo endpoints. For more information, refer to the [`link`](https://www.syncfusion.com/blogs/post/host-spreadsheet-open-and-save-services).
+> **Note:** The Spreadsheet supports built-in client-side Excel import and export without requiring Open/Save service endpoints. For server-side file processing scenarios, configure the `openUrl` and `saveUrl` properties with the appropriate service URLs.
 
 ## Run the application
 
