@@ -18,8 +18,6 @@ Before getting started, ensure you have:
 - An active Oracle APEX workspace with permission to create and edit applications.
 - A valid [Syncfusion license key](https://help.syncfusion.com/document-processing/licensing/overview) (licensed or trial).
 
-> **Note:** The example was validated with Syncfusion latest version(36.1.30) and the Tailwind3 theme. No local Node.js or npm installation is required.
-
 ## Create an Oracle APEX application and page
 
 1. Sign in to your [Oracle APEX workspace](https://www.oracle.com/apex/).
@@ -27,9 +25,10 @@ Before getting started, ensure you have:
 
    ![Oracle APEX App Builder with Create and Import options](../images/oracle-apex-app-builder.png)
    
-3. Open the application and select **Create Page**.
+3. Open the created application and select **Create Page**.
 
    ![Oracle APEX App Builder with create page](../images/oracle-apex-create_page.png)
+
 
 4. Choose **Blank Page**, enter a page name (for example, `Syncfusion Spreadsheet`), and click **Next**.
 5. Now, Open the newly created page in **Page Designer**.
@@ -37,8 +36,6 @@ Before getting started, ensure you have:
 ## Add Syncfusion® Spreadsheet resources
 
 You can generate the required Spreadsheet JavaScript and CSS resources using the **Syncfusion® Custom Resource Generator (CRG)** and add them as local resources to your Oracle APEX application.
-
-This allows the application to load the required resources locally without depending on external access, ensuring better control over resource availability and version management.
 
 ### Using local resources from CRG
 
@@ -49,14 +46,16 @@ Using local resources allows your Oracle APEX application to load the required J
 1. Open the [Syncfusion Custom Resource Generator](https://crg.syncfusion.com).
 2. Search for **Spreadsheet** and select the component.
 3. Under **Select Themes**, choose your preferred theme.
-4. Choose the required spreadsheet version (for example, `36.1.30` latest version) and enable **Minified** for a smaller production bundle.
+4. Choose the required spreadsheet version (for example, `36.1.30` or latest version) and enable **Minified** for a smaller production bundle.
 5. Click **Download**.
 
 ![Generate Spreadsheet resources in Syncfusion CRG](../images/oracle-apex-crg-generate.png)
 
 6. Enter the requested file name and email address, and click **Generate**.
 
-7. Use the download link sent to your email, then extract the ZIP package. Locate the generated JavaScript and CSS files. Keep the generated `import.json` file if you want to reuse the CRG settings later.
+7. Download the resources using the link sent to your email address and extract the ZIP file. Locate the generated JavaScript and CSS files.
+
+For more information about the Custom Resource Generator (CRG), refer to the [Custom Resource Generator documentation](https://ej2.syncfusion.com/javascript/documentation/common/custom-resource-generator).
 
 #### Upload the generated files to Oracle APEX
 
@@ -88,7 +87,7 @@ Using local resources allows your Oracle APEX application to load the required J
 
 #### Reference the local resources in Page Designer
 
-You can click your application and select your project page (example, Syncfusion Spreadsheet) in report tab, Inside **Page Designer**, the select the **page node** in the left-side panel **Rendering** tab. The **Page** properties panel appears on the right side panel.
+Open your application and select the project page (for example, `Syncfusion Spreadsheet`) from the **Pages** section. In **Page Designer**, select the page node under the **Rendering** tab in the left panel. The **Page Properties** panel appears on the right.
 
 1. Expand **JavaScript** and enter the generated script's reference in **File URLs**. For example:
 
@@ -108,7 +107,7 @@ You can click your application and select your project page (example, Syncfusion
 
 ### Using CDN resources
 
-Alternatively, if your network allows CDN access, you can reference Syncfusion® JavaScript and CSS files directly from the CDN without uploading local files.
+Alternatively, if your network allows CDN access, you can reference the Syncfusion® JavaScript and CSS files directly from the CDN without uploading them to your Oracle APEX application.
 
 In the left-side panel, select the **page node** under the **Rendering** tab. The **Page** properties will appear in the right-side panel.
 
@@ -131,7 +130,7 @@ https://cdn.syncfusion.com/ej2/{VERSION}/{PACKAGE_NAME}/styles/{THEME_NAME}.css
 
 ![Oracle APEX Static Content region with Spreadsheet container](../images/oracle-apex-create-region.png)
 
-3. In the right-side panel region properties, enter region ** Name** `Spreadsheet` (or another descriptive name) and choose **Static Content** for **Type**.
+3. In the Region Properties panel on the right, enter a **Name** (for example, `Spreadsheet`) and select **Static Content** as the **Type**.
 
 4. Under **Source > HTML Code**, enter:
 
@@ -139,7 +138,7 @@ https://cdn.syncfusion.com/ej2/{VERSION}/{PACKAGE_NAME}/styles/{THEME_NAME}.css
 <div id="spreadsheet"></div>
 ```
 
-The region name can be customized. The HTML element ID `spreadsheet` must match the selector used in the initialization code.
+The HTML element ID `spreadsheet` must match the selector used in the component initialization code.
 
 ## Register the Syncfusion® license key
 
@@ -149,7 +148,7 @@ Select the **page node** and expand **JavaScript**. In **Execute when Page Loads
 ej.base.registerLicense('YOUR_LICENSE_KEY');
 ```
 
-Replace `YOUR_LICENSE_KEY` with the valid key for your selected Syncfusion version and edition. For details, see [JavaScript license registration](https://ej2.syncfusion.com/javascript/documentation/licensing/license-key-registration).
+Replace `YOUR_LICENSE_KEY` with the valid key for your selected Syncfusion version. For details, see [JavaScript license registration](https://ej2.syncfusion.com/javascript/documentation/licensing/license-key-registration).
 
 ## Initialize the Spreadsheet Editor
 
@@ -186,8 +185,7 @@ Once the Spreadsheet configuration is complete, click **Save** in Oracle APEX Pa
 
 ## See also
 
-* [Getting Started](../getting-started)
-* [Syncfusion Custom Resource Generator](https://ej2.syncfusion.com/javascript/documentation/common/custom-resource-generator)
-* [Open Excel Files](../open-excel-files)
-* [Save Excel FIles](../save-excel-files)
+* [Getting Started](./getting-started)
+* [Open Excel Files](./open-excel-file/pure-client-side)
+* [Save Excel FIles](./open-excel-file/server-side-processing)
 * [Oracle APEX Static Application Files](https://docs.oracle.com/en/database/oracle/apex/26.1/htmdb/managing-static-application-files-in-the-database.html)
