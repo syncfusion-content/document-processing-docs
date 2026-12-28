@@ -218,6 +218,202 @@ When you set multiple options, `ProcessImage` applies them in the following orde
 
 If `OutputFormat` is not set, the output is PNG. Set it to `Png`, `Jpeg`, or `WebP` to choose another format. `OutputQuality` ranges from 0 to 100, defaults to 90, and applies to JPEG and WebP.
 
+### Crop an Image Using a Preset Aspect Ratio
+
+To crop an image to a predefined aspect ratio, set the `ImageCropOptions.Preset` property to the desired `ImageCropPreset` value. Available presets include `Square`, `Ratio4x3`, `Ratio3x2`, `Ratio16x9`, `Ratio9x16`, `Ratio2x3`, and `Ratio5x4`. The following example demonstrates how to crop an image to a 16:9 aspect ratio.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Crop = new ImageCropOptions
+        {
+            Preset = ImageCropPreset.Ratio16x9,
+        }
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Crop = new ImageCropOptions
+        {
+            Preset = ImageCropPreset.Ratio16x9,
+        }
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% endtabs %}
+
+### Crop an Image Using a Custom Aspect Ratio
+
+To crop an image to a custom aspect ratio, set `RatioWidth` and `RatioHeight`. Use `Anchor` to choose which part of the image to keep.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Crop = new ImageCropOptions
+        {
+            RatioWidth = 5,
+            RatioHeight = 4,
+        }
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Crop = new ImageCropOptions
+        {
+            RatioWidth = 5,
+            RatioHeight = 4,
+        }
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% endtabs %}
+
+### Crop an Image Using Custom Bounds
+
+To crop a specific region of an image, set the `CropBounds` property in `ImageCropOptions` using a `Rectangle` that specifies the X and Y coordinates, width, and height in pixels. The crop bounds must lie fully within the image boundaries.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Crop = new ImageCropOptions
+        {
+            CropBounds = new Rectangle(50, 20, 400, 300)
+        }
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Crop = new ImageCropOptions
+        {
+            CropBounds = new Rectangle(50, 20, 400, 300)
+        }
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% endtabs %}
+
+### Crop an Image to a Shape
+
+To crop an image into a predefined shape, set the `ImageCropOptions.Preset` property to the desired `ImageCropPreset` value. Supported shapes include Circle, Hexagon, Triangle, Pentagon, Octagon, Star5, and more. The following example demonstrates how to crop an image into a circle.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Crop = new ImageCropOptions
+        {
+            Preset = ImageCropPreset.Circle
+        },
+        OutputFormat = ImageOutputFormat.Png
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
+{
+    ImagePreprocessor processor = new ImagePreprocessor();
+    ImageProcessingOptions options = new ImageProcessingOptions
+    {
+        Crop = new ImageCropOptions
+        {
+            Preset = ImageCropPreset.Circle
+        },
+        OutputFormat = ImageOutputFormat.Png
+    };
+
+    using (Stream outputStream = processor.ProcessImage(stream, options))
+    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
+    {
+        outputStream.CopyTo(fileStream);
+    }
+}
+{% endhighlight %}
+
+{% endtabs %}
+
 ### Resize an Image
 
 To resize an image, set `ImageProcessingOptions.Resize`. The `Width` and `Height` properties specify the target dimensions in pixels. When `MaintainAspectRatio` is `true`, the image fits within those dimensions without changing its proportions. When it is `false`, the image is stretched to the exact dimensions.
@@ -320,155 +516,6 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
 
 {% endtabs %}
 
-
-### Crop an Image Using a Preset Aspect Ratio
-
-To crop an image to a predefined aspect ratio, set the `ImageCropOptions.Preset` property to the desired `ImageCropPreset` value. Available presets include `Square`, `Ratio4x3`, `Ratio3x2`, `Ratio16x9`, `Ratio9x16`, `Ratio2x3`, and `Ratio5x4`. The following example demonstrates how to crop an image to a 16:9 aspect ratio.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
-{
-    ImagePreprocessor processor = new ImagePreprocessor();
-    ImageProcessingOptions options = new ImageProcessingOptions
-    {
-        Crop = new ImageCropOptions
-        {
-            Preset = ImageCropPreset.Ratio16x9,
-        }
-    };
-
-    using (Stream outputStream = processor.ProcessImage(stream, options))
-    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-    {
-        outputStream.CopyTo(fileStream);
-    }
-}
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
-{
-    ImagePreprocessor processor = new ImagePreprocessor();
-    ImageProcessingOptions options = new ImageProcessingOptions
-    {
-        Crop = new ImageCropOptions
-        {
-            Preset = ImageCropPreset.Ratio16x9,
-        }
-    };
-
-    using (Stream outputStream = processor.ProcessImage(stream, options))
-    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-    {
-        outputStream.CopyTo(fileStream);
-    }
-}
-{% endhighlight %}
-
-{% endtabs %}
-
-### Crop an Image Using a Custom Aspect Ratio
-
-To crop an image to a custom aspect ratio, set `RatioWidth` and `RatioHeight`. Use `Anchor` to choose which part of the image to keep.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
-{
-    ImagePreprocessor processor = new ImagePreprocessor();
-    ImageProcessingOptions options = new ImageProcessingOptions
-    {
-        Crop = new ImageCropOptions
-        {
-            RatioWidth = 5,
-            RatioHeight = 4,
-        }
-    };
-
-    using (Stream outputStream = processor.ProcessImage(stream, options))
-    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-    {
-        outputStream.CopyTo(fileStream);
-    }
-}
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
-{
-    ImagePreprocessor processor = new ImagePreprocessor();
-    ImageProcessingOptions options = new ImageProcessingOptions
-    {
-        Crop = new ImageCropOptions
-        {
-            RatioWidth = 5,
-            RatioHeight = 4,
-        }
-    };
-
-    using (Stream outputStream = processor.ProcessImage(stream, options))
-    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-    {
-        outputStream.CopyTo(fileStream);
-    }
-}
-{% endhighlight %}
-
-{% endtabs %}
-
-### Crop an Image to a Shape
-
-To crop an image into a predefined shape, set the `ImageCropOptions.Preset` property to the desired `ImageCropPreset` value. Supported shapes include Circle, Hexagon, Triangle, Pentagon, Octagon, Star5, and more. The following example demonstrates how to crop an image into a circle.
-
-{% tabs %}
-
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
-{
-    ImagePreprocessor processor = new ImagePreprocessor();
-    ImageProcessingOptions options = new ImageProcessingOptions
-    {
-        Crop = new ImageCropOptions
-        {
-            Preset = ImageCropPreset.Circle
-        },
-        OutputFormat = ImageOutputFormat.Png
-    };
-
-    using (Stream outputStream = processor.ProcessImage(stream, options))
-    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-    {
-        outputStream.CopyTo(fileStream);
-    }
-}
-{% endhighlight %}
-
-{% highlight c# tabtitle="C# [Windows-specific]" %}
-using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess.Read))
-{
-    ImagePreprocessor processor = new ImagePreprocessor();
-    ImageProcessingOptions options = new ImageProcessingOptions
-    {
-        Crop = new ImageCropOptions
-        {
-            Preset = ImageCropPreset.Circle
-        },
-        OutputFormat = ImageOutputFormat.Png
-    };
-
-    using (Stream outputStream = processor.ProcessImage(stream, options))
-    using (FileStream fileStream = new FileStream("Output.png", FileMode.Create, FileAccess.Write))
-    {
-        outputStream.CopyTo(fileStream);
-    }
-}
-{% endhighlight %}
-
-{% endtabs %}
-
 ### Apply a Recolor Effect
 
 To apply a built-in color effect, set `ImageColorOptions.RecolorEffect`. The supported effects are `None`, `Grayscale`, `BlackAndWhite`, and `Sepia`.
@@ -517,9 +564,9 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
 
 {% endtabs %}
 
-### Adjust Brightness, Contrast, and Saturation
+### Adjust Brightness, Contrast, Saturation and Sharpness
 
-To adjust an image's brightness, contrast, or saturation, set `Brightness` to a value from -1.0 to 1.0 (default 0), and set `Contrast` and `Saturation` to values from 0.0 to 2.0 (default 1.0). Values outside these ranges cause the method to throw an `ArgumentOutOfRangeException`.
+To adjust an image's brightness, contrast, or saturation, set `Brightness` to a value from -1.0 to 1.0 (default 0), and set `Contrast` and `Saturation` to values from 0.0 to 2.0 (default 1.0). On Windows, you can also use the `Sharpness` property to adjust image sharpness. Values outside the supported ranges cause the method to throw an ArgumentOutOfRangeException.
 
 {% tabs %}
 
@@ -534,6 +581,9 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
             Brightness = 0.2f,
             Contrast = 1.3f,
             Saturation = 0.8f
+			Sharpness = 1,
+			ErodeIterations = 1,
+			DilateIterations = 1
         }
     };
 
@@ -556,6 +606,10 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
             Brightness = 0.2f,
             Contrast = 1.3f,
             Saturation = 0.8f
+			Sharpness = 1,
+			ErodeIterations = 1,
+			DilateIterations = 1
+
         }
     };
 
@@ -639,7 +693,7 @@ using (FileStream logo = new FileStream("Logo.png", FileMode.Open, FileAccess.Re
         Watermark = new ImageWatermarkOptions
         {
             ImageStream = logo,
-            Position = ImageWatermarkPosition.TopRight,
+            Position = ImageWatermarkPosition.BottomRight,
             Scale = 0.15f,
             Opacity = 0.8f
         }
@@ -663,7 +717,7 @@ using (FileStream logo = new FileStream("Logo.png", FileMode.Open, FileAccess.Re
         Watermark = new ImageWatermarkOptions
         {
             ImageStream = logo,
-            Position = ImageWatermarkPosition.TopRight,
+            Position = ImageWatermarkPosition.BottomRight,
             Scale = 0.15f,
             Opacity = 0.8f
         }
@@ -681,7 +735,7 @@ using (FileStream logo = new FileStream("Logo.png", FileMode.Open, FileAccess.Re
 
 ### Redact Sensitive Areas
 
-To blur or pixelate sensitive areas, set `ImageProcessingOptions.Redaction` and specify the areas in `ImageRedactionOptions.Rectangles` using pixel coordinates. Each rectangle must lie fully inside the image. Set the `Mode` property to `Blur` or `Pixelate` to apply the desired redaction effect.
+To redact sensitive areas, set `ImageProcessingOptions.Redaction` and specify the areas in `ImageRedactionOptions.Rectangles` using pixel coordinates. Each rectangle must lie fully inside the image. The `Mode` property supports `Solid`, `Blur`, and `Pixelate`; `Solid` is the default mode and fills the specified areas.
 
 N> **Caution:** Blurring and pixelation may obscure sensitive content, but they may not securely remove it. Do not rely on these effects to protect information that must be permanently removed.
 
@@ -700,7 +754,7 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
                 new System.Drawing.Rectangle(120, 80, 300, 40),
                 new System.Drawing.Rectangle(120, 200, 300, 40)
             },
-            Mode = ImageRedactionMode.Blur,  
+            Mode = ImageRedactionMode.Solid,  
         }
     };
 
@@ -725,7 +779,7 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
                 new System.Drawing.Rectangle(120, 80, 300, 40),
                 new System.Drawing.Rectangle(120, 200, 300, 40)
             },
-            Mode = ImageRedactionMode.Blur,
+            Mode = ImageRedactionMode.Solid,
         }
     };
 
@@ -757,7 +811,7 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
         Watermark = new ImageWatermarkOptions
         {
             Text = "DRAFT",
-            Position = ImageWatermarkPosition.BottomCenter
+            Position = ImageWatermarkPosition.BottomRight
         },
         OutputFormat = ImageOutputFormat.Jpeg,
         OutputQuality = 85
@@ -783,7 +837,7 @@ using (FileStream stream = new FileStream("Input.png", FileMode.Open, FileAccess
         Watermark = new ImageWatermarkOptions
         {
             Text = "DRAFT",
-            Position = ImageWatermarkPosition.BottomCenter
+            Position = ImageWatermarkPosition.BottomRight
         },
         OutputFormat = ImageOutputFormat.Jpeg,
         OutputQuality = 85
