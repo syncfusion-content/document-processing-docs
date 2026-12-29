@@ -50,6 +50,37 @@ The Restrict Editing Pane provides the following options to manage the document:
 * To apply the chosen editing restrictions, click the **YES, START ENFORCING PROTECTION** button. A dialog box displays asking for a password to protect.
 * To stop protection, select the **STOP PROTECTION** button. A dialog box displays asking for a password to stop protection.
 
+To show or hide the Restrict Editing Pane from code, use the [showRestrictEditingPane](https://ej2.syncfusion.com/react/documentation/api/document-editor/index-default#showrestricteditingpane) method. The method returns `void` and takes one optional parameter:
+
+* `show` (`boolean`, optional): Set to `true` to show the pane or `false` to hide it. When `show` is omitted, the pane is shown.
+
+The following code shows how to show and hide the pane with two buttons.
+
+{% tabs %}
+{% highlight js tabtitle="index.jsx" %}
+
+import * as React from 'react';
+import { useRef } from 'react';
+import { DocumentEditorContainerComponent, Ribbon } from '@syncfusion/ej2-react-documenteditor';
+
+DocumentEditorContainerComponent.Inject(Ribbon);
+
+function App() {
+    const container = useRef(null);
+    return (
+        <div>
+            <button onClick={() => container.current.documentEditor.showRestrictEditingPane(true)}>Show Restrict Editing Pane</button>
+            <button onClick={() => container.current.documentEditor.showRestrictEditingPane(false)}>Hide Restrict Editing Pane</button>
+            <DocumentEditorContainerComponent ref={container} height="600px" enableToolbar={true} toolbarMode={"Ribbon"} />
+        </div>
+    );
+}
+
+export default App;
+
+{% endhighlight %}
+{% endtabs %}
+
 The following code shows the Restrict Editing Pane. To unprotect the document, use the password '123'.
 
 {% tabs %}

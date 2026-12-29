@@ -261,6 +261,25 @@ The following example illustrates how to enable comment highlights in the DOCX E
 </script>
 ```
 
+## Show or hide the comments pane
+
+The comments pane lists the comments in the document. Use the [showComments](https://ej2.syncfusion.com/vue/documentation/api/document-editor/index-default#showcomments) property to show or hide it. It is a boolean property, and its default value is `false`.
+
+The comments pane is shown only while [enableComment](https://ej2.syncfusion.com/vue/documentation/api/document-editor/index-default#enablecomment) is `true`. Adding a reply to a comment, or selecting a comment in the editor, sets `showComments` to `true`.
+
+The following example enables comments in the Document Editor Container.
+
+```html
+<ejs-documenteditorcontainer ref="container" :enableComment="true" :enableToolbar="true" height="590px" :serviceUrl="serviceUrl"></ejs-documenteditorcontainer>
+```
+
+The following example shows or hides the comments pane. Setting showComments to true shows the pane, and false hides it.
+
+```ts
+this.$refs.container.documentEditor.showComments = true;
+this.$refs.container.documentEditor.showComments = false;
+```
+
 ## Events
 
 DocumentEditor provides [beforeCommentAction](https://ej2.syncfusion.com/vue/documentation/api/document-editor#beforecommentaction) event, which is triggered on comment actions like Post, edit, reply, resolve and reopen. This event provides an opportunity to perform custom logic on comment actions like Post, edit, reply, resolve and reopen. The event handler receives the [CommentActionEventArgs](https://ej2.syncfusion.com/vue/documentation/api/document-editor/commentActionEventArgs) object as an argument, which allows access to information about the comment.
