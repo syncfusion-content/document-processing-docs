@@ -16,6 +16,8 @@ Check the following video to quickly get started with merge PDF document in .NET
 
 You can merge multiple PDF documents using the [Merge](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.PdfDocumentBase.html#Syncfusion_Pdf_PdfDocumentBase_Merge_Syncfusion_Pdf_PdfDocumentBase_Syncfusion_Pdf_Parsing_PdfLoadedDocument_) method of the [PdfDocumentBase](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.PdfDocumentBase.html) class, by specifying the path of the documents in a string array.
 
+N> When merging digitally signed PDF documents, the original digital signatures do not remain valid in the resulting document. Perform digital signing after merging. Refer to [Recommended order of operations](https://help.syncfusion.com/document-processing/pdf/pdf-library/net/working-with-digitalsignature#recommended-order-of-operations) for more information.
+
 Refer to the following code example to merge multiple documents from disk.
 
 {% tabs %}
