@@ -1352,6 +1352,58 @@ doc.Close(True)
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Text/Adding-HTML-styled-text-to-PDF-document/). 
 
+### Aligning HTML text
+
+Set the `TextAlign` property of `PdfHTMLTextElement` before calling `Draw`. Choose `TextAlign.Left`, `TextAlign.Right`, `TextAlign.Center`, or `TextAlign.Justify` to align the text within the drawing bounds.
+
+The following example draws the same HTML paragraph four times, once for each alignment.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Text/Drawing-HTML-text-using-different-text-alignment/.NET/Drawing-HTML-text-using-different-text-alignment/Program.cs" %}
+
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+
+//Create a new PDF document.
+PdfDocument document = new PdfDocument();
+
+//Add a page to the document.
+PdfPage page = document.Pages.Add();
+
+//Set the font.
+PdfFont font = new PdfStandardFont(PdfFontFamily.TimesRoman, 12);
+
+//Create the HTML text element.
+string htmlText = "<p>HTML text can wrap across multiple lines. Use alignment to control how those lines appear within the drawing bounds.</p>";
+PdfHTMLTextElement richTextElement = new PdfHTMLTextElement(htmlText, font, PdfBrushes.Black);
+
+//Format layout.
+PdfLayoutFormat format = new PdfLayoutFormat();
+format.Layout = PdfLayoutType.OnePage;
+format.Break = PdfLayoutBreakType.FitPage;
+
+//Draw the same HTML text with each alignment.
+TextAlign[] alignments = { TextAlign.Left, TextAlign.Right, TextAlign.Center, TextAlign.Justify };
+for (int i = 0; i < alignments.Length; i++)
+{
+    richTextElement.TextAlign = alignments[i];
+    richTextElement.Draw(page, new RectangleF(0, 20 + i * 80, 250, 60), format);
+}
+
+//Save the document.
+document.Save("Output.pdf");
+
+//Close the document.
+document.Close(true);
+
+{% endhighlight %}
+
+{% endtabs %}
+
+Download the [complete HTML text alignment sample](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Text/Drawing-HTML-text-using-different-text-alignment/) from GitHub.
+
 ## Creating a multicolumn PDF document
 
 Essential<sup>&reg;</sup> PDF allows you to create multi-column text in PDF document by using [PdfTextElement](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Graphics.PdfTextElement.html) class. The following code example illustrates the same.
