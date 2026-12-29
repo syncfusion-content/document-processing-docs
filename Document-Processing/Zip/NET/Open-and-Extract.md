@@ -122,8 +122,6 @@ A complete working example to extract a single item in C# is available on [this 
 
 To extract the whole ZIP file, save each item to the output folder as shown below.
 
-W> A ZIP file from an unknown source can contain item names that point outside the output folder. Keep the path check in this example.
-
 {% tabs %}
 {% highlight c# tabtitle="C# [Cross-platform]" %}
 using System;
