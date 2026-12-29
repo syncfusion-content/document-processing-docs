@@ -1400,6 +1400,73 @@ document.Close(true);
 
 {% endhighlight %}
 
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+
+//Create a new PDF document and add a page.
+PdfDocument document = new PdfDocument();
+PdfPage page = document.Pages.Add();
+
+//Create the HTML text element.
+PdfFont font = new PdfStandardFont(PdfFontFamily.TimesRoman, 12);
+string htmlText = "<p>HTML text can wrap across multiple lines. Use alignment to control how those lines appear within the drawing bounds.</p>";
+PdfHTMLTextElement richTextElement = new PdfHTMLTextElement(htmlText, font, PdfBrushes.Black);
+
+//Format layout.
+PdfMetafileLayoutFormat format = new PdfMetafileLayoutFormat();
+format.Layout = PdfLayoutType.OnePage;
+format.Break = PdfLayoutBreakType.FitPage;
+
+//Draw the same HTML text with each alignment.
+TextAlign[] alignments = { TextAlign.Left, TextAlign.Right, TextAlign.Center, TextAlign.Justify };
+for (int i = 0; i < alignments.Length; i++)
+{
+    richTextElement.TextAlign = alignments[i];
+    richTextElement.Draw(page, new RectangleF(0, 20 + i * 80, 250, 60), format);
+}
+
+//Save and close the document.
+document.Save("Output.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+
+'Create a new PDF document and add a page.
+Dim document As New PdfDocument()
+Dim page As PdfPage = document.Pages.Add()
+
+'Create the HTML text element.
+Dim font As New PdfStandardFont(PdfFontFamily.TimesRoman, 12)
+Dim htmlText As String = "<p>HTML text can wrap across multiple lines. Use alignment to control how those lines appear within the drawing bounds.</p>"
+Dim richTextElement As New PdfHTMLTextElement(htmlText, font, PdfBrushes.Black)
+
+'Format layout.
+Dim format As New PdfMetafileLayoutFormat()
+format.Layout = PdfLayoutType.OnePage
+format.Break = PdfLayoutBreakType.FitPage
+
+'Draw the same HTML text with each alignment.
+Dim alignments As TextAlign() = {TextAlign.Left, TextAlign.Right, TextAlign.Center, TextAlign.Justify}
+For i As Integer = 0 To alignments.Length - 1
+    richTextElement.TextAlign = alignments(i)
+    richTextElement.Draw(page, New RectangleF(0, 20 + i * 80, 250, 60), format)
+Next
+
+'Save and close the document.
+document.Save("Output.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
 {% endtabs %}
 
 Download the [complete HTML text alignment sample](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Text/Drawing-HTML-text-using-different-text-alignment/) from GitHub.
