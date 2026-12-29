@@ -173,6 +173,64 @@ The following example demonstrates how to make rows, columns, and cells read-onl
 
 {% previewsample "/document-processing/code-snippet/spreadsheet/react/readonly-cs1" %}
 
+### Make a Workbook or Sheet Read-only
+
+Use `isReadOnly` on `SpreadsheetComponent` to block user edits across the workbook, or on a `SheetDirective` to block user edits on that sheet. Both properties default to `false`. Users can still view data, scroll, and switch between visible sheets.
+
+- **At initialization:** Set `isReadOnly={true}` on `SpreadsheetComponent` for the entire workbook or on individual `SheetDirective` elements for specific sheets.
+- **At runtime:** Bind `SpreadsheetComponent`'s `isReadOnly` prop to React state and update that state to toggle workbook read-only mode. To change a sheet at runtime through a Spreadsheet instance, set `spreadsheet.sheets[sheetIndex].isReadOnly` and call `spreadsheet.dataBind()`.
+
+Workbook read-only mode takes precedence: when the workbook is read-only, users cannot edit any sheet, even one with `isReadOnly` set to `false`. Turning off workbook read-only mode does not clear sheet or range settings. A read-only sheet stays read-only, and other sheets remain subject to their own range and protection settings.
+
+### Choose the Right Editing Restriction
+
+| Feature | When to use it |
+|---|---|
+| Workbook or sheet `isReadOnly` | Prevent user edits across all sheets or on a specific sheet while still allowing viewing and navigation. |
+| [Range read-only](#make-cells-read-only-without-protecting-the-worksheet) | Prevent edits to specific cells, rows, or columns without making the entire sheet read-only. |
+| [Sheet Protection](#sheet-protection) | Protect locked cells, leave unlocked cells editable, and configure which actions users can perform on the protected sheet. |
+| [Workbook Protection](#workbook-protection) | Protect the workbook structure by restricting actions such as inserting, deleting, renaming, or hiding sheets. It does not by itself make cells read-only. |
+
+### Sample 1: Configure Workbook and Sheet Read-only Mode
+
+The workbook starts with read-only mode turned off. Try editing a cell on each sheet: **Reference** is read-only, while **Input** is editable. Select **Make workbook read-only** to block edits on both sheets. Clear the checkbox to make **Input** editable again while **Reference** remains read-only.
+
+{% tabs %}
+{% highlight js tabtitle="app.jsx" %}
+{% include code-snippet/spreadsheet/react/readonly-configuration-cs1/app/app.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="app.tsx" %}
+{% include code-snippet/spreadsheet/react/readonly-configuration-cs1/app/app.tsx %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "/document-processing/code-snippet/spreadsheet/react/readonly-configuration-cs1" %}
+
+![Workbook read-only checkbox above the Reference and Input sheet tabs](./images/readonly-configuration.png)
+
+### Sample 2: Allow Specific Actions in a Read-only Workbook
+
+The workbook starts with `isReadOnly={true}`. In `created`, after the initial ribbon setup disables **Sort & Filter**, call `enableToolbarItems('Home', [spreadsheetId + '_sorting'], true)`. The public method marks the item as manually enabled, so later read-only ribbon updates, including active-cell changes, leave it enabled. In `contextMenuBeforeOpen`, check whether the menu contains the sheet-tab **Insert** item before enabling it by ID. This leaves the row and column menus unchanged.
+
+Enabling a command in the UI does not override read-only checks. In `actionBegin`, set the top-level `skipReadOnly` flag only for `filter`, `beforeSort`, or `insert` when `args.args.eventArgs.modelType` is `Sheet`. The flag skips the read-only check for that action; it does not change workbook, sheet, or cell read-only settings, and other guards and cancellation still apply.
+
+1. On **Inventory**, start at **A1** and choose **Home > Sort & Filter > Filter**. Filter arrows appear in the header row.
+2. Select **A2**, then choose **Home > Sort & Filter > Ascending**. The command stays available after the selection changes, and the rows sort by **Item**.
+3. Right-click the **Inventory** sheet tab and choose **Insert**. A new sheet appears. Try editing a cell on either sheet to confirm that ordinary edits are still blocked.
+
+{% tabs %}
+{% highlight js tabtitle="app.jsx" %}
+{% include code-snippet/spreadsheet/react/readonly-customization-cs1/app/app.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="app.tsx" %}
+{% include code-snippet/spreadsheet/react/readonly-customization-cs1/app/app.tsx %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "/document-processing/code-snippet/spreadsheet/react/readonly-customization-cs1" %}
+
+![Filtering and sorting the Inventory table and inserting a sheet while the workbook stays read-only](./images/readonly-customization.gif)
+
 ## Workbook Protection
 
 ### Protect Workbook
