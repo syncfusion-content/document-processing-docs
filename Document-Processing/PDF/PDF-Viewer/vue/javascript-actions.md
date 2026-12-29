@@ -391,7 +391,7 @@ actions: {
 
 ## Calculate actions
 
-Calculate actions compute the value of a text box or drop-down field from the values of other form fields. The viewer reads the calculate action (`/AA /C`), the calculation order (`/CO`), and the calculated value (`/V`) when a PDF loads, and writes them back when the PDF is saved. Calculate actions run both in Form Designer mode and in form-filling mode, so a PDF with embedded calculate actions is calculated without injecting the `FormDesigner` module.
+Calculate actions compute the value of a text box or drop-down field from the values of other form fields. The viewer reads the calculate action (`/AA /C`), the calculation order (`/CO`), and the calculated value (`/V`) when a PDF loads, and writes them back when the PDF is saved.
 
 ### Configure calculation from the Calculate tab
 
@@ -466,11 +466,15 @@ viewer.formDesignerModule.addFormField('Textbox', {
 });
 
 // Change the calculation of the existing field.
-var total = viewer.formFieldCollections.filter(function (field) { return field.name === 'Total'; })[0];
-viewer.formDesignerModule.updateFormField(total, {
-  actions: {
-    calculate: { script: 'event.value = this.getField("Quantity").value * this.getField("Price").value;' }
-  }
+var target = viewer.retrieveFormFields().filter(function (f) { return f.name === 'SumTotal'; })[0];
+// Change the calculation of the existing field.
+viewer.formDesignerModule.updateFormField(target, {
+    actions: {
+      calculate: {
+        script: 'var p = AFMakeNumber(this.getField("Price").value);\n' +
+          'event.value = p > 10 ? "high" : "low";'
+      }
+    }
 });
 ```
 
