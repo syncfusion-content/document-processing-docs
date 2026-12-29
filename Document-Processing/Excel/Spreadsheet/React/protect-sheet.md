@@ -191,32 +191,18 @@ Workbook read-only mode takes precedence: when the workbook is read-only, users 
 | [Sheet Protection](#sheet-protection) | Protect locked cells, leave unlocked cells editable, and configure which actions users can perform on the protected sheet. |
 | [Workbook Protection](#workbook-protection) | Protect the workbook structure by restricting actions such as inserting, deleting, renaming, or hiding sheets. It does not by itself make cells read-only. |
 
-### Sample 1: Configure Workbook and Sheet Read-only Mode
+### Allow Filtering, Sorting, and Zoom in a Read-only Workbook
 
-The workbook starts with read-only mode turned off. Try editing a cell on each sheet: **Reference** is read-only, while **Input** is editable. Select **Make workbook read-only** to block edits on both sheets. Clear the checkbox to make **Input** editable again while **Reference** remains read-only.
+This example sets `isReadOnly={true}` on the workbook. In `created`, after the ribbon is initialized, call `enableToolbarItems` by ID for **Home > Sort & Filter** (`_sorting`) and **View > Zoom** (`_zoom`). These calls keep the two commands enabled when read-only ribbon state is refreshed. The example leaves the status-bar zoom controls and the other View commands unchanged.
 
-{% tabs %}
-{% highlight js tabtitle="app.jsx" %}
-{% include code-snippet/spreadsheet/react/readonly-configuration-cs1/app/app.jsx %}
-{% endhighlight %}
-{% highlight ts tabtitle="app.tsx" %}
-{% include code-snippet/spreadsheet/react/readonly-configuration-cs1/app/app.tsx %}
-{% endhighlight %}
-{% endtabs %}
+Use `contextMenuBeforeOpen` to enable only the **Filter** (`_cmenu_filter`) and **Sort** (`_cmenu_sort`) entries when present in the menu being opened. The example does not change which submenu commands are available for the current selection.
 
-{% previewsample "/document-processing/code-snippet/spreadsheet/react/readonly-configuration-cs1" %}
+Enabling a command in the UI does not bypass read-only checks. In `actionBegin`, set the top-level `skipReadOnly` flag only for `filter`, `beforeSort`, and `zoom`. This skips the read-only check for those actions without changing the workbook's read-only setting. Other action checks and cancellation still apply.
 
-![Workbook read-only checkbox above the Reference and Input sheet tabs](./images/readonly-configuration.png)
-
-### Sample 2: Allow Specific Actions in a Read-only Workbook
-
-The workbook starts with `isReadOnly={true}`. In `created`, after the initial ribbon setup disables **Sort & Filter**, call `enableToolbarItems('Home', [spreadsheetId + '_sorting'], true)`. The public method marks the item as manually enabled, so later read-only ribbon updates, including active-cell changes, leave it enabled. In `contextMenuBeforeOpen`, check whether the menu contains the sheet-tab **Insert** item before enabling it by ID. This leaves the row and column menus unchanged.
-
-Enabling a command in the UI does not override read-only checks. In `actionBegin`, set the top-level `skipReadOnly` flag only for `filter`, `beforeSort`, or `insert` when `args.args.eventArgs.modelType` is `Sheet`. The flag skips the read-only check for that action; it does not change workbook, sheet, or cell read-only settings, and other guards and cancellation still apply.
-
-1. On **Inventory**, start at **A1** and choose **Home > Sort & Filter > Filter**. Filter arrows appear in the header row.
-2. Select **A2**, then choose **Home > Sort & Filter > Ascending**. The command stays available after the selection changes, and the rows sort by **Item**.
-3. Right-click the **Inventory** sheet tab and choose **Insert**. A new sheet appears. Try editing a cell on either sheet to confirm that ordinary edits are still blocked.
+1. On **Inventory**, select **A1** and choose **Home > Sort & Filter > Filter**. Filter arrows appear in the header row.
+2. Select **A2** and choose **Home > Sort & Filter > Ascending**. The rows sort by **Item**. Right-click a data cell in column **A** and choose **Sort > Descending** to reverse the order.
+3. Select and right-click a data cell in column **A**, then choose **Filter > Filter by Value of Selected Cell**. Only matching rows remain visible.
+4. Choose **View > Zoom**, select **75%**, and confirm. Try editing a visible cell to verify that ordinary edits are still blocked.
 
 {% tabs %}
 {% highlight js tabtitle="app.jsx" %}
@@ -228,8 +214,6 @@ Enabling a command in the UI does not override read-only checks. In `actionBegin
 {% endtabs %}
 
 {% previewsample "/document-processing/code-snippet/spreadsheet/react/readonly-customization-cs1" %}
-
-![Filtering and sorting the Inventory table and inserting a sheet while the workbook stays read-only](./images/readonly-customization.gif)
 
 ## Workbook Protection
 

@@ -22,20 +22,20 @@ function App() {
                 const spreadsheet = spreadsheetRef.current;
                 if (spreadsheet) {
                     spreadsheet.enableToolbarItems('Home', [spreadsheetId + '_sorting'], true);
+                    spreadsheet.enableToolbarItems('View', [spreadsheetId + '_zoom'], true);
                 }
             }}
             contextMenuBeforeOpen={(args) => {
                 const spreadsheet = spreadsheetRef.current;
-                const insertSheetId = spreadsheetId + '_cmenu_insert_sheet';
-                if (spreadsheet && args.items && args.items.some((item) => item.id === insertSheetId)) {
-                    spreadsheet.enableContextMenuItems([insertSheetId], true, true);
+                const menuIds = [spreadsheetId + '_cmenu_filter', spreadsheetId + '_cmenu_sort'];
+                const visibleIds = menuIds.filter((id) => args.items.some((item) => item.id === id));
+                if (spreadsheet && visibleIds.length) {
+                    spreadsheet.enableContextMenuItems(visibleIds, true, true);
                 }
             }}
             actionBegin={(event) => {
                 const args = event;
-                if (args.action === 'filter' || args.action === 'beforeSort' ||
-                    (args.action === 'insert' && args.args && args.args.eventArgs &&
-                        args.args.eventArgs.modelType === 'Sheet')) {
+                if (args.action === 'filter' || args.action === 'beforeSort' || args.action === 'zoom') {
                     args.skipReadOnly = true;
                 }
             }}
