@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ul class="treeview">
+#Insert toc-common.html#
+	<li><a href="/document-processing/ai-tools/ai-powered-development">AI Tools</a>
+		<ul>
+#If library, pdf-viewer, smart-pdf-viewer, docx-editor, pptx-editor, spreadsheet#
+			<li>Skills
+				<ul>
+#If library#
+#Insert toc-document-sdk-skills.html#
+#EndIf#
+#If pdf-viewer, smart-pdf-viewer#
+#Insert toc-pdf-viewer-sdk-skills.html#
+#EndIf#
+#If docx-editor#
+#Insert toc-docx-editor-sdk-skills.html#
+#EndIf#
+#If pptx-editor#
+#Insert toc-pptx-editor-sdk-skills.html#
+#EndIf#
+#If spreadsheet#
+#Insert toc-spreadsheet-editor-sdk-skills.html#
+#EndIf#
+				</ul>
+			</li>
+#EndIf#
+#If library#
+#Insert toc-ai-agent-tools.html#
+#EndIf#
+			<li>
+				MCP Server
+				<ul>
+#If library#
+#Insert toc-document-sdk-mcp-server.html#
+#EndIf#
+#If docx-editor#
+#Insert toc-docx-editor-sdk-mcp-server.html#
+#EndIf#
+#If spreadsheet#
+#Insert toc-spreadsheet-editor-sdk-mcp-server.html#
+#EndIf#
+#If pdf-viewer, smart-pdf-viewer#
+#Insert toc-pdf-viewer-sdk-mcp-server.html#
+#EndIf#
+#Insert toc-mcp-server-prompt-library.html#
+				</ul>
+			</li>
+#If docx-editor, pdf-viewer, smart-pdf-viewer, spreadsheet#
+			<li>WebMCP Tools
+				<ul>
+#If docx-editor#
+#Insert toc-docx-editor-sdk-webmcp.html#
+#EndIf#
+#If pdf-viewer, smart-pdf-viewer#
+#Insert toc-pdf-viewer-sdk-webmcp.html#
+#EndIf#
+#If spreadsheet#
+#Insert toc-spreadsheet-editor-sdk-webmcp.html#
+#EndIf#
+				</ul>
+			</li>
+#EndIf#
+		</ul>
+	</li>
+#Insert toc-{platform}-{product}.html#
+#If net/pdf-library#
+	<li>
+		<a href="/document-processing/pdf/conversions/overview">Conversions</a>
+		<ul>
+#Insert toc-net-pdf-to-image.html#
+#Insert toc-net-html-to-pdf.html#
+#Insert toc-net-word-to-pdf.html#
+#Insert toc-net-excel-to-pdf.html#
+#Insert toc-net-powerpoint-to-pdf.html#
+#Insert toc-net-image-to-pdf.html#
+#Insert toc-net-xps-to-pdf.html#
+#Insert toc-net-markdown-to-pdf.html#
+#Insert toc-net-pdf-to-pcl.html#
+#Insert toc-net-data-extraction-pdf-to-markdown.html as PDF to Markdown#
+#Insert toc-net-data-extraction-pdf-to-word.html as PDF to Word#
+#Insert toc-net-data-extraction-pdf-to-excel.html as PDF to Excel#
+#Insert toc-net-data-extraction-pdf-to-pptx.html as PDF to PPTX#
+#Insert toc-net-data-extraction-pdf-to-json.html as PDF to JSON#
+#Insert toc-net-data-extraction-pdf-to-html.html as PDF to HTML#
+		</ul>
+	</li>
+#EndIf#
+#If net/word-library#
+	<li>
+		<a href="/document-processing/word/conversions/overview">Conversions</a>
+		<ul>
+#Insert toc-net-word-to-pdf.html#
+#Insert toc-net-word-to-image.html#
+#Insert toc-net-data-extraction-pdf-to-word.html as PDF to Word#
+#Insert toc-net-word-html-conversions.html#
+#Insert toc-net-markdown-to-word.html#
+#Insert toc-net-word-to-markdown.html#
+#Insert toc-net-word-rtf-conversions.html#
+#Insert toc-net-word-text-conversions.html#
+#Insert toc-net-word-odt-conversions.html#
+#Insert toc-net-word-epub-conversions.html#
+#Insert toc-net-word-file-formats-conversions.html#
+		</ul>
+	</li>
+#EndIf#
+#If net/excel-library#
+	<li>
+		<a href="/document-processing/excel/conversions/overview">Conversions</a>
+		<ul>
+#Insert toc-net-excel-to-pdf.html#
+#Insert toc-net-excel-to-image.html#
+#Insert toc-net-data-extraction-pdf-to-excel.html as PDF to Excel#
+#Insert toc-net-chart-to-image.html#
+#Insert toc-net-excel-to-csv.html#
+#Insert toc-net-csv-to-excel.html#
+#Insert toc-net-excel-to-html.html#
+#Insert toc-net-excel-to-ods.html#
+#Insert toc-net-excel-to-json.html#
+#Insert toc-net-markdown-to-excel.html#
+#Insert toc-net-excel-to-markdown.html#
+		</ul>
+	</li>
+#EndIf#
+#If net/powerpoint-library#
+	<li>
+		<a href="/document-processing/powerpoint/conversions/overview">Conversions</a>
+		<ul>
+#Insert toc-net-powerpoint-to-pdf.html#
+#Insert toc-net-powerpoint-to-image.html#
+#Insert toc-net-powerpoint-to-markdown.html#
+#Insert toc-net-markdown-to-powerpoint.html#
+#Insert toc-net-data-extraction-pdf-to-pptx.html as PDF to PPTX#
+		</ul>
+	</li>
+#EndIf#
+#If net/markdown-library#
+	<li>
+		<a href="/document-processing/markdown/conversions/overview">Conversions</a>
+		<ul>
+#Insert toc-net-word-to-markdown.html as Word to Markdown#
+#Insert toc-net-markdown-to-word.html as Markdown to Word#
+#Insert toc-net-markdown-html-conversions.html#
+#Insert toc-net-markdown-to-pdf.html#
+#Insert toc-net-data-extraction-pdf-to-markdown.html as PDF to Markdown#
+#Insert toc-net-powerpoint-to-markdown.html as PowerPoint to Markdown#
+#Insert toc-net-markdown-to-powerpoint.html#
+#Insert toc-net-excel-to-markdown.html as Excel to Markdown#
+#Insert toc-net-markdown-to-excel.html as Markdown to Excel#
+		</ul>
+	</li>
+#EndIf#
+#If javascript/word-library#
+	<li>
+		<a href="/document-processing/word/conversions/overview">Conversions</a>
+		<ul>
+#Insert toc-javascript-word-to-pdf.html as Word to PDF#
+		</ul>
+	</li>
+#EndIf#
+#If library#
+	<li>
+    Common
+    <ul>
+#Insert toc-font-manager.html#
+    </ul>
+	</li>
+#EndIf#
+#If docx-editor, spreadsheet, pdf-viewer, smart-pdf-viewer#
+#Insert toc-collaborator.html#
+#EndIf#
+#If library#
+#Insert toc-web-apis.html#
+#Insert toc-python-integration.html#
+#EndIf#
+#Insert toc-common-faq.html#
+#Insert toc-releases.html#
+</ul>
