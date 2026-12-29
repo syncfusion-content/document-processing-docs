@@ -418,9 +418,9 @@ In the **Calculate** tab, choose a predefined operation from the **Condition** d
 
 ![Calculate tab with the Sum condition and the Field Pick list](images/javascript-actions-calculate-sum.png)
 
-### Simplified Field Notation
+### Custom Expression
 
-Simplified Field Notation (SFN) evaluates an arithmetic expression that references fields by name. Field references, the operators `+`, `-`, `*`, `/`, and parentheses are supported.
+Custom Expression evaluates an arithmetic expression that references fields by name. Field references, the operators `+`, `-`, `*`, `/`, and parentheses are supported.
 
 ```js
 (Quantity * Price) - Discount
