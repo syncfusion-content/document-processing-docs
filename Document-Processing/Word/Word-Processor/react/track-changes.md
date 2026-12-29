@@ -14,7 +14,7 @@ domainurl: ##DomainURL##
 
 Starting from v35.1.xx, the default value of table row insertion and deletion colors are changed based on author. To retain the previous static colors, add the following code.
 
-```typescript
+```
 container.documentEditorSettings.revisionSettings = {
         insertRevisionColor: 'byAuthor',
         deleteRevisionColor: 'byAuthor',
@@ -85,7 +85,7 @@ The revisions pane lists the tracked changes in the document. Use the [showRevis
 
 The following example enables track changes in the Document Editor Container.
 
-```tsx
+```
 <DocumentEditorContainerComponent
     id="container"
     ref={(scope) => { container = scope; }}
@@ -97,7 +97,7 @@ The following example enables track changes in the Document Editor Container.
 
 The following example shows or hides the revisions pane.
 
-```ts
+```
 container.documentEditor.showRevisions = true;
 container.documentEditor.showRevisions = false;
 ```
@@ -293,7 +293,7 @@ You can set an array of colors to show track changes such as insertions and dele
 
 The following example illustrates how to set the color order for track changes in the DOCX Editor
 
-```typescript
+```
 import { useRef, useEffect } from 'react';
 import {
   DocumentEditorContainerComponent,
@@ -344,7 +344,7 @@ By default, the DOCX Editor uses author-based colors for tracked changes. You ca
  
 The following example shows how to customize revision type colors instead of using the default author-based colors.
  
-```typescript
+```
 import {
   DocumentEditorContainerComponent,
   Toolbar

@@ -228,7 +228,7 @@ When `highlightCommentsByAuthor` is enabled, each comment marker is displayed in
 
 The following example illustrates how to enable comment highlights in the DOCX Editor using the [`highlightCommentsByAuthor`](https://ej2.syncfusion.com/react/documentation/api/document-editor/commentsettings#highlightcommentsbyauthor) property in the [CommentSettings](https://ej2.syncfusion.com/react/documentation/api/document-editor/commentsettings) API Reference.
 
-```typescript
+```
 let settings =  { commentSettings: { highlightCommentsByAuthor : true } };
   return (
         <DocumentEditorContainerComponent 
