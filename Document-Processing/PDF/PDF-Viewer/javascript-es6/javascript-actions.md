@@ -10,9 +10,9 @@ domainurl: ##DomainURL##
 
 # JavaScript Actions in TypeScript PDF Viewer
 
-The Syncfusion TypeScript PDF Viewer supports Adobe AcroForm text box and drop-down field format actions. Number, Percentage, Special, and Arbitrary Mask formatting behaviors can be applied to PDF form fields so that values are formatted and validated as users type and when a field loses focus.
+The Syncfusion TypeScript PDF Viewer supports Adobe AcroForm text box and drop-down field format actions and calculate actions. Number, Percentage, Special, and Arbitrary Mask formatting behaviors can be applied to PDF form fields so that values are formatted and validated as users type and when a field loses focus. Calculate actions compute a field value from other form fields by using predefined operations, Simplified Field Notation, or custom calculation scripts.
 
-The feature introduces a typed JavaScript action model for format actions, a `keyPressed` event for handling text field input, and support for parsing and applying Adobe Form Helper scripts. Only supported Adobe helper functions are parsed and executed.
+The feature introduces a typed JavaScript action model for format and calculate actions, a `keyPressed` event for handling text field input, and support for parsing and applying Adobe Form Helper scripts. Only supported Adobe helper functions are parsed and executed.
 
 ## Key features
 
@@ -396,6 +396,8 @@ Calculate actions compute the value of a text box or drop-down field from the va
 
 In Form Designer mode, add a text box field, open its properties panel, and choose the **Calculate** tab. Use it to define how the field value is calculated.
 
+![Textbox Properties dialog with the Calculate tab selected](images/javascript-actions-calculate-tab.png)
+
 ### Predefined operations
 
 The following operations compute the value from a list of source fields:
@@ -411,6 +413,10 @@ The following operations compute the value from a list of source fields:
 ```js
 AFSimple_Calculate("SUM", new Array("Quantity", "Price"))
 ```
+
+In the **Calculate** tab, choose a predefined operation from the **Condition** drop-down and select the source fields in **Field Pick**.
+
+![Calculate tab with the Sum condition and the Field Pick list](images/javascript-actions-calculate-sum.png)
 
 ### Simplified Field Notation
 
@@ -438,6 +444,10 @@ event.value = quantity * price;
 ```
 
 N> Unsupported JavaScript operations are not executed. A script that is invalid, refers to a missing field, or fails during execution leaves the field value unchanged and does not stop the calculation of other fields.
+
+To enter a script in the UI, choose **Custom Calculation Script** in the **Condition** drop-down and type the script in the **Calculation Script** box.
+
+![Calculate tab with a custom calculation script](images/javascript-actions-calculate-script.png)
 
 ### Add or update a calculate action programmatically
 
