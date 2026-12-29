@@ -137,3 +137,25 @@ Inputs: 1,000 concurrent users, 250 active documents (about 4 users per document
 - *Validate with a load test*: Simulate your expected users and monitor ops/sec, used_memory, connected_clients, and network usage in the Redis console. Replace the assumed values (k, buffer factor, and 0.3) with your measured values, and recalculate.
 - *Scale horizontally*: Add collaboration server instances as RPS grows. Because all editing operations are stored in Redis, any instance can serve any user.
 - *Keep Redis and the servers in the same region* to reduce latency between edits and conflict resolution.
+
+## 6. Why should Auto Save not be enabled when Collaborative Editing is enabled?
+
+When collaborative editing is enabled, the Collaboration Server saves the document by itself. It combines the editing operations of all users in a room and saves them to the master document when the `SaveThreshold` limit is reached, and after the room receives no editing operations for the number of seconds set in [`SaveIdleTimeout`](./collaboration-server#collaborationoptions-registration-configuration) (180 seconds by default).
+
+[Auto Save](/document-processing/word/word-processor/asp-net-core/how-to/auto-save-document) works differently. It saves the document from a single client at regular intervals through a separate endpoint. That client knows only its own view of the document, and the Collaboration Server does not coordinate the save with the operations of the other users. Enabling it adds a second, uncoordinated save path next to the one the server already manages.
+
+To control when the document is saved in collaborative editing, configure `SaveThreshold` and `SaveIdleTimeout`, and keep Auto Save disabled.
+
+## 7. What issues can occur if both Auto Save and Collaborative Editing are enabled simultaneously?
+
+Enabling both creates two independent save paths for the same document, which can cause the following issues:
+
+- *Lost or overwritten edits*: An Auto Save from one client can write a version that does not yet include the operations of other users that are still pending on the Collaboration Server.
+
+- *Conflicting saves*: Auto Save and the server saves triggered by `SaveThreshold` or `SaveIdleTimeout` can write to the master document at the same time, and the last save overwrites the earlier one.
+
+- *Inconsistent content*: The saved document may not match the state held by the Collaboration Server, so users who join later can see different content.
+
+- *Extra load*: Repeated saves from every connected client add requests and storage writes, even when the server has already saved the document.
+
+To avoid these issues, keep Auto Save disabled and use [`SaveThreshold` and `SaveIdleTimeout`](./collaboration-server#collaborationoptions-registration-configuration) to control when the document is saved.
