@@ -20,14 +20,14 @@ To know more about the comments in DocumentEditor component, you can check the v
 
 Comments can be inserted to the selected text.
 
-```ts
+```
 documentEditor.editor.insertComment('Test comment');
 ```
 ## Add a New Comment with Date, Author, and Status
 
 Comments can be inserted into the selected text with a specified date, author, and status [`insertComment`](https://ej2.syncfusion.com/react/documentation/api/document-editor/editor#insertcomment).
 
-```ts
+```
 // In this example, a comment with the text "Hello world"
 // is added by the author Nancy Davolio on July 23, 2024, at 2:30 PM. 
 // The isResolved status is set to false.
@@ -51,7 +51,7 @@ documentEditor.editor.insertComment('Hello world', commentProperties);
 
 Reply comments can be inserted into the parent comment with a specified date, author using [`insertReplyComment`](https://ej2.syncfusion.com/react/documentation/api/document-editor/editor#insertreplycomment).
 
-```ts
+```
 // In this example, a comment with the text "Hello world"
 // is added by the author Nancy Davolio on July 23, 2024, at 2:30 PM. 
 // The isResolved status is set to false.
@@ -77,7 +77,7 @@ documentEditor.editor.insertReplyComment(comment.id, 'Hello world', commentPrope
 
 DOCX Editor allows you to get the comments along with their replies and comment properties using [`getComments`](https://ej2.syncfusion.com/react/documentation/api/document-editor#getcomments).
 
-```ts
+```
 //Get Comments in the document along with the properties author, date, status.
 let commentinfo: CommentInfo[] = container.documentEditor.getComments();
 ```
@@ -86,7 +86,7 @@ let commentinfo: CommentInfo[] = container.documentEditor.getComments();
 
 Next and previous comments can be navigated using the below code snippet.
 
-```ts
+```
 //Navigate to next comment
 documentEditor.selection.navigateNextComment();
 
@@ -98,7 +98,7 @@ documentEditor.selection.navigatePreviousComment();
 
 Current comment can be deleted using [`deleteComment`](https://ej2.syncfusion.com/react/documentation/api/document-editor/editor#deletecomment).
 
-```ts
+```
 //Delete the current selected comment.
 container.documentEditor.editor.deleteComment();
 
@@ -116,7 +116,7 @@ container.documentEditor.editor.deleteComment(commentinfo[0].replies[0].id);
 
 All the comments in the document can be deleted using the below code snippet.
 
-```ts
+```
 documentEditor.editor.deleteAllComments();
 ```
 
@@ -128,7 +128,7 @@ DOCX Editor provides an option to protect and unprotect document using [`enforce
 
 The following example code illustrates how to enforce and stop protection in Document Editor container.
 
-```ts
+```
 import { createRoot } from 'react-dom/client';
 import * as React from 'react';
 import {
@@ -181,7 +181,7 @@ Mention support displays a list of items that users can select or tag from the s
 The following example illustrates how to enable mention support in the DOCX Editor
 
 
-```ts
+```
 import { createRoot } from 'react-dom/client';
 import * as React from 'react';
 import {
@@ -250,7 +250,7 @@ The comments pane is shown only while [enableComment](https://ej2.syncfusion.com
 
 The following example enables comments in the Document Editor Container.
 
-```tsx
+```
 <DocumentEditorContainerComponent
     id="container"
     ref={(scope) => { container = scope; }}
@@ -262,7 +262,7 @@ The following example enables comments in the Document Editor Container.
 
 The following example shows or hides the comments pane. Setting showComments to true shows the pane, and false hides it.
 
-```ts
+```
 container.documentEditor.showComments = true;
 container.documentEditor.showComments = false;
 ```
@@ -273,7 +273,7 @@ DocumentEditor provides the [beforeCommentAction](https://ej2.syncfusion.com/rea
 
 To demonstrate a specific use case, let’s consider an example where we want to restrict the delete functionality based on the author’s name. The following code snippet illustrates how to allow only the author of a comment to delete:
 
-```typescript
+```
 import { createRoot } from 'react-dom/client';
 import * as React from 'react';
 import { useEffect, useRef } from 'react';
