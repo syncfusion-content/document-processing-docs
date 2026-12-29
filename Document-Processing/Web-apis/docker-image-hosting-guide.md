@@ -73,14 +73,14 @@ services:
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_DB=documentprocessing
     volumes:
-      - ./.containers/products-db:/var/lib/postgresql/data
+      - ./.containers/products-db:/var/lib/postgresql
     networks:
       - network
     ports:
       - "5432:5432"
 ```
 
-Step2: Run the command below, this command will start the document processing service and Postgres SQL containers and display the logs.
+Step2: Run the command below, this command will start the document processing service and PostgreSQL containers and display the logs.
 
 ```
 docker-compose up -d

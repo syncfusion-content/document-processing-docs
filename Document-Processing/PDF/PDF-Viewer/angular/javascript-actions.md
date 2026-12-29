@@ -10,9 +10,9 @@ domainurl: ##DomainURL##
 
 # JavaScript Actions in Angular PDF Viewer
 
-The Syncfusion Angular PDF Viewer supports Adobe AcroForm text box and drop-down field format actions. Number, Percentage, Special, and Arbitrary Mask formatting behaviors can be applied to PDF form fields so that values are formatted and validated as users type and when a field loses focus.
+The Syncfusion Angular PDF Viewer supports Adobe AcroForm text box and drop-down field format actions and calculate actions. Number, Percentage, Special, and Arbitrary Mask formatting behaviors can be applied to PDF form fields so that values are formatted and validated as users type and when a field loses focus. Calculate actions compute a field value from other form fields by using predefined operations, Simplified Field Notation, or custom calculation scripts.
 
-The feature introduces a typed JavaScript action model for format actions, a `keyPressed` event for handling text field input, and support for parsing and applying Adobe Form Helper scripts. Only supported Adobe helper functions are parsed and executed.
+The feature introduces a typed JavaScript action model for format and calculate actions, a `keyPressed` event for handling text field input, and support for parsing and applying Adobe Form Helper scripts. Only supported Adobe helper functions are parsed and executed.
 
 ## Key features
 
@@ -404,6 +404,9 @@ actions: {
   },
   format: {
     script: '...'
+  },
+  calculate: {
+    script: '...'
   }
 }
 ```
@@ -412,13 +415,111 @@ actions: {
 | --- | --- |
 | `keyPressed` | Invoked during user input validation and masking, where typing is supported. |
 | `format` | Invoked when formatting the committed field value in text box and drop-down fields. |
+| `calculate` | Invoked to compute the field value from other form fields. Supported for text box and drop-down fields. |
+
+## Calculate actions
+
+Calculate actions compute the value of a text box or drop-down field from the values of other form fields. The viewer reads the calculate action (`/AA /C`), the calculation order (`/CO`), and the calculated value (`/V`) when a PDF loads, and writes them back when the PDF is saved.
+
+### Configure calculation from the Calculate tab
+
+In Form Designer mode, add a text box field, open its properties panel, and choose the **Calculate** tab. Use it to define how the field value is calculated.
+
+![Textbox Properties dialog with the Calculate tab selected](images/javascript-actions-calculate-tab.png)
+
+### Predefined operations
+
+The following operations compute the value from a list of source fields:
+
+| Operation | Code | Description |
+| --- | --- | --- |
+| Sum | `SUM` | Adds the values of the source fields. |
+| Product | `PRD` | Multiplies the values of the source fields. |
+| Average | `AVG` | Returns the average of the values of the source fields. |
+| Minimum | `MIN` | Returns the smallest value of the source fields. |
+| Maximum | `MAX` | Returns the largest value of the source fields. |
+
+```js
+AFSimple_Calculate("SUM", new Array("Quantity", "Price"))
+```
+
+In the **Calculate** tab, choose a predefined operation from the **Condition** drop-down and select the source fields in **Field Pick**.
+
+![Calculate tab with the Sum condition and the Field Pick list](images/javascript-actions-calculate-sum.png)
+
+### Custom Expression
+
+Custom Expression evaluates an arithmetic expression that references fields by name. Field references, the operators `+`, `-`, `*`, `/`, and parentheses are supported.
+
+```js
+(Quantity * Price) - Discount
+```
+
+### Custom calculation script
+
+A custom calculation script sets the value of the field through `event.value`. The viewer parses and interprets the script itself, and supports the following Acrobat JavaScript APIs and helpers:
+
+- Field access, such as `this.getField("name").value`.
+- Event values, such as `event.value`.
+- Mathematical operations through `Math`.
+- String manipulation methods.
+- Date utilities.
+- Supported document properties.
+
+```js
+var quantity = Number(this.getField("Quantity").value);
+var price = Number(this.getField("Price").value);
+event.value = quantity * price;
+```
+
+N> Unsupported JavaScript operations are not executed. A script that is invalid, refers to a missing field, or fails during execution leaves the field value unchanged and does not stop the calculation of other fields.
+
+To enter a script in the UI, choose **Custom Calculation Script** in the **Condition** drop-down and type the script in the **Calculation Script** box.
+
+![Calculate tab with a custom calculation script](images/javascript-actions-calculate-script.png)
+
+### Add or update a calculate action programmatically
+
+Use the `calculate` property of `actions` with the `addFormField` and `updateFormField` APIs. `viewer` refers to the PDF Viewer instance. Setting an empty `script` removes the calculation.
+
+```js
+// Add a calculated text box.
+viewer.formDesignerModule.addFormField('Textbox', {
+  name: 'Total',
+  bounds: { X: 146, Y: 400, Width: 200, Height: 24 },
+  pageNumber: 1,
+  actions: {
+    calculate: { script: 'AFSimple_Calculate("SUM", new Array("Quantity", "Price"))' }
+  }
+});
+
+// Change the calculation of the existing field.
+viewer.formDesignerModule.updateFormField(target, {
+    actions: {
+      calculate: {
+        script: 'var p = AFMakeNumber(this.getField("Price").value);\n' +
+          'event.value = p > 10 ? "high" : "low";'
+      }
+    }
+});
+```
+
+### Calculation behavior
+
+- **Dependencies:** The viewer identifies the source fields that a calculation references and runs the calculations in the calculation order. Chained calculations are supported, and recursive execution is prevented.
+- **Automatic recalculation:** A calculation runs again when a text box value is committed, when a drop-down selection changes, or when a field value is updated programmatically.
+- **Drop-down fields:** The calculated result is matched against the export values of the drop-down options, and the matching option is selected.
+- **Format actions:** If the field also has a format action, the format is applied after the calculation. The underlying calculated value is preserved.
+- **Field state:** Calculation scripts and calculated values are kept when a field is modified, reset, cleared, imported, or exported. In Form Designer mode they also follow field addition, deletion, and undo/redo.
+- **Pages not rendered:** Calculated values are synchronized to fields on pages that are not yet rendered.
 
 ## Security considerations
 
 To keep document security intact:
 
 - Only supported Adobe Form Helper functions are executed.
-- Custom scripts are not currently handled in the PDF Viewer.
+- Custom calculation scripts run in the viewer's own interpreter, which restricts unsupported JavaScript operations and uncontrolled recursion.
+- Other custom scripts are not currently handled in the PDF Viewer.
 - Script parameters are parsed and validated before execution.
 
 This provides Acrobat-compatible text box and drop-down field formatting for the supported helper functions without running arbitrary JavaScript from the document.

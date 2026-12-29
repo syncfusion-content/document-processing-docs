@@ -438,6 +438,39 @@ Restrict Editing Pane provides the following options to manage the document:
 * To apply the chosen editing restrictions, click the **YES,START ENFORCING PROTECTION** button. A dialog box displays asking for a   password to protect.
 * To stop protection, select **STOP PROTECTION** button. A dialog box displays asking for a password to stop protection.
 
+To show or hide the Restrict Editing Pane from code, use the [showRestrictEditingPane](https://ej2.syncfusion.com/vue/documentation/api/document-editor/index-default#showrestricteditingpane) method. The method returns `void` and takes one optional parameter:
+
+* `show` (`boolean`, optional): Set to `true` to show the pane or `false` to hide it. When `show` is omitted, the pane is shown.
+
+The following code shows how to show and hide the pane with two buttons.
+
+{% tabs %}
+{% highlight html tabtitle="App.vue" %}
+
+<template>
+  <div>
+    <button @click="showPane">Show Restrict Editing Pane</button>
+    <button @click="hidePane">Hide Restrict Editing Pane</button>
+    <ejs-documenteditorcontainer ref="container" height="600px" :enableToolbar="true"></ejs-documenteditorcontainer>
+  </div>
+</template>
+
+<script>
+export default {
+  methods: {
+    showPane() {
+      this.$refs.container.ej2Instances.documentEditor.showRestrictEditingPane(true);
+    },
+    hidePane() {
+      this.$refs.container.ej2Instances.documentEditor.showRestrictEditingPane(false);
+    }
+  }
+}
+</script>
+
+{% endhighlight %}
+{% endtabs %}
+
 The following code shows Restrict Editing Pane. To unprotect the document, use password '123'.
 
 {% tabs %}
