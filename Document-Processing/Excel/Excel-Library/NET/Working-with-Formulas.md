@@ -1,5 +1,5 @@
 ---
-title: Formulas in .NET Excel Library | Syncfusion
+title: Working with Formulas in .NET Excel Library | Syncfusion
 description: Excel formulas section describes how Syncfusion .NET Excel Library creates, reads, edits, and calculates formulas in Excel files.
 platform: document-processing
 control: XlsIO
