@@ -35,7 +35,8 @@ The remote HTTPS connection provides documentation search, package upgrade plann
 Before beginning, ensure the following prerequisites are met:
 
 - Microsoft [.NET SDK 8.0](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) or later
-- A **compatible MCP client** ([Visual Studio Code](https://code.visualstudio.com/), Syncfusion Bold Create, [Cursor](https://www.cursor.com/), [JetBrains Rider](https://www.jetbrains.com/rider/), etc.)
+
+- A **compatible MCP client** (VS Code, Syncfusion<sup style="font-size:70%">&reg;</sup> Code Studio, Cursor, JetBrains, etc.)
 - An active [Syncfusion API key](https://www.syncfusion.com/account/api-key) (required for the STDIO connection)
 - A document processing project (existing or new). See the [Document Processing introduction](https://help.syncfusion.com/document-processing/introduction).
 - An active Syncfusion license (any of the following):
