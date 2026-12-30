@@ -4,67 +4,153 @@ import { SpreadsheetComponent, SheetsDirective, SheetDirective, RowsDirective, R
 
 function App() {
     return (
-        <SpreadsheetComponent id='spreadsheet' calculationMode='Automatic'>
+        <SpreadsheetComponent id='spreadsheet' height={650} showRibbon={false} calculationMode='Automatic'>
             <SheetsDirective>
-                <SheetDirective name='Sales'>
+                <SheetDirective name='Café revenue'>
                     <RowsDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective value='Product'></CellDirective>
-                                <CellDirective value='January'></CellDirective>
-                                <CellDirective value='February'></CellDirective>
-                                <CellDirective value='March'></CellDirective>
-                            </CellsDirective>
-                        </RowDirective>
-                        <RowDirective index={2}>
-                            <CellsDirective>
-                                <CellDirective value='Notebooks'></CellDirective>
-                                <CellDirective value={120}></CellDirective>
-                                <CellDirective value={150}></CellDirective>
-                                <CellDirective value={130}></CellDirective>
+                                <CellDirective value='Café revenue by product ($)' style={{ fontWeight: 'bold', fontSize: '14pt' }}></CellDirective>
                             </CellsDirective>
                         </RowDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective value='Pens'></CellDirective>
-                                <CellDirective value={80}></CellDirective>
-                                <CellDirective value={100}></CellDirective>
-                                <CellDirective value={90}></CellDirective>
-                            </CellsDirective>
-                        </RowDirective>
-                        <RowDirective index={9}>
-                            <CellsDirective>
-                                <CellDirective index={5} value='January total: =SUM(B:B)'></CellDirective>
-                                <CellDirective formula='=SUM(B:B)'></CellDirective>
+                                <CellDirective value='Product category' style={{ fontWeight: 'bold' }}></CellDirective>
+                                <CellDirective value='January' style={{ fontWeight: 'bold' }}></CellDirective>
+                                <CellDirective value='February' style={{ fontWeight: 'bold' }}></CellDirective>
+                                <CellDirective value='March' style={{ fontWeight: 'bold' }}></CellDirective>
+                                <CellDirective value='April' style={{ fontWeight: 'bold' }}></CellDirective>
                             </CellsDirective>
                         </RowDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective index={5} value='Notebooks total: =SUM(3:3)'></CellDirective>
-                                <CellDirective formula='=SUM(3:3)'></CellDirective>
+                                <CellDirective value='Espresso drinks'></CellDirective>
+                                <CellDirective value={5480} format='$#,##0'></CellDirective>
+                                <CellDirective value={5720} format='$#,##0'></CellDirective>
+                                <CellDirective value={6190} format='$#,##0'></CellDirective>
+                                <CellDirective value={6410} format='$#,##0'></CellDirective>
                             </CellsDirective>
                         </RowDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective index={5} value='All months: =SUM(B:D)'></CellDirective>
-                                <CellDirective formula='=SUM(B:D)'></CellDirective>
+                                <CellDirective value='Caffè latte'></CellDirective>
+                                <CellDirective value={8250} format='$#,##0'></CellDirective>
+                                <CellDirective value={8640} format='$#,##0'></CellDirective>
+                                <CellDirective value={9010} format='$#,##0'></CellDirective>
+                                <CellDirective value={9360} format='$#,##0'></CellDirective>
                             </CellsDirective>
                         </RowDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective index={5} value='Both products: =SUM(3:4)'></CellDirective>
-                                <CellDirective formula='=SUM(3:4)'></CellDirective>
+                                <CellDirective value='Cappuccino'></CellDirective>
+                                <CellDirective value={4670} format='$#,##0'></CellDirective>
+                                <CellDirective value={4890} format='$#,##0'></CellDirective>
+                                <CellDirective value={5120} format='$#,##0'></CellDirective>
+                                <CellDirective value={5380} format='$#,##0'></CellDirective>
+                            </CellsDirective>
+                        </RowDirective>
+                        <RowDirective>
+                            <CellsDirective>
+                                <CellDirective value='Cold brew'></CellDirective>
+                                <CellDirective value={3120} format='$#,##0'></CellDirective>
+                                <CellDirective value={3480} format='$#,##0'></CellDirective>
+                                <CellDirective value={4270} format='$#,##0'></CellDirective>
+                                <CellDirective value={4960} format='$#,##0'></CellDirective>
+                            </CellsDirective>
+                        </RowDirective>
+                        <RowDirective>
+                            <CellsDirective>
+                                <CellDirective value='Tea and infusions'></CellDirective>
+                                <CellDirective value={2190} format='$#,##0'></CellDirective>
+                                <CellDirective value={2310} format='$#,##0'></CellDirective>
+                                <CellDirective value={2450} format='$#,##0'></CellDirective>
+                                <CellDirective value={2580} format='$#,##0'></CellDirective>
+                            </CellsDirective>
+                        </RowDirective>
+                        <RowDirective>
+                            <CellsDirective>
+                                <CellDirective value='Bakery items'></CellDirective>
+                                <CellDirective value={5960} format='$#,##0'></CellDirective>
+                                <CellDirective value={6140} format='$#,##0'></CellDirective>
+                                <CellDirective value={6350} format='$#,##0'></CellDirective>
+                                <CellDirective value={6720} format='$#,##0'></CellDirective>
+                            </CellsDirective>
+                        </RowDirective>
+                        <RowDirective index={10}>
+                            <CellsDirective>
+                                <CellDirective index={5} value='Revenue analysis' style={{ fontWeight: 'bold' }}></CellDirective>
+                                <CellDirective value='Result' style={{ fontWeight: 'bold' }}></CellDirective>
+                            </CellsDirective>
+                        </RowDirective>
+                        <RowDirective>
+                            <CellsDirective>
+                                <CellDirective index={5} value='January revenue · SUM(B:B)'></CellDirective>
+                                <CellDirective formula='=SUM(B:B)' format='$#,##0'></CellDirective>
+                            </CellsDirective>
+                        </RowDirective>
+                        <RowDirective>
+                            <CellsDirective>
+                                <CellDirective index={5} value='Average February revenue · AVERAGE(C:C)'></CellDirective>
+                                <CellDirective formula='=AVERAGE(C:C)' format='$#,##0.00'></CellDirective>
+                            </CellsDirective>
+                        </RowDirective>
+                        <RowDirective>
+                            <CellsDirective>
+                                <CellDirective index={5} value='Highest March revenue · MAX(D:D)'></CellDirective>
+                                <CellDirective formula='=MAX(D:D)' format='$#,##0'></CellDirective>
+                            </CellsDirective>
+                        </RowDirective>
+                        <RowDirective>
+                            <CellsDirective>
+                                <CellDirective index={5} value='Lowest April revenue · MIN(E:E)'></CellDirective>
+                                <CellDirective formula='=MIN(E:E)' format='$#,##0'></CellDirective>
+                            </CellsDirective>
+                        </RowDirective>
+                        <RowDirective>
+                            <CellsDirective>
+                                <CellDirective index={5} value='January entries · COUNT(B:B)'></CellDirective>
+                                <CellDirective formula='=COUNT(B:B)'></CellDirective>
+                            </CellsDirective>
+                        </RowDirective>
+                        <RowDirective>
+                            <CellsDirective>
+                                <CellDirective index={5} value='Espresso total · SUM(3:3)'></CellDirective>
+                                <CellDirective formula='=SUM(3:3)' format='$#,##0'></CellDirective>
+                            </CellsDirective>
+                        </RowDirective>
+                        <RowDirective>
+                            <CellsDirective>
+                                <CellDirective index={5} value='Latte monthly average · AVERAGE(4:4)'></CellDirective>
+                                <CellDirective formula='=AVERAGE(4:4)' format='$#,##0.00'></CellDirective>
+                            </CellsDirective>
+                        </RowDirective>
+                        <RowDirective>
+                            <CellsDirective>
+                                <CellDirective index={5} value='Cappuccino best month · MAX(5:5)'></CellDirective>
+                                <CellDirective formula='=MAX(5:5)' format='$#,##0'></CellDirective>
+                            </CellsDirective>
+                        </RowDirective>
+                        <RowDirective>
+                            <CellsDirective>
+                                <CellDirective index={5} value='Four-month revenue · SUM(B:E)'></CellDirective>
+                                <CellDirective formula='=SUM(B:E)' format='$#,##0'></CellDirective>
+                            </CellsDirective>
+                        </RowDirective>
+                        <RowDirective>
+                            <CellsDirective>
+                                <CellDirective index={5} value='All products · SUM(3:8)'></CellDirective>
+                                <CellDirective formula='=SUM(3:8)' format='$#,##0'></CellDirective>
                             </CellsDirective>
                         </RowDirective>
                     </RowsDirective>
                     <ColumnsDirective>
-                        <ColumnDirective width={120}></ColumnDirective>
-                        <ColumnDirective width={100}></ColumnDirective>
-                        <ColumnDirective width={100}></ColumnDirective>
-                        <ColumnDirective width={100}></ColumnDirective>
-                        <ColumnDirective width={100}></ColumnDirective>
-                        <ColumnDirective width={250}></ColumnDirective>
-                        <ColumnDirective width={100}></ColumnDirective>
+                        <ColumnDirective width={180}></ColumnDirective>
+                        <ColumnDirective width={110}></ColumnDirective>
+                        <ColumnDirective width={110}></ColumnDirective>
+                        <ColumnDirective width={110}></ColumnDirective>
+                        <ColumnDirective width={110}></ColumnDirective>
+                        <ColumnDirective width={300}></ColumnDirective>
+                        <ColumnDirective width={130}></ColumnDirective>
                     </ColumnsDirective>
                 </SheetDirective>
             </SheetsDirective>

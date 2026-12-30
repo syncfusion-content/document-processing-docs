@@ -35,9 +35,9 @@ Formulas containing full-row and full-column references support automatic recalc
 
 For example, when `=SUM(A:A)` is used, modifying or adding numeric values in column A automatically updates the formula result without requiring manual changes to the referenced range.
 
-The following sample calculates sales totals using full-column, full-row, multiple-column, and multiple-row references. The formulas are outside their referenced rows and columns to avoid circular references.
+The following sample uses version 36.1.32 and illustrative monthly revenue for a café's product categories. Its analysis uses `SUM`, `AVERAGE`, `MAX`, `MIN`, and `COUNT` with full-column references, and `SUM`, `AVERAGE`, and `MAX` with full-row references. It also totals multiple columns and multiple rows. The formulas are outside their referenced rows and columns to avoid circular references.
 
-Change the value in `B3` from 120 to 200. The January total changes from 200 to 280, and the notebooks total changes from 400 to 480. Enter a value in `E3` to see it included in the full-row totals, even though it is outside the initial sales data.
+Try changing the January espresso revenue in `B3` from 5,480 to 6,000. The January revenue total changes from 29,670 to 30,190, and the espresso total changes from 23,800 to 24,320. To include another month, enter a numeric revenue value in `F3`. The full-row espresso total updates without changing its formula. Select a result cell to see its formula in the formula bar.
 
 {% tabs %}
 {% highlight js tabtitle="app.jsx" %}
