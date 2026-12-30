@@ -101,7 +101,7 @@ document.Close()
 
 {% endtabs %}
 
-You can download a complete working sample from GitHub.
+You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/DocIO-Examples/tree/main/ODT-to-Word-conversion/Convert-ODT-to-Word/.NET).
 
 ## Supported Document elements
 <table>
