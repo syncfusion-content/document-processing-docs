@@ -41,7 +41,7 @@ Feature <br/><br/></th>
 <th colspan = "3">
 XLS<br/><br/></th>
 <th colspan = "3">
-XLSX<br/><br/>
+XLSX and XLSB<br/><br/>
 </th>
 <th rowspan="2">
 XLS to XLSX<br/><br/></th></tr>
@@ -357,7 +357,7 @@ Yes<br/><br/></td><td>
 -<br/><br/></td><td>
 Yes<br/><br/></td><td>
 Yes<br/><br/></td><td>
--<br/><br/></td><td>
+Yes<br/><br/></td><td>
 Yes<br/><br/></td></tr>
 <tr>
 <td>
@@ -377,7 +377,7 @@ Yes<br/><br/></td><td>
 -<br/><br/></td><td>
 Yes<br/><br/></td><td>
 Yes<br/><br/></td><td>
--<br/><br/></td><td>
+Yes<br/><br/></td><td>
 Yes<br/><br/></td></tr>
 <tr>
 <td>
