@@ -35,6 +35,21 @@ Formulas containing full-row and full-column references support automatic recalc
 
 For example, when `=SUM(A:A)` is used, modifying or adding numeric values in column A automatically updates the formula result without requiring manual changes to the referenced range.
 
-The image demo shows how to use full-row and full-column references in formulas to perform calculations across entire rows or columns.
+The sample analyzes monthly cafe revenue by product category. It uses `SUM`, `AVERAGE`, `MAX`, `MIN`, and `COUNT` with full-column references, and `SUM`, `AVERAGE`, and `MAX` with full-row references. It also totals multiple columns and multiple rows. The formulas are outside their referenced rows and columns to avoid circular references.
+
+Try changing the January espresso revenue in `B3` from 5,480 to 6,000. The January revenue total changes from 29,670 to 30,190, and the espresso total changes from 23,800 to 24,320. To include another month, enter a numeric revenue value in `F3`. The full-row espresso total updates without changing its formula. Select a result cell to see its formula in the formula bar.
+
+{% tabs %}
+{% highlight js tabtitle="app.jsx" %}
+{% include code-snippet/spreadsheet/react/full-row-column-reference-cs1/app/app.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="app.tsx" %}
+{% include code-snippet/spreadsheet/react/full-row-column-reference-cs1/app/app.tsx %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "/document-processing/code-snippet/spreadsheet/react/full-row-column-reference-cs1" %}
+
+The following image shows full-row and full-column references in formulas.
 
 ![Formula Full Row Column Reference](../images/spreadsheet-formula-full-range-row-column.png)
