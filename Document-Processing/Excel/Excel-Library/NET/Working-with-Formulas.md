@@ -435,6 +435,18 @@ A complete working example to access calculated value of a formula in different 
 
 N> Calculated value for external reference formulas can also be evaluated in XlsIO.
 
+### Accessing previously calculated formula values
+
+Previously calculated formula results stored in an existing workbook can be retrieved using the DisplayText property without enabling worksheet calculations. The property returns the stored cell value with its number formatting.
+
+```csharp
+string cachedValue = sheet.Range["C2"].DisplayText;
+```
+
+N> The retrieved value represents the result stored in the workbook and may not reflect subsequent changes to formula inputs.
+
+Refer to [How to retrieve cell value without enabling sheet calculations](https://support.syncfusion.com/kb/article/7817/how-to-retrieve-cell-value-without-enabling-sheet-calculations-in-c-vbnet) for a working example.
+
 ## Applying Argument Separators Based on Cultures
 
 Formula separators vary for different cultures, and exceptions can be thrown as a result. This can be resolved by setting the separators using the [SetSeparators](https://help.syncfusion.com/cr/document-processing/Syncfusion.XlsIO.IWorkbook.html#Syncfusion_XlsIO_IWorkbook_SetSeparators_System_Char_System_Char_) method of [IWorkbook](https://help.syncfusion.com/cr/document-processing/Syncfusion.XlsIO.IWorkbook.html).

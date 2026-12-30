@@ -27,6 +27,7 @@ The frequently asked questions in Essential<sup>&reg;</sup> XlsIO are listed bel
 * [How to unfreeze the rows and columns in XlsIO?](faqs/how-to-unfreeze-the-rows-and-columns-in-xlsio)
 * [What is the maximum range of Rows and Columns?](faqs/what-is-the-maximum-range-of-rows-and-columns)
 * [How to use Named Ranges with XlsIO?](faqs/how-to-use-named-ranges-with-xlsio)
+* [Can named ranges and cached add-in function results be retrieved from XLSB workbooks?](faqs/can-named-ranges-and-cached-add-in-function-results-be-retrieved-from-xlsb-workbooks)
 * [How to add chart labels to scatter points?](faqs/how-to-add-chart-labels-to-scatter-points)
 * [How to create a Chart with a discontinuous range?](faqs/how-to-create-a-chart-with-a-discontinuous-range)
 * [How to define discontinuous ranges?](faqs/how-to-define-discontinuous-ranges)
