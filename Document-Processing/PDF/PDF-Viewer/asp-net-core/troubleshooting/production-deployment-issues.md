@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Production Deployment Issues in ASP.NET Core PDF Viewer | Syncfusion
-description: Diagnose ASP.NET Core PDF Viewer deployment paths, server responses, and Content Security Policy.
+description: Diagnose ASP.NET Core PDF Viewer production issues by checking resource paths, server responses, and Content Security Policy.
 platform: document-processing
 control: PDF Viewer
 documentation: ug

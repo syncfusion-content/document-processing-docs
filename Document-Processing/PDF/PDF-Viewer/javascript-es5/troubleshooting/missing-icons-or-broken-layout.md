@@ -1,15 +1,15 @@
 ---
 layout: post
-title: Missing Icons or Broken Layout in JavaScript (ES5) PDF Viewer | Syncfusion
+title: JavaScript ES5 PDF Viewer Theme Issues | Syncfusion
 description: Resolve missing icons and layout problems by checking themes and Content Security Policy in the JavaScript (ES5) PDF Viewer.
 platform: document-processing
 control: PDF Viewer
 documentation: ug
 ---
 
-# Resolve Missing Icons or a Broken Layout in JavaScript (ES5) PDF Viewer
+# Resolve Missing Icons in JavaScript (ES5) PDF Viewer
 
-Missing toolbar icons, unstyled controls, or a broken layout can result from a missing theme, failed font request, CSP violation, or mismatched versions.
+Missing toolbar icons, without styles controls, or a broken layout can result from a missing theme, failed font request, CSP violation, or mismatched versions.
 
 ## Check the theme and styles
 

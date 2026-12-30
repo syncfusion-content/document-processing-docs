@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Missing Icons or a Broken Layout in ASP.NET Core PDF Viewer | Syncfusion
+title: ASP.NET Core PDF Viewer Theme Issues | Syncfusion
 description: Fix missing icons and layout issues in the ASP.NET Core PDF Viewer by checking styles and resources.
 platform: document-processing
 control: PDF Viewer
@@ -9,7 +9,7 @@ documentation: ug
 
 # Resolve Missing Icons or a Broken Layout in ASP.NET Core PDF Viewer
 
-Missing toolbar icons, unstyled controls, or a broken layout can result from a missing theme, failed font request, or mismatched versions.
+Missing toolbar icons, without styles controls, or a broken layout can result from a missing theme, failed font request, or mismatched versions.
 
 ## Check the theme and scripts
 

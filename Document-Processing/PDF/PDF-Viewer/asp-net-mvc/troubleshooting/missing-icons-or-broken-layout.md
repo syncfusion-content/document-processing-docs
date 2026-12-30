@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Missing Icons or a Broken Layout in ASP.NET MVC PDF Viewer | Syncfusion
-description: Fix missing icons and layout issues in the ASP.NET MVC PDF Viewer by checking styles and resources.
+title: ASP.NET MVC PDF Viewer Theme Issues | Syncfusion
+description: Resolve missing icons and layout issues in the ASP.NET MVC PDF Viewer by checking theme styles, fonts, and CSP.
 platform: document-processing
 control: PDF Viewer
 documentation: ug
@@ -9,7 +9,7 @@ documentation: ug
 
 # Resolve Missing Icons or a Broken Layout in ASP.NET MVC PDF Viewer
 
-Missing toolbar icons, unstyled controls, or a broken layout can result from a missing theme, failed font request, or mismatched versions.
+Missing toolbar icons, without styles controls, or a broken layout can result from a missing theme, failed font request, or mismatched versions.
 
 ## Check the theme and scripts
 

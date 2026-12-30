@@ -1,7 +1,7 @@
 ---
 layout: post
 title: License Warning or Watermark in Angular PDF Viewer | Syncfusion
-description: Diagnose license warnings and watermarks in the Angular PDF Viewer and its server-backed service.
+description: Resolve license warnings and watermarks in the Angular PDF Viewer by checking license registration and server settings.
 platform: document-processing
 control: PDF Viewer
 documentation: ug

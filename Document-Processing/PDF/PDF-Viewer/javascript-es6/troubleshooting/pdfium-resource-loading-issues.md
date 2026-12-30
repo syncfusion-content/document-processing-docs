@@ -1,6 +1,6 @@
 ---
 layout: post
-title: PDFium Resource Loading Issues in JavaScript (ES6) PDF Viewer | Syncfusion
+title: JavaScript ES6 PDF Viewer PDFium Errors | Syncfusion
 description: Resolve blank pages and errors caused by missing or mismatched PDFium resources in the JavaScript (ES6) PDF Viewer.
 platform: document-processing
 control: PDF Viewer

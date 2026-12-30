@@ -1,7 +1,7 @@
 ---
 layout: post
 title: PDFium Resource Loading Issues in Vue PDF Viewer | Syncfusion
-description: Resolve missing or mismatched PDFium resources in the Vue PDF Viewer.
+description: Resolve blank pages and PDFium errors in the Vue PDF Viewer by checking resource paths and package versions.
 platform: document-processing
 control: PDF Viewer
 documentation: ug

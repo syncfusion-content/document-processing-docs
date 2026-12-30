@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Production Deployment Issues in ASP.NET MVC PDF Viewer | Syncfusion
-description: Diagnose ASP.NET MVC PDF Viewer deployment paths, server responses, and Content Security Policy.
+description: Diagnose ASP.NET MVC PDF Viewer production issues by checking resource paths, server responses, and Content Security Policy.
 platform: document-processing
 control: PDF Viewer
 documentation: ug

@@ -9,7 +9,7 @@ documentation: ug
 
 # Resolve Missing Icons or a Broken Layout in React PDF Viewer
 
-If the PDF Viewer renders with missing toolbar icons, unstyled controls, or a broken layout, check that its theme and dependent styles are loaded. A failed stylesheet or font request, a Content Security Policy (CSP) violation, or mismatched theme and component versions can also affect the appearance.
+If the PDF Viewer renders with missing toolbar icons, without styles controls, or a broken layout, check that its theme and dependent styles are loaded. A failed stylesheet or font request, a Content Security Policy (CSP) violation, or mismatched theme and component versions can also affect the appearance.
 
 ## Check the theme import
 

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: PDFium Resource Loading Issues in ASP.NET MVC PDF Viewer | Syncfusion
-description: Diagnose missing or mismatched standalone PDFium resources in the ASP.NET MVC PDF Viewer.
+description: Resolve blank pages and PDFium errors in the ASP.NET MVC PDF Viewer by checking resource paths and package versions.
 platform: document-processing
 control: PDF Viewer
 documentation: ug

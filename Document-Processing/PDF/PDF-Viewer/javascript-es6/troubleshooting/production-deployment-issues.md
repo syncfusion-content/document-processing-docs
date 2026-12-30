@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Production Deployment Issues in JavaScript (ES6) PDF Viewer | Syncfusion
+title: JavaScript ES6 PDF Viewer Deployment Issues | Syncfusion
 description: Diagnose deployment issues involving resource paths, server responses, and Content Security Policy in the JavaScript (ES6) PDF Viewer.
 platform: document-processing
 control: PDF Viewer

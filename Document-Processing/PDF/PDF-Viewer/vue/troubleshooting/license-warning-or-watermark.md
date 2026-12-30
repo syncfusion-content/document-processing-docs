@@ -1,7 +1,7 @@
 ---
 layout: post
 title: License Warning or Watermark in Vue PDF Viewer | Syncfusion
-description: Diagnose license warnings and watermarks in the Vue PDF Viewer and its server-backed service.
+description: Resolve license warnings and watermarks in the Vue PDF Viewer by checking license registration and server settings.
 platform: document-processing
 control: PDF Viewer
 documentation: ug

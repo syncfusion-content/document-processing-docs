@@ -1,6 +1,6 @@
 ---
 layout: post
-title: License Warning or Watermark in JavaScript (ES6) PDF Viewer | Syncfusion
+title: JavaScript ES6 PDF Viewer License Warnings | Syncfusion
 description: Diagnose license warnings and watermarks in the viewer and server-backed service in the JavaScript (ES6) PDF Viewer.
 platform: document-processing
 control: PDF Viewer

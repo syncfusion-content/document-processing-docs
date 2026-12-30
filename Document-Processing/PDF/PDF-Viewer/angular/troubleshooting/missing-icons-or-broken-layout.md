@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Missing Icons or Broken Layout in Angular PDF Viewer | Syncfusion
-description: Resolve missing icons and layout issues in the Angular PDF Viewer.
+description: Resolve missing icons and layout issues in the Angular PDF Viewer by checking theme styles, fonts, and CSP.
 platform: document-processing
 control: PDF Viewer
 documentation: ug
@@ -9,7 +9,7 @@ documentation: ug
 
 # Resolve Missing Icons or a Broken Layout in Angular PDF Viewer
 
-If toolbar icons are missing or controls appear unstyled, check the theme and its dependent styles. Failed stylesheet or font requests, CSP violations, and mismatched theme and component versions can also affect the layout.
+If toolbar icons are missing or controls appear without styles, check the theme and its dependent styles. Failed stylesheet or font requests, CSP violations, and mismatched theme and component versions can also affect the layout.
 
 ## Check the theme import
 
