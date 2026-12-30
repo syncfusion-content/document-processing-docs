@@ -1732,14 +1732,14 @@ using Syncfusion.OCRProcessor;
 using (OCRProcessor processor = new OCRProcessor())
 {
     processor.Settings.Language = Languages.English;
-
-    // Perform OCR on the input image.
-    var result = processor.PerformOCR("Input.png");
-
-    // Retrieve and display recognized paragraphs.
-    foreach (var paragraph in result.Paragraphs)
+    using (FileStream imageStream = new FileStream("input.jpg", FileMode.Open, FileAccess.Read))
     {
-        Console.WriteLine(paragraph.Text);
+        processor.PerformOCR(imageStream, TessDataPath, out OCRLayoutResult result);
+        foreach (Paragraph paragraph in result.Pages[0].Paragraphs)
+        {
+            Console.WriteLine(paragraph.Text);
+            Console.WriteLine(paragraph.Rectangle);
+        }
     }
 }
 
@@ -1752,17 +1752,16 @@ using Syncfusion.OCRProcessor;
 using (OCRProcessor processor = new OCRProcessor())
 {
     processor.Settings.Language = Languages.English;
-
-    // Perform OCR on the input image.
-    var result = processor.PerformOCR("Input.png");
-
-    // Retrieve and display recognized paragraphs.
-    foreach (var paragraph in result.Paragraphs)
+    using (FileStream imageStream = new FileStream("input.jpg", FileMode.Open, FileAccess.Read))
     {
-        Console.WriteLine(paragraph.Text);
+        processor.PerformOCR(imageStream, TessDataPath, out OCRLayoutResult result);
+        foreach (Paragraph paragraph in result.Pages[0].Paragraphs)
+        {
+            Console.WriteLine(paragraph.Text);
+            Console.WriteLine(paragraph.Rectangle);
+        }
     }
 }
-
 {% endhighlight %}
 
 {% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
@@ -1772,13 +1771,14 @@ Imports Syncfusion.OCRProcessor
 Using processor As New OCRProcessor()
     processor.Settings.Language = Languages.English
 
-    ' Perform OCR on the input image.
-    Dim result = processor.PerformOCR("Input.png")
-
-    ' Retrieve and display recognized paragraphs.
-    For Each paragraph In result.Paragraphs
-        Console.WriteLine(paragraph.Text)
-    Next
+    Using imageStream As New FileStream("input.jpg", FileMode.Open, FileAccess.Read)
+        Dim result As OCRLayoutResult = Nothing
+        processor.PerformOCR(imageStream, TessDataPath, result)
+        For Each paragraph As Paragraph In result.Pages(0).Paragraphs
+            Console.WriteLine(paragraph.Text)
+            Console.WriteLine(paragraph.Rectangle)
+        Next
+    End Using
 End Using
 
 {% endhighlight %}
@@ -1799,15 +1799,13 @@ using Syncfusion.OCRProcessor;
 using (OCRProcessor processor = new OCRProcessor())
 {
     processor.Settings.Language = Languages.English;
-
-    // Perform OCR on the input image.
-    var result = processor.PerformOCR("Input.png");
-
-    // Retrieve and display recognized characters and their bounds.
-    foreach (var character in result.Characters)
+    processor.Settings.IsCharacterBoundsEnabled = true;
+    using (FileStream imageStream = new FileStream("input.jpg", FileMode.Open, FileAccess.Read))
     {
-        Console.WriteLine(character.Text);
-        Console.WriteLine(character.Bounds);
+        processor.PerformOCR(imageStream, TessDataPath, out OCRLayoutResult result);
+        Word word = result.Pages[0].Lines[0].Words[0];
+        foreach (Character character in word.Characters)
+            Console.WriteLine(character.Text + " " + character.Rectangle);
     }
 }
 
@@ -1820,15 +1818,13 @@ using Syncfusion.OCRProcessor;
 using (OCRProcessor processor = new OCRProcessor())
 {
     processor.Settings.Language = Languages.English;
-
-    // Perform OCR on the input image.
-    var result = processor.PerformOCR("Input.png");
-
-    // Retrieve and display recognized characters and their bounds.
-    foreach (var character in result.Characters)
+    processor.Settings.IsCharacterBoundsEnabled = true;
+    using (FileStream imageStream = new FileStream("input.jpg", FileMode.Open, FileAccess.Read))
     {
-        Console.WriteLine(character.Text);
-        Console.WriteLine(character.Bounds);
+        processor.PerformOCR(imageStream, TessDataPath, out OCRLayoutResult result);
+        Word word = result.Pages[0].Lines[0].Words[0];
+        foreach (Character character in word.Characters)
+            Console.WriteLine(character.Text + " " + character.Rectangle);
     }
 }
 
@@ -1840,15 +1836,16 @@ Imports Syncfusion.OCRProcessor
 
 Using processor As New OCRProcessor()
     processor.Settings.Language = Languages.English
+    processor.Settings.IsCharacterBoundsEnabled = True
 
-    ' Perform OCR on the input image.
-    Dim result = processor.PerformOCR("Input.png")
-
-    ' Retrieve and display recognized characters and their bounds.
-    For Each character In result.Characters
-        Console.WriteLine(character.Text)
-        Console.WriteLine(character.Bounds)
-    Next
+    Using imageStream As New FileStream("input.jpg", FileMode.Open, FileAccess.Read)
+        Dim result As OCRLayoutResult = Nothing
+        processor.PerformOCR(imageStream, TessDataPath, result)
+        Dim word As Word = result.Pages(0).Lines(0).Words(0)
+        For Each character As Character In word.Characters
+            Console.WriteLine(character.Text & " " & character.Rectangle)
+        Next
+    End Using
 End Using
 
 {% endhighlight %}
@@ -1871,18 +1868,14 @@ using Syncfusion.OCRProcessor;
 using (OCRProcessor processor = new OCRProcessor())
 {
     processor.Settings.Language = Languages.English;
-
-    // Perform OCR on the input image.
-    var result = processor.PerformOCR("Input.png");
-
-    // Retrieve overall confidence.
-    Console.WriteLine(result.Confidence);
-
-    // Retrieve and display word-level confidence.
-    foreach (var word in result.Words)
+    using (FileStream imageStream = new FileStream("input.jpg", FileMode.Open, FileAccess.Read))
     {
-        Console.WriteLine(word.Text);
-        Console.WriteLine(word.Confidence);
+        processor.PerformOCR(imageStream, TessDataPath, out OCRLayoutResult result);
+        Page page = result.Pages[0];
+        Console.WriteLine("Page confidence: " + page.Confidence);
+        foreach (Line line in page.Lines)
+            foreach (Word word in line.Words)
+                Console.WriteLine(word.Text + " : " + word.Confidence);
     }
 }
 
@@ -1895,18 +1888,14 @@ using Syncfusion.OCRProcessor;
 using (OCRProcessor processor = new OCRProcessor())
 {
     processor.Settings.Language = Languages.English;
-
-    // Perform OCR on the input image.
-    var result = processor.PerformOCR("Input.png");
-
-    // Retrieve overall confidence.
-    Console.WriteLine(result.Confidence);
-
-    // Retrieve and display word-level confidence.
-    foreach (var word in result.Words)
+    using (FileStream imageStream = new FileStream("input.jpg", FileMode.Open, FileAccess.Read))
     {
-        Console.WriteLine(word.Text);
-        Console.WriteLine(word.Confidence);
+        processor.PerformOCR(imageStream, TessDataPath, out OCRLayoutResult result);
+        Page page = result.Pages[0];
+        Console.WriteLine("Page confidence: " + page.Confidence);
+        foreach (Line line in page.Lines)
+            foreach (Word word in line.Words)
+                Console.WriteLine(word.Text + " : " + word.Confidence);
     }
 }
 
@@ -1918,18 +1907,18 @@ Imports Syncfusion.OCRProcessor
 
 Using processor As New OCRProcessor()
     processor.Settings.Language = Languages.English
-
-    ' Perform OCR on the input image.
-    Dim result = processor.PerformOCR("Input.png")
-
-    ' Retrieve overall confidence.
-    Console.WriteLine(result.Confidence)
-
-    ' Retrieve and display word-level confidence.
-    For Each word In result.Words
-        Console.WriteLine(word.Text)
-        Console.WriteLine(word.Confidence)
-    Next
+    Using imageStream As New FileStream(
+        "input.jpg", FileMode.Open, FileAccess.Read)
+        Dim result As OCRLayoutResult = Nothing
+        processor.PerformOCR(imageStream, TessDataPath, result)
+        Dim page As Page = result.Pages(0)
+        Console.WriteLine("Page confidence: " & page.Confidence)
+        For Each line As Line In page.Lines
+            For Each word As Word In line.Words
+                Console.WriteLine(word.Text & " : " & word.Confidence)
+            Next
+        Next
+    End Using
 End Using
 
 {% endhighlight %}
@@ -1953,17 +1942,17 @@ using System.IO;
 using (OCRProcessor processor = new OCRProcessor())
 {
     processor.Settings.Language = Languages.English;
-    // Perform OCR on the input image.
-    var result = processor.PerformOCR("Input.png");
-    // Retrieve the image of a recognized word.
-    var word = result.Words[0];
-    // Save the recognized word image.
-    using (Stream image = word.GetImage())
-    using (FileStream file = File.Create("Word.png"))
+    processor.Settings.IsElementImageEnabled = true;
+    using (FileStream imageStream = new FileStream("input.jpg", FileMode.Open, FileAccess.Read))
     {
-        image.CopyTo(file);
+        processor.PerformOCR(imageStream, TessDataPath, out OCRLayoutResult result);
+        Word word = result.Pages[0].Lines[0].Words[0];
+        using (Stream wordImage = word.GetImage())
+        using (FileStream output = new FileStream("Word.png", FileMode.Create))
+            wordImage.CopyTo(output);
     }
 }
+
 
 {% endhighlight %}
 
@@ -1975,17 +1964,17 @@ using System.IO;
 using (OCRProcessor processor = new OCRProcessor())
 {
     processor.Settings.Language = Languages.English;
-    // Perform OCR on the input image.
-    var result = processor.PerformOCR("Input.png");
-    // Retrieve the image of a recognized word.
-    var word = result.Words[0];
-    // Save the recognized word image.
-    using (Stream image = word.GetImage())
-    using (FileStream file = File.Create("Word.png"))
+    processor.Settings.IsElementImageEnabled = true;
+    using (FileStream imageStream = new FileStream("input.jpg", FileMode.Open, FileAccess.Read))
     {
-        image.CopyTo(file);
+        processor.PerformOCR(imageStream, TessDataPath, out OCRLayoutResult result);
+        Word word = result.Pages[0].Lines[0].Words[0];
+        using (Stream wordImage = word.GetImage())
+        using (FileStream output = new FileStream("Word.png", FileMode.Create))
+            wordImage.CopyTo(output);
     }
 }
+
 
 {% endhighlight %}
 
@@ -1996,15 +1985,18 @@ Imports System.IO
 
 Using processor As New OCRProcessor()
     processor.Settings.Language = Languages.English
+    processor.Settings.IsElementImageEnabled = True
 
-    ' Perform OCR on the input image.
-    Dim result = processor.PerformOCR("Input.png")
-    ' Retrieve the image of a recognized word.
-    Dim word = result.Words(0)
-    ' Save the recognized word image.
-    Using image As Stream = word.GetImage()
-        Using file As FileStream = File.Create("Word.png")
-            image.CopyTo(file)
+    Using imageStream As New FileStream(
+        "input.jpg", FileMode.Open, FileAccess.Read)
+        Dim result As OCRLayoutResult = Nothing
+        processor.PerformOCR(imageStream, TessDataPath, result)
+        Dim word As Word = result.Pages(0).Lines(0).Words(0)
+        Using wordImage As Stream = word.GetImage()
+            Using output As New FileStream(
+                "Word.png", FileMode.Create)
+                wordImage.CopyTo(output)
+            End Using
         End Using
     End Using
 End Using
@@ -2030,15 +2022,12 @@ using System.IO;
 using (OCRProcessor processor = new OCRProcessor())
 {
     processor.Settings.Language = Languages.English;
-
-    // Perform OCR on the input image.
-    var result = processor.PerformOCR("Input.png");
-
-    // Export OCR results in hOCR format.
-    string hocr = result.ToHocr();
-
-    // Save the hOCR output.
-    File.WriteAllText("Output.html", hocr);
+    using (FileStream imageStream = new FileStream("input.jpg", FileMode.Open, FileAccess.Read))
+    {
+        processor.PerformOCR(imageStream, TessDataPath, out OCRLayoutResult result);
+        using (FileStream hocr = new FileStream("Output.hocr", FileMode.Create))
+            result.SaveAsHocr(hocr);
+    }
 }
 
 {% endhighlight %}
@@ -2051,15 +2040,12 @@ using System.IO;
 using (OCRProcessor processor = new OCRProcessor())
 {
     processor.Settings.Language = Languages.English;
-
-    // Perform OCR on the input image.
-    var result = processor.PerformOCR("Input.png");
-
-    // Export OCR results in hOCR format.
-    string hocr = result.ToHocr();
-
-    // Save the hOCR output.
-    File.WriteAllText("Output.html", hocr);
+    using (FileStream imageStream = new FileStream("input.jpg", FileMode.Open, FileAccess.Read))
+    {
+        processor.PerformOCR(imageStream, TessDataPath, out OCRLayoutResult result);
+        using (FileStream hocr = new FileStream("Output.hocr", FileMode.Create))
+            result.SaveAsHocr(hocr);
+    }
 }
 
 {% endhighlight %}
@@ -2072,14 +2058,16 @@ Imports System.IO
 Using processor As New OCRProcessor()
     processor.Settings.Language = Languages.English
 
-    ' Perform OCR on the input image.
-    Dim result = processor.PerformOCR("Input.png")
+    Using imageStream As New FileStream(
+        "input.jpg", FileMode.Open, FileAccess.Read)
+        Dim result As OCRLayoutResult = Nothing
+        processor.PerformOCR(imageStream, TessDataPath, result)
+        Using hocr As New FileStream(
+            "Output.hocr", FileMode.Create)
 
-    ' Export OCR results in hOCR format.
-    Dim hocr As String = result.ToHocr()
-
-    ' Save the hOCR output.
-    File.WriteAllText("Output.html", hocr)
+            result.SaveAsHocr(hocr)
+        End Using
+    End Using
 End Using
 
 {% endhighlight %}
@@ -2098,17 +2086,14 @@ The following code example demonstrates how to perform OCR asynchronously using 
 using Syncfusion.OCRProcessor;
 using System.Threading.Tasks;
 
-public static async Task PerformAsyncOCR()
+using (OCRProcessor processor = new OCRProcessor())
 {
-    using (OCRProcessor processor = new OCRProcessor())
+    processor.Settings.Language = Languages.English;
+
+    using (FileStream imageStream = new FileStream("input.jpg", FileMode.Open, FileAccess.Read))
     {
-        processor.Settings.Language = Languages.English;
-
-        // Perform OCR asynchronously.
-        var result = await processor.PerformOCRAsync("Input.png");
-
-        // Display recognized text.
-        Console.WriteLine(result.Text);
+        string text = await processor.PerformOCRAsync(imageStream, TessDataPath);
+        Console.WriteLine(text);
     }
 }
 
@@ -2119,17 +2104,14 @@ public static async Task PerformAsyncOCR()
 using Syncfusion.OCRProcessor;
 using System.Threading.Tasks;
 
-public static async Task PerformAsyncOCR()
+using (OCRProcessor processor = new OCRProcessor())
 {
-    using (OCRProcessor processor = new OCRProcessor())
+    processor.Settings.Language = Languages.English;
+
+    using (FileStream imageStream = new FileStream("input.jpg", FileMode.Open, FileAccess.Read))
     {
-        processor.Settings.Language = Languages.English;
-
-        // Perform OCR asynchronously.
-        var result = await processor.PerformOCRAsync("Input.png");
-
-        // Display recognized text.
-        Console.WriteLine(result.Text);
+        string text = await processor.PerformOCRAsync(imageStream, TessDataPath);
+        Console.WriteLine(text);
     }
 }
 
@@ -2140,17 +2122,15 @@ public static async Task PerformAsyncOCR()
 Imports Syncfusion.OCRProcessor
 Imports System.Threading.Tasks
 
-Public Shared Async Function PerformAsyncOCR() As Task
-    Using processor As New OCRProcessor()
-        processor.Settings.Language = Languages.English
+Using processor As New OCRProcessor()
+    processor.Settings.Language = Languages.English
 
-        ' Perform OCR asynchronously.
-        Dim result = Await processor.PerformOCRAsync("Input.png")
-
-        ' Display recognized text.
-        Console.WriteLine(result.Text)
+    Using imageStream As New FileStream(
+        "/input.jpg", FileMode.Open, FileAccess.Read)
+        Dim text As String = Await processor.PerformOCRAsync(imageStream, TessDataPath)
+        Console.WriteLine(text)
     End Using
-End Function
+End Using
 
 {% endhighlight %}
 {% endtabs %} 
@@ -2168,23 +2148,23 @@ The following code example demonstrates how to configure the maximum degree of p
 using Syncfusion.OCRProcessor;
 using System.Threading.Tasks;
 
-public static async Task PerformParallelOCR()
+using (OCRProcessor processor = new OCRProcessor())
 {
-    using (OCRProcessor processor = new OCRProcessor())
+    processor.Settings.Language = Languages.English;
+    processor.Settings.MaxDegreeOfParallelism = 2;
+
+    using (FileStream first = new FileStream(
+        "input.jpg", FileMode.Open, FileAccess.Read))
+    using (FileStream second = new FileStream(
+        "input1.jpg", FileMode.Open, FileAccess.Read))
     {
-        processor.Settings.Language = Languages.English;
+        Task<string> t1 = processor.PerformOCRAsync(first, TessDataPath);
+        Task<string> t2 = processor.PerformOCRAsync(second, TessDataPath);
 
-        // Limit the number of concurrent OCR operations.
-        processor.Settings.MaxDegreeOfParallelism = 2;
+        string[] texts = await Task.WhenAll(t1, t2);
 
-        // Process multiple images asynchronously.
-        var tasks = new[]
-        {
-            processor.PerformOCRAsync("Input1.png"),
-            processor.PerformOCRAsync("Input2.png")
-        };
-
-        await Task.WhenAll(tasks);
+        Console.WriteLine(texts[0]);
+        Console.WriteLine(texts[1]);
     }
 }
 
@@ -2195,23 +2175,23 @@ public static async Task PerformParallelOCR()
 using Syncfusion.OCRProcessor;
 using System.Threading.Tasks;
 
-public static async Task PerformParallelOCR()
+using (OCRProcessor processor = new OCRProcessor())
 {
-    using (OCRProcessor processor = new OCRProcessor())
+    processor.Settings.Language = Languages.English;
+    processor.Settings.MaxDegreeOfParallelism = 2;
+
+    using (FileStream first = new FileStream(
+        "input.jpg", FileMode.Open, FileAccess.Read))
+    using (FileStream second = new FileStream(
+        "input1.jpg", FileMode.Open, FileAccess.Read))
     {
-        processor.Settings.Language = Languages.English;
+        Task<string> t1 = processor.PerformOCRAsync(first, TessDataPath);
+        Task<string> t2 = processor.PerformOCRAsync(second, TessDataPath);
 
-        // Limit the number of concurrent OCR operations.
-        processor.Settings.MaxDegreeOfParallelism = 2;
+        string[] texts = await Task.WhenAll(t1, t2);
 
-        // Process multiple images asynchronously.
-        var tasks = new[]
-        {
-            processor.PerformOCRAsync("Input1.png"),
-            processor.PerformOCRAsync("Input2.png")
-        };
-
-        await Task.WhenAll(tasks);
+        Console.WriteLine(texts[0]);
+        Console.WriteLine(texts[1]);
     }
 }
 
@@ -2222,22 +2202,29 @@ public static async Task PerformParallelOCR()
 Imports Syncfusion.OCRProcessor
 Imports System.Threading.Tasks
 
-Public Shared Async Function PerformParallelOCR() As Task
-    Using processor As New OCRProcessor()
-        processor.Settings.Language = Languages.English
+Using processor As New OCRProcessor()
+    processor.Settings.Language = Languages.English
+    processor.Settings.MaxDegreeOfParallelism = 2
 
-        ' Limit the number of concurrent OCR operations.
-        processor.Settings.MaxDegreeOfParallelism = 2
+    Using first As New FileStream(
+        "input.jpg", FileMode.Open, FileAccess.Read)
 
-        ' Process multiple images asynchronously.
-        Dim tasks = {
-            processor.PerformOCRAsync("Input1.png"),
-            processor.PerformOCRAsync("Input2.png")
-        }
+        Using second As New FileStream(
+            "input1.jpg", FileMode.Open, FileAccess.Read)
 
-        Await Task.WhenAll(tasks)
+            Dim t1 As Task(Of String) =
+                processor.PerformOCRAsync(first, TessDataPath)
+
+            Dim t2 As Task(Of String) =
+                processor.PerformOCRAsync(second, TessDataPath)
+
+            Dim texts As String() = Await Task.WhenAll(t1, t2)
+
+            Console.WriteLine(texts(0))
+            Console.WriteLine(texts(1))
+        End Using
     End Using
-End Function
+End Using
 
 {% endhighlight %}
 {% endtabs %} 

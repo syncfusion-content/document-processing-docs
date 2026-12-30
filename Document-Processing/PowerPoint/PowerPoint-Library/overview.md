@@ -14,15 +14,15 @@ keywords: PowerPoint, Presentation, slides, SDK, Automation, API, create, read, 
 
 ## Overview
 
-Syncfusion<sup>&reg;</sup> PowerPoint Presentation Processing library is a class library used to create, read, edit, write, and convert PowerPoint presentations through code in Windows Forms, WPF, ASP.NET MVC, ASP.NET Core, Blazor, .NET MAUI, UWP, WinUI, Xamarin, and console applications without Microsoft Office dependencies. It enables developers to integrate the library quickly and focus on their application's core logic.
+Syncfusion<sup>&reg;</sup> PowerPoint Presentation Processing library is a class library used to create, read, edit, write, and convert PowerPoint presentations through code in Windows Forms, WPF, ASP.NET MVC, ASP.NET Core, Blazor, .NET MAUI, UWP, WinUI, Xamarin, JavaScript and console applications without Microsoft Office dependencies. It enables developers to integrate the library quickly and focus on their application's core logic.
 
 ## Supported Platforms
-
-### UI Platforms
 
 {% doccards %}
 
 {% doccard text="Blazor" link="/document-processing/powerpoint/powerpoint-library/net/create-read-edit-powerpoint-files-in-blazor" icon="/document-processing/powerpoint/powerpoint-library/net/images/Blazor.svg" %}
+
+{% doccard text="JavaScript" link="/document-processing/powerpoint/powerpoint-library/javascript/create-powerpoint-document-javascript" icon="/document-processing/powerpoint/powerpoint-library/javascript/images/Javascript.svg" %}
 
 {% doccard text="ASP.NET Core" link="/document-processing/powerpoint/powerpoint-library/net/create-read-edit-powerpoint-files-in-asp-net-core-c-sharp" icon="/document-processing/powerpoint/powerpoint-library/net/images/ASP.NET Core.png" %}
 
