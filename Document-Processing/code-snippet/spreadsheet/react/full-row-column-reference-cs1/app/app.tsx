@@ -6,11 +6,11 @@ function App() {
     return (
         <SpreadsheetComponent id='spreadsheet' height={650} showRibbon={false} calculationMode='Automatic'>
             <SheetsDirective>
-                <SheetDirective name='Café revenue'>
+                <SheetDirective name='Cafe revenue'>
                     <RowsDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective value='Café revenue by product ($)' style={{ fontWeight: 'bold', fontSize: '14pt' }}></CellDirective>
+                                <CellDirective value='Cafe revenue by product ($)' style={{ fontWeight: 'bold', fontSize: '14pt' }}></CellDirective>
                             </CellsDirective>
                         </RowDirective>
                         <RowDirective>
@@ -33,7 +33,7 @@ function App() {
                         </RowDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective value='Caffè latte'></CellDirective>
+                                <CellDirective value='Latte'></CellDirective>
                                 <CellDirective value={8250} format='$#,##0'></CellDirective>
                                 <CellDirective value={8640} format='$#,##0'></CellDirective>
                                 <CellDirective value={9010} format='$#,##0'></CellDirective>
@@ -84,61 +84,61 @@ function App() {
                         </RowDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective index={5} value='January revenue · SUM(B:B)'></CellDirective>
+                                <CellDirective index={5} value='January revenue'></CellDirective>
                                 <CellDirective formula='=SUM(B:B)' format='$#,##0'></CellDirective>
                             </CellsDirective>
                         </RowDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective index={5} value='Average February revenue · AVERAGE(C:C)'></CellDirective>
+                                <CellDirective index={5} value='Average February revenue'></CellDirective>
                                 <CellDirective formula='=AVERAGE(C:C)' format='$#,##0.00'></CellDirective>
                             </CellsDirective>
                         </RowDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective index={5} value='Highest March revenue · MAX(D:D)'></CellDirective>
+                                <CellDirective index={5} value='Highest March revenue'></CellDirective>
                                 <CellDirective formula='=MAX(D:D)' format='$#,##0'></CellDirective>
                             </CellsDirective>
                         </RowDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective index={5} value='Lowest April revenue · MIN(E:E)'></CellDirective>
+                                <CellDirective index={5} value='Lowest April revenue'></CellDirective>
                                 <CellDirective formula='=MIN(E:E)' format='$#,##0'></CellDirective>
                             </CellsDirective>
                         </RowDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective index={5} value='January entries · COUNT(B:B)'></CellDirective>
+                                <CellDirective index={5} value='January entries'></CellDirective>
                                 <CellDirective formula='=COUNT(B:B)'></CellDirective>
                             </CellsDirective>
                         </RowDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective index={5} value='Espresso total · SUM(3:3)'></CellDirective>
+                                <CellDirective index={5} value='Espresso total'></CellDirective>
                                 <CellDirective formula='=SUM(3:3)' format='$#,##0'></CellDirective>
                             </CellsDirective>
                         </RowDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective index={5} value='Latte monthly average · AVERAGE(4:4)'></CellDirective>
+                                <CellDirective index={5} value='Latte monthly average'></CellDirective>
                                 <CellDirective formula='=AVERAGE(4:4)' format='$#,##0.00'></CellDirective>
                             </CellsDirective>
                         </RowDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective index={5} value='Cappuccino best month · MAX(5:5)'></CellDirective>
+                                <CellDirective index={5} value='Cappuccino best month'></CellDirective>
                                 <CellDirective formula='=MAX(5:5)' format='$#,##0'></CellDirective>
                             </CellsDirective>
                         </RowDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective index={5} value='Four-month revenue · SUM(B:E)'></CellDirective>
+                                <CellDirective index={5} value='Four-month revenue'></CellDirective>
                                 <CellDirective formula='=SUM(B:E)' format='$#,##0'></CellDirective>
                             </CellsDirective>
                         </RowDirective>
                         <RowDirective>
                             <CellsDirective>
-                                <CellDirective index={5} value='All products · SUM(3:8)'></CellDirective>
+                                <CellDirective index={5} value='All products'></CellDirective>
                                 <CellDirective formula='=SUM(3:8)' format='$#,##0'></CellDirective>
                             </CellsDirective>
                         </RowDirective>
