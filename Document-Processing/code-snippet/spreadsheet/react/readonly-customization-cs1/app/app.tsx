@@ -37,11 +37,7 @@ function App() {
                 }
             }}
             actionBegin={(event) => {
-                // The legacy public union does not describe the actionBegin wrapper.
-                const args = event as {} as {
-                    action: string;
-                    skipReadOnly?: boolean;
-                };
+                const args = event;
                 if (args.action === 'filter' || args.action === 'beforeSort' || args.action === 'zoom') {
                     args.skipReadOnly = true;
                 }

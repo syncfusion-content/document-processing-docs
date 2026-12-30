@@ -201,6 +201,15 @@ When read-only mode is active, Spreadsheet automatically disables editing and fo
 - **Context menu restrictions:** Use `contextMenuBeforeOpen` with `enableContextMenuItems()` to re-enable specific context-menu items by ID when they appear in the opened menu.
 - **Event customization:** Enabling a ribbon or context-menu item in the UI does not bypass read-only validation. In `actionBegin`, set the top-level `skipReadOnly` property to `true` for specific actions you want to allow. Setting `skipReadOnly` skips only the read-only check for that action without changing the workbook or sheet `isReadOnly` state, and other guards or cancellation still apply.
 
+```ts
+actionBegin={(event) => {
+  const args = event;
+  if (args.action === 'filter' || args.action === 'beforeSort') {
+    args.skipReadOnly = true;
+  }
+}}
+```
+
 The following example sets `isReadOnly={true}` on the workbook, enables **Sort & Filter** and the **Zoom** commands on the ribbon and **Filter** and **Sort** in the context menu, and sets `skipReadOnly = true` in `actionBegin` for `filter`, `beforeSort`, and `zoom` while keeping ordinary cell edits blocked:
 
 {% tabs %}
