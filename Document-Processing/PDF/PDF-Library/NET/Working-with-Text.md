@@ -1,6 +1,6 @@
 ---
-title: Text in .NET PDF Library | Syncfusion
-description: Learn how to add text to PDF documents using different fonts, TrueType fonts, and standard fonts with the Syncfusion .NET PDF Library.
+title: Working with Text in the .NET PDF Library | Syncfusion
+description: Learn how to draw and format text in PDF documents, use standard and TrueType fonts, and align HTML text with the Syncfusion .NET PDF Library.
 platform: document-processing
 control: PDF
 documentation: UG
@@ -1351,6 +1351,125 @@ doc.Close(True)
 {% endtabs %}
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Text/Adding-HTML-styled-text-to-PDF-document/). 
+
+### Aligning HTML text
+
+Set the `TextAlign` property of `PdfHTMLTextElement` before calling `Draw`. Choose `TextAlign.Left`, `TextAlign.Right`, `TextAlign.Center`, or `TextAlign.Justify` to align the text within the drawing bounds.
+
+The following example draws the same HTML paragraph four times, once for each alignment.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" playgroundButtonLink="https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/master/Text/Drawing-HTML-text-using-different-text-alignment/.NET/Drawing-HTML-text-using-different-text-alignment/Program.cs" %}
+
+using Syncfusion.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+
+//Create a new PDF document.
+PdfDocument document = new PdfDocument();
+
+//Add a page to the document.
+PdfPage page = document.Pages.Add();
+
+//Set the font.
+PdfFont font = new PdfStandardFont(PdfFontFamily.TimesRoman, 12);
+
+//Create the HTML text element.
+string htmlText = "<p>HTML text can wrap across multiple lines. Use alignment to control how those lines appear within the drawing bounds.</p>";
+PdfHTMLTextElement richTextElement = new PdfHTMLTextElement(htmlText, font, PdfBrushes.Black);
+
+//Format layout.
+PdfLayoutFormat format = new PdfLayoutFormat();
+format.Layout = PdfLayoutType.OnePage;
+format.Break = PdfLayoutBreakType.FitPage;
+
+//Draw the same HTML text with each alignment.
+TextAlign[] alignments = { TextAlign.Left, TextAlign.Right, TextAlign.Center, TextAlign.Justify };
+for (int i = 0; i < alignments.Length; i++)
+{
+    richTextElement.TextAlign = alignments[i];
+    richTextElement.Draw(page, new RectangleF(0, 20 + i * 80, 250, 60), format);
+}
+
+//Save the document.
+document.Save("Output.pdf");
+
+//Close the document.
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.Drawing;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+
+//Create a new PDF document and add a page.
+PdfDocument document = new PdfDocument();
+PdfPage page = document.Pages.Add();
+
+//Create the HTML text element.
+PdfFont font = new PdfStandardFont(PdfFontFamily.TimesRoman, 12);
+string htmlText = "<p>HTML text can wrap across multiple lines. Use alignment to control how those lines appear within the drawing bounds.</p>";
+PdfHTMLTextElement richTextElement = new PdfHTMLTextElement(htmlText, font, PdfBrushes.Black);
+
+//Format layout.
+PdfMetafileLayoutFormat format = new PdfMetafileLayoutFormat();
+format.Layout = PdfLayoutType.OnePage;
+format.Break = PdfLayoutBreakType.FitPage;
+
+//Draw the same HTML text with each alignment.
+TextAlign[] alignments = { TextAlign.Left, TextAlign.Right, TextAlign.Center, TextAlign.Justify };
+for (int i = 0; i < alignments.Length; i++)
+{
+    richTextElement.TextAlign = alignments[i];
+    richTextElement.Draw(page, new RectangleF(0, 20 + i * 80, 250, 60), format);
+}
+
+//Save and close the document.
+document.Save("Output.pdf");
+document.Close(true);
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports Syncfusion.Pdf
+Imports Syncfusion.Pdf.Graphics
+
+'Create a new PDF document and add a page.
+Dim document As New PdfDocument()
+Dim page As PdfPage = document.Pages.Add()
+
+'Create the HTML text element.
+Dim font As New PdfStandardFont(PdfFontFamily.TimesRoman, 12)
+Dim htmlText As String = "<p>HTML text can wrap across multiple lines. Use alignment to control how those lines appear within the drawing bounds.</p>"
+Dim richTextElement As New PdfHTMLTextElement(htmlText, font, PdfBrushes.Black)
+
+'Format layout.
+Dim format As New PdfMetafileLayoutFormat()
+format.Layout = PdfLayoutType.OnePage
+format.Break = PdfLayoutBreakType.FitPage
+
+'Draw the same HTML text with each alignment.
+Dim alignments As TextAlign() = {TextAlign.Left, TextAlign.Right, TextAlign.Center, TextAlign.Justify}
+For i As Integer = 0 To alignments.Length - 1
+    richTextElement.TextAlign = alignments(i)
+    richTextElement.Draw(page, New RectangleF(0, 20 + i * 80, 250, 60), format)
+Next
+
+'Save and close the document.
+document.Save("Output.pdf")
+document.Close(True)
+
+{% endhighlight %}
+
+{% endtabs %}
+
+Download the [complete HTML text alignment sample](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/Text/Drawing-HTML-text-using-different-text-alignment/) from GitHub.
 
 ## Creating a multicolumn PDF document
 
@@ -2800,7 +2919,7 @@ A complete working sample is available for download on [GitHub](https://github.c
 
 ## Customizing TrueType fonts in a PDF document
 
-The Syncfusion<sup>&reg;</sup> PDF library provides extensive options for customizing TrueType font settings in PDF documents through the [PdfFontSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Graphics.PdfFontSettings.html) class. Users can modify font size, style, and choose to embed or subset fonts. Additionally, measurement settings can be adjusted using a floating factor for precise control over font rendering.
+The Syncfusion<sup>&reg;</sup> PDF library provides extensive options for customizing TrueType font settings in PDF documents through the `PdfFontSettings` class. Users can modify font size, style, and choose to embed or subset fonts. Additionally, measurement settings can be adjusted using a floating factor for precise control over font rendering.
 
 The following code example illustrates this.
 
