@@ -6,7 +6,7 @@ control: XlsIO
 documentation: UG
 ---
 
-# Formulas in .NET Excel Library
+# Use Formulas in Excel
 
 A formula is an expression that operates on values in one or more cells. Functions are predefined formulas in Excel.
 
