@@ -2919,7 +2919,7 @@ A complete working sample is available for download on [GitHub](https://github.c
 
 ## Customizing TrueType fonts in a PDF document
 
-The Syncfusion<sup>&reg;</sup> PDF library provides extensive options for customizing TrueType font settings in PDF documents through the [PdfFontSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Graphics.PdfFontSettings.html) class. Users can modify font size, style, and choose to embed or subset fonts. Additionally, measurement settings can be adjusted using a floating factor for precise control over font rendering.
+The Syncfusion<sup>&reg;</sup> PDF library provides extensive options for customizing TrueType font settings in PDF documents through the `PdfFontSettings` class. Users can modify font size, style, and choose to embed or subset fonts. Additionally, measurement settings can be adjusted using a floating factor for precise control over font rendering.
 
 The following code example illustrates this.
 
