@@ -6,6 +6,6 @@ control: XlsIO
 documentation: UG
 ---
 
-# Can named ranges and cached add-in results be retrieved from XLSB?
+# Can XLSB named ranges and cached add-in results be retrieved?
 
 Yes. Cached add-in function results can be retrieved from XLSB workbooks.
