@@ -147,14 +147,11 @@ Import and register the [Vue Spreadsheet Editor](https://www.syncfusion.com/spre
 {% raw %}
 
 <template>
-  <ejs-spreadsheet :openUrl="openUrl" :saveUrl="saveUrl"></ejs-spreadsheet>
+  <ejs-spreadsheet></ejs-spreadsheet>
 </template>
 
 <script setup>
 import { SpreadsheetComponent as EjsSpreadsheet } from "@syncfusion/ej2-vue-spreadsheet";
-
-const openUrl = 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open';
-const saveUrl = 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save';
 
 </script>
 
@@ -164,7 +161,7 @@ const saveUrl = 'https://document.syncfusion.com/web-services/spreadsheet-editor
 {% raw %}
 
 <template>
-  <ejs-spreadsheet :openUrl="openUrl" :saveUrl="saveUrl"></ejs-spreadsheet>
+  <ejs-spreadsheet></ejs-spreadsheet>
 </template>
 
 <script>
@@ -176,13 +173,6 @@ const saveUrl = 'https://document.syncfusion.com/web-services/spreadsheet-editor
     components: {
       "ejs-spreadsheet": SpreadsheetComponent
     },
-    // Bound properties declarations
-    data() {
-      return {
-        openUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open',
-        saveUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save'
-      };
-    },
   };
 </script>
 
@@ -190,7 +180,7 @@ const saveUrl = 'https://document.syncfusion.com/web-services/spreadsheet-editor
 {% endhighlight %}
 {% endtabs %}
 
-N> The [`openUrl`](https://ej2.syncfusion.com/vue/documentation/api/spreadsheet/index-default#openurl) and [`saveUrl`](https://ej2.syncfusion.com/vue/documentation/api/spreadsheet/index-default#saveurl) endpoints used in this example are provided only for demonstration purposes. For development and production use, we strongly recommend configuring your own local or hosted web service for the Open and Save actions instead of relying on the online demo service. For more information, refer to the [`link`](https://www.syncfusion.com/blogs/post/host-spreadsheet-open-and-save-services).
+N> The Spreadsheet supports built-in client-side Excel import and export without requiring Open/Save service endpoints. For server-side file processing scenarios, configure the `openUrl` and `saveUrl` properties with the appropriate service URLs.
 
 ## Run the Application
 

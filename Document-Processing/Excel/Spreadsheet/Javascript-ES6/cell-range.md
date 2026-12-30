@@ -232,6 +232,15 @@ You can do this by one of the following ways,
 * Using fill handle to select the adjacent cell range and “Fill Without Formatting” option in “AutoFillOptions” menu to fill the adjacent cells.
 * Using “FillWithoutFormatting” as fill type in `autoFill` method to fill the adjacent cells.
 
+### AutoFill by Double-Clicking
+
+To automatically fill the cells based on the adjacent column's data range by double-clicking the fill handle.
+
+You can do this by following the below steps,
+
+* Select the cell containing the data or formula to be filled.
+* Double-click the fill handle at the bottom-right corner of the selected cell to automatically fill the adjacent cells based on the data range.
+
 In the following sample, you can enable/disable the fill option on the button click event by using the `showFillOptions` property in `autoFillSettings`.
 
 {% tabs %}

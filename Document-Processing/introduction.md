@@ -11,7 +11,7 @@ keywords: PDF, Excel, Word, PowerPoint, Office, SDK, Automation, API, create, ed
 
 # About Syncfusion Document Processing Solutions
 
-Syncfusion<sup>&reg;</sup> Document Processing Framework is a collection of class libraries-including PDF, Word, Excel, PowerPoint, PDF Converter, Smart Data Extractor, and Markdown as part of the Document SDK, and the PDF Viewer SDK, DOCX Editor SDK, and Spreadsheet Editor SDK-that enable creating, editing, reading, and converting office (Word, Excel, PowerPoint) documents to PDF in .NET Framework, .NET Core, and UWP applications without Microsoft Office or Adobe dependencies. It streamlines development by providing ready-made tools for document handling, letting developers focus on their application’s core functionality.
+Syncfusion<sup>&reg;</sup> Document Processing Framework is a collection of class libraries-including PDF, Word, Excel, PowerPoint, PDF Converter, Smart Data Extractor, Zip, and Markdown as part of the Document SDK, and the PDF Viewer SDK, DOCX Editor SDK, and Spreadsheet Editor SDK-that enable creating, editing, reading, and converting office (Word, Excel, PowerPoint) documents to PDF in .NET Framework, .NET Core, and UWP applications without Microsoft Office or Adobe dependencies. It streamlines development by providing ready-made tools for document handling, letting developers focus on their application’s core functionality.
 
 ## List of Document Processing Products:
 
@@ -37,6 +37,7 @@ Document SDK
 <li><a href="https://help.syncfusion.com/document-processing/pdf/conversions/overview" aria-label="Explore PDF conversion options">PDF Converter</a> is a .NET class library that converts several file formats such as HTML, Word, Excel, PowerPoint, Markdown, and images to PDF documents. It also supports conversion of PDF documents to images in .NET Framework [Windows Forms, WPF, ASP.NET MVC], .NET Core, WinUI, .NET MAUI, and Blazor applications.</li>
 <li><a href="https://help.syncfusion.com/document-processing/data-extraction/overview" aria-label="Explore Smart Data Extraction features">Smart Data Extraction Library</a> is a .NET class library used to extract structured and unstructured data (such as text, tables, form fields, layout information, document types, and key-value pairs) from various document formats including PDFs and scanned images. It also supports conversion of PDF documents to Word, Excel, PowerPoint, and Markdown in .NET Framework [Windows Forms, WPF, ASP.NET MVC], .NET Core, WinUI, .NET MAUI, and Blazor applications.</li>
 <li>The <a href="https://help.syncfusion.com/document-processing/data-extraction/net/ocr-processor/overview" aria-label="Learn about optical character recognition processing">OCR (Optical Character Recognition)</a> Processor extracts text from scanned PDF documents and images, making the content searchable and editable. It uses advanced image processing techniques to improve recognition accuracy and convert image-based content into reliable, machine-readable text.</li>
+<li><a href="https://help.syncfusion.com/document-processing/zip/net/overview" aria-label="Read Zip Library documentation">Zip Library</a> is a .NET class library used to create, read, edit, and password-protect ZIP files in .NET Framework [Windows Forms, WPF, ASP.NET MVC], .NET Core, WinUI, .NET MAUI, and Blazor applications.</li>
 <li>Markdown Library is a .NET class library  used to create, read, edit, and convert Markdown files to other formats. It enables seamless Markdown processing in .NET Framework [Windows Forms, WPF, ASP.NET MVC], .NET Core, UWP, WinUI, .NET MAUI, and Blazor applications.</li>
 </ul>
 </td>
@@ -160,3 +161,4 @@ Our customers cannot use any hosted Web APIs provided by Syncfusion.  We provide
 - [Excel Library](https://help.syncfusion.com/document-processing/excel/overview)
 - [PowerPoint Library](https://help.syncfusion.com/document-processing/powerpoint/overview)
 - [Data Extraction](https://help.syncfusion.com/document-processing/data-extraction/overview)
+- [Zip Library](https://help.syncfusion.com/document-processing/zip/net/overview)
