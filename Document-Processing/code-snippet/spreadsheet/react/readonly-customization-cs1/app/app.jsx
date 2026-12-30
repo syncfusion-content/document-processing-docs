@@ -15,14 +15,17 @@ function App() {
     return (
         <SpreadsheetComponent
             id={spreadsheetId}
-            height={300}
             ref={spreadsheetRef}
             isReadOnly={true}
             created={() => {
                 const spreadsheet = spreadsheetRef.current;
                 if (spreadsheet) {
                     spreadsheet.enableToolbarItems('Home', [spreadsheetId + '_sorting'], true);
-                    spreadsheet.enableToolbarItems('View', [spreadsheetId + '_zoom'], true);
+                    spreadsheet.enableToolbarItems('View', [
+                        spreadsheetId + '_zoom',
+                        spreadsheetId + '_zoom_to_100',
+                        spreadsheetId + '_zoom_to_selection'
+                    ], true);
                 }
             }}
             contextMenuBeforeOpen={(args) => {
