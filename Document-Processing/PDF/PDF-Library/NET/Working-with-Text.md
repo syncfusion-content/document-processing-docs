@@ -1,6 +1,6 @@
 ---
-title: Text in .NET PDF Library | Syncfusion
-description: Learn how to add text to PDF documents using different fonts, TrueType fonts, and standard fonts with the Syncfusion .NET PDF Library.
+title: Working with Text in the .NET PDF Library | Syncfusion
+description: Learn how to draw and format text in PDF documents, use standard and TrueType fonts, and align HTML text with the Syncfusion .NET PDF Library.
 platform: document-processing
 control: PDF
 documentation: UG
