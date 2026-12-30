@@ -22,16 +22,18 @@ Follow the [getting started guide](../getting-started) to create a basic Angular
 
 ### Step 1: Copy the Resource Files
 
-Copy the `ej2-pdfviewer-lib` folder into the Angular `src/assets/` directory using the following commands:
+The following commands copy the `ej2-pdfviewer-lib` folder to `public/assets/`. Check your Angular project's asset configuration in `angular.json` to confirm that it serves files from `public`. If your project serves `src/assets/` instead, use that folder and update the paths accordingly.
 
 {% tabs %}
 {% highlight bash tabtitle="Windows" %}
 
-xcopy /E /I xcopy /E /I node_modules\@syncfusion\ej2-pdfviewer\dist\ej2-pdfviewer-lib public\assets\ej2-pdfviewer-lib
+if not exist public\assets mkdir public\assets
+xcopy /E /I node_modules\@syncfusion\ej2-pdfviewer\dist\ej2-pdfviewer-lib public\assets\ej2-pdfviewer-lib
 
 {% endhighlight %}
 {% highlight bash tabtitle="Mac/Linux" %}
 
+mkdir -p public/assets
 cp -R ./node_modules/@syncfusion/ej2-pdfviewer/dist/ej2-pdfviewer-lib public/assets/ej2-pdfviewer-lib
 
 {% endhighlight %}
@@ -39,12 +41,12 @@ cp -R ./node_modules/@syncfusion/ej2-pdfviewer/dist/ej2-pdfviewer-lib public/ass
 
 ### Step 2: Add Your PDF Document
 
-Place your PDF file inside the `src/assets/` folder.
+Place your PDF file inside the `public/assets/` folder.
 
 **Your folder structure:**
 
 ```
-src/
+public/
  └── assets/
      ├── ej2-pdfviewer-lib/
      │   ├── pdfium.js
@@ -71,13 +73,11 @@ import { PdfViewerModule, LinkAnnotationService, BookmarkViewService,
   providers: [ LinkAnnotationService, BookmarkViewService, MagnificationService,
                ThumbnailViewService, ToolbarService, NavigationService,
                TextSearchService, TextSelectionService, PrintService,
-               AnnotationService, FormDesignerService, FormFieldsService, PageOrganizerService]
+               AnnotationService, FormDesignerService, FormFieldsService, PageOrganizerService],
   template: `
     <ejs-pdfviewer
       id="pdfViewer"
-      // Path to your locally hosted PDF file
       [documentPath]="documentPath"
-      // Path to the locally hosted PDFium resource files
       [resourceUrl]="resourceUrl"
       style="height: 640px; display: block">
     </ejs-pdfviewer>
@@ -90,6 +90,8 @@ export class AppComponent {
   public resourceUrl: string = window.location.origin + '/assets/ej2-pdfviewer-lib';
 }
 ```
+
+These example URLs use the origin root. If the application is hosted under a sub-path, include that base path in both URLs so they match the deployed asset locations.
 
 ### Step 4: Run the Application
 
