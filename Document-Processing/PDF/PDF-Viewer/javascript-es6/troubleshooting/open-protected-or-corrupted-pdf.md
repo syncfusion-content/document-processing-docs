@@ -32,8 +32,8 @@ viewer.load(documentUrl, 'password');
 
 If the file structure is damaged, the viewer cannot open it. Repair the document and save it before loading it again.
 
-- [Open a corrupted PDF document](/document-processing/pdf/pdf-library/net/open-pdf-file#opening-a-corrupted-pdf-document)
-- [Find a corrupted PDF document](/document-processing/pdf/pdf-library/net/working-with-document#find-corrupted-pdf-document)
+- [Open a corrupted PDF document](https://help.syncfusion.com/document-processing/pdf/pdf-library/net/open-pdf-file#opening-a-corrupted-pdf-document)
+- [Find a corrupted PDF document](https://help.syncfusion.com/document-processing/pdf/pdf-library/net/working-with-document#find-corrupted-pdf-document)
 
 ## See also
 
