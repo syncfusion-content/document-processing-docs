@@ -1180,3 +1180,17 @@ Security:
 </tr>
 </tbody>
 </table>
+
+## Low-level PDF object access
+
+PDF dictionaries contain key-value entries that define document properties, page resources, annotations, form fields, and digital signature information. The PDF Library provides dedicated APIs for working with these document elements.
+
+| Capability | Support status |
+|---|---|
+| Accessing document information and metadata | Supported |
+| Accessing page properties | Supported |
+| Accessing annotations and form fields | Supported |
+| Accessing digital signature information | Supported |
+| Reading arbitrary PDF dictionary entries | Not supported |
+| Adding or modifying arbitrary PDF dictionary entries | Not supported |
+| Removing PDF dictionary entries | Not supported |

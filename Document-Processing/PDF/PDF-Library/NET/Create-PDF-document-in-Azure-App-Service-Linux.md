@@ -15,7 +15,7 @@ The [.NET Core PDF library](https://www.syncfusion.com/document-sdk/net-pdf-libr
 * An active **Microsoft Azure subscription**.
 * Visual Studio 2022 or later with the **ASP.NET and web development** and **Azure development** workloads installed.
 * An active Syncfusion license. If you do not have one, request a free 30-day trial at [https://www.syncfusion.com/sales/communitylicense](https://www.syncfusion.com/sales/communitylicense).
-* The Linux App Service plan supports **.NET 8.0 or later**; verify your target framework before publishing.
+* Configure Azure App Service on Linux with a .NET runtime supported by the PDF Library. Refer to the [Document Processing system requirements](https://help.syncfusion.com/document-processing/system-requirements) for supported .NET versions, including .NET 10.
 
 ## Steps to create PDF document in Azure App Service on Linux
 
