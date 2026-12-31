@@ -67,7 +67,7 @@ For more information about the Custom Resource Generator (CRG), refer to the [Cu
 
 3. Under **Files and Reports** section, select **Static Application Files**.
 
-![Static Application Files](../images/oracle-apex-static-applications.png)
+   ![Static Application Files](../images/oracle-apex-static-applications.png)
 
 4. Click **Create File**.
 
@@ -81,7 +81,7 @@ For more information about the Custom Resource Generator (CRG), refer to the [Cu
 
 8. On the Static Application Files list, check the **Reference** value for each uploaded file.
 
- ![Static Application Files list](../images/oracle-apex-static-files-list.png)
+![Static Application Files list](../images/oracle-apex-static-files-list.png)
 
 > **Note:** Copy the exact **Reference** values from Static Application Files. The `#APP_FILES#` substitution string points to files associated with the current application. If the files were uploaded without `js` or `css` directories, omit those directory names from the references.
 
