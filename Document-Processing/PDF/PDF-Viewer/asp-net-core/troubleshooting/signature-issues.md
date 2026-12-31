@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Signature Problems in ASP.NET Core PDF Viewer
+# Fix Signature Problems in ASP.NET Core PDF Viewer
 
 Use this page when users cannot add a handwritten signature or initial, or when a signature looks different after it is placed or saved.
 

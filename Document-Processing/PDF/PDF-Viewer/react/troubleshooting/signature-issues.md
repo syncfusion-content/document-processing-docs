@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Signature Problems in React PDF Viewer
+# Fix Signature Problems in React PDF Viewer
 
 Use this page when users cannot add a handwritten signature or initial, or when a signature looks different after it is placed or saved. For digital signature validation, see [Validate digital signatures](../digital-signature/validate-digital-signatures).
 

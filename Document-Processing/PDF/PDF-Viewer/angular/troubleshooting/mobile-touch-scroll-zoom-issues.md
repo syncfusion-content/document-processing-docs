@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Touch, Scroll and Zoom Problems on Mobile in Angular PDF Viewer
+# Fix Touch, Scroll and Zoom on Mobile in Angular PDF Viewer
 
 Use this page when the viewer does not scroll, zoom or respond to touch on a phone or tablet.
 

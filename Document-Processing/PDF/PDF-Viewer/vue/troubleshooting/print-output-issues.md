@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Blank, Clipped or Blurry Print Output in Vue PDF Viewer
+# Fix Blank, Clipped or Blurry Print in Vue PDF Viewer
 
 Use this page when the print preview is empty, the page is cut off, or the printed text and images look soft.
 

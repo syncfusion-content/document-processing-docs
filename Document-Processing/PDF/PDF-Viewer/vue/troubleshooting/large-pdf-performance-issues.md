@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Slow Loading, Freezing and High Memory Use with Large PDFs in Vue PDF Viewer
+# Fix Large PDF Slowness and Memory Use in Vue PDF Viewer
 
 Use this page when a large PDF takes a long time to appear, the page freezes while you scroll or zoom, or the browser tab uses a lot of memory.
 

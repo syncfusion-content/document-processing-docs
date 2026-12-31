@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Slow Loading, Freezing and High Memory Use with Large PDFs in React PDF Viewer
+# Fix Large PDF Slowness and Memory Use in React PDF Viewer
 
 Use this page when a large PDF takes a long time to appear, the page freezes while you scroll or zoom, or the browser tab uses a lot of memory. For the full set of recommendations, see [Load large PDF files](../document-handling/load-large-pdf).
 

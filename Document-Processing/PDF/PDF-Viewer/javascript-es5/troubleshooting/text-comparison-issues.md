@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Text Comparison Problems in JavaScript ES5 PDF Viewer
+# Fix Text Comparison Problems in JavaScript ES5 PDF Viewer
 
 Use this page when [`semanticTextCompare()`](https://ej2.syncfusion.com/javascript/documentation/api/pdfviewer/index-default#semantictextcompare) returns no differences, returns differences that you do not expect, throws an error, or draws no highlights.
 
@@ -21,7 +21,7 @@ The comparison extracts the text of both documents page by page and compares it 
 1. Check that both documents contain text. A scanned PDF has no text to extract, so nothing can differ. Use [`extractText`](https://ej2.syncfusion.com/javascript/documentation/api/pdfviewer/index-default#extracttext) to check each page. See [Resolve text search and selection problems](./text-search-and-selection-issues).
 2. Check that the two viewers hold the documents that you expect. Comparing a file with itself gives no differences.
 3. Check what changed. A change in an image, a color or the position of a line is not a text difference.
-4. Read `totalTextDiffCount` in the result. When it is `0`, the viewer found no text differences. When it is more than `0` but you see no highlights, see the highlight section below.
+4. Check the number of differences that the result reports. When it is `0`, the viewer found no text differences. When it is more than `0` but you see no highlights, see the highlight section below.
 
 ## The comparison shows wrong or extra differences
 

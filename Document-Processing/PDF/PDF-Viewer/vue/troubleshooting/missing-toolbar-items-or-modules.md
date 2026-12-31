@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Missing Toolbar Items and Features in Vue PDF Viewer
+# Fix Missing Toolbar Items and Features in Vue PDF Viewer
 
 The Vue PDF Viewer loads each feature as a module. A feature appears only when two things are true: you add its module to the `provide` list, and its `enable...` property is not `false`. Use this page when a toolbar item, a panel or a whole feature is missing.
 

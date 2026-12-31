@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Font and Character Rendering Problems in Angular PDF Viewer
+# Fix Font and Character Rendering in Angular PDF Viewer
 
 Use this page when text shows as empty boxes, question marks or the wrong font, or when Arabic, Hebrew, Chinese, Japanese, Korean or other non-Latin text looks wrong.
 

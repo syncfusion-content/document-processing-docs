@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Annotations That Cannot Be Edited in JavaScript ES6 PDF Viewer
+# Fix Annotations That Cannot Be Edited in JavaScript ES6 PDF Viewer
 
 When users cannot select, move, resize, edit or delete an annotation, a lock or read-only setting is usually the cause. Check the settings below from the broadest to the narrowest.
 

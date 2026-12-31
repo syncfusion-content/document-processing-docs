@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Missing Toolbar Items and Features in ASP.NET MVC PDF Viewer
+# Fix Missing Toolbar Items and Features in ASP.NET MVC PDF Viewer
 
 The ASP.NET MVC PDF Viewer turns features on with `enable...` properties. A feature is missing when its property is `false`, or when the page does not load the Syncfusion script and register `@Html.EJS().ScriptManager()`. Use this page when a toolbar item, a panel or a whole feature is missing.
 

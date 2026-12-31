@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Touch, Scroll and Zoom Problems on Mobile in ASP.NET Core PDF Viewer
+# Fix Touch, Scroll and Zoom on Mobile in ASP.NET Core PDF Viewer
 
 Use this page when the viewer does not scroll, zoom or respond to touch on a phone or tablet.
 

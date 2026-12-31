@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Annotation Import and Export Failures in ASP.NET Core PDF Viewer
+# Fix Annotation Import and Export Errors in ASP.NET Core PDF Viewer
 
 Use this page when [`importAnnotation`](https://ej2.syncfusion.com/javascript/documentation/api/pdfviewer/index-default#importannotation) or [`exportAnnotation`](https://ej2.syncfusion.com/javascript/documentation/api/pdfviewer/index-default#exportannotation) does nothing, reports an error, or produces a file that looks wrong.
 

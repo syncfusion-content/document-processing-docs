@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Text Search and Text Selection Problems in ASP.NET Core PDF Viewer
+# Fix Text Search and Selection Problems in ASP.NET Core PDF Viewer
 
 Use this page when the search box finds nothing, search highlights are missing, or users cannot select or copy text.
 

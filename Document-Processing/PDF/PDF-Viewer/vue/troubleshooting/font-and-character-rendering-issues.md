@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Font and Character Rendering Problems in Vue PDF Viewer
+# Fix Font and Character Rendering in Vue PDF Viewer
 
 Use this page when text shows as empty boxes, question marks or the wrong font, or when Arabic, Hebrew, Chinese, Japanese, Korean or other non-Latin text looks wrong.
 

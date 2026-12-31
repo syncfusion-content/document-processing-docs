@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Missing Toolbar Items and Features in JavaScript ES5 PDF Viewer
+# Fix Missing Toolbar Items and Features in JavaScript ES5 PDF Viewer
 
 The JavaScript ES5 PDF Viewer loads each feature as a module. A feature appears only when two things are true: you add its module to the `ej.pdfviewer.PdfViewer.Inject` call, and its `enable...` property is not `false`. Use this page when a toolbar item, a panel or a whole feature is missing.
 

@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Missing Toolbar Items and Features in ASP.NET Core PDF Viewer
+# Fix Missing Toolbar Items and Features in ASP.NET Core PDF Viewer
 
 The ASP.NET Core PDF Viewer turns features on with `enable...` properties. A feature is missing when its property is `false`, or when the page does not load the Syncfusion script and register `<ejs-scripts>`. Use this page when a toolbar item, a panel or a whole feature is missing.
 

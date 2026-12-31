@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Annotations That Are Not Saved or Appear in the Wrong Position in Angular PDF Viewer
+# Fix Annotations Not Saved or Misplaced in Angular PDF Viewer
 
 Annotations that users add exist in the viewer in the browser. They become part of a PDF only when you download or save the document, or when you export them and import them again later. Use this page to find out why annotations disappear after a reload, are missing from a saved file, or appear in the wrong place.
 

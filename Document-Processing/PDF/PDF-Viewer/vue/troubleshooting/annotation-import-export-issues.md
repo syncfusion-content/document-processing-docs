@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Annotation Import and Export Failures in Vue PDF Viewer
+# Fix Annotation Import and Export Errors in Vue PDF Viewer
 
 Use this page when [`importAnnotation`](https://ej2.syncfusion.com/vue/documentation/api/pdfviewer/index-default#importannotation) or [`exportAnnotation`](https://ej2.syncfusion.com/vue/documentation/api/pdfviewer/index-default#exportannotation) does nothing, reports an error, or produces a file that looks wrong.
 

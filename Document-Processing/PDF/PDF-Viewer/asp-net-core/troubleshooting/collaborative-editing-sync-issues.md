@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve Collaborative Editing Sync Problems in ASP.NET Core PDF Viewer
+# Fix Collaborative Editing Sync Problems in ASP.NET Core PDF Viewer
 
 Use this page when changes that one user makes do not appear for the other users in the same room. Collaborative editing has a client part and a server part. Check the client first, then the server. For the architecture, see [Collaborative editing overview](../collaborative-editing/overview).
 

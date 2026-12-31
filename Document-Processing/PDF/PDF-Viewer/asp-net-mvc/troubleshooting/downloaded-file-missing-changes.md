@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Resolve a Downloaded File That Is Missing Changes in ASP.NET MVC PDF Viewer
+# Fix Downloaded Files Missing Changes in ASP.NET MVC PDF Viewer
 
 Use this page when the file that users download does not contain the annotations, form field values, signatures or page changes that they made in the viewer.
 
