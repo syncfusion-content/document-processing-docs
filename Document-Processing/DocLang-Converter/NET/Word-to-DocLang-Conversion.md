@@ -37,7 +37,7 @@ N> If you want to save the document in DCLG format, use `DocLangFormatType.Dclg`
 
 ## Convert a Word File with Settings
 
-The `converter.Settings.Word.IncludeHeaderFooter` property controls whether the header and footer content is converted. Set this property to `false` to exclude the header and footer content during conversion.
+The `converter.Settings.Word.IncludeHeaderFooter` property controls whether the page headers and footers are converted. Set this property to `false` to exclude the header and footer content during conversion. The default value is `true`.
 
 The following code snippet converts a Word document without the header and footer content.
 

@@ -41,29 +41,17 @@ The converter provides the following settings for PowerPoint presentations.
 
 **IncludeSpeakerNotes**
 
-Set this property to `false` to exclude the speaker notes during conversion.
+Set this property to `false` to exclude the speaker notes during conversion. The default value is `true`.
 
-{% tabs %}
-{% highlight c# tabtitle="C# [Cross-platform]" %}
+**IncludeFooter**
 
-converter.Settings.Presentation.IncludeSpeakerNotes = false;
+Set this property to `false` to exclude the footer, date, and slide number placeholders during conversion. The default value is `true`.
 
-{% endhighlight %}
-{% endtabs %}
+**IncludeHiddenSlides**
 
-**IncludeHeaderFooter**
+Set this property to `true` to include the hidden slides during conversion. The default value is `false`.
 
-Set this property to `false` to exclude the header and footer content during conversion.
-
-{% tabs %}
-{% highlight c# tabtitle="C# [Cross-platform]" %}
-
-converter.Settings.Presentation.IncludeHeaderFooter = false;
-
-{% endhighlight %}
-{% endtabs %}
-
-The following code snippet converts a PowerPoint presentation without the speaker notes and the header and footer content.
+The following code snippet converts a PowerPoint presentation without the speaker notes and the footer content, and with the hidden slides.
 
 {% tabs %}
 {% highlight c# tabtitle="C# [Cross-platform]" %}
@@ -73,7 +61,8 @@ using Syncfusion.DocLangConverter;
 DocLangConverter converter = new DocLangConverter();
 
 converter.Settings.Presentation.IncludeSpeakerNotes = false;
-converter.Settings.Presentation.IncludeHeaderFooter = false;
+converter.Settings.Presentation.IncludeFooter = false;
+converter.Settings.Presentation.IncludeHiddenSlides = true;
 
 using (FileStream input = File.OpenRead("Input.pptx"))
 using (MemoryStream output = new MemoryStream())

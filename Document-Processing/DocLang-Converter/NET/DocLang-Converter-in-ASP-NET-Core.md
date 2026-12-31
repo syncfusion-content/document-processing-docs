@@ -8,13 +8,13 @@ documentation: UG
 
 # Get Started with .NET DocLang Converter in ASP.NET Core
 
-The Syncfusion<sup>®</sup> .NET DocLang Converter converts Word, PowerPoint, Excel, and PDF documents to DocLang. This section explains how to create an ASP.NET Core application, install the required NuGet package, upload a document, and download the converted DocLang file.
+The Syncfusion<sup>®</sup> .NET DocLang Converter converts PDF, Word, Excel, PowerPoint, and HTML documents to DocLang. This section explains how to create an ASP.NET Core application, install the required NuGet package, upload a document, and download the converted DocLang file.
 
 ## Prerequisites
 
 - Visual Studio 2022 (17.0 or later) or Visual Studio Code.
 - .NET 8.0 SDK or later.
-- A Word, PowerPoint, Excel, or PDF document.
+- A PDF, Word, Excel, PowerPoint, or HTML document.
 
 ## Create an ASP.NET Core Application
 
