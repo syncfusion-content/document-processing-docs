@@ -62,6 +62,8 @@ The library can be used in Windows Forms, WPF, UWP, ASP.NET Web Forms, ASP.NET M
 * TSV
 * XLSB
 
+N> The Excel Library supports reading, modifying supported workbook content, and saving Excel Binary Workbook (.xlsb) files without requiring Microsoft Excel installation. Feature compatibility varies by file format. Refer to [Supported File Formats](https://help.syncfusion.com/document-processing/excel/excel-library/net/supported-features-by-file-formats) for details.
+
 N> You can also explore our [.NET Excel Framework demo](https://www.syncfusion.com/demos/fileformats/excel-library) that shows how to create and modify Excel files from C# with 5 lines of code on different platforms.
 
 N> XlsIO can open and edit Microsoft Excel 97-2003 and later workbooks. Documents created in earlier versions of Excel (pre-97) are not supported.

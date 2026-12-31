@@ -9,6 +9,12 @@ documentation: UG
 
 A macro is a set of processes that can be run repeatedly in an Excel document.
 
+## Working with macro-enabled Excel workbooks
+
+The Excel Library supports opening, modifying, and saving macro-enabled Excel workbooks (.xlsm). Applications can access and modify workbook content programmatically and manage VBA project modules through the available macro-processing APIs.
+
+The Excel Library is suitable for server-side workbook processing, while the Spreadsheet Editor provides a spreadsheet interface for viewing and editing supported workbook content.
+
 ## Creating a Macro
 
 XlsIO allows you to create macros in an Excel document through the [IVbaProject](https://help.syncfusion.com/cr/document-processing/Syncfusion.Office.IVbaProject.html) interface. Macro-enabled documents can be saved in different formats, such as XLS, XLTM, XLSM, and XLSB.

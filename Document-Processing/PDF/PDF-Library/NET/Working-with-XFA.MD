@@ -12,6 +12,27 @@ XFA stands for XML Forms Architecture. Dynamic forms are based on an XML specifi
 * In a **static** form, the form's appearance and layout are fixed regardless of the field content.
 * **Dynamic** forms can change their appearance in several ways in response to changes in the data.
 
+## XFA form processing capabilities
+
+The Syncfusion PDF Library supports creating, filling, modifying, and flattening static and dynamic XFA forms. The following table lists the supported XFA form processing capabilities.
+
+| Capability | Support status |
+|---|---|
+| Creating static XFA forms | Supported |
+| Creating dynamic XFA forms | Supported |
+| Updating form field values | Supported |
+| Updating XFA datasets | Supported |
+| Modifying existing form fields | Supported |
+| Flattening XFA forms | Supported |
+| XFA JavaScript event execution | Not supported |
+| FormCalc event execution | Not supported |
+| Preserving existing JavaScript and data bindings | Not supported |
+| Automatic dynamic layout recalculation after data updates | Not supported |
+| Importing XML data into XFA forms (doesn't execute any script or calc engine.) | Supported |
+| Conditional subform processing after XML data import | Not supported |
+
+When loading and saving an existing XFA document, embedded JavaScript and data bindings may be removed. Forms that depend on these scripts or bindings for field population, calculations, and conditional behavior may not function as expected after saving.
+
 ## Creating a new XFA form
 
 Essential<sup>&reg;</sup> PDF allows you to create and manipulate the XFA form in PDF document by using [PdfXfaDocument](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaDocument.html) and [PdfXfaForm](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaForm.html) classes. The [PdfXfaFieldCollection](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaFieldCollection.html) class represents the entire field collection of the XFA form.
@@ -4222,6 +4243,8 @@ You can download a complete working sample from [GitHub](https://github.com/Sync
 ## Filling form fields in an existing XFA document
 
 Essential<sup>&reg;</sup> PDF allows you to fill the XFA form fields using [PdfLoadedXfaform](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfLoadedXfaForm.html) class.
+
+N> Updating XFA form field values does not execute associated JavaScript or FormCalc events. Refer to [XFA form processing capabilities](#xfa-form-processing-capabilities) for more information.
 
 ### Filling the XFA text box field
 

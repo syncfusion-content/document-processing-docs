@@ -1409,6 +1409,8 @@ The [Conformance](https://help.syncfusion.com/cr/document-processing/Syncfusion.
 N> 1. To convert an existing PDF to a PDF/A conformance document in .NET Core, you need to add the [Syncfusion.Pdf.Imaging.Net.Core](https://www.nuget.org/packages/Syncfusion.Pdf.Imaging.Net.Core) package from [NuGet.org](https://www.nuget.org/) as a reference in your project.
 N> 2. For Linux environments, refer to the [NuGet Packages Required](https://help.syncfusion.com/document-processing/pdf/pdf-library/net/nuget-packages-required) documentation for detailed information on the additional NuGet packages required.
 
+N> PDF/A-1 does not support transparency. When converting an existing PDF document to PDF/A-1b, the Syncfusion .NET PDF Library removes transparency effects to meet the PDF/A-1 conformance requirements. This may affect the visual appearance of the converted document. To preserve transparency, consider using PDF/A-2 or PDF/A-3, which support transparency, if your archival requirements allow.
+
 Refer to the following code sample to implement this conversion.
 
 {% tabs %}
