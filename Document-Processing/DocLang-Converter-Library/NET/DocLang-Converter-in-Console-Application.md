@@ -58,4 +58,4 @@ Build and run the application. You can also run the `dotnet run` command from th
 
 The converted DocLang document is saved as `Output.dclx` in the output folder.
 
-N> To save the document in DCLG format, use `DocLangFormatType.Dclg` and specify the `.dclg` file extension. Refer to the [Word to DocLang Conversion](/document-processing/doclang-converter/net/word-to-doclang-conversion) page for more details.
+N> To save the document in DCLG format, use `DocLangFormatType.Dclg` and specify the `.dclg` file extension. Refer to the [Word to DocLang Conversion](/document-processing/doclang-converter-library/net/word-to-doclang-conversion) page for more details.
