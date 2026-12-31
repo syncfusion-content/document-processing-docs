@@ -1,12 +1,12 @@
 ---
-title: Formulas in .NET Excel Library | Syncfusion
+title: Working with Formulas in .NET Excel Library | Syncfusion
 description: Excel formulas section describes how Syncfusion .NET Excel Library creates, reads, edits, and calculates formulas in Excel files.
 platform: document-processing
 control: XlsIO
 documentation: UG
 keywords: c#, vb.net, excel, read excel, edit excel, edit excel cell, excel formula, cell formula, add formula, write excel, update excel, syncfusion, xlsio
 ---
-# Formulas in .NET Excel Library
+# Use Formulas in Excel
 
 [Formulas](https://support.microsoft.com/en-gb/office/overview-of-formulas-in-excel-ecfdc708-9162-49e8-b993-c311f47ca173?redirectsourcepath=%252fen-us%252farticle%252foverview-of-formulas-7abfda78-eff3-4cc6-b4a7-6350d512d2dc) are entries in Excel that contain equations used to calculate values. A typical formula might contain cell references, constants, and even functions.
 
@@ -434,6 +434,18 @@ End Using
 A complete working example to access calculated value of a formula in different forms in C# is present on [this GitHub page](https://github.com/SyncfusionExamples/XlsIO-Examples/tree/master/Create%20and%20Edit%20Formulas/Types%20of%20Calculated%20Value/.NET/Types%20of%20Calculated%20Value).
 
 N> Calculated value for external reference formulas can also be evaluated in XlsIO.
+
+### Accessing previously calculated formula values
+
+Previously calculated formula results stored in an existing workbook can be retrieved using the DisplayText property without enabling worksheet calculations. The property returns the stored cell value with its number formatting.
+
+```csharp
+string cachedValue = sheet.Range["C2"].DisplayText;
+```
+
+N> The retrieved value represents the result stored in the workbook and may not reflect subsequent changes to formula inputs.
+
+Refer to [How to retrieve cell value without enabling sheet calculations](https://support.syncfusion.com/kb/article/7817/how-to-retrieve-cell-value-without-enabling-sheet-calculations-in-c-vbnet) for a working example.
 
 ## Applying Argument Separators Based on Cultures
 

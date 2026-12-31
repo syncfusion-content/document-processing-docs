@@ -52,6 +52,26 @@ image.Save("Sample.png", ImageFormat.Png)
 {% endhighlight %}
 {% endtabs %}  
 
+## Convert a named range to an image
+
+Named ranges in Excel workbooks can be resolved to their corresponding worksheet cell ranges and converted into images. The Excel Library provides worksheet-to-image conversion for rendering the cell content and supported formatting within the specified range.
+
+The following code demonstrates how to convert an existing named range into an image.
+
+```csharp
+// Retrieve the named range.
+IRange range = workbook.Names["DataRange"].RefersToRange;
+
+// Initialize the renderer.
+application.XlsIORenderer = new XlsIORenderer();
+
+// Convert the named range to an image.
+using (FileStream stream = File.Create("Output.png"))
+{
+    range.Worksheet.ConvertToImage(range, stream);
+}
+```
+
 ## Save as stream
 
 The following code snippet shows how to save a sheet as a stream. On Windows, you can choose the output [ImageType](https://help.syncfusion.com/cr/document-processing/Syncfusion.XlsIO.ImageType.html) (such as `Bitmap`, `Metafile`, or `EMF`); on .NET Standard the format is controlled by `ExportImageOptions` (see the [Customizing the output image](#customizing-the-output-image-exportimageoptions) section below). After `ConvertToImage(...)` writes to a stream, the stream's position is at the end; set `stream.Position = 0` if you need to read from it afterwards.
