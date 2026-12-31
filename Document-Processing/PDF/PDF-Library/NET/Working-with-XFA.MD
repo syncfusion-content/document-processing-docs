@@ -1,6 +1,6 @@
 ---
 title: XFA Forms in .NET PDF Library | Syncfusion
-description: Learn how to create, fill, edit, and modify form fields in XFA documents using the Syncfusion .NET PDF Library.
+description: Learn how to create, fill, flatten, and convert XFA forms, and import and export form data, using the Syncfusion .NET PDF Library.
 platform: document-processing
 control: PDF
 documentation: UG
@@ -5088,54 +5088,67 @@ You can download a complete working sample from [GitHub](https://github.com/Sync
 ## Flattening XFA Form fields
 
 The form field editing or filling capabilities can be removed by flattening the PDF document.
-The Essential<sup>&reg;</sup> PDF flattens a form field by removing the existing form field and replacing it with graphical objects that will resemble the form field and cannot be edited. This can be achieved by enabling the [Flatten](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfLoadedXfaDocument.html#Syncfusion_Pdf_Xfa_PdfLoadedXfaDocument_Flatten) property of [PdfLoadedXfaDocument](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfLoadedXfaDocument.html).
+The Essential<sup>&reg;</sup> PDF flattens a form field by removing the existing form field and replacing it with graphical objects that will resemble the form field and cannot be edited. This can be achieved by using the [FlattenTo](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.XfaFlattener.html#Syncfusion_Pdf_Xfa_XfaFlattener_FlattenTo_Syncfusion_Pdf_Xfa_PdfLoadedXfaDocument_System_IO_Stream_Syncfusion_Pdf_Xfa_PdfXfaFlattenSettings_System_Threading_CancellationToken_) method of the [XfaFlattener](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.XfaFlattener.html) class, which is available in the [XFA processing library](#working-with-the-xfa-processing-library) NuGet packages.
 The following code snippet illustrates how to flatten the XFA form field.
 
-{% tabs %} 
+{% tabs %}
 
-{% highlight c# tabtitle="C# [Cross-platform]"  %} 			
+{% highlight c# tabtitle="C# [Cross-platform]" %}
 
-//PDF doesn't support flattening XFA form fields in C# .NET Cross platforms. 
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    loadedDocument.FlattenTo(outputStream);
+}
+//Close the document.
+loadedDocument.Close();
 
 {% endhighlight %}
 
 {% highlight c# tabtitle="C# [Windows-specific]" %}
 
-using System.Drawing;
+using System.IO;
 using Syncfusion.Pdf.Xfa;
 
-//Load the existing document.
-PdfLoadedXfaDocument ldoc = new PdfLoadedXfaDocument("input.pdf");
-//Set flatten.
-ldoc.Flatten = true;
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
 
-//Save the document.
-ldoc.Save("output.pdf");
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    loadedDocument.FlattenTo(outputStream);
+}
 //Close the document.
-ldoc.Close();
+loadedDocument.Close();
 
 {% endhighlight %}
 
 {% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
 
-Imports System.Drawing
+Imports System.IO
 Imports Syncfusion.Pdf.Xfa
 
-'Load the existing document
-Dim ldoc As New PdfLoadedXfaDocument("input.pdf")
-'Set flatten
-ldoc.Flatten = True
+'Load the existing XFA document
+Dim loadedDocument As New PdfLoadedXfaDocument("input.pdf")
 
-'Save the document
-ldoc.Save("output.pdf")
+'Flatten the XFA form and save it to a new PDF document
+Using outputStream As FileStream = File.Create("output.pdf")
+    loadedDocument.FlattenTo(outputStream)
+End Using
 'Close the document
-ldoc.Close()
+loadedDocument.Close()
 
 {% endhighlight %}
 
 {% endtabs %}
 
-You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/XFA/Flattening-XFA-form-fields).
+N> In Windows-specific platforms, you can also flatten simple XFA forms without the XFA processing library by enabling the [Flatten](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfLoadedXfaDocument.html#Syncfusion_Pdf_Xfa_PdfLoadedXfaDocument_Flatten) property of [PdfLoadedXfaDocument](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfLoadedXfaDocument.html). You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/XFA/Flattening-XFA-form-fields).
 
 ## Removing the dynamic form fields from an existing XFA document
 
@@ -5364,6 +5377,1321 @@ loadedXfaDocument.Close()
 {% endtabs %}
 
 You can download a complete working sample from [GitHub](https://github.com/SyncfusionExamples/PDF-Examples/tree/master/XFA/Clear-XFA-datetime-field-value-in-an-existing-XFA-document).
+
+## Working with the XFA processing library
+
+The Syncfusion<sup>&reg;</sup> PDF XFA library is a separate add-on to the Essential<sup>&reg;</sup> PDF library. It processes **static** and **dynamic** XFA forms without Adobe Acrobat, and runs the calculations and scripts of the form in FormCalc and JavaScript. The [XfaFlattener](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.XfaFlattener.html) class adds the following operations to the XFA document classes:
+
+* Inspect a PDF document to find out the type of XFA form.
+* Flatten an XFA form to a normal PDF document.
+* Convert an XFA form to an AcroForm that can still be filled.
+* Import and export the form data as XML, FDF, or XFDF.
+* Open and save XDP files.
+
+N> XFA forms are deprecated in PDF 2.0 (ISO 32000-2), and most PDF viewers and browsers cannot display dynamic XFA forms. Flatten the existing forms to archive or share them, or convert them to AcroForm if they must remain fillable.
+
+### NuGet packages required
+
+Install the NuGet package that matches your application platform. The package installs the required Essential<sup>&reg;</sup> PDF library.
+
+<table>
+  <thead>
+    <tr>
+      <th>Platform(s)</th>
+      <th>NuGet Package</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Windows Forms <br/>
+        WPF
+      </td>
+      <td>Syncfusion.Pdf.Xfa.WinForms</td>
+    </tr>
+    <tr>
+      <td>
+        ASP.NET Core (Targeting NET Core) <br/>
+        Console Application (Targeting .NET Core) <br/>
+        Blazor
+      </td>
+      <td>Syncfusion.Pdf.Xfa.Net.Core</td>
+    </tr>
+    <tr>
+      <td>
+        Windows UI (WinUI) <br/>
+        .NET Multi-platform App UI (.NET MAUI)
+      </td>
+      <td>Syncfusion.Pdf.Xfa.NET</td>
+    </tr>
+  </tbody>
+</table>
+
+N> 1. Reference only one of these packages in a project, and use the same version for the XFA package and the Essential<sup>&reg;</sup> PDF package.
+N> 2. For Linux environments, also install the [SkiaSharp.NativeAssets.Linux](https://www.nuget.org/packages/SkiaSharp.NativeAssets.Linux) NuGet package, with the same version as the installed SkiaSharp package, and the fonts used in your forms.
+
+### Inspecting an XFA form
+
+You can find out whether a PDF document contains a static XFA form, a dynamic XFA form, or no XFA form by using the [Inspect](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.XfaFlattener.html#Syncfusion_Pdf_Xfa_XfaFlattener_Inspect_Syncfusion_Pdf_Xfa_PdfLoadedXfaDocument_) method. It returns a [PdfXfaInspectionResult](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaInspectionResult.html) and does not run scripts or change the document.
+
+The following code example explains how to inspect the XFA form in an existing PDF document.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Inspect the XFA form.
+PdfXfaInspectionResult result = loadedDocument.Inspect();
+//Get the form type and the XFA version.
+Console.WriteLine("Form type: " + result.DocumentType);
+Console.WriteLine("XFA version: " + result.DetectedXfaVersion);
+//Check whether the form contains data.
+Console.WriteLine("Contains data: " + result.HasDatasetsPacket);
+
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Inspect the XFA form.
+PdfXfaInspectionResult result = loadedDocument.Inspect();
+//Get the form type and the XFA version.
+Console.WriteLine("Form type: " + result.DocumentType);
+Console.WriteLine("XFA version: " + result.DetectedXfaVersion);
+//Check whether the form contains data.
+Console.WriteLine("Contains data: " + result.HasDatasetsPacket);
+
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports Syncfusion.Pdf.Xfa
+
+'Load the existing XFA document
+Dim loadedDocument As New PdfLoadedXfaDocument("input.pdf")
+
+'Inspect the XFA form
+Dim result As PdfXfaInspectionResult = loadedDocument.Inspect()
+'Get the form type and the XFA version
+Console.WriteLine("Form type: " & result.DocumentType.ToString())
+Console.WriteLine("XFA version: " & result.DetectedXfaVersion)
+'Check whether the form contains data
+Console.WriteLine("Contains data: " & result.HasDatasetsPacket.ToString())
+
+'Close the document
+loadedDocument.Close()
+
+{% endhighlight %}
+
+{% endtabs %}
+
+N> The [PageCount](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaInspectionResult.html#Syncfusion_Pdf_Xfa_PdfXfaInspectionResult_PageCount) property returns null for dynamic XFA forms, because their pages are created only when the form is laid out.
+
+### Flattening static and dynamic XFA forms
+
+The [FlattenTo](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.XfaFlattener.html#Syncfusion_Pdf_Xfa_XfaFlattener_FlattenTo_Syncfusion_Pdf_Xfa_PdfLoadedXfaDocument_System_IO_Stream_Syncfusion_Pdf_Xfa_PdfXfaFlattenSettings_System_Threading_CancellationToken_) method writes the XFA form as a normal PDF document without XFA and form fields, so every PDF viewer can display it. The loaded document is not changed.
+
+The following code example explains how to flatten an existing XFA form.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    loadedDocument.FlattenTo(outputStream);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    loadedDocument.FlattenTo(outputStream);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.IO
+Imports Syncfusion.Pdf.Xfa
+
+'Load the existing XFA document
+Dim loadedDocument As New PdfLoadedXfaDocument("input.pdf")
+
+'Flatten the XFA form and save it to a new PDF document
+Using outputStream As FileStream = File.Create("output.pdf")
+    loadedDocument.FlattenTo(outputStream)
+End Using
+'Close the document
+loadedDocument.Close()
+
+{% endhighlight %}
+
+{% endtabs %}
+
+N> 1. The output document is encrypted only if the [Security](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfLoadedXfaDocument.html#Syncfusion_Pdf_Xfa_PdfLoadedXfaDocument_Security) property of the loaded document contains a password.
+N> 2. Digital signatures are preserved only as an appearance. The flattened document is no longer digitally signed.
+
+### Flattening an XFA form for print or screen
+
+An XFA form can contain elements that are visible only on the screen or only in print, such as buttons. You can choose the elements to flatten by using the [ViewMode](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaLayoutSettings.html#Syncfusion_Pdf_Xfa_PdfXfaLayoutSettings_ViewMode) property of [PdfXfaLayoutSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaLayoutSettings.html). The [PdfXfaViewMode](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaViewMode.html) enumeration contains the following values:
+
+* **Print** - Flattens the elements that are printed. This is the default value.
+* **Screen** - Flattens the elements that are displayed on the screen.
+* **All** - Flattens the elements of every view.
+
+The following code example explains how to flatten an XFA form as it is displayed on the screen.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Create the flatten settings.
+PdfXfaFlattenSettings settings = new PdfXfaFlattenSettings();
+//Set the view to flatten.
+settings.Layout.ViewMode = PdfXfaViewMode.Screen;
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    loadedDocument.FlattenTo(outputStream, settings);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Create the flatten settings.
+PdfXfaFlattenSettings settings = new PdfXfaFlattenSettings();
+//Set the view to flatten.
+settings.Layout.ViewMode = PdfXfaViewMode.Screen;
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    loadedDocument.FlattenTo(outputStream, settings);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.IO
+Imports Syncfusion.Pdf.Xfa
+
+'Load the existing XFA document
+Dim loadedDocument As New PdfLoadedXfaDocument("input.pdf")
+
+'Create the flatten settings
+Dim settings As New PdfXfaFlattenSettings()
+'Set the view to flatten
+settings.Layout.ViewMode = PdfXfaViewMode.Screen
+
+'Flatten the XFA form and save it to a new PDF document
+Using outputStream As FileStream = File.Create("output.pdf")
+    loadedDocument.FlattenTo(outputStream, settings)
+End Using
+'Close the document
+loadedDocument.Close()
+
+{% endhighlight %}
+
+{% endtabs %}
+
+### Flattening a newly created XFA form
+
+You can also flatten a form that is created with the [PdfXfaDocument](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaDocument.html) class by using the [FlattenTo](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.XfaFlattener.html#Syncfusion_Pdf_Xfa_XfaFlattener_FlattenTo_Syncfusion_Pdf_Xfa_PdfXfaDocument_System_IO_Stream_Syncfusion_Pdf_Xfa_PdfXfaFlattenSettings_System_Threading_CancellationToken_) method, without saving the XFA document first.
+
+The following code example explains how to create an XFA form and flatten it.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using Syncfusion.Drawing;
+using Syncfusion.Pdf.Xfa;
+
+//Create a new PDF XFA document.
+PdfXfaDocument document = new PdfXfaDocument();
+//Add a new XFA page.
+PdfXfaPage xfaPage = document.Pages.Add();
+
+//Create a new PDF XFA form.
+PdfXfaForm mainForm = new PdfXfaForm("subform1", xfaPage, xfaPage.GetClientSize().Width);
+//Create a text box field and add the properties.
+PdfXfaTextBoxField textBoxField = new PdfXfaTextBoxField("firstName", new SizeF(200, 20));
+//Set the caption text.
+textBoxField.Caption.Text = "First Name";
+//Set the field value.
+textBoxField.Text = "John";
+//Add the field to the XFA form.
+mainForm.Fields.Add(textBoxField);
+//Add the XFA form to the document.
+document.XfaForm = mainForm;
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    document.FlattenTo(outputStream);
+}
+//Close the document.
+document.Close();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.IO;
+using System.Drawing;
+using Syncfusion.Pdf.Xfa;
+
+//Create a new PDF XFA document.
+PdfXfaDocument document = new PdfXfaDocument();
+//Add a new XFA page.
+PdfXfaPage xfaPage = document.Pages.Add();
+
+//Create a new PDF XFA form.
+PdfXfaForm mainForm = new PdfXfaForm("subform1", xfaPage, xfaPage.GetClientSize().Width);
+//Create a text box field and add the properties.
+PdfXfaTextBoxField textBoxField = new PdfXfaTextBoxField("firstName", new SizeF(200, 20));
+//Set the caption text.
+textBoxField.Caption.Text = "First Name";
+//Set the field value.
+textBoxField.Text = "John";
+//Add the field to the XFA form.
+mainForm.Fields.Add(textBoxField);
+//Add the XFA form to the document.
+document.XfaForm = mainForm;
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    document.FlattenTo(outputStream);
+}
+//Close the document.
+document.Close();
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.Drawing
+Imports System.IO
+Imports Syncfusion.Pdf.Xfa
+
+'Create a new PDF XFA document
+Dim document As New PdfXfaDocument()
+'Add a new XFA page
+Dim xfaPage As PdfXfaPage = document.Pages.Add()
+
+'Create a new PDF XFA form
+Dim mainForm As New PdfXfaForm("subform1", xfaPage, xfaPage.GetClientSize().Width)
+'Create a text box field and add the properties
+Dim textBoxField As New PdfXfaTextBoxField("firstName", New SizeF(200, 20))
+'Set the caption text
+textBoxField.Caption.Text = "First Name"
+'Set the field value
+textBoxField.Text = "John"
+'Add the field to the XFA form
+mainForm.Fields.Add(textBoxField)
+'Add the XFA form to the document
+document.XfaForm = mainForm
+
+'Flatten the XFA form and save it to a new PDF document
+Using outputStream As FileStream = File.Create("output.pdf")
+    document.FlattenTo(outputStream)
+End Using
+'Close the document
+document.Close()
+
+{% endhighlight %}
+
+{% endtabs %}
+
+### Converting an XFA form to AcroForm
+
+The [ConvertToAcroForm](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.XfaFlattener.html#Syncfusion_Pdf_Xfa_XfaFlattener_ConvertToAcroForm_Syncfusion_Pdf_Xfa_PdfLoadedXfaDocument_System_IO_Stream_Syncfusion_Pdf_Xfa_PdfXfaConversionSettings_System_Threading_CancellationToken_) method replaces the XFA form with AcroForm fields that can be filled in PDF viewers. Elements without an AcroForm equivalent, such as barcodes, become page content. The scripts of the form run once before the conversion and are not added to the AcroForm.
+
+The following code example explains how to convert an existing XFA form to AcroForm.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Convert the XFA form to AcroForm and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    PdfXfaConversionResult result = loadedDocument.ConvertToAcroForm(outputStream);
+    //Get the number of converted fields.
+    Console.WriteLine("Converted fields: " + result.ConvertedFieldCount);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Convert the XFA form to AcroForm and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    PdfXfaConversionResult result = loadedDocument.ConvertToAcroForm(outputStream);
+    //Get the number of converted fields.
+    Console.WriteLine("Converted fields: " + result.ConvertedFieldCount);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.IO
+Imports Syncfusion.Pdf.Xfa
+
+'Load the existing XFA document
+Dim loadedDocument As New PdfLoadedXfaDocument("input.pdf")
+
+'Convert the XFA form to AcroForm and save it to a new PDF document
+Using outputStream As FileStream = File.Create("output.pdf")
+    Dim result As PdfXfaConversionResult = loadedDocument.ConvertToAcroForm(outputStream)
+    'Get the number of converted fields
+    Console.WriteLine("Converted fields: " & result.ConvertedFieldCount.ToString())
+End Using
+'Close the document
+loadedDocument.Close()
+
+{% endhighlight %}
+
+{% endtabs %}
+
+You can customize the conversion with the following properties of [PdfXfaConversionSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaConversionSettings.html):
+
+* [FlattenUnsupportedElements](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaConversionSettings.html#Syncfusion_Pdf_Xfa_PdfXfaConversionSettings_FlattenUnsupportedElements) - Set to false to leave out the elements without an AcroForm equivalent. The default value is true.
+* [PreserveFieldNames](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaConversionSettings.html#Syncfusion_Pdf_Xfa_PdfXfaConversionSettings_PreserveFieldNames) - Set to false to use short, unique field names instead of the XFA names. The default value is true.
+
+### Importing data to an XFA form
+
+You can fill an XFA form from a data file by using the [ImportData](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.XfaFlattener.html#Syncfusion_Pdf_Xfa_XfaFlattener_ImportData_Syncfusion_Pdf_Xfa_PdfLoadedXfaDocument_System_IO_Stream_Syncfusion_Pdf_Parsing_DataFormat_) method. The [DataFormat](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Parsing.DataFormat.html) enumeration specifies the format of the data: XML, FDF, or XFDF. The method returns the problems found in the data, such as a value without a matching field.
+
+The following code example explains how to import XML data to an existing XFA form.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Import the form data from the XML file.
+using (FileStream dataStream = File.OpenRead("data.xml"))
+{
+    loadedDocument.ImportData(dataStream, DataFormat.Xml);
+}
+
+//Save the document.
+loadedDocument.Save("output.pdf");
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Import the form data from the XML file.
+using (FileStream dataStream = File.OpenRead("data.xml"))
+{
+    loadedDocument.ImportData(dataStream, DataFormat.Xml);
+}
+
+//Save the document.
+loadedDocument.Save("output.pdf");
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.IO
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Xfa
+
+'Load the existing XFA document
+Dim loadedDocument As New PdfLoadedXfaDocument("input.pdf")
+
+'Import the form data from the XML file
+Using dataStream As FileStream = File.OpenRead("data.xml")
+    loadedDocument.ImportData(dataStream, DataFormat.Xml)
+End Using
+
+'Save the document
+loadedDocument.Save("output.pdf")
+'Close the document
+loadedDocument.Close()
+
+{% endhighlight %}
+
+{% endtabs %}
+
+N> 1. XML data replaces the current data of the form and can add repeating rows. FDF and XFDF data change only the fields in the file and cannot add rows.
+N> 2. JSON data is not supported.
+N> 3. After the import, you can also flatten or convert the document directly. The loaded field objects display the imported values only after the document is saved and loaded again.
+
+### Processing data with several records
+
+A data file can contain several records, such as one invoice for each customer. An XFA form is filled only with the first record, so import the records one by one to create a PDF document for each record.
+
+The following XML data contains two records.
+
+{% highlight xml %}
+
+<invoices>
+  <invoice>
+    <customer>Anna</customer>
+  </invoice>
+  <invoice>
+    <customer>Ben</customer>
+  </invoice>
+</invoices>
+
+{% endhighlight %}
+
+The following code example explains how to fill and flatten an XFA form for each record.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using System.Text;
+using System.Xml;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Xfa;
+
+//Load the data file that contains the records.
+XmlDocument data = new XmlDocument();
+data.Load("invoices.xml");
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+int recordNumber = 1;
+foreach (XmlNode record in data.SelectNodes("/invoices/invoice"))
+{
+    //Import the data of a single record.
+    using (MemoryStream recordStream = new MemoryStream(Encoding.UTF8.GetBytes(record.OuterXml)))
+    {
+        loadedDocument.ImportData(recordStream, DataFormat.Xml);
+    }
+    //Flatten the XFA form and save it to a new PDF document.
+    using (FileStream outputStream = File.Create("output" + recordNumber + ".pdf"))
+    {
+        loadedDocument.FlattenTo(outputStream);
+    }
+    recordNumber++;
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.IO;
+using System.Text;
+using System.Xml;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Xfa;
+
+//Load the data file that contains the records.
+XmlDocument data = new XmlDocument();
+data.Load("invoices.xml");
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+int recordNumber = 1;
+foreach (XmlNode record in data.SelectNodes("/invoices/invoice"))
+{
+    //Import the data of a single record.
+    using (MemoryStream recordStream = new MemoryStream(Encoding.UTF8.GetBytes(record.OuterXml)))
+    {
+        loadedDocument.ImportData(recordStream, DataFormat.Xml);
+    }
+    //Flatten the XFA form and save it to a new PDF document.
+    using (FileStream outputStream = File.Create("output" + recordNumber + ".pdf"))
+    {
+        loadedDocument.FlattenTo(outputStream);
+    }
+    recordNumber++;
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.IO
+Imports System.Text
+Imports System.Xml
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Xfa
+
+'Load the data file that contains the records
+Dim data As New XmlDocument()
+data.Load("invoices.xml")
+'Load the existing XFA document
+Dim loadedDocument As New PdfLoadedXfaDocument("input.pdf")
+
+Dim recordNumber As Integer = 1
+For Each record As XmlNode In data.SelectNodes("/invoices/invoice")
+    'Import the data of a single record
+    Using recordStream As New MemoryStream(Encoding.UTF8.GetBytes(record.OuterXml))
+        loadedDocument.ImportData(recordStream, DataFormat.Xml)
+    End Using
+    'Flatten the XFA form and save it to a new PDF document
+    Using outputStream As FileStream = File.Create("output" & recordNumber.ToString() & ".pdf")
+        loadedDocument.FlattenTo(outputStream)
+    End Using
+    recordNumber += 1
+Next
+'Close the document
+loadedDocument.Close()
+
+{% endhighlight %}
+
+{% endtabs %}
+
+N> 1. Change the path in the SelectNodes method to match the records of your data file.
+N> 2. To get a single PDF document, [merge](https://help.syncfusion.com/document-processing/pdf/pdf-library/net/merge-documents) the flattened documents.
+
+### Exporting data from an XFA form
+
+You can export the data of an XFA form as XML, FDF, or XFDF by using the [ExportData](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.XfaFlattener.html#Syncfusion_Pdf_Xfa_XfaFlattener_ExportData_Syncfusion_Pdf_Xfa_PdfLoadedXfaDocument_System_IO_Stream_Syncfusion_Pdf_Parsing_DataFormat_) method.
+
+The following code example explains how to export the form data to an XML file.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Export the form data to an XML file.
+using (FileStream outputStream = File.Create("data.xml"))
+{
+    loadedDocument.ExportData(outputStream, DataFormat.Xml);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Parsing;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Export the form data to an XML file.
+using (FileStream outputStream = File.Create("data.xml"))
+{
+    loadedDocument.ExportData(outputStream, DataFormat.Xml);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.IO
+Imports Syncfusion.Pdf.Parsing
+Imports Syncfusion.Pdf.Xfa
+
+'Load the existing XFA document
+Dim loadedDocument As New PdfLoadedXfaDocument("input.pdf")
+
+'Export the form data to an XML file
+Using outputStream As FileStream = File.Create("data.xml")
+    loadedDocument.ExportData(outputStream, DataFormat.Xml)
+End Using
+'Close the document
+loadedDocument.Close()
+
+{% endhighlight %}
+
+{% endtabs %}
+
+N> The exported data is not encrypted, even if the PDF document is encrypted. Password fields are not included in FDF and XFDF files.
+
+### Opening an XDP file
+
+An XML Data Package (XDP) file stores an XFA form as XML. You can open an XDP file as an XFA document by using the [FromXdp](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.XfaFlattener.html#Syncfusion_Pdf_Xfa_XfaFlattener_FromXdp_System_IO_Stream_Syncfusion_Pdf_Parsing_PdfLoadOptions_) method, and then flatten, convert, or save it like any other XFA document.
+
+The following code example explains how to open an XDP file and flatten it.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Open the XDP file.
+FileStream xdpStream = File.OpenRead("input.xdp");
+PdfLoadedXfaDocument loadedDocument = XfaFlattener.FromXdp(xdpStream);
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    loadedDocument.FlattenTo(outputStream);
+}
+//Close the document.
+loadedDocument.Close();
+xdpStream.Close();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Open the XDP file.
+FileStream xdpStream = File.OpenRead("input.xdp");
+PdfLoadedXfaDocument loadedDocument = XfaFlattener.FromXdp(xdpStream);
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    loadedDocument.FlattenTo(outputStream);
+}
+//Close the document.
+loadedDocument.Close();
+xdpStream.Close();
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.IO
+Imports Syncfusion.Pdf.Xfa
+
+'Open the XDP file
+Dim xdpStream As FileStream = File.OpenRead("input.xdp")
+Dim loadedDocument As PdfLoadedXfaDocument = XfaFlattener.FromXdp(xdpStream)
+
+'Flatten the XFA form and save it to a new PDF document
+Using outputStream As FileStream = File.Create("output.pdf")
+    loadedDocument.FlattenTo(outputStream)
+End Using
+'Close the document
+loadedDocument.Close()
+xdpStream.Close()
+
+{% endhighlight %}
+
+{% endtabs %}
+
+### Saving an XFA form as an XDP file
+
+You can save the XFA form of an existing PDF document as an XDP file by using the [SaveXdp](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.XfaFlattener.html#Syncfusion_Pdf_Xfa_XfaFlattener_SaveXdp_Syncfusion_Pdf_Xfa_PdfLoadedXfaDocument_System_IO_Stream_) method.
+
+The following code example explains how to save an XFA form as an XDP file.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Save the XFA form as an XDP file.
+using (FileStream outputStream = File.Create("output.xdp"))
+{
+    loadedDocument.SaveXdp(outputStream);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Save the XFA form as an XDP file.
+using (FileStream outputStream = File.Create("output.xdp"))
+{
+    loadedDocument.SaveXdp(outputStream);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.IO
+Imports Syncfusion.Pdf.Xfa
+
+'Load the existing XFA document
+Dim loadedDocument As New PdfLoadedXfaDocument("input.pdf")
+
+'Save the XFA form as an XDP file
+Using outputStream As FileStream = File.Create("output.xdp")
+    loadedDocument.SaveXdp(outputStream)
+End Using
+'Close the document
+loadedDocument.Close()
+
+{% endhighlight %}
+
+{% endtabs %}
+
+N> The XDP file is not encrypted, even if the PDF document is encrypted.
+
+### Substituting missing fonts
+
+The library uses the fonts embedded in the PDF document and the fonts installed on the machine. If a font is not available, a similar font is used, which can change the line breaks and the layout of the form. In cross-platform applications, you can provide the missing font by using the [SubstituteFont](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfLoadedXfaDocument.html#Syncfusion_Pdf_Xfa_PdfLoadedXfaDocument_SubstituteFont) event of [PdfLoadedXfaDocument](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfLoadedXfaDocument.html).
+
+The following code example explains how to provide a missing font while flattening an XFA form.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Provide the font that is not available.
+loadedDocument.SubstituteFont += (sender, args) =>
+{
+    if (args.FontName.StartsWith("Myriad"))
+        args.FontStream = new MemoryStream(File.ReadAllBytes("MyriadPro-Regular.otf"));
+};
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    loadedDocument.FlattenTo(outputStream);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+//The SubstituteFont event is not available in Windows-specific platforms. Install the missing fonts on the machine.
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+'The SubstituteFont event is not available in Windows-specific platforms. Install the missing fonts on the machine.
+
+{% endhighlight %}
+
+{% endtabs %}
+
+### Controlling the scripts and processing limits
+
+The scripts of an XFA form run without access to .NET, files, or the network, and are limited in time and memory. You can change these limits, or disable the scripts, by using the [PdfXfaScriptSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaScriptSettings.html) class. The [Timeout](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaSettings.html#Syncfusion_Pdf_Xfa_PdfXfaSettings_Timeout) property of [PdfXfaSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaSettings.html) limits the time of the whole operation.
+
+The following code example explains how to set the limits while flattening an XFA form.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Create the flatten settings.
+PdfXfaFlattenSettings settings = new PdfXfaFlattenSettings();
+//Set the time limit of the whole operation.
+settings.Timeout = TimeSpan.FromMinutes(1);
+//Set the time limit of a single script.
+settings.Script.Timeout = TimeSpan.FromSeconds(2);
+//Set the maximum number of pages.
+settings.Layout.MaxPages = 200;
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    loadedDocument.FlattenTo(outputStream, settings);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Create the flatten settings.
+PdfXfaFlattenSettings settings = new PdfXfaFlattenSettings();
+//Set the time limit of the whole operation.
+settings.Timeout = TimeSpan.FromMinutes(1);
+//Set the time limit of a single script.
+settings.Script.Timeout = TimeSpan.FromSeconds(2);
+//Set the maximum number of pages.
+settings.Layout.MaxPages = 200;
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    loadedDocument.FlattenTo(outputStream, settings);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.IO
+Imports Syncfusion.Pdf.Xfa
+
+'Load the existing XFA document
+Dim loadedDocument As New PdfLoadedXfaDocument("input.pdf")
+
+'Create the flatten settings
+Dim settings As New PdfXfaFlattenSettings()
+'Set the time limit of the whole operation
+settings.Timeout = TimeSpan.FromMinutes(1)
+'Set the time limit of a single script
+settings.Script.Timeout = TimeSpan.FromSeconds(2)
+'Set the maximum number of pages
+settings.Layout.MaxPages = 200
+
+'Flatten the XFA form and save it to a new PDF document
+Using outputStream As FileStream = File.Create("output.pdf")
+    loadedDocument.FlattenTo(outputStream, settings)
+End Using
+'Close the document
+loadedDocument.Close()
+
+{% endhighlight %}
+
+{% endtabs %}
+
+The following table lists the commonly used settings and their default values.
+
+<table>
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Default Value</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Timeout</td>
+      <td>2 minutes</td>
+      <td>Time limit of the whole operation. A TimeoutException is thrown when it is exceeded.</td>
+    </tr>
+    <tr>
+      <td>Script.Enabled</td>
+      <td>true</td>
+      <td>Specifies whether the scripts of the form run. If it is false, calculated values can be missing.</td>
+    </tr>
+    <tr>
+      <td>Script.Timeout</td>
+      <td>5 seconds</td>
+      <td>Time limit of a single script.</td>
+    </tr>
+    <tr>
+      <td>Script.MaxStatements</td>
+      <td>100,000</td>
+      <td>Maximum number of statements a script can run.</td>
+    </tr>
+    <tr>
+      <td>Script.MemoryLimitBytes</td>
+      <td>64 MB</td>
+      <td>Maximum memory a script can use.</td>
+    </tr>
+    <tr>
+      <td>Layout.MaxPages</td>
+      <td>1,000</td>
+      <td>Maximum number of pages in the output document.</td>
+    </tr>
+    <tr>
+      <td>Layout.DefaultLocale</td>
+      <td>null</td>
+      <td>Locale for the forms that do not specify one, such as de_DE.</td>
+    </tr>
+    <tr>
+      <td>Data.MaxDomNodes</td>
+      <td>500,000</td>
+      <td>Maximum number of form nodes. Increase it for very large forms.</td>
+    </tr>
+  </tbody>
+</table>
+
+### Running events that need user interaction
+
+The events that need user interaction, such as click, enter, and exit, do not run by default, because no user works with the form while it is processed. If the content of a form depends on such an event, add the event name to the [ExtraEvents](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaScriptSettings.html#Syncfusion_Pdf_Xfa_PdfXfaScriptSettings_ExtraEvents) property of [PdfXfaScriptSettings](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaScriptSettings.html). The scripts of the event run once for each field that contains them.
+
+The following code example explains how to run the click event scripts while flattening an XFA form.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Create the flatten settings.
+PdfXfaFlattenSettings settings = new PdfXfaFlattenSettings();
+//Run the click event scripts of the form.
+settings.Script.ExtraEvents = new string[] { "click" };
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    loadedDocument.FlattenTo(outputStream, settings);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Create the flatten settings.
+PdfXfaFlattenSettings settings = new PdfXfaFlattenSettings();
+//Run the click event scripts of the form.
+settings.Script.ExtraEvents = new string[] { "click" };
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    loadedDocument.FlattenTo(outputStream, settings);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.IO
+Imports Syncfusion.Pdf.Xfa
+
+'Load the existing XFA document
+Dim loadedDocument As New PdfLoadedXfaDocument("input.pdf")
+
+'Create the flatten settings
+Dim settings As New PdfXfaFlattenSettings()
+'Run the click event scripts of the form
+settings.Script.ExtraEvents = New String() {"click"}
+
+'Flatten the XFA form and save it to a new PDF document
+Using outputStream As FileStream = File.Create("output.pdf")
+    loadedDocument.FlattenTo(outputStream, settings)
+End Using
+'Close the document
+loadedDocument.Close()
+
+{% endhighlight %}
+
+{% endtabs %}
+
+N> The events run in the order of the list, for all the fields of the form. For example, the click event also runs the scripts of buttons that add or remove rows or clear the form. Add only the events that the form needs.
+
+### Allowing external resources
+
+An XFA form can refer to external images and form parts. By default, all external resources are blocked. You can allow trusted addresses by using the [CreateAllowlist](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaHrefResolver.html#Syncfusion_Pdf_Xfa_PdfXfaHrefResolver_CreateAllowlist_System_Collections_Generic_IEnumerable_System_String__System_Func_System_Uri_System_String_System_IO_Stream__) method of [PdfXfaHrefResolver](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaHrefResolver.html). The library does not access the network. Your application opens the resource and returns it as a stream.
+
+The following code example explains how to load the images of a form from a local folder.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Create the flatten settings.
+PdfXfaFlattenSettings settings = new PdfXfaFlattenSettings();
+//Allow the resources of a trusted address and load them from a local folder.
+settings.HrefResolver = PdfXfaHrefResolver.CreateAllowlist(
+    new string[] { "https://www.example.com/forms/" },
+    (uri, context) => File.OpenRead(Path.Combine("Resources", Path.GetFileName(uri.LocalPath))));
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    loadedDocument.FlattenTo(outputStream, settings);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Create the flatten settings.
+PdfXfaFlattenSettings settings = new PdfXfaFlattenSettings();
+//Allow the resources of a trusted address and load them from a local folder.
+settings.HrefResolver = PdfXfaHrefResolver.CreateAllowlist(
+    new string[] { "https://www.example.com/forms/" },
+    (uri, context) => File.OpenRead(Path.Combine("Resources", Path.GetFileName(uri.LocalPath))));
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    loadedDocument.FlattenTo(outputStream, settings);
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System.IO
+Imports Syncfusion.Pdf.Xfa
+
+'Load the existing XFA document
+Dim loadedDocument As New PdfLoadedXfaDocument("input.pdf")
+
+'Create the flatten settings
+Dim settings As New PdfXfaFlattenSettings()
+'Allow the resources of a trusted address and load them from a local folder
+settings.HrefResolver = PdfXfaHrefResolver.CreateAllowlist(
+    New String() {"https://www.example.com/forms/"},
+    Function(uri, context) File.OpenRead(Path.Combine("Resources", Path.GetFileName(uri.LocalPath))))
+
+'Flatten the XFA form and save it to a new PDF document
+Using outputStream As FileStream = File.Create("output.pdf")
+    loadedDocument.FlattenTo(outputStream, settings)
+End Using
+'Close the document
+loadedDocument.Close()
+
+{% endhighlight %}
+
+{% endtabs %}
+
+### Getting the processing details
+
+The results of the flattening and conversion contain a [Diagnostics](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaFlattenResult.html#Syncfusion_Pdf_Xfa_PdfXfaFlattenResult_Diagnostics) collection with the problems found in the form, such as a missing font or a failed script. Each [PdfXfaDiagnostic](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaDiagnostic.html) has a severity, a code, and a message. The [HasErrors](https://help.syncfusion.com/cr/document-processing/Syncfusion.Pdf.Xfa.PdfXfaFlattenResult.html#Syncfusion_Pdf_Xfa_PdfXfaFlattenResult_HasErrors) property specifies whether a part of the form could not be processed.
+
+The following code example explains how to get the details after flattening an XFA form.
+
+{% tabs %}
+
+{% highlight c# tabtitle="C# [Cross-platform]" %}
+
+using System;
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    PdfXfaFlattenResult result = loadedDocument.FlattenTo(outputStream);
+    Console.WriteLine("Pages: " + result.PageCount);
+    Console.WriteLine("Contains errors: " + result.HasErrors);
+    //Get the problems found in the form.
+    foreach (PdfXfaDiagnostic diagnostic in result.Diagnostics)
+    {
+        Console.WriteLine(diagnostic.Severity + " " + diagnostic.Code + ": " + diagnostic.Message);
+    }
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="C# [Windows-specific]" %}
+
+using System;
+using System.IO;
+using Syncfusion.Pdf.Xfa;
+
+//Load the existing XFA document.
+PdfLoadedXfaDocument loadedDocument = new PdfLoadedXfaDocument("input.pdf");
+
+//Flatten the XFA form and save it to a new PDF document.
+using (FileStream outputStream = File.Create("output.pdf"))
+{
+    PdfXfaFlattenResult result = loadedDocument.FlattenTo(outputStream);
+    Console.WriteLine("Pages: " + result.PageCount);
+    Console.WriteLine("Contains errors: " + result.HasErrors);
+    //Get the problems found in the form.
+    foreach (PdfXfaDiagnostic diagnostic in result.Diagnostics)
+    {
+        Console.WriteLine(diagnostic.Severity + " " + diagnostic.Code + ": " + diagnostic.Message);
+    }
+}
+//Close the document.
+loadedDocument.Close();
+
+{% endhighlight %}
+
+{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
+
+Imports System
+Imports System.IO
+Imports Syncfusion.Pdf.Xfa
+
+'Load the existing XFA document
+Dim loadedDocument As New PdfLoadedXfaDocument("input.pdf")
+
+'Flatten the XFA form and save it to a new PDF document
+Using outputStream As FileStream = File.Create("output.pdf")
+    Dim result As PdfXfaFlattenResult = loadedDocument.FlattenTo(outputStream)
+    Console.WriteLine("Pages: " & result.PageCount.ToString())
+    Console.WriteLine("Contains errors: " & result.HasErrors.ToString())
+    'Get the problems found in the form
+    For Each diagnostic As PdfXfaDiagnostic In result.Diagnostics
+        Console.WriteLine(diagnostic.Severity.ToString() & " " & diagnostic.Code & ": " & diagnostic.Message)
+    Next
+End Using
+'Close the document
+loadedDocument.Close()
+
+{% endhighlight %}
+
+{% endtabs %}
 
 ## Supported fields for XFA form
 
