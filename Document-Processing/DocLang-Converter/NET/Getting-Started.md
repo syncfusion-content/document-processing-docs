@@ -113,12 +113,6 @@ The following namespaces are required to compile the code:
 using System.IO;
 using Syncfusion.DocLangConverter;
 {% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-Imports System.IO
-Imports Syncfusion.DocLangConverter
-{% endhighlight %}
-
 {% endtabs %}
 
 The following code example illustrates how to convert a PDF, Word, Excel, and PowerPoint file to DocLang. The `Convert` method takes the format from the file extension.
@@ -137,20 +131,6 @@ converter.Convert("Input.xlsx").Save("Excel.dclx");
 //Converts the PowerPoint presentation to DocLang and saves it to the file system.
 converter.Convert("Input.pptx").Save("PowerPoint.dclx");
 {% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-'Creates an instance of the DocLangConverter.
-Dim converter As New DocLangConverter()
-'Converts the PDF document to DocLang and saves it to the file system.
-converter.Convert("Input.pdf").Save("PDF.dclx")
-'Converts the Word document to DocLang and saves it to the file system.
-converter.Convert("Input.docx").Save("Word.dclx")
-'Converts the Excel workbook to DocLang and saves it to the file system.
-converter.Convert("Input.xlsx").Save("Excel.dclx")
-'Converts the PowerPoint presentation to DocLang and saves it to the file system.
-converter.Convert("Input.pptx").Save("PowerPoint.dclx")
-{% endhighlight %}
-
 {% endtabs %}
 
 ## Convert a document instance to DocLang
@@ -163,12 +143,6 @@ The `Convert` method also accepts a loaded document instance. The converter does
 using Syncfusion.DocIO.DLS;
 using Syncfusion.DocLangConverter;
 {% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-Imports Syncfusion.DocIO.DLS
-Imports Syncfusion.DocLangConverter
-{% endhighlight %}
-
 {% endtabs %}
 
 The following code example illustrates how to convert a Word document instance to DocLang in the `.dclx` format.
@@ -187,19 +161,6 @@ using (WordDocument wordDocument = new WordDocument("Input.docx"))
     doclang.Save("Output.dclx");
 }
 {% endhighlight %}
-
-{% highlight vb.net tabtitle="VB.NET [Windows-specific]" %}
-'Creates an instance of the DocLangConverter.
-Dim converter As New DocLangConverter()
-'Loads an existing Word document.
-Using wordDocument As New WordDocument("Input.docx")
-    'Converts the Word document instance to DocLang.
-    Dim doclang As DocLangDocument = converter.Convert(wordDocument)
-    'Saves the DocLang document in the DCLX format.
-    doclang.Save("Output.dclx")
-End Using
-{% endhighlight %}
-
 {% endtabs %}
 
 ## Frequently Asked Questions
