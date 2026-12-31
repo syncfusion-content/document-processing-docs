@@ -30,6 +30,15 @@ The deployed `ej2-pdfviewer-lib` files must match the installed PDF Viewer versi
 2. Replace the deployed `ej2-pdfviewer-lib` folder with the assets from the matching installed `@syncfusion/ej2-pdfviewer` package. If using a CDN, update `resourceUrl` to the matching viewer version instead.
 3. Rebuild and redeploy the application and assets together. If an older copy is still served, refresh the browser cache and check any service worker or CDN cache before testing again.
 
+## Load the document in the resourcesLoaded event
+
+If the viewer renders but the document area stays white, the PDF may have been loaded before the PDFium resources were ready. This happens when `load()` is called in the `created` event or in any other component initialization code, such as a constructor, a life cycle hook, or a page load handler. The viewer needs the PDFium resources to open a document, and they may not be ready at that point.
+
+1. Set `resourceUrl` to a valid, web-accessible path.
+2. Call `load()` in the `resourcesLoaded` event handler, not in `created` or other initialization code.
+
+See [Load a document after resources are loaded](../how-to/load-document-after-resources-loaded) for a complete example.
+
 ## See also
 
 - [Why manual file copying is required](./troubleshooting)
