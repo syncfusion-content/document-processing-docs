@@ -48,4 +48,4 @@ using (FileStream inputStream = new FileStream("Data/Input.html", FileMode.Open,
 
 N> If you want to save the document in DCLG format, use `.dclg` as the output file extension (for example, `Output.dclg`). The rest of the code remains unchanged.
 
-N> The converter has no HTML-specific conversion settings. The `IncludePageImages` and `IncludeLocations` settings apply to all formats. Refer to the [Getting Started](/document-processing/doclang-converter-library/net/getting-started#convert-a-document-with-conversion-settings) page.
+N> The converter has no HTML-specific conversion settings. The `IncludePageImages` and `IncludeLocations` settings apply to all formats. Refer to the [Getting Started](/document-processing/doclang-converter-library/net/getting-started) page.

@@ -1,6 +1,6 @@
 ---
 title: About Syncfusion .NET DocLang Converter Library | Syncfusion
-description: Learn how the Syncfusion® .NET DocLang Converter Library converts PDF, Word, Excel, PowerPoint, and HTML documents to DocLang for search, retrieval, and AI workflows.
+description: Learn how the Syncfusion® .NET DocLang Converter Library converts PDF, Word, Excel, PowerPoint, and HTML documents to DocLang for AI workflows.
 platform: document-processing
 control: DocLangConverter
 documentation: UG

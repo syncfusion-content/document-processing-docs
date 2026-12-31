@@ -100,7 +100,7 @@ using (FileStream inputStream = new FileStream("Data/Input.docx", FileMode.Open,
 {% endhighlight %}
 {% endtabs %}
 
-Each format also has its own settings. Refer to the [PDF](/document-processing/doclang-converter-library/net/pdf-to-doclang-conversion#convert-a-pdf-file-with-settings), [Word](/document-processing/doclang-converter-library/net/word-to-doclang-conversion#convert-a-word-file-with-settings), [Excel](/document-processing/doclang-converter-library/net/excel-to-doclang-conversion#convert-an-excel-file-with-settings), and [PowerPoint](/document-processing/doclang-converter-library/net/powerpoint-to-doclang-conversion#convert-a-powerpoint-file-with-settings) conversion pages to learn about them.
+Each format also has its own settings. Refer to the [PDF](/document-processing/doclang-converter-library/net/pdf-to-doclang-conversion), [Word](/document-processing/doclang-converter-library/net/word-to-doclang-conversion), [Excel](/document-processing/doclang-converter-library/net/excel-to-doclang-conversion), and [PowerPoint](/document-processing/doclang-converter-library/net/powerpoint-to-doclang-conversion) conversion pages to learn about them.
 
 ## Convert a protected document to DocLang
 
