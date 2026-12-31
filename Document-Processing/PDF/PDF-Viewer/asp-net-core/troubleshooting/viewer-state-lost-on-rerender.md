@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Viewer State Lost on Re-render or Tab Switch in ASP.NET Core PDF Viewer | Syncfusion
-description: Resolve lost ASP.NET Core PDF Viewer state, such as the loaded document and page, after a re-render or tab switch.
+title: Viewer State Lost in ASP.NET Core PDF Viewer | Syncfusion
+description: Fix lost document, page, and zoom state in the ASP.NET Core PDF Viewer after a re-render or tab switch by keeping the viewer instance alive.
 platform: document-processing
 control: PDF Viewer
 documentation: ug

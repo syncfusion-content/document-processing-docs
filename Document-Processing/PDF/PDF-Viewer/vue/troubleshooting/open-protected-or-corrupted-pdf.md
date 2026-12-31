@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Password-Protected or Corrupted PDF Fails to Open in Vue PDF Viewer | Syncfusion
-description: Resolve password-protected and corrupted PDF files that fail to open in the Vue PDF Viewer by entering the password, checking the file path, or repairing the document.
+title: PDF Fails to Open in Vue PDF Viewer | Syncfusion
+description: Fix password-protected or corrupted PDF files that fail to open in the Vue PDF Viewer: check the path, enter the password, or repair the file.
 platform: document-processing
 control: PDF Viewer
 documentation: ug

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Viewer State Lost on Re-render or Tab Switch in JavaScript (ES5) PDF Viewer | Syncfusion
-description: Resolve lost JavaScript (ES5) PDF Viewer state, such as the loaded document and page, after a re-render or tab switch.
+title: Viewer State Lost in JavaScript (ES5) PDF Viewer | Syncfusion
+description: Fix lost document, page, and zoom state in the JavaScript (ES5) PDF Viewer after a re-render or tab switch by keeping the viewer instance alive.
 platform: document-processing
 control: PDF Viewer
 documentation: ug

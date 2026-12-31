@@ -1,7 +1,7 @@
 ---
 layout: post
-title: PDF Viewer UI Elements Misplaced After a Layout Change in ASP.NET MVC | Syncfusion
-description: Fix mispositioned ASP.NET MVC PDF Viewer UI elements after a dynamic layout change by calling the updateViewerContainer method.
+title: Misplaced UI in ASP.NET MVC PDF Viewer | Syncfusion
+description: Fix misplaced ASP.NET MVC PDF Viewer toolbar and sidebar elements after a dynamic layout change by calling the updateViewerContainer method.
 platform: document-processing
 control: PDF Viewer
 documentation: ug

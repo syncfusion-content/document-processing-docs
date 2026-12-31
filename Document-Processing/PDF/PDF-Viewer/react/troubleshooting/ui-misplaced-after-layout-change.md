@@ -1,7 +1,7 @@
 ---
 layout: post
-title: PDF Viewer UI Elements Misplaced After a Layout Change in React | Syncfusion
-description: Fix mispositioned React PDF Viewer UI elements after a dynamic layout change by calling the updateViewerContainer method.
+title: Misplaced UI in React PDF Viewer | Syncfusion
+description: Fix misplaced React PDF Viewer toolbar and sidebar elements after a dynamic layout change by calling the updateViewerContainer method.
 platform: document-processing
 control: PDF Viewer
 documentation: ug

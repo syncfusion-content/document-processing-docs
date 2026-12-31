@@ -1,7 +1,7 @@
 ---
 layout: post
-title: PDF Viewer UI Elements Misplaced After a Layout Change in TypeScript | Syncfusion
-description: Fix mispositioned TypeScript PDF Viewer UI elements after a dynamic layout change by calling the updateViewerContainer method.
+title: Misplaced UI in TypeScript PDF Viewer | Syncfusion
+description: Fix misplaced TypeScript PDF Viewer toolbar and sidebar elements after a dynamic layout change by calling the updateViewerContainer method.
 platform: document-processing
 control: PDF Viewer
 documentation: ug

@@ -29,7 +29,7 @@ The PDFium files must match the viewer version. Older files may lack methods req
 
 ## Load the document in the resourcesLoaded event
 
-If the viewer renders but the document area stays white, the PDF may have been loaded before the PDFium resources were ready. This happens when `load()` is called in the `created` event or in any other component initialization code, such as a constructor, a lifecycle hook, or a page load handler. The viewer needs the PDFium resources to open a document, and they may not be ready at that point.
+If the viewer renders but the document area stays white, the PDF may have been loaded before the PDFium resources were ready. This happens when `load()` is called in the `created` event or in any other component initialization code, such as a constructor, a life cycle hook, or a page load handler. The viewer needs the PDFium resources to open a document, and they may not be ready at that point.
 
 1. Set `resourceUrl` to a valid, web-accessible path.
 2. Call `load()` in the `resourcesLoaded` event handler, not in `created` or other initialization code.
