@@ -24,3 +24,12 @@ In standalone mode, the viewer loads PDFium files from the folder configured by 
 3. Redeploy the script and resources together. If old files are still served, check browser, CDN, and service worker caches.
 
 See [document loading issues](./document-loading-issues) if the resources load but the PDF does not.
+
+## Load the document in the resourcesLoaded event
+
+If the viewer renders but the document area stays white, the document may have been loaded in the `created` event. The viewer needs the PDFium resources to open a document, and they may not be ready when `created` fires.
+
+1. Set `resourceUrl` to a valid, web-accessible path.
+2. Call `load()` in the `resourcesLoaded` event handler, not in `created`.
+
+See [Load a document after resources are loaded](../how-to/load-document-after-resources-loaded) for a complete example.

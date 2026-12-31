@@ -27,6 +27,15 @@ The PDFium files must match the viewer version. Older files may lack methods req
 1. Check the version in the `ej2.min.js` script URL or the installed script. If you use the CDN, set `resourceUrl` to the same version as the script. If you host resources locally, replace the `ej2-pdfviewer-lib` files with files from the matching release. Follow [Use local script and style references](../how-to/use-local-script-and-style-references).
 2. Redeploy the application and assets together. If old files are still served, check browser, service worker, and CDN caches.
 
+## Load the document in the resourcesLoaded event
+
+If the viewer renders but the document area stays white, the document may have been loaded in the `created` event. The viewer needs the PDFium resources to open a document, and they may not be ready when `created` fires.
+
+1. Set `resourceUrl` to a valid, web-accessible path.
+2. Call `load()` in the `resourcesLoaded` event handler, not in `created`.
+
+See [Load a document after resources are loaded](../how-to/load-document-after-resources-loaded) for a complete example.
+
 ## See also
 
 - [Resolve document loading issues](./document-loading-issues)
