@@ -102,7 +102,7 @@ In protected spreadsheet, to make some particular cell or range of cells are edi
 
 ## Read-only
 
-The read-only feature allows you to restrict editing for specific rows, columns, or cell ranges without protecting the entire worksheet. This provides flexibility to safeguard important data while still allowing users to interact with other parts of the sheet as needed.
+The read-only feature allows you to restrict editing for an entire workbook, an individual worksheet, or specific rows, columns, and cell ranges without protecting the sheet. This provides flexibility to safeguard important data while still allowing users to view, navigate, and interact with allowed parts of the spreadsheet.
 
 ### Make Cells Read-only Without Protecting the Worksheet
 
@@ -172,6 +172,56 @@ The following example demonstrates how to make rows, columns, and cells read-onl
 {% endtabs %}
 
 {% previewsample "/document-processing/code-snippet/spreadsheet/react/readonly-cs1" %}
+
+### Make a Workbook Read-only
+
+Setting `isReadOnly` to `true` on `SpreadsheetComponent` prevents users from editing cells, formatting content, or modifying structure across all worksheets in the workbook. Users can still view data, scroll, and switch between visible sheets. Relevant ribbon and context-menu commands are automatically disabled, and blocked edit attempts display a read-only alert. The `isReadOnly` property defaults to `false` and can be set at initialization or updated at runtime.
+
+Workbook read-only mode takes precedence over sheet-level settings: when the workbook is read-only, users cannot edit any sheet, even one with `isReadOnly` set to `false`. Turning off workbook read-only mode leaves individual sheet, range, and protection settings in effect.
+
+### Make a Sheet Read-only
+
+Setting `isReadOnly` to `true` on a `SheetDirective` prevents users from editing cells, formatting content, or modifying that worksheet while keeping other sheets editable. Like workbook read-only mode, it disables relevant ribbon and context-menu commands for that sheet and shows a read-only alert on blocked edit attempts, while still allowing viewing and navigation. The sheet-level `isReadOnly` property also defaults to `false` and applies only when the workbook itself is editable.
+
+### Choose the Right Editing Restriction
+
+| Feature | When to use it |
+|---|---|
+| Workbook `isReadOnly` | Prevent user edits across all sheets while still allowing viewing and navigation. |
+| Sheet `isReadOnly` | Prevent user edits on a specific sheet while keeping other sheets editable. |
+| [Range read-only](#make-cells-read-only-without-protecting-the-worksheet) | Prevent edits to specific cells, rows, or columns without making the entire sheet read-only. |
+| [Sheet Protection](#sheet-protection) | Protect locked cells, leave unlocked cells editable, and configure which actions users can perform on the protected sheet. |
+| [Workbook Protection](#workbook-protection) | Protect the workbook structure by restricting actions such as inserting, deleting, renaming, or hiding sheets. It does not by itself make cells read-only. |
+
+### Event Customization and UI Restrictions in Read-only Mode
+
+When read-only mode is active, Spreadsheet automatically disables editing and formatting items in the ribbon and context menu, and blocks restricted actions during execution.
+
+- **Ribbon restrictions:** Use `enableToolbarItems()` after the ribbon is initialized (for example, in `created`) to re-enable specific toolbar items by ID when needed.
+- **Context menu restrictions:** Use `contextMenuBeforeOpen` with `enableContextMenuItems()` to re-enable specific context-menu items by ID when they appear in the opened menu.
+- **Event customization:** Enabling a ribbon or context-menu item in the UI does not bypass read-only validation. In `actionBegin`, set the top-level `skipReadOnly` property to `true` for specific actions you want to allow. Setting `skipReadOnly` skips only the read-only check for that action without changing the workbook or sheet `isReadOnly` state, and other guards or cancellation still apply.
+
+```ts
+actionBegin={(event) => {
+  const args = event;
+  if (args.action === 'filter' || args.action === 'beforeSort') {
+    args.skipReadOnly = true;
+  }
+}}
+```
+
+The following example sets `isReadOnly={true}` on the workbook, enables **Sort & Filter** and the **Zoom** commands on the ribbon and **Filter** and **Sort** in the context menu, and sets `skipReadOnly = true` in `actionBegin` for `filter`, `beforeSort`, and `zoom` while keeping ordinary cell edits blocked:
+
+{% tabs %}
+{% highlight js tabtitle="app.jsx" %}
+{% include code-snippet/spreadsheet/react/readonly-customization-cs1/app/app.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="app.tsx" %}
+{% include code-snippet/spreadsheet/react/readonly-customization-cs1/app/app.tsx %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "/document-processing/code-snippet/spreadsheet/react/readonly-customization-cs1" %}
 
 ## Workbook Protection
 
