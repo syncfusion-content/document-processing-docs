@@ -67,7 +67,7 @@ For more information about the Custom Resource Generator (CRG), refer to the [Cu
 
 3. Under **Files and Reports** section, select **Static Application Files**.
 
-![Static Application Files](../images/oracle-apex-static-applications.png)
+   ![Static Application Files](../images/oracle-apex-static-applications.png)
 
 4. Click **Create File**.
 
@@ -81,7 +81,7 @@ For more information about the Custom Resource Generator (CRG), refer to the [Cu
 
 8. On the Static Application Files list, check the **Reference** value for each uploaded file.
 
- ![Static Application Files list](../images/oracle-apex-static-files-list.png)
+![Static Application Files list](../images/oracle-apex-static-files-list.png)
 
 > **Note:** Copy the exact **Reference** values from Static Application Files. The `#APP_FILES#` substitution string points to files associated with the current application. If the files were uploaded without `js` or `css` directories, omit those directory names from the references.
 
@@ -100,7 +100,7 @@ Open your application and select the project page (for example, `Syncfusion Spre
 2. In the same panel, expand **CSS** and enter the generated stylesheet's reference in **File URLs**. For example:
 
 ```text
-#APP_FILES#css/tailwind3#MIN#.css
+#APP_FILES#css/tailwind3.css
 ```
 
 ![Configure local CSS in Oracle APEX](../images/oracle-apex-local-styles.png)
@@ -114,13 +114,13 @@ In the left-side panel, select the **page node** under the **Rendering** tab. Th
 1. Under **JavaScript > File URLs**, add:
 
 ```text
-https://cdn.syncfusion.com/ej2/{VERSION}/{PACKAGE_NAME}/dist/global/{PACKAGE_NAME}.min.js
+https://cdn.syncfusion.com/ej2/{VERSION}/dist/ej2.min.js
 ```
 
 2. Under **CSS > File URLs**, add:
 
 ```text
-https://cdn.syncfusion.com/ej2/{VERSION}/{PACKAGE_NAME}/styles/{THEME_NAME}.css
+https://cdn.syncfusion.com/ej2/{VERSION}/{THEME_NAME}.css
 ```
 
 ## Create a Spreadsheet region
