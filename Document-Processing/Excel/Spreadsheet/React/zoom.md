@@ -112,7 +112,7 @@ Use the [`zoom`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/
 
 The following example applies 150% zoom to the active sheet, 50% zoom to the sheet named **Sheet2**, and 200% zoom to the sheet at index 0.
 
-```tsx
+```ts
 spreadsheetRef.current?.zoom(1.5);
 spreadsheetRef.current?.zoom(0.5, 'Sheet2');
 spreadsheetRef.current?.zoom(2, 0);
